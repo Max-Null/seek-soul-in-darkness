@@ -1975,5 +1975,5 @@ Electron 因此给两者派生同一个 userData，单实例锁落在同一个 `
 **本机处置**：旧实体备份到 `~/.dsh/profiles/ssid/.dsh/stale-plugin-backup/dsh-meme-0.1.62-20261215-072218`，
 `node_modules/dsh-meme` 改为指向 `resources/ssid-plugins/node_modules/dsh-meme`（0.2.0）的 junction；
 重启装版 1.1.14 后新会话「请只回复 OK」1 秒完成、日志里 `system/message` 的 33 个 section 全有数字
-`order`（companion = 10200）。**已发布的 1.1.14 安装包不含此自愈，需 1.1.15 才能连根**。
+`order`（companion = 10200）。**2026-12-15 按用户指令同版本重发 1.1.14，安装包已含此自愈**（并把 genui 0.18.1 / dsh-context 0.95.3 跟到最新）。
 
