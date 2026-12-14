@@ -16,7 +16,7 @@
 
 - **随包插件跟到最新**：`@changfenhuang/dsh-genui` 0.18.0、`ds-harness-remote` 0.6.11、`dsh-better-sidebar` 0.35.1、`dsh-context` 0.95.1、`dsh-dream-skin` 11.29.0、`dsh-meme` 0.2.0、`dsh-session-manager` 0.8.0、`dsh-wechat` 0.17.2、`@chaiyahang/dsh-scratchpad` 0.9.0、`@playwright/mcp` 0.0.87。
 
-- **`@max-null` 插件适配 0.3.0**：`dsh-skill-mcp-center` 0.8.4、`dsh-memory` 0.23.1、`dsh-jubensha` 0.1.2；其余 10 个声明 React 的插件跟到 React 19 类型与 0.3.0 dev 依赖后重编译。
+- **`@max-null` 插件适配 0.3.0**：`dsh-skill-mcp-center` 0.8.4、`dsh-memory` 0.23.1、`dsh-jubensha` 0.1.2、`dsh-achievements` 0.1.6、`dsh-allostasis` 0.6.4、`dsh-node-appearance` 0.11.1、`dsh-plugin-center` 0.5.3；随包的 `dsh-capture` 0.4.1 与 `dsh-ssid-panels` 0.2.1 同步更新。其余声明 React 的插件已跟到 React 19 类型与 0.3.0 dev 依赖并重编译。
 
 - **`dsh-guardian` 不再随包**（模板已摘除）。
 
@@ -44,7 +44,7 @@
 
 | 资产 | 大小 | SHA256 |
 |---|---|---|
-| `ssid-1.1.14-win-x64-unsigned.exe` | 452.0 MB | `1E357CF0A5C669F00C886B0D48D0DD6C250A6287AD1C4F4C9E337730B5495D1F` |
-| `ssid-1.1.14-win-x64-unsigned.exe.blockmap` | 0.5 MB | `80317C2763951FC95797653FC8E14A473B13A7CE7EAEF135E9DA9EEEEBB9323D` |
+| `ssid-1.1.14-win-x64-unsigned.exe` | 452.0 MB | `00A6CE038FAB63AAFAE44D8212D1CE89AE68BB60784ED32412E13FAF11C3AC52` |
+| `ssid-1.1.14-win-x64-unsigned.exe.blockmap` | 0.5 MB | `DF41EFF791CA87F5844397D7755FBA151FA716E024394F3D66B65D9A883A9BF3` |
 
 安装包未签名，SmartScreen 会提示，属预期。
