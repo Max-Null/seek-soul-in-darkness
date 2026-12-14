@@ -15,6 +15,39 @@
 
 .head { flex: none; display: flex; align-items: stretch; gap: 8px; height: 36px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--dsw-alias-border-l1); }
 .headAction { margin-left: auto; align-self: center; }
+
+/* The lens switcher: the host conversation page's underline tabs, drawn here
+   from theme tokens. The host's Tabs is not a public component, and borrowing
+   its hashed CSS-module classes broke on host upgrades (#1098), so this strip
+   owns its sheet classes and mirrors the conversation header's metrics —
+   13px/500, tertiary ink that turns brand-coloured when selected, and a 2px
+   bar riding the header rule. The 24px gap is the reviewed spacing (#939). */
+.lensTabs { flex: none; display: flex; align-items: stretch; gap: 24px; min-width: 0; }
+.lensTab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: var(--dsw-font-xs-13);
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+}
+.lensTab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+}
+.lensTab[aria-selected='true'] { color: var(--dsw-alias-state-business-primary); }
+.lensTab[aria-selected='true']::after { background: var(--dsw-alias-state-business-primary); }
+.lensTab:focus-visible { outline: 2px solid var(--dsw-alias-interactive-bg-hover-accent); outline-offset: -2px; }
 .lensBody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 /* Retained but not on screen: `display: flex` above would otherwise win over
    the `hidden` attribute and two lenses would share the column. */
@@ -46,38 +79,62 @@
   flex-direction: column;
 }
 
-.changesSection { flex: none; }
-/* Bound the section's minimum, not its maximum: 28px header + 220px viewport.
-   An automatic minimum would let the entire history stretch the outer scroller. */
-.graphSection { flex: 1; min-height: 248px; display: flex; flex-direction: column; }
+.changesSection { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+/* The stack hands each open pane a flex height; the section's own body scrolls,
+   so both sections keep their header while the list moves under it. */
+.changesBody { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+.changesSection [data-scm-changes] { flex: 1; min-height: 0; overflow-y: auto; }
+.graphSection { display: flex; flex: 1; flex-direction: column; min-height: 248px; overflow: hidden; }
 .graphArea { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 
-.scmHeader { display: flex; align-items: center; min-height: 28px; padding: 0 6px; }
-.scmDisclosure { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: none; background: transparent; color: var(--dsw-alias-label-primary); font: var(--dsw-font-xxs-strong-12); text-align: left; cursor: pointer; }
+/* `.scmHeader` is the `headerClassName` the Changes and Graph sections hand to
+   WorkbenchSection; it restores the v0.33 header face: no band border, no hover
+   fill, 12px strong primary ink. The group headers reach the same face through
+   `.groupHeader`. */
+.scmHeader { display: flex; align-items: center; min-height: 28px; padding: 0; border-top: 0; }
+.scmHeader h3 button,
+.group .groupHeader h3 button {
+  padding: 0 6px;
+  font: var(--dsw-font-xxs-strong-12);
+  color: var(--dsw-alias-label-primary);
+}
+.scmHeader h3 button:hover,
+.scmHeader h3 button:active,
+.group .groupHeader h3 button:hover,
+.group .groupHeader h3 button:active {
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+}
 .scmActions { display: flex; align-items: center; gap: 2px; opacity: 0; }
 .scmHeader:hover .scmActions, .scmHeader:focus-within .scmActions { opacity: 1; }
 @media (hover: none) { .scmActions { opacity: 1; } }
 
 /* Child repositories of a workspace container: every view in this panel is
    pinned to ONE root, so the switcher is the only surface that says the others
-   exist. One band above the sections, one chip per discovered root; it scrolls
-   sideways rather than wrapping so a deep root list cannot push the changes
-   away from the top of the pane. */
+   exist. The SAME list renders as natural-width chips while it fits on one
+   line and as one native select once it does not; a hidden measurement row
+   makes that decision from content width, not a viewport breakpoint. */
 .repoSwitcher {
+  position: relative;
   flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 6px 2px;
+}
+.repoChips {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
-  padding: 0 6px 2px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
 }
-.repoSwitcher::-webkit-scrollbar { display: none; }
+.repoChips::-webkit-scrollbar { display: none; }
 .repoChip {
   flex: none;
-  max-width: 160px;
   min-height: 22px;
   padding: 2px 8px;
   border: 1px solid var(--dsw-alias-border-l1);
@@ -87,8 +144,6 @@
   font: var(--dsw-font-xxxs-11);
   text-align: left;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
 }
 .repoChip:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
@@ -99,6 +154,46 @@
 }
 .repoChip:disabled { opacity: 0.45; cursor: default; }
 .repoChip:focus-visible { outline: 2px solid var(--dsw-alias-interactive-bg-hover-accent); outline-offset: -2px; }
+
+/* The narrow form: the same caption/box rhythm as the graph's branch select. */
+.repoPick {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: var(--dsw-font-xxs-strong-12);
+  color: var(--dsw-alias-label-primary);
+}
+.repoPickLabel { flex: none; white-space: nowrap; }
+.repoPickSelect {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 3px;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+}
+.repoPickSelect:disabled { opacity: 0.45; cursor: default; }
+.repoPickSelect:focus-visible { outline: 2px solid var(--dsw-alias-interactive-bg-hover-accent); outline-offset: -2px; }
+
+/* Natural-width copy used only for the fit decision. Keep it in the layout
+   tree (visibility, not display) so scrollWidth is measurable. */
+.repoMeasure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  gap: 4px;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
 
 /* Docked by the flex column above (a sibling of `.gitScroll`), plus sticky so
    it also survives the case where the host tab body itself scrolls the whole
@@ -124,6 +219,21 @@
 .branchButton:hover:not(:disabled), .syncButton:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
 .branchButton:disabled, .syncButton:disabled { opacity: 0.45; cursor: default; }
 
+/* The footer's two controls are plain 28px rows again (v0.33): the shared
+   ActionButton's centring, control padding and border have to be overridden —
+   the branch reads from the left, the sync cluster from the right, and the
+   hover fill keeps the panel's corner radius. */
+.footerRow .branchButton,
+.footerRow .syncButton {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  font: var(--dsw-font-xxxs-11);
+}
+.footerRow .branchButton { justify-content: flex-start; flex: 1; text-align: left; }
+.footerRow .syncButton { justify-content: flex-end; }
+
 /* ── Change groups (one directory tree each) ───────────────────────────── */
 
 /* One group is its own block so its sticky header is released exactly when the
@@ -139,26 +249,35 @@
   position: sticky;
   top: 0;
   z-index: 2;
+  border-top: 0;
   background: var(--dsw-alias-bg-base);
 }
 
-/* Group counts match the action height and the neighbouring header controls'
-   corner radius (the host kit's `size="sm"` buttons use `--dsw-radius-sm`);
-   directory rows need no badge. */
+/* Group counts wear the panel's badge again (#1370): the sm icon buttons'
+   corner radius (`--dsw-radius-sm`) and a 20px bar, with the width following
+   the digits. The old fixed 20px box pressed a three-digit count against its
+   padding. The pill now keeps 4px on each side — the same room a 12px glyph
+   gets inside the neighbouring 20px header icon button — and `min-width` keeps
+   a single digit on the 20px square it always had, so the badge keeps its side
+   gap with the digit count. `inline-flex` centres a one- to four-digit number on
+   both axes at any width. Directory rows need no badge. */
 .countPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  width: 20px;
+  box-sizing: border-box;
+  min-width: 20px;
   height: 20px;
+  padding: 0 4px;
   border-radius: var(--dsw-radius-sm);
   background: var(--dsw-alias-interactive-bg-hover);
   color: var(--dsw-alias-label-secondary);
   font: var(--dsw-font-xxxs-strong-11);
-  line-height: 20px;
-  text-align: center;
   font-size: 10px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-
 /* A band action (stage all / unstage all) stays out of the way until the band
    is hovered or holds focus — a keyboard tab reveals it too. Touch devices
    have no hover, so there it is always visible. */
@@ -194,7 +313,12 @@
 .chevron { flex: none; display: inline-flex; color: var(--dsw-alias-label-tertiary); transition: transform 140ms var(--ds-ease-in-out); }
 .chevron[data-open='true'] { transform: rotate(90deg); }
 
-.dirName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxs-12); }
+/* The directory row's path. The prefix and the leaf are ONE label (no flex
+   gap between them), and the prefix ellipsizes first so the leaf segment —
+   the part that names THIS folder — stays readable in a narrow pane. */
+.dirLabel { flex: 1; min-width: 0; display: flex; align-items: center; }
+.dirPath { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxs-12); color: var(--dsw-alias-label-tertiary); }
+.dirName { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxs-12); }
 
 /* One changed file: file artwork + porcelain badge + name + the trailing
    action (revealed on hover/focus). */
@@ -258,8 +382,10 @@
 /* The row's icons are content at the plugin's own scale, not chrome. */
 .rowIcon { flex: none; display: inline-flex; align-items: center; }
 
-.rowName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxs-12); color: var(--dsw-alias-label-primary); }
-.rowPath { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxxs-11); color: var(--dsw-alias-label-tertiary); }
+/* The file's own name (the directory row above already spells the path out).
+   It takes the row's free space, so the porcelain badge and the line counts
+   stay right-aligned and a long name ellipsizes instead of pushing them. */
+.rowName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--dsw-font-xxs-12); color: var(--dsw-alias-label-primary); }
 
 /* A row's / band's line counts (#131): `+N −M` in the diff pane's own ink (the
    `.statAdd` / `.statDel` atoms of `diff.module.css`, reused rather than
@@ -288,6 +414,11 @@
 
 /* Match both glyphs and keep their hover boxes smaller than the 28px row. */
 .row .rowAction, .group .headerAction { width: 20px; height: 20px; }
+
+/* The unstaged row's pair - discard then stage - is ONE cluster (the Source
+   Control row), so it closes the row's 6px flex gap to 2px between the two
+   boxes; the stage action keeps its normal gap to everything before it. */
+.row .rowDiscard { margin-right: -4px; }
 
 /* The row action is invisible until its row is hovered or holds focus (a
    keyboard tab lands on it and reveals it). The three-class form outranks the
@@ -318,6 +449,12 @@
   background: var(--dsw-alias-bg-layer-1);
 }
 .commitInputWrap:focus-within { border-color: var(--dsw-alias-state-business-primary); }
+
+/* The frame above IS the focus affordance. The kit's own `.input:focus-visible`
+   ring sits on the textarea with higher specificity than `.commitInput`'s
+   `outline: none`, so a focused box painted a second, brighter rectangle inside
+   the frame — the white edge reported in the dark theme. */
+.commitInputWrap .commitInput:focus-visible { outline: none; }
 
 .commitInput {
   flex: 1;
@@ -409,19 +546,6 @@
   cursor: default;
 }
 
-.suggestBusy {
-  color: var(--dsw-alias-interactive-bg-hover-accent);
-  animation: commitSuggestPulse 1.2s ease-in-out infinite;
-}
-
-@keyframes commitSuggestPulse {
-  50% { opacity: 0.45; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .suggestBusy { animation: none; }
-}
-
 /* The Git card's pinned-model setting (rendered through settings.render). */
 .commitModel {
   display: flex;
@@ -433,33 +557,6 @@
 .commitModelTitle {
   font: var(--dsw-font-xxs-strong-12);
   color: var(--dsw-alias-label-primary);
-}
-
-.commitModelDesc {
-  font: var(--dsw-font-xxs-12);
-  color: var(--dsw-alias-label-tertiary);
-}
-
-/* Follow-the-conversation switch: a native checkbox (real semantics and
-   focus) beside its label, matching the side card's switch rows. */
-.commitModelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.commitModelSwitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: var(--dsw-font-xxs-12);
-  color: var(--dsw-alias-label-primary);
-  cursor: pointer;
-}
-
-.commitModelSwitch input {
-  accent-color: var(--dsw-alias-interactive-bg-hover-accent);
 }
 
 /* The searchable route box: the wrapper span the Menu renders around the
@@ -550,19 +647,6 @@
   color: var(--dsw-alias-label-tertiary);
 }
 
-.commitModelHint {
-  font: var(--dsw-font-xxs-12);
-  color: var(--dsw-alias-label-tertiary);
-}
-
-/* ── Commit graph ──────────────────────────────────────────────────────── */
-
-.graphSvg { flex: none; max-width: 40%; height: 22px; overflow: hidden; }
-.graphContent { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding-right: 4px; }
-.logRefs { display: inline-flex; gap: 3px; flex-shrink: 1; min-width: 0; max-width: 45%; overflow: hidden; }
-.logRef { flex: none; padding: 0 4px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 3px; font: var(--dsw-font-xxxs-strong-11); color: var(--dsw-alias-brand-primary); white-space: nowrap; }
-
-
 /* ── Session lens (this round's files) ─────────────────────────────────── */
 
 .session { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -588,7 +672,7 @@
 /* ── Shared preview pane ───────────────────────────────────────────────── */
 
 .redactBanner { flex: none; font: var(--dsw-font-xxxs-strong-11); padding: 2px 8px; border-radius: 2px; color: var(--dsw-alias-state-warn-primary); background: var(--dsw-alias-interactive-bg-hover); white-space: nowrap; }
-.mdBody { padding: 12px 16px 20px; font: var(--dsw-font-xs-regular-13); line-height: 1.6; min-height: 0; overflow-y: auto; }
+.mdBody { padding: 12px 16px 20px; font: var(--dsw-font-xs-13); line-height: 1.6; min-height: 0; overflow-y: auto; }
 .htmlPane { flex: 1; min-height: 0; display: flex; }
 .htmlFrame { flex: 1; width: 100%; border: none; background: var(--dsw-alias-bg-base); }
 
@@ -597,12 +681,16 @@
 .dragHandle::after { content: ''; position: absolute; left: calc(50% - 18px); top: 3px; width: 36px; height: 2px; border-radius: 1px; background: var(--dsw-alias-border-l2); }
 .dragHandle:hover::after, .dragHandle:focus-visible::after { background: var(--dsw-alias-state-business-primary); }
 
-/* ── Bottom pane tab strip (VS Code-style panel) ───────────────────────────
-   Only rendered when the pane really hosts two views (a graph commit's
-   `details` + its diff); a diff-only preview keeps the strip-less head. The
-   strip sits under the drag handle, so the handle stays the pane's top edge
-   and the strip doubles as the row that names the active view. */
-.paneTabs { flex: none; display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 8px; border-bottom: 1px solid var(--dsw-alias-border-l1); }
+/* ── Bottom pane strip row (VS Code-style panel) ───────────────────────────
+   Rendered when the pane really hosts two views or more (the changes tab pins
+   `details` / `content` / `diff`); a diff-only preview keeps the strip-less
+   head. The row sits under the drag handle, so the handle stays the pane's top
+   edge, and the row doubles as the pane's own header: the tablist takes the
+   free width, the pane's close button is pinned to the right end. Closing the
+   pane is not a per-view action, so the exit stays on this row for every tab
+   instead of moving into the view body. */
+.paneStrip { flex: none; display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 8px; border-bottom: 1px solid var(--dsw-alias-border-l1); }
+.paneTabs { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; height: 100%; }
 .paneTab {
   align-self: stretch;
   display: inline-flex;
@@ -613,6 +701,7 @@
   background: transparent;
   color: var(--dsw-alias-label-secondary);
   font: var(--dsw-font-xxxs-strong-11);
+  white-space: nowrap;
   cursor: pointer;
 }
 .paneTab:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
@@ -645,7 +734,7 @@
 
 /* Keyboard focus rings match the shared sidebar convention (the kit atoms and
    the tree rows carry their own). */
-.opRow:focus-visible, .scmDisclosure:focus-visible,
+.opRow:focus-visible,
 .branchButton:focus-visible, .syncButton:focus-visible, .suggestButton:focus-visible,
 .select:focus-visible, .dragHandle:focus-visible {
   outline: 2px solid var(--dsw-alias-interactive-bg-hover-accent);

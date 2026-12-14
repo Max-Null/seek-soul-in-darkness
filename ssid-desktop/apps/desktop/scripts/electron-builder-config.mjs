@@ -1,5 +1,6 @@
 import { readInstallerLocales, renderInstallerStrings } from './installer-locales.mjs'
 import { officePackageDirectories } from '../../../scripts/libreoffice-packages.mjs'
+import { sharedTextureAddonNames, verifySharedTextureAddons } from './verify-shared-texture.mjs'
 import { X509Certificate } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -20,7 +21,10 @@ import {
   resolveWindowsUpdatePublisher,
   scrubWindowsSigningEnvironment,
 } from './windows-sign.mjs'
-import { resolveDesktopAutoUpdateConfig } from './desktop-auto-update-environment.mjs'
+import {
+  resolveDesktopAutoUpdateConfig,
+  resolveDesktopUpdateChannel,
+} from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { resolveDesktopBuildCommit } from './desktop-build-commit.mjs'
 import { resolveDesktopBuildVersion } from './desktop-build-version.mjs'
 import { resolveDesktopPolicyEnvironment } from './desktop-policy-environment.mjs'
@@ -40,8 +44,7 @@ import {
  * @param {NodeJS.ProcessEnv} env - Packaging environment.
  * @param {NodeJS.Platform} hostPlatform - Build-host platform used when no explicit target is present.
  * @param {string} hostArch - Build-host architecture used when no explicit target is present.
- * @param {string | undefined} preparedRuntime - Verified private dsh tree for installed-update qualification; ordinary releases use the target tree.
- * @param {string | undefined} preparedRuntimeVersion - Version that private tree declares, which qualification rewrites away from the product version.
+ * @param {string | undefined} preparedRuntime - Optional isolated dsh runtime directory; omitted uses the target tree.
  * @returns {object} electron-builder configuration.
  */
 /**
@@ -59,7 +62,6 @@ export function createElectronBuilderConfig(
   hostPlatform = process.platform,
   hostArch = process.arch,
   preparedRuntime = undefined,
-  preparedRuntimeVersion = undefined,
 ) {
   const appId = resolveDesktopAppId(env)
   const targetPlatform = env.DSH_DESKTOP_TARGET_PLATFORM
@@ -76,7 +78,7 @@ export function createElectronBuilderConfig(
   if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
   const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
   const packagesWindows = resolvedPlatform === 'win32'
-  const policy = packagesMacOS && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
+  const policy = !packagesWindows && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
   // SSiD：未签名构建不读 Apple 凭据 —— macOS 侧改用 ad-hoc 身份（identity `-`）签名并跳过公证，
   // 没有开发者账号也能出可运行的包。这与 Windows 侧「不买证书、接受 SmartScreen」是同一取舍的
@@ -89,11 +91,18 @@ export function createElectronBuilderConfig(
   let primaryRuntimeDestination
   let dshDestination
   let windowsCode = []
-  const unpack = ['**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper', '**/@vscode/ripgrep-*/bin/rg',
+  const receiverBase = `lib/native/${resolvedPlatform}-${resolvedArch}/frame-forwarding`
+  const unpack = [`${receiverBase}.json`, '**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper', '**/@deepseek-ai/node-addon-system-linux-x64/bin/landlock-run', '**/@vscode/ripgrep-*/bin/rg',
     `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`,
     // LaunchServices opens the Computer Use helper as an application, so every file of its bundles stays on disk.
     // Both architectures ship: they form one notarized payload whose manifest staging verifies as a whole.
-    '**/node_modules/@deepseek-ai/dsh-experimental-cua-macos/native/bin/**/*']
+    '**/node_modules/@deepseek-ai/dsh-cua-macos/native/bin/**/*',
+    // Windows starts the Computer Use helper from its publish directory, where the executable reads the
+    // configuration files beside it from disk. ASAR entries are invisible to that process.
+    '**/node_modules/@deepseek-ai/dsh-cua-windows/native/bin/**/*',
+    // The animator reads the files its build leaves beside it from disk: the border shader on macOS, and its
+    // configuration file on Windows.
+    '**/node_modules/@deepseek-ai/dsh-cua-animations/native/bin/**/*']
   const windowsSigner = packagesWindows && !unsigned
     ? createWindowsTokenSigner({
         certificateFile: env.DSH_DESKTOP_WINDOWS_CER_FILE,
@@ -128,7 +137,7 @@ export function createElectronBuilderConfig(
     protocols: [{ name: '思灵', schemes: ['dsh'] }],
     extraMetadata: {
       dshDesktopAppId: appId,
-      dshDesktopUpdateChannel: update?.channel ?? 'nightly',
+      dshDesktopUpdateChannel: update?.channel ?? resolveDesktopUpdateChannel(env),
       ...(policy === undefined ? {} : { dshMandatoryUpdatePolicy: policy }),
       ...buildVersion === productVersion ? {} : { version: buildVersion },
       ...packaged === undefined ? {} : { dshBuildCommit: packaged.commit, dshBuildDirty: packaged.dirty },
@@ -167,6 +176,9 @@ export function createElectronBuilderConfig(
       'lib/preload-screenshot.cjs',
       'lib/preload-update-dialog.cjs',
       'lib/preload-welcome.cjs',
+      ...sharedTextureAddonNames(resolvedPlatform).map(name => `lib/native/${resolvedPlatform}-${resolvedArch}/${name}.node`),
+      ...(sharedTextureAddonNames(resolvedPlatform).includes('frame-forwarding') ? [`${receiverBase}.json`, `${receiverBase}.LICENSE`] : []),
+      'native/shared-texture/win-delay-load.LICENSE',
       'renderer/**/*',
       'package.json',
       '!node_modules/**/*.{js,cjs,mjs,ts,cts,mts,css}.map',
@@ -223,6 +235,7 @@ export function createElectronBuilderConfig(
       writeUpdateInfo: false,
     },
     beforePack: async context => {
+      await verifySharedTextureAddons(fileURLToPath(new URL('..', import.meta.url)), { platform: resolvedPlatform, arch: resolvedArch })
       const office = await officePackageDirectories(buildPaths.dsh, { platform: resolvedPlatform, arch: resolvedArch })
       const patterns = office.map(directory => `**/${relative(buildPaths.dsh, directory).split(sep).join('/')}/**/*`)
       const existing = context.packager.config.asarUnpack ?? []
@@ -243,10 +256,9 @@ export function createElectronBuilderConfig(
         await writeMacOSAppUpdateConfig(resourcesDir, resolveMacOSAppUpdateFeed(context.packager.config.publish),
           context.packager.appInfo.updaterCacheDirName)
       }
-      // The bundled runtime declares whichever version prepared it: the bundled dsh version for an
-      // ordinary release, and a rewritten one for installed-update qualification.
-      await verifyDesktopRuntime(buildPaths.dsh,
-        preparedRuntimeVersion ?? dshVersion, { platform: resolvedPlatform, arch: resolvedArch })
+      // SSiD：壳与内核版本解耦——runtime 声明的是 DSH 内核版本（dshVersion），
+      // 不是产品版本（productVersion = 思灵壳版本）。
+      await verifyDesktopRuntime(buildPaths.dsh, dshVersion, { platform: resolvedPlatform, arch: resolvedArch })
       // Unsigned Windows builds skip electron-builder's afterSign hook.
       if (packagesWindows && unsigned) await verifyWindowsAsarUnpack(buildPaths.dsh, resourcesDir, windowsCode)
       // 未签名 macOS：electron-builder 不再签名（identity: null），这里对整包做一次 ad-hoc 深签。
@@ -298,7 +310,12 @@ export function createElectronBuilderConfig(
       },
       target: ['nsis'],
     },
+    // The static AppImage runtime avoids libfuse2. Recheck first launch as a regular user after upgrades.
+    ...(resolvedPlatform === 'linux' ? { toolsets: { appimage: '1.0.3' } } : {}),
     linux: {
+      executableName: 'deepseek-harness',
+      executableArgs: [],
+      icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
       category: 'Development',
       target: ['AppImage'],
     },

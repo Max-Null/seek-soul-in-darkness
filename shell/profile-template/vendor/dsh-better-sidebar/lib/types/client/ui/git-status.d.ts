@@ -1,4 +1,4 @@
-import { type GitStatusResult, type SessionScope } from '../api.ts';
+import { type GitStatusResult, type SessionScope } from '../shell/api.ts';
 /** The semantic class of one changed path (drives the row's ink). */
 export type GitTone = 'modified' | 'added' | 'deleted' | 'untracked' | 'renamed' | 'copied' | 'conflict';
 /** One path's git state, derived from its two-letter porcelain code. */

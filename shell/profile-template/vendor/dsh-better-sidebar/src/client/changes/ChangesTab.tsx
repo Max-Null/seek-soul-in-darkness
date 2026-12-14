@@ -2,9 +2,10 @@
  * The unified changes tab: one tab, two lenses on "what changed?" — Git
  * (repository truth: staged/unstaged files, commit box, history) and the
  * session round (agent truth: every file the model read, wrote, or edited).
- * A 36px header carries the public SegmentedControl and the current
- * lens's refresh action; both lenses preview their selections in a shared
- * resizable bottom pane ({@link DiffPane}), and git targets expand into the
+ * A 36px header carries the underline lens tabs — the host conversation
+ * page's strip, drawn from theme tokens in this tab's own sheet — and the
+ * current lens's refresh action; both lenses preview their selections in a
+ * shared resizable bottom pane ({@link DiffPane}), and git targets expand into the
  * dedicated diff tab docked in the workbench's diff pane. The bottom pane is
  * ONE region with a tab strip when a Git Graph commit supplies a second view:
  * `details` (that commit's card, {@link CommitDetails}) and `diff` (the shared
@@ -22,16 +23,16 @@
  * store owns its own poller).
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { IconRefreshOutlineRegular, SegmentedControl } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SidebarSessionEvent } from '../../context-types.ts'
+import { IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SidebarSessionEvent } from '../../shared/context-types.ts'
 import type { TabComponentProps } from '../service.ts'
-import { t } from '../locales.ts'
-import { api } from '../api.ts'
-import { usePolling } from '../use-polling.ts'
-import type { SidebarDiffRef } from '../state.ts'
-import { IconButton, Notice } from '../ui/index.ts'
+import { t } from '../locales/index.ts'
+import { api, type SessionScope } from '../shell/api.ts'
+import { usePolling } from '../shell/use-polling.ts'
+import type { SidebarDiffRef } from '../shell/state.ts'
+import { IconButton, Notice, Tabs } from '../ui/index.ts'
 import { GitLens } from './GitLens.tsx'
-import { CommitDetails } from './CommitDetails.tsx'
+import { CommitDetails, type CommitFileChange, type CommitInfo } from './CommitDetails.tsx'
 import type { GraphDetailsSelection } from './GitGraphSection.tsx'
 import { SessionLens } from './SessionLens.tsx'
 import { DiffPane, clampPaneHeight, diffTabOf, type ChangesPreview } from './DiffPane.tsx'
@@ -79,7 +80,7 @@ type PreviewSelection =
   | { kind: 'git'; ref: SidebarDiffRef }
   | { kind: 'op'; path: string; callId: string }
 
-export function ChangesTab({ ctx, store, scope, tab, visible, onOpenFile, onOpenDiff }: TabComponentProps) {
+export function ChangesTab({ ctx, scope, tab, visible, onOpenFile, onOpenDiff }: TabComponentProps) {
   const meta = (tab.meta ?? {}) as ChangesMeta
   const lensId = useId()
   const [lens, setLens] = useState<Lens>(meta.lens === 'session' ? 'session' : 'git')
@@ -248,15 +249,18 @@ export function ChangesTab({ ctx, store, scope, tab, visible, onOpenFile, onOpen
   return (
     <div className={css.root}>
       <div className={css.head}>
-        <SegmentedControl
-          id={lensId}
-          value={lens === 'session' ? 'session' : 'git'}
-          options={[
-            { value: 'git', label: t('changesGitLens') },
-            { value: 'session', label: t('changesSessionLens') },
-          ] as const}
-          onChange={chooseLens}
-          label={t('changes')}
+        <Tabs
+          variant="underline"
+          className={css.lensTabs}
+          ariaLabel={t('changes')}
+          value={lens}
+          onChange={(next) => { if (next === 'git' || next === 'session') chooseLens(next) }}
+          options={(['git', 'session'] as const).map(value => ({
+            value,
+            id: `${lensId}-${value}`,
+            controls: `${lensId}-${value}-panel`,
+            label: t(value === 'git' ? 'changesGitLens' : 'changesSessionLens'),
+          }))}
         />
         {/* The Git lens refreshes from its own Changes header (#944); only the
             session lens needs the tab-level action. */}
@@ -278,7 +282,6 @@ export function ChangesTab({ ctx, store, scope, tab, visible, onOpenFile, onOpen
         <GitLens
           ctx={ctx}
           scope={scope}
-          store={store}
           visible={visible}
           active={lens === 'git'}
           onOpenFile={onOpenFile ?? (() => { /* no-op */ })}
@@ -321,9 +324,19 @@ export function ChangesTab({ ctx, store, scope, tab, visible, onOpenFile, onOpen
           activeTab={bottomTab ?? 'diff'}
           onSelectTab={(id) => { if (id === 'details' || id === 'content' || id === 'diff') chooseBottomTab(id) }}
           bodies={{
-            details: graphDetails === null
-              ? <div className={css.altBody}><Notice kind="empty" tone="page">{t('changesNoCommit')}</Notice></div>
-              : <CommitDetails entry={graphDetails.entry} remotes={graphDetails.remotes} slot={graphDetails.slot} />,
+            // A function, not a node: the pane hands over the patch it already
+            // parsed (the commit's file list and counts), so the card never
+            // loads the same commit twice just to say what it touched.
+            details: ({ files, onOpenFile, selectedPath }) => (
+              <CommitDetailsBody
+                scope={scope}
+                commitRef={previewTarget.kind === 'git' ? previewTarget.ref : null}
+                graph={graphDetails}
+                files={files}
+                selectedPath={selectedPath}
+                onOpenFile={onOpenFile}
+              />
+            ),
           }}
         />
       )}
@@ -339,5 +352,89 @@ export function ChangesTab({ ctx, store, scope, tab, visible, onOpenFile, onOpen
         </div>
       )}
     </div>
+  )
+}
+
+/**
+ * The `details` tab's body for ANY previewed commit. The graph page carries a
+ * commit's full metadata for the rows it loaded, but a history row does not —
+ * and the graph's selection can be stale while another commit is previewed.
+ * So: use the graph entry only when it IS this commit, otherwise ask the host
+ * for the same shape (`git.commit-info`). The file list and its counts ride in
+ * from the pane's patch parse, which is what makes the card complete.
+ */
+export function CommitDetailsBody(props: {
+  scope: SessionScope
+  commitRef: SidebarDiffRef | null
+  graph: GraphDetailsSelection | null
+  files: readonly CommitFileChange[]
+  selectedPath: string
+  onOpenFile: (path: string) => void
+}) {
+  const commit = props.commitRef !== null && props.commitRef.kind === 'commit' ? props.commitRef : null
+  const graph = props.graph !== null && commit !== null && props.graph.entry.hashFull === commit.hashFull
+    ? props.graph
+    : null
+  const graphEntry = graph?.entry ?? null
+  const { sessionId, cwd } = props.scope
+  const worktree = commit?.worktree
+  const hash = commit?.hashFull ?? ''
+  const [info, setInfo] = useState<CommitInfo | null>(graphEntry)
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (hash === '') {
+      setInfo(null)
+      setError(null)
+      setLoading(false)
+      return
+    }
+    if (graphEntry !== null) {
+      setInfo(graphEntry)
+      setError(null)
+      setLoading(false)
+      return
+    }
+    const controller = new AbortController()
+    setInfo(null)
+    setError(null)
+    setLoading(true)
+    api.gitCommitInfo({ sessionId, cwd }, hash, worktree, controller.signal)
+      .then((next) => {
+        if (controller.signal.aborted) return
+        setInfo(next)
+        setLoading(false)
+      })
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return
+        setError(reason instanceof Error ? reason.message : String(reason))
+        setLoading(false)
+      })
+    return () => { controller.abort() }
+  }, [hash, worktree, graphEntry, sessionId, cwd])
+
+  if (commit === null) {
+    return <div className={css.altBody}><Notice kind="empty" tone="page">{t('changesNoCommit')}</Notice></div>
+  }
+  if (error !== null) {
+    return <div className={css.altBody}><Notice kind="error">{t('graphLoadError')}: {error}</Notice></div>
+  }
+  if (info === null) {
+    return (
+      <div className={css.altBody}>
+        <Notice kind="loading" tone="page">{loading ? t('loading') : t('changesNoCommit')}</Notice>
+      </div>
+    )
+  }
+  return (
+    <CommitDetails
+      entry={info}
+      {...(graph?.remotes !== undefined ? { remotes: graph.remotes } : {})}
+      {...(graph?.slot !== undefined ? { slot: graph.slot } : {})}
+      files={props.files}
+      selectedPath={props.selectedPath}
+      onOpenFile={props.onOpenFile}
+    />
   )
 }

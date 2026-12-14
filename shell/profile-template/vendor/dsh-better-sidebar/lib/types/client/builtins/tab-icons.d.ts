@@ -6,18 +6,15 @@
  * tab strip, the native right Sidebar's guide capsules and its tab chips — all
  * read the same colorful glyph from `descriptor.icon`.
  *
- * The color always arrives from a theme token, never from the plugin: the
- * glyph is a VSCodicon drawn in `currentColor`, and the wrapper class supplies
- * that color. A skin therefore keeps control of everything (the guide's §12);
- * this module is what `tests/theme.spec.ts` checks for color literals.
- *
- * `files` is the one exception in kind rather than in color: it renders DSH's
- * own folder artwork (`FileTypeIcon`), matching the file rows this tab shows.
+ * Each glyph draws in `currentColor`; its wrapper supplies a skin-owned
+ * token. Files uses the host's folder artwork, matching Local files; Clues
+ * uses a separate outline silhouette. Collection rows retain
+ * their separate layered artwork. `tests/theme.spec.ts` guards the palette.
  */
 import type { ReactNode } from 'react';
 /** One tab type's glyph, sized by the caller's surface (14px in a strip). */
 export type TabIcon = (size: number) => ReactNode;
-/** The Files tab: the host's folder artwork, like the rows it opens. */
+/** Match the Local files source and the host's folder artwork. */
 export declare const filesTabIcon: TabIcon;
 /** Changes / diff: the commit glyph, green like the diff affordances. */
 export declare const changesTabIcon: TabIcon;
@@ -35,5 +32,5 @@ export declare const sidechatTabIcon: TabIcon;
  * heavier than its neighbours at full size.
  */
 export declare const terminalTabIcon: TabIcon;
-/** Browser — the same secondary accent as the side chat's sibling surfaces. */
-export declare const browserTabIcon: TabIcon;
+/** Clues: collected cards with a bookmark, distinct from the file viewer. */
+export declare const cluesTabIcon: TabIcon;

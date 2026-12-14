@@ -5,9 +5,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	let react = require("react");
 	let react_dom = require("react-dom");
-	let _deepseek_ai_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
+	let _deepseek_ai_dsh_client_ui_primitives_client = require("@deepseek-ai/dsh-client-ui-primitives/client");
 	let react_jsx_runtime = require("react/jsx-runtime");
-	//#region node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+	// node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
 	function r$1(e) {
 		var t, f, n = "";
 		if ("string" == typeof e || "number" == typeof e) n += e;
@@ -21,8 +21,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r$1(e)) && (n && (n += " "), n += t);
 		return n;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@marijn+find-cluster-break@1.0.3/node_modules/@marijn/find-cluster-break/src/index.js
+	// node_modules/.pnpm/@marijn+find-cluster-break@1.0.3/node_modules/@marijn/find-cluster-break/src/index.js
 	let rangeFrom = [];
 	let rangeTo = [];
 	(() => {
@@ -92,8 +91,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function codePointSize$1(code) {
 		return code < 65536 ? 1 : 2;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+state@6.7.1/node_modules/@codemirror/state/dist/index.js
+	// node_modules/.pnpm/@codemirror+state@6.7.1/node_modules/@codemirror/state/dist/index.js
 	/**
 	The data structure for documents. @nonabstract
 	*/
@@ -3472,8 +3470,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return strict === true ? -1 : string.length;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/style-mod@4.1.3/node_modules/style-mod/src/style-mod.js
+	// node_modules/.pnpm/style-mod@4.1.3/node_modules/style-mod/src/style-mod.js
 	const C = "ͼ";
 	const COUNT = typeof Symbol == "undefined" ? "__ͼ" : Symbol.for(C);
 	const SET = typeof Symbol == "undefined" ? "__styleSet" + Math.floor(Math.random() * 1e8) : Symbol("styleSet");
@@ -3564,8 +3561,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			if (this.styleTag && this.styleTag.getAttribute("nonce") != nonce) this.styleTag.setAttribute("nonce", nonce);
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/w3c-keyname@2.2.8/node_modules/w3c-keyname/index.js
+	// node_modules/.pnpm/w3c-keyname@2.2.8/node_modules/w3c-keyname/index.js
 	var base$1 = {
 		8: "Backspace",
 		9: "Tab",
@@ -3665,8 +3661,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (name == "Down") name = "ArrowDown";
 		return name;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/crelt@1.0.7/node_modules/crelt/index.js
+	// node_modules/.pnpm/crelt@1.0.7/node_modules/crelt/index.js
 	function crelt() {
 		var elt = arguments[0];
 		if (typeof elt == "string") elt = document.createElement(elt);
@@ -3688,8 +3683,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		else if (Array.isArray(child)) for (var i = 0; i < child.length; i++) add(elt, child[i]);
 		else throw new RangeError("Unsupported child node: " + child);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+view@6.43.9/node_modules/@codemirror/view/dist/index.js
+	// node_modules/.pnpm/@codemirror+view@6.43.9/node_modules/@codemirror/view/dist/index.js
 	let nav = typeof navigator != "undefined" ? navigator : {
 		userAgent: "",
 		vendor: "",
@@ -12647,8 +12641,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		while (last < lines) last = last * 10 + 9;
 		return last;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+common@1.5.2/node_modules/@lezer/common/dist/index.js
+	// node_modules/.pnpm/@lezer+common@1.5.2/node_modules/@lezer/common/dist/index.js
 	/**
 	The default maximum length of a `TreeBuffer` node.
 	*/
@@ -14541,8 +14534,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return result;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+highlight@1.2.5/node_modules/@lezer/highlight/dist/index.js
+	// node_modules/.pnpm/@lezer+highlight@1.2.5/node_modules/@lezer/highlight/dist/index.js
 	let nextTagID = 0;
 	/**
 	Highlighting tags are markers that denote a highlighting category.
@@ -15414,8 +15406,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			class: "tok-punctuation"
 		}
 	]);
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+language@6.12.4/node_modules/@codemirror/language/dist/index.js
+	// node_modules/.pnpm/@codemirror+language@6.12.4/node_modules/@codemirror/language/dist/index.js
 	var _a;
 	/**
 	Node prop stored in a parser's top syntax node to provide the
@@ -17120,8 +17111,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return type;
 	}
 	Direction.RTL, Direction.LTR;
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+commands@6.11.0/node_modules/@codemirror/commands/dist/index.js
+	// node_modules/.pnpm/@codemirror+commands@6.11.0/node_modules/@codemirror/commands/dist/index.js
 	/**
 	Comment or uncomment the current selection. Will use line comments
 	if available, otherwise falling back to block comments.
@@ -18833,8 +18823,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			run: toggleTabFocusMode
 		}
 	].concat(standardKeymap);
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+search@6.7.1/node_modules/@codemirror/search/dist/index.js
+	// node_modules/.pnpm/@codemirror+search@6.7.1/node_modules/@codemirror/search/dist/index.js
 	const basicNormalize = typeof String.prototype.normalize == "function" ? (x) => x.normalize("NFKD") : (x) => x;
 	/**
 	A search cursor provides an iterator over text matches in a
@@ -19902,11 +19891,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		/*@__PURE__*/ Prec.low(searchHighlighter),
 		baseTheme$1
 	];
-	//#endregion
-	//#region src/client/markdown-labels.tsx
+	// src/client/editor/markdown-labels.tsx
 	/**
 	* How many distinct label sets the identity cache keeps. The plugin renders
-	* one label set per locale revision (zh/en plus the better-locale override,
+	* one label set per locale revision (one per official host language,
 	* and one per mounted view), so this is far above the real cardinality; the
 	* bound only keeps a pathological caller from growing the map forever.
 	*/
@@ -19950,15 +19938,22 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		labelsCache.set(key, built);
 		return built;
 	}
-	/** MarkdownText props carrying the nested chrome labels. */
-	function markdownTextProps(text, labels) {
+	/** MarkdownText props carrying the nested chrome labels, an optional page-base
+	*  image resolver, and — for a surface whose transcript knows which files the
+	*  thread produced — the inline-code file-mention vocabulary (`MarkdownText`
+	*  links a token only through it; omitting it leaves every token inert code).
+	*  The resolver's IDENTITY is a render-cache key inside `MarkdownText`, so
+	*  callers memoize it per vocabulary CONTENT instead of rebuilding it on every
+	*  render. */
+	function markdownTextProps(text, labels, pathImages, fileMentions) {
 		return {
 			text,
-			labels: cachedLabels(labels)
+			pathImages,
+			labels: cachedLabels(labels),
+			...fileMentions === void 0 ? {} : { fileMentions }
 		};
 	}
-	//#endregion
-	//#region src/html-route.ts
+	// src/shared/html-route.ts
 	/** The route prefix both encoders/decoders agree on. */
 	const HTML_ROUTE_PREFIX = "/sidebar/html/";
 	/** Build the route URL for one absolute file path (client + tests). */
@@ -19967,8 +19962,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const segments = path.split(/[\\/]+/).filter((segment) => segment !== "");
 		return `${HTML_ROUTE_PREFIX}${encodeURIComponent(sessionId)}/${unc ? "/" : ""}${segments.map(encodeURIComponent).join("/")}`;
 	}
-	//#endregion
-	//#region src/client/desktop-env.ts
+	// src/client/shell/desktop-env.ts
 	/**
 	* Absolute base for the plugin's own host transports — the HTTP routes
 	* (`/sidebar/api/*`, `/sidebar/file`, `/sidebar/bundle/*`, …) and the
@@ -20024,8 +20018,22 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (typeof base === "string" && base !== "") return base;
 		return hostTransportBase();
 	}
-	//#endregion
-	//#region src/client/host-route-url.ts
+	/**
+	* Whether the page is the official desktop shell, whose custom `dsh-app:`
+	* scheme makes sandboxed subframe requests a special case (see
+	* `html-preview-inline.ts`). A normal web deployment (http/https, including a
+	* reverse-proxied one) keeps the route-src iframe behavior.
+	* @param baseUrl - The page base; defaults to {@link hostHttpBase()}.
+	* @returns true for a `dsh-app:` page.
+	*/
+	function isDesktopShell(baseUrl = hostHttpBase()) {
+		try {
+			return new URL(baseUrl).protocol === "dsh-app:";
+		} catch {
+			return false;
+		}
+	}
+	// src/client/shell/host-route-url.ts
 	/**
 	* Prefix-safe resolution of the plugin's own host routes (HTTP and WebSocket).
 	*
@@ -20085,8 +20093,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (!url.pathname.endsWith("/")) url.pathname += "/";
 		return url.href;
 	}
-	//#endregion
-	//#region src/client/paths.ts
+	// src/client/explorer/paths.ts
 	/**
 	* Path projection helpers shared by the explorer rows: workspace-relative
 	* mentions and session-cwd-relative "copy relative path".
@@ -20156,8 +20163,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const separator = base.includes("\\") ? "\\" : "/";
 		return `${base.replace(/[\\/]+$/, "")}${separator}${path}`;
 	}
-	//#endregion
-	//#region src/client/api.ts
+	// src/client/shell/api.ts
 	/** One wire failure. */
 	var SidebarApiError = class extends Error {
 		code;
@@ -20178,6 +20184,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (!response.ok || parsed === null || parsed.ok !== true || parsed.value === void 0) throw new SidebarApiError(parsed?.error?.code ?? "http", parsed?.error?.message ?? `HTTP ${response.status}`);
 		return parsed.value;
 	}
+	/**
+	* POST one method to the plugin's own `/sidebar/api` route and unwrap the
+	* envelope. Exported for sibling client modules (the clue face) so they reuse
+	* ONE transport instead of re-implementing error/envelope handling.
+	*/
 	async function call$1(method, payload, signal) {
 		let response;
 		try {
@@ -20404,6 +20415,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		*  `relativePath`); the host streams it under the session workspace. */
 		uploadFile: (scope, dir, relativePath, body, signal) => fetchUpload(scope, dir, relativePath, body, signal),
 		gitWorktrees: (scope, signal) => call$1("git.worktrees", scopePayload(scope, {}), signal),
+		gitInit: (scope) => call$1("git.init", scopePayload(scope, {})),
 		gitStatus: (scope, worktree, signal) => call$1("git.status", gitPayload(scope, worktree, {}), signal),
 		gitDiff: (scope, path, staged, worktree, signal) => call$1("git.diff", gitPayload(scope, worktree, {
 			...path !== void 0 ? { path } : {},
@@ -20443,6 +20455,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}), signal),
 		/** Full patch text of one commit (diff display for the history rows). */
 		gitCommitDiff: (scope, hash, worktree, signal) => call$1("git.commit-diff", gitPayload(scope, worktree, { hash }), signal),
+		/** Metadata of ONE commit (message, author, parents, refs), the shape the
+		*  details card renders. The graph page carries it for its own rows; a
+		*  history row asks the host for it. */
+		gitCommitInfo: (scope, hash, worktree, signal) => call$1("git.commit-info", gitPayload(scope, worktree, { hash }), signal),
 		/** One file's content at a revision (`git show <rev>:<path>`); null when the
 		*  revision has no such path. The diff views' on-demand hunk-fold expansion
 		*  reads both sides' full contents through this. */
@@ -20501,59 +20517,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			rootSessionId,
 			...req
 		}),
-		/** Create a Side Chat thread: a child session seeded with the parent's
-		*  full log up to now. Empty question = immediate create (Codex-style):
-		*  the thread opens empty, the first prompt carries the boundary. */
-		sidechatStart: (sessionId, question) => call$1("sidechat.start", {
-			sessionId,
-			question: question ?? ""
-		}),
-		/** Deliver one follow-up message to a Side Chat thread. */
-		sidechatPrompt: (childId, text, images) => call$1("sidechat.prompt", {
-			childId,
-			text,
-			...images === void 0 || images.length === 0 ? {} : { images }
-		}),
-		/** Abort a Side Chat thread's running turn (queued work is preserved). */
-		sidechatCancel: (childId) => call$1("sidechat.cancel", { childId }),
-		/** Release a Side Chat thread's live agent (history stays persisted). */
-		sidechatDispose: (childId) => call$1("sidechat.dispose", { childId }),
-		/** Live state + agent identity (provider/model/preset) of a thread. */
-		sidechatInfo: (childId) => call$1("sidechat.info", { childId }),
-		/** One transcript pull of a Side Chat thread: the thread's OWN events
-		*  (the inherited seed is cut host-side and never crosses the wire).
-		*  `afterSeq` narrows the response to the delta beyond it (poll tail).
-		*  `live` is the thread's in-flight model deltas (DSH 0.1.5 publishes them
-		*  outside the session log) — the CURRENT attempt on every pull, never a
-		*  delta, so the caller replaces its live set instead of appending.
-		*  `pending` is the thread's live UNCLAIMED inbox in claim order (all
-		*  `next-step` entries, then the queued turns): the view renders those as
-		*  pending bubbles, deduped by id against the durable `user/message` rows
-		*  the claim later writes. */
-		sidechatEvents: (childId, afterSeq, signal) => call$1("sidechat.events", {
-			childId,
-			...afterSeq !== void 0 ? { afterSeq } : {}
-		}, signal),
-		/** Drop one pending inbox message (no `messageId` = drop the whole queue).
-		*  `removed` is how many the host actually took out; a cold thread answers
-		*  `0` rather than failing. */
-		sidechatDequeue: (childId, messageId) => call$1("sidechat.dequeue", {
-			childId,
-			...messageId !== void 0 ? { messageId } : {}
-		}),
-		/** The host's own model catalog for the per-thread picker. `available:
-		*  false` means no catalog was readable (headless or older host) — the
-		*  picker then offers only "inherit the parent conversation". */
-		sidechatModels: () => call$1("sidechat.models", {}),
-		/** Pin one Side Chat thread's model route (the host disables its own picker
-		*  for subagent-origin sessions, so this is the only switch a side thread
-		*  has). `reasoningEffort` is omitted unless chosen. */
-		sidechatModel: (childId, provider, model, reasoningEffort) => call$1("sidechat.model", {
-			childId,
-			provider,
-			model,
-			...reasoningEffort !== void 0 ? { reasoningEffort } : {}
-		}),
 		/** Read the side card preferences (plugin-global, no session scope). */
 		settingsGet: () => call$1("settings.get", {}),
 		/** Merge a patch into the side card preferences (revision-guarded). */
@@ -20592,8 +20555,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function htmlUrl(scope, path) {
 		return hostRouteUrl(encodeHtmlUrl(scope.sessionId, resolveSidebarPath(scope.cwd, path))).href;
 	}
-	//#endregion
-	//#region src/client/diff/rows.ts
+	// src/client/diff/rows.ts
 	/**
 	* Pair each del-run with the add-run that follows it: the overlapping
 	* `min(len)` rows on both sides become 'mod' so rewrites tint distinctly and
@@ -20933,39 +20895,112 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		});
 		return segments;
 	}
-	//#endregion
-	//#region src/client/locales.ts
+	// src/client/locales/index.ts
 	/**
-	* Minimal zh/en/ja copy for the sidebar. The copy follows the DSH i18n system:
-	* the client apply attaches the locale service (`ctx.locale`, provided by
-	* `@deepseek-ai/dsh-client-locale`) through {@link attachLocale}, and
-	* `t()`/`isZh()` resolve the active locale from it — the Host-backed
-	* `locale.preference` wins over the raw browser language and switches live.
-	* Without an attached service (standalone/test compositions) the browser
-	* language is used, matching the previous behavior. The dictionaries are
-	* also registered into the DSH locale registry under {@link LOCALE_NS}.
+	* Sidebar copy, following the DSH i18n system: the client apply attaches the
+	* locale service (`ctx.locale`) through {@link attachLocale}, and
+	* `t()`/`isZh()` resolve the host's active locale from it. Without an
+	* attached service (standalone/test compositions) the browser language is
+	* used.
 	*
-	* ja (Japanese) is opt-in through `@huanlin/dsh-plugin-better-locale`: when
-	* that plugin is installed, the client apply also calls
-	* {@link attachBetterLocale} with the override store. `t()` then consults
-	* the store's active override id first; if it is `'ja'` (or any id whose
-	* dict has the requested key) the ja text wins, otherwise the existing
-	* zh/en chain runs unchanged. better-locale itself patches
-	* `LocaleRuntime.prototype.lookup` so DSH's own translate chain also
-	* returns ja where the `betterSidebar` namespace has a ja entry — that
-	* path covers external callers of `ctx.locale.bind('betterSidebar')`,
-	* while the override-aware `t()` here covers better-sidebar's own
-	* components (which bypass `ctx.locale` and call `t()` directly).
+	* zh and en ship in the core bundle. The other official host languages ride
+	* the lazy `locale` chunk: the client apply loads it only when the host is
+	* on one of them, registers the dictionaries into `ctx.locale` and hands
+	* them to {@link attachLocaleDicts}. Any key a language lacks falls back to
+	* English, exactly like the host's own chain.
 	*/
 	/** The zh dictionary (also registered into the DSH locale registry under {@link LOCALE_NS}). */
 	const zh = {
+		selectionSettings: "划选操作",
+		selectionEnabled: "启用划选浮层",
+		selectionSettingsDesc: "配置划选菜单、改写提示词与翻译。改写会更新原资源；插入只填写草稿。",
+		selectionAutoRun: "点击即执行改写",
+		selectionAutoRunDesc: "关闭后，改写指令和选区先填入新的侧边会话草稿，由你点击发送。",
+		selectionHumanize: "去 AI 味",
+		selectionCustom: "自定义操作",
+		selectionPrompt: "提示词",
+		selectionActionName: "操作名称",
+		selectionAddAction: "新增操作",
+		selectionLanguage: "翻译目标语言",
+		selectionUiLanguage: "跟随界面语言",
+		selectionModel: "翻译模型",
+		selectionFollowModel: "跟随主会话模型",
+		selectionInsertMain: "插入主会话",
+		selectionInsertSide: "插入到侧边",
+		selectionBack: "返回",
+		selectionReset: "恢复默认",
+		selectionOrderUp: "上移",
+		selectionOrderDown: "下移",
+		selectionUnavailable: "请先保存未提交的编辑；只读资源不能改写。",
+		selectionLanguageHint: "留空跟随界面，也可填写语言名称或代码。",
+		clueBrowserRevealUnavailable: "无法在文件树中定位此文件：工作区、会话或路径不可用或不受支持。",
+		clueBrowserRevealRootMismatch: "无法定位此文件：该会话的文件树当前位于其他工作目录或关联工作树。",
+		clueBrowserRevealQueued: "已为该工作区的会话请求定位；请切回该会话查看文件树。",
+		clueSelectionContinue: "续写",
+		clueSelectionTarget: "动作发送至",
+		clueSelectionTargetMain: "主会话",
+		clueSelectionTargetSide: "侧边会话",
+		clueSelectionMenu: "选区操作",
+		clueSelectionInsert: "插入选区",
+		clueSelectionExplain: "解释",
+		clueSelectionRewrite: "改写",
+		clueSelectionExpand: "扩写",
+		clueSelectionShorten: "缩短",
+		clueSelectionTranslate: "翻译",
+		clueSelectionFailed: "无法启动该操作。",
+		clueSelectionWriterHeld: "此会话正由另一个 DSH 实例使用。释放后可重试。",
+		cluePreviewImageUnavailable: "图片无法预览。",
+		cluePreviewBlockUnavailable: "此内容块无法在这里预览。",
+		cluePreviewStatus: "状态",
+		cluePrChecksSkipped: "已跳过",
+		cluePrChecksNeutral: "中性",
+		cluePrChecksCancelled: "已取消",
+		cluePrChecksNone: "无检查",
+		cluePrChecksPartial: "已显示 {shown} / {total} 项检查",
+		cluePrMergeBehind: "分支需要更新",
+		cluePrMergeBlocked: "合并受阻",
+		cluePrMergeWaiting: "等待检查或评审",
+		cluePrMergeReady: "可以合并",
+		clueAuthPermissionDocsCommentsRead: "读取文档评论",
+		clueAuthPermissionDocsCommentsWrite: "发表文档评论",
+		clueAuthPermissionTasksCommentsRead: "读取任务评论",
+		clueAuthPermissionTasksCommentsWrite: "发表任务评论和回复",
+		clueAuthPermissionPeopleRead: "解析人员显示姓名",
+		clueDiscussionHeading: "评论与审核",
+		clueDiscussionDocumentOnly: "仅文档级评论，不含行内评论。",
+		clueDiscussionEmpty: "暂无评论。",
+		clueDiscussionNotCaptured: "此快照未采集评论。",
+		clueDiscussionUnavailable: "评论暂不可用，请重试。",
+		clueDiscussionMore: "加载更多评论",
+		clueDiscussionReadMore: "继续阅读正文",
+		clueDiscussionCursorError: "来源返回了重复分页游标，请刷新后继续。",
+		clueCommentWrite: "发表评论",
+		clueCommentPost: "发表",
+		clueCommentReply: "回复",
+		clueCommentReplyTo: "回复给",
+		clueCommentQuoteReply: "引用回复",
+		clueCommentMoreReplies: "加载更多回复",
+		clueCommentResolved: "已解决",
+		clueReviewApproved: "已批准",
+		clueReviewChangesRequested: "请求修改",
+		clueReviewCommented: "已评论审核",
+		clueReviewDismissed: "审核已撤销",
+		clueReviewPending: "审核待提交",
+		clueBodyVersionChanged: "正文版本已变化，请刷新后再继续阅读。",
+		clueBodyContinuationUnsupported: "此正文无法安全拼接，请打开原始来源。",
+		clueDetailActions: "资源操作",
+		clueBrowserScopeUp: "上一级",
+		clueBrowserEnterFolder: "进入文件夹",
+		clueBrowserRevealTree: "在原生文件树中定位",
+		windowDock: "回到侧栏",
+		windowFloat: "转为浮窗",
+		windowFloatingHint: "此内容正在浮窗中打开。",
 		files: "文件",
 		guideDescFiles: "浏览工作区文件树，点开即预览或编辑",
 		guideDescGit: "Git 变更与本轮文件改动，双视角合一",
 		guideDescSubagent: "工作流图 · 团队任务板 · 后台任务，实时状态",
 		guideDescSidechat: "继承当前会话上下文的独立追问线程",
 		guideDescTerminal: "真实 shell 终端（xterm + pty），断线重连",
-		guideDescBrowser: "内嵌网页浏览器，可接管聊天里的外链",
 		changesSessionEmpty: "本会话还没有文件操作",
 		changesRead: "读取",
 		changesMdReading: "阅读",
@@ -21001,6 +21036,16 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		explorerExcludeAdd: "添加",
 		explorerExcludeRemove: "移除",
 		editorTreeToggle: "文件树面板",
+		editorFileNotFound: "文件不存在：{path}",
+		editorMarkdownPathHint: "Markdown 可能吞掉了 Windows 路径中的反斜杠。请改用正斜杠，或将路径放在代码块中。",
+		editorPathRepairSearching: "正在检查可能的 Windows 路径…",
+		editorPathRepairNone: "没有找到唯一匹配的路径。请核对路径后重试。",
+		editorPathRepairChoices: "找到多个可能的路径，请选择正确路径：",
+		editorPathRepairFailed: "检查修复路径失败：{message}",
+		editorCopyPath: "复制路径",
+		editorOpenInFileManager: "在资源管理器中打开",
+		editorCopyPathFailed: "复制路径失败",
+		editorRevealPathFailed: "无法在资源管理器中打开该路径",
 		editorPathPlaceholder: "输入文件路径（相对会话目录或绝对路径），Enter 打开",
 		editorSearchPlaceholder: "按文件名搜索…",
 		editorSearchNoResults: "无匹配文件",
@@ -21026,7 +21071,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		openWithSettingsSshDesc: "留空为本地工作区；填入 user@host 或 SSH 别名后，VSCode 系打开方式将改用 vscode-remote/ssh-remote 协议，资源管理器 / Zed / 非 VSCode 系自定义编辑器将从菜单隐藏",
 		openWithSettingsSshPlaceholder: "user@host 或 SSH 别名",
 		openWithSettingsCustomTitle: "自定义编辑器",
-		openWithSettingsCustomDesc: "名称 + URL 模板（{path} 占位符）+ 是否 VSCode 系；SSH 模式下仅 VSCode 系可打开远端",
 		openWithSettingsAdd: "添加",
 		openWithSettingsName: "名称",
 		openWithSettingsTemplate: "如 cursor://file/{path}",
@@ -21063,34 +21107,29 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		gitStatusRenamed: "已重命名",
 		gitStatusConflict: "有冲突",
 		changesClean: "工作区没有变更",
-		changesNewFile: "新文件",
 		changesStageFailed: "暂存失败：{message}",
 		changesOpGone: "该操作已不在会话记录中",
 		newTab: "新建标签页",
 		brokenSymlink: "失效的软链接",
 		close: "关闭",
+		windowMaximize: "最大化",
+		windowRestore: "还原",
+		windowBack: "返回",
+		windowSaving: "保存中…",
+		windowUnknownFormat: "无法预览此内容格式",
+		windowUnknownFormatHint: "未注册该格式的预览器，以下为只读原始数据。",
+		windowReadOnly: "只读",
 		closeOtherTabs: "关闭其他页签",
 		tabUnread: "有未查看的新页面",
 		closeLeftTabs: "关闭左侧页签",
 		closeRightTabs: "关闭右侧页签",
 		closeAllTabs: "关闭全部页签",
 		revealTabInFileManager: "在资源管理器中定位",
-		pinTerminal: "固定终端",
-		pinAgentTerminal: "固定 Agent 终端",
-		pinToWorkspace: "固定到工作区",
-		pinToGlobal: "固定到全局",
-		unpinTerminal: "取消固定",
 		collapseBottomPanel: "折叠底部面板",
 		expandBottomPanel: "展开底部面板",
 		terminalError: "终端连接失败",
 		terminalConnectFailed: "终端多次连接失败",
 		terminalRetry: "重试",
-		terminalWaitBanner: "Agent 正在等待 {needle}",
-		terminalSkipWait: "跳过等待",
-		terminalDepsFailed: "终端依赖 node-pty 加载失败",
-		terminalDepsHint: "在 DSH 所在环境的终端或 cmd 中执行以下命令修复，然后点重试（node-pty 与 DSH 核心保持同一版本）：",
-		terminalDepsProfile: "（检测到 profile：{profile}）",
-		terminalShellNotFound: "未找到配置的 Shell：{name}，请到 设置 → 侧边卡片 → 终端 检查 Shell 路径",
 		terminalUnavailable: "宿主未提供终端能力",
 		terminalGone: "该终端进程已不存在，可新建一个",
 		terminalNew: "新建终端",
@@ -21114,6 +21153,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		saveConflict: "文件已在磁盘上被其他来源修改。保存已中止，你的修改仍在编辑器中。",
 		saveConflictReload: "重新载入磁盘内容",
 		previewOnlyNotice: "文件过大（{size}），仅提供分页预览；{limit} 以内可编辑",
+		previewLongLineNotice: "文件含超长单行（{size}），仅提供分页预览",
 		largeFileEmpty: "（空文件）",
 		pagedLineRange: "第 {from}–{to} 行",
 		loadAll: "加载全部",
@@ -21148,6 +21188,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		error: "加载失败",
 		retry: "重试",
 		notRepo: "当前目录不是 git 仓库",
+		initRepo: "初始化 Git 仓库",
 		statusTruncated: "变更过多，仅显示前 2000 条",
 		stage: "暂存",
 		unstage: "取消暂存",
@@ -21173,7 +21214,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		suggestCommitError: "生成提交信息失败",
 		suggestCommitEmpty: "当前没有可提交的改动",
 		commitModelTitle: "提交信息生成模型",
-		commitModelDesc: "选择生成提交信息时使用的模型；默认跟随当前对话所用的模型。",
 		commitModelFollow: "跟随当前对话",
 		commitModelSearchPlaceholder: "搜索：输入 provider/model",
 		commitModelCurrent: "当前：{route}",
@@ -21193,6 +21233,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		changes: "Git",
 		changesGitLens: "Git",
 		graphAllBranches: "所有分支",
+		graphAuto: "自动",
+		graphBranchSearch: "筛选分支",
+		graphSelectedCount: "已选 {count} 项",
+		confirm: "确定",
 		graphBranchFilter: "分支筛选",
 		graphEmpty: "暂无提交",
 		graphLoadError: "加载提交历史失败",
@@ -21209,6 +21253,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		changesContentTab: "内容",
 		changesNoCommit: "未选择提交",
 		changesNoContent: "此视图暂无内容",
+		commitFiles: "{count} 个文件",
+		commitFilesMore: "另有 {count} 个文件",
+		commitFileDeleted: "该文件在此提交中被删除",
+		commitFileBinary: "二进制文件，无法以文本预览",
 		changesReadNoDiff: "读取没有差异",
 		changesClosePreview: "关闭预览",
 		changesResizePreview: "调整预览高度",
@@ -21242,7 +21290,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		timeYesterday: "昨天",
 		loadMore: "加载更多",
 		produced: "本次产出",
-		showInFolder: "在文件夹中显示",
 		disconnected: "终端连接断开，重连中…",
 		exited: "终端进程已退出",
 		noSession: "选择一个会话以使用侧边栏",
@@ -21278,8 +21325,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		uploadTooLarge: "文件过大，超出上传上限",
 		uploadCancelled: "上传已取消",
 		settingsNav: "侧边卡片",
-		settingsIntro: "管理侧边卡片的显示内容与默认行为",
-		settingsPopupDesc: "为「{feature}」配置相关选项",
 		settingsDone: "完成",
 		settingsOpenToolsTitle: "为模型注入侧边栏打开工具",
 		settingsOpenToolsDesc: "开启后，模型可通过 sidebar_open 工具在侧边栏主动打开文件、文件夹和 HTTP(S) 网页（默认关闭）",
@@ -21301,26 +21346,34 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		settingsTasksAutoFoldIdleDesc: "空闲成员达到 3 个或以上时自动折叠；默认开启",
 		settingsJobsAutoCollapseTitle: "自动收起后台任务抽屉",
 		settingsJobsAutoCollapseDesc: "代理总数达到 8 个或以上时自动收起后台任务抽屉；手动开关仍然可用；默认开启",
-		settingsToolsTitle: "为模型注入终端工具",
-		settingsToolsDesc: "开启后，模型可通过 terminal_create 等 8 个工具创建并操作侧边栏终端（默认关闭）",
-		settingsBottomTerminalTitle: "底部面板首次展开自动开终端",
-		settingsBottomTerminalDesc: "每次会话中第一次展开底部面板时，尝试在底部面板自动打开一个新终端标签（终端数量上限仍会限制；默认开启）",
-		settingsFontFamilyTitle: "终端字体",
-		settingsFontFamilyDesc: "自定义终端字体族（CSS font-family，如 \"JetBrains Mono\", monospace；留空跟随主题等宽字体）",
-		settingsFontFamilyPlaceholder: "\"JetBrains Mono\", monospace",
-		settingsFontSizeTitle: "终端字号",
-		settingsFontSizeDesc: "终端字号（9–32，默认 13）",
-		settingsShellTitle: "Shell 路径",
-		settingsShellDesc: "UI 与模型终端启动的 shell（绝对路径或可执行名）。留空按既有顺序解析：yaml 的 config.shell → $SHELL / 登录 shell / Windows 的 powershell.exe。对之后打开的终端生效",
-		settingsShellPlaceholder: "如 /bin/zsh（留空自动解析）",
-		settingsShellArgsTitle: "Shell 参数",
-		settingsShellArgsDesc: "显式 shell 启动参数，空格分隔；非空时完全替换默认参数（与 yaml 的 shellArgs 契约一致）",
-		settingsShellArgsPlaceholder: "如 -l（留空用默认参数）",
-		settingsTabsTitle: "侧边栏内容",
+		settingsHostTabsTitle: "由 DSH 或其他插件注册",
+		settingsHostTabsDesc: "这些页面由 DSH 或第三方插件提供，本插件无法在这里关闭",
+		settingsEditorFilesNote: "关闭后，文件页由 DSH 自带实现接管",
+		settingsStartPageTitle: "开始页",
+		settingsStartPageDesc: "设置开始页的卡片行数、显示内容与顺序；这里的开关只影响开始页入口",
+		settingsGuideRowsTitle: "最大行数",
+		settingsGuideRowsDesc: "宽屏每行两张、窄屏一张；超出行数的卡片收进「更多」。默认 6 行，最小 1 行",
+		settingsGuideTakeoverTitle: "接管开始页",
+		settingsGuideTakeoverDesc: "关闭后恢复 DSH 自带的开始页；其他插件功能不受影响",
+		settingsGuideAlignTitle: "垂直对齐",
+		settingsGuideAlignDesc: "卡片少于可视高度时的摆放位置；超出时始终从顶部滚动",
+		settingsGuideAlignCenter: "居中",
+		settingsGuideAlignTop: "靠上",
+		settingsGuideShow: "在开始页显示",
+		settingsGuideEnable: "启用",
+		settingsGuideReset: "恢复默认顺序",
+		guideMore: "更多",
+		guideOrder: "调整顺序",
+		guideBrowsePlugins: "浏览更多插件",
+		guideCreatePlugin: "创建你的插件",
+		guideCreatePrompt: "创建一个带右侧栏入口的 DSH 插件。",
+		guideEmpty: "没有可显示的页面",
+		guideShellEmpty: "没有可用的 Shell",
+		guideShellFailed: "Shell 加载失败：{error}",
 		settingsViewersTitle: "文件预览",
 		settingsMobileTitle: "手机",
 		settingsMobileNoAutoOpenTitle: "窄屏时不自动弹出",
-		settingsMobileNoAutoOpenDesc: "在手机 / 窄屏下，新的子代理或后台任务都不再自动切到任务页（页内仍可手动打开）",
+		settingsMobileNoAutoOpenDesc: "在手机 / 平板 / 窄屏下，新的子代理或后台任务都不再自动切到任务页（页内仍可手动打开）",
 		settingsMobileTreeTitle: "窄屏时任务页默认树状图",
 		settingsMobileTreeDesc: "手机 / 窄屏下任务页默认用经典树，而不是工作流图；页内切换仍可临时改成图",
 		settingsGeneralTitle: "常规",
@@ -21330,15 +21383,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		viewerCode: "代码",
 		viewerHtml: "HTML",
 		viewerJsonl: "JSONL",
-		browser: "浏览器",
-		browserPlaceholder: "输入网址，例如 example.com",
-		browserGo: "前往",
-		browserBack: "后退",
-		browserForward: "前进",
-		browserStart: "输入网址开始浏览（沙箱模式）",
-		browserBlockedScheme: "已阻止：仅支持 http/https 链接",
-		browserBlockedLoopback: "已阻止：不允许在浏览器中访问本机或内部地址",
-		browserInvalid: "无效的网址",
+		viewerMedia: "音视频",
+		mediaUnplayable: "无法播放这个文件（编码不受支持或文件已损坏）",
 		htmlNoSandboxWarning: "沙箱已关闭：此 HTML 与界面同源，可读取会话文件与内部接口（可在设置中恢复）",
 		sandboxStatusOn: "沙箱模式：已启用 · 页面无法访问界面数据与本地文件，登录态与第三方 Cookie 可能不可用",
 		sandboxUnlock: "临时解锁（不安全）",
@@ -21349,70 +21395,30 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		settingsHtmlSandboxDesc: "关闭后，预览的 HTML 将与界面同源运行，可读取会话文件、本地存储并调用内部接口。仅对完全可信的文件开启",
 		settingsEditorGitGutterTitle: "编辑器未提交变更提示",
 		settingsEditorGitGutterDesc: "在代码编辑器的行号槽用颜色标出未提交的变更，并在鼠标悬停时显示该行 blame（作者、时间与提交摘要）；关闭后编辑器不显示任何变更标记",
-		settingsBrowserSandboxTitle: "关闭浏览器沙箱（不安全）",
-		settingsBrowserSandboxDesc: "关闭后，访问的任何网站都将与界面同源运行，可读取会话数据并冒充你的登录状态。仅对完全可信的站点开启",
-		settingsBrowserLoopbackTitle: "允许访问的本机地址",
-		settingsBrowserLoopbackDesc: "逗号分隔的本地回环地址白名单（如 localhost:5174 或 127.0.0.1:8080），侧边栏浏览器可访问这些本地服务；默认留空则本机地址全部拦截。沙箱隔离仍然生效，页面无法读取界面数据",
-		settingsBrowserLoopbackPlaceholder: "例如 localhost:5174, 127.0.0.1:8080",
-		browserOpenExternal: "在浏览器中打开",
-		browserEmbedBlocked: "{host} 拒绝了嵌入请求",
-		browserEmbedBlockedDesc: "该站点通过 X-Frame-Options / frame-ancestors 禁止在其它页面中显示，无法在侧边栏内加载。可在浏览器中直接打开",
-		browserEmbedAnyway: "仍然加载",
 		subagent: "任务管理",
 		subagentMainAgent: "主代理",
 		subagentEmpty: "暂无子代理",
-		subagentEmptyDesc: "当前主代理派生的子代理将显示在这里",
 		subagentInactive: "空闲",
 		subagentModeOneShot: "一次性",
 		subagentModeContinuable: "可续接",
 		subagentCount: "{count} 个子代理",
 		subagentCountRunning: "{count} 个子代理 · {running} 运行中",
 		subagentThinking: "思考中…",
-		sideChat: "侧边对话(beta)",
+		sideChat: "侧边对话",
 		sideChatNew: "新建对话",
-		sideChatUntitled: "新对话",
+		sideChatActions: "侧边对话操作",
+		sideChatNeedsTurn: "先在主会话发一条消息，再开启侧边对话",
 		sideChatEmpty: "暂无侧边对话",
 		sideChatEmptyDesc: "每个侧边对话是标签栏里的独立 Tab，继承当前会话的上下文运行，不会进入主会话",
-		sideChatCreating: "正在创建侧边对话…",
-		sideChatRetry: "重试",
+		sideChatOfficialTitle: "需要官方侧边对话插件",
+		sideChatOfficialDesc: "侧边对话由官方插件提供：分叉、转录和输入框都由宿主渲染。安装并启用后即可使用。",
+		sideChatOfficialInstall: "安装并启用",
+		sideChatOfficialInstalling: "正在安装并启用…",
+		sideChatOfficialReady: "已安装并启用，刷新页面后即可使用",
+		sideChatOfficialRestart: "已安装并启用，重启 DSH 后生效",
+		sideChatOfficialFailed: "安装失败",
 		sideChatThreads: "切换线程 / 新建",
 		sideChatSave: "保存为新会话",
-		sideChatSaveTitle: "把该线程提升为顶层会话，出现在主会话列表中",
-		sideChatArchive: "归档这条侧边对话（在会话列表的「显示已归档」里可找回）",
-		sideChatArchiveRunning: "该线程正在运行，停止后才能归档",
-		sideChatArchiveBlocked: "侧边对话归档后无法找回（宿主会话列表在任何筛选下都不显示侧边对话），因此已禁用归档；如需保留，请先「保存为新会话」",
-		sideChatSaved: "已保存为新会话",
-		sideChatNoTurn: "至少完成一轮对话后才能保存",
-		sideChatPendingDrop: "最后一条未完成的追问不会包含在新会话中",
-		sideChatQueued: "排队中",
-		sideChatSending: "发送中…",
-		sideChatDequeue: "从队列移除",
-		sideChatRunError: "运行失败：{message}",
-		sideChatModel: "模型",
-		sideChatModelInherit: "继承主对话（宿主未提供模型目录）",
-		sideChatReasoning: "推理强度",
-		sideChatFirstPlaceholder: "输入第一个问题，已继承当前会话上下文…",
-		sideChatComposerPlaceholder: "追问…",
-		sideChatThinking: "正在深入…",
-		sideChatThink: "思考过程",
-		sideChatInjection: "已注入上下文",
-		sideChatAddImages: "添加图片",
-		sideChatRemoveImage: "移除 {name}",
-		sideChatImagesDisabled: "图片附件不可用",
-		sideChatImageFormat: "请选择 PNG、JPEG、WebP 或 GIF 图片",
-		sideChatImageLimit: "图片数量或大小超出限制",
-		sideChatImageReadError: "无法读取图片",
-		sideChatImageOwnerChanged: "发送时对话已切换",
-		sideChatSendUncertain: "连接已断开。消息可能已被接收。草稿已保留，请先查看对话再重试。",
-		sideChatImageLoading: "正在加载图片…",
-		sideChatImageUnavailable: "图片不可用",
-		sideChatImage: "图片",
-		sideChatSend: "发送",
-		sideChatCancelTitle: "中止当前回合（保留队列）",
-		sideChatError: "侧边对话出错：{message}",
-		sideChatTurnUsage: "输入 {input} tok · 输出 {output} tok",
-		sideChatDeliverables: "交付文件",
-		sideChatDeliverableOpen: "打开 {name}",
 		sideChatBlockCollapse: "收起",
 		sideChatBlockCollapseAria: "收起",
 		sideChatBlockExpand: "展开 {hidden} 行",
@@ -21428,12 +21434,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		codeBlockTitle: "代码块",
 		codeBlockWrap: "自动换行",
 		codeBlockUnwrap: "取消自动换行",
-		sideChatBlockWindow: "共 {total} 行 · 显示 {shown} 行",
-		sideChatConnDisconnected: "连接已断开，点击立即重连",
-		sideChatConnConnecting: "正在重连…",
-		sideChatConnRecovered: "连接已恢复",
-		sideChatConnReconnectAction: "立即重连",
-		sideChatConnRestartAction: "重新发起连接",
 		jobs: "后台任务",
 		jobsCount: "{count} 个后台任务",
 		jobsCountRunning: "{count} 个后台任务 · {running} 运行中",
@@ -21447,7 +21447,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		jobDurationHours: "{hours} 小时 {minutes} 分",
 		jobViewOutput: "查看输出",
 		jobNoOutput: "暂无输出",
-		jobNotReadYet: "等待模型读取该任务的输出（模型执行 job_output 后，输出会显示在这里）",
 		jobOutputTruncated: "输出过长，已截断显示",
 		jobOutputError: "输出读取失败",
 		jobKill: "终止",
@@ -21485,11 +21484,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		tasksNodeDuration: "耗时",
 		tasksNodeOpenMain: "在主窗口中打开",
 		tasksNodeMode: "模式",
-		tasksNodeModel: "模型",
 		tasksNodeTeamRole: "团队角色",
 		tasksStateRunning: "运行中",
 		tasksStateIdle: "待命",
-		tasksStateProvisioning: "部署中",
 		tasksStateDone: "已完成",
 		tasksStateError: "出错",
 		tasksKindSubagent: "子代理",
@@ -21531,14 +21528,12 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		jobCopyOutput: "复制输出",
 		jobCopied: "已复制",
 		jobFollowTail: "跟随最新",
-		jobDragHint: "拖动浮窗",
 		workflowRunning: "进行中",
 		workflowCompleted: "已完成",
 		workflowCancelled: "已取消",
 		workflowFailed: "失败",
 		workflowPhaseUnnamed: "未命名阶段",
 		workflowMembers: "{done}/{total} 成员",
-		jobsAutoCollapsed: "代理较多，已自动折叠",
 		contextDiagnostics: "上下文诊断",
 		contextDiagnosticsTarget: "当前会话",
 		contextDiagnosticsFailed: "无法打开「{label}」的上下文诊断",
@@ -21549,11 +21544,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		contextDiagnosticsDismiss: "关闭提示",
 		catalogLoadFailed: "{count} 个分支加载失败",
 		addPluginsTabCard: "添加 Tab 插件",
-		addPluginsTabCardDesc: "注册新的侧边栏页面",
 		addPluginsViewerCard: "添加预览插件",
-		addPluginsViewerCardDesc: "注册新的文件类型预览",
-		addPluginsTabDesc: "侧边栏页面（Tab）可以由插件扩展。插件通过 ctx.betterSidebar 服务注册；点击「安装」复制安装命令，粘贴到 DSH 所在环境的终端执行。",
-		addPluginsViewerDesc: "文件预览器可以由插件扩展。插件通过 ctx.betterSidebar 服务注册；点击「安装」复制安装命令，粘贴到 DSH 所在环境的终端执行。",
 		addPluginsBrowseMore: "在 GitHub 上浏览更多插件（topic: dsh-better-sidebar）",
 		addPluginsSearch: "搜索插件名称 / 描述…",
 		addPluginsNoMatch: "没有匹配的插件",
@@ -21573,7 +21564,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginSentinelDesc: "条件驱动的 agent 唤醒系统：文件/进程/端口/HTTP/命令/webhook 传感器，条件达成自动唤醒休眠会话；注册「哨兵」Tab 展示服务器全局监控表",
 		pluginServerDeckDesc: "服务器卡片仪表盘：每台服务器一张卡片，展示在线状态、OS、运行时长、CPU/内存/磁盘用量与延迟；点卡片进入 xterm.js 交互终端，支持 ~/.ssh/config 一键导入（自动跳过 Git 托管别名）；安装 better-sidebar 后注册原生「服务器」Tab，未安装时保留独立抽屉",
 		pluginSidebarQaDesc: "基于 better-sidebar 的划选提问tab分页: 对话划选 → 右侧面板提问 → 同工作区独立追问会话（❓追问·主题）：快速无思考模型压缩主对话上下文后与引文一起注入，不打断主对话；追问可嵌套、可继续、可归档",
-		pluginSidenoteDesc: "Codex 风格侧边聊天与划选注释：从当前会话 fork 出独立侧边会话（归档隐藏、多实例并存、/side 命令、刷新/重启后恢复、模型跟随主会话）；assistant 消息划选 → 编号角标 + 注解编辑器 →「N 条注释」chip 随消息发出，也可直接进入侧边聊天提问",
+		pluginSidenoteDesc: "带着主线背景在侧边追问，不用重讲一遍；划选聊天回复写批注，把有用的问答带回主对话。也可从 Better Sidebar 的 PDF、Word／PPT 原生预览中摘录文字，保留来源与页码。输入框、消息和工具卡延续熟悉的原生体验。",
 		pluginSshTunnelDesc: "better-sidebar「SSH 隧道」Tab：多机主机清单 + 按项目授权 + 密钥本地保管；模型工具 SSHManager（exec/SFTP/会话策略）；中央交互终端与双栏 SFTP",
 		pluginVideoPreviewDesc: "在 better-sidebar 编辑器内联预览视频文件（.mp4/.webm/.mov/.mkv/.avi 等），自带支持 HTTP Range（206）的 /video 宿主路由，无需整份下载即可播放，进度条可随意拖动",
 		pluginAudioDesc: "在 better-sidebar 编辑器内联预览音频文件（.mp3/.wav/.flac/.ogg/.m4a/.aac/.opus），自带波形播放器与实时频谱：可缩放波形、点击/拖动定位、A-B 循环、声道切换、实时频谱与全曲频谱图；媒体路由支持 HTTP Range，任意大小都能拖动进度",
@@ -21590,6 +21581,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginFileTraceDesc: "记录模型读取/写入/编辑的每一个文件，按文件分组查看内容与逐行 diff；含 Markdown 阅读模式与敏感内容脱敏，未装 better-sidebar 时为独立浮动窗",
 		pluginMnemeName: "dsh-mneme 记忆库",
 		pluginMnemeDesc: "跨会话记忆引擎：autoDream 后台巩固、会话总结与用户画像，SQLite + 可人工编辑的 Markdown 镜像，完全离线私有；安装 better-sidebar 后注册「记忆库」Tab（记忆/实体/状态/设置四视图），未安装时保留侧边栏独立面板",
+		pluginSessionSourcesName: "Session Sources 会话资料",
+		pluginSessionSourcesDesc: "从当前会话恢复图片、文件和明确的 HTTP/HTTPS 链接；按会话隔离，支持预览、下载、再次附加与来源查看，未安装 better-sidebar 时保留原生面板",
 		pluginEgoBrowserName: "ego-browser Agent 浏览器",
 		pluginBetterOverleafName: "dsh-better-overleaf Overleaf 标签页",
 		pluginDocsPanelName: "dsh-docs-panel 全局文档",
@@ -21611,17 +21604,673 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginAudioName: "音频预览插件",
 		pluginTurnOutlineName: "dsh-turn-outline 轮次轨迹",
 		pluginTurnOutlineDesc: "把会话按用户轮次折叠成「输入 + 工具步骤 + 输出」摘要，点击任意步骤一键跳回对话原位；零 LLM 调用、只读",
-		pluginDshMemoryDeltaName: "dsh-memory-delta 记忆"
+		pluginZoteroWorkspaceName: "dsh-zotero-workspace Zotero 文献工作台",
+		pluginZoteroWorkspaceDesc: "把 Zotero 文库搬进右侧栏：集合树 + 条目列表/详情、服务端检索，直接读渲染版 PDF 与解析后的 Markdown，一键把文献引用与文件路径带入当前对话；只读本地 API、不依赖 MCP",
+		pluginDshMemoryDeltaName: "dsh-memory-delta 记忆",
+		pluginPrInboxName: "dsh-pr-inbox PR 收件箱",
+		pluginPrInboxDesc: "按「我提的 / 待我审 / 我合并的」三桶看当前工作区的 GitHub PR；点开可读正文、评论摘要与改动文件清单，复用本机 gh 登录，只读",
+		pluginBioviewerName: "BioViewer 分子预览",
+		pluginBioviewerDesc: "为 better-sidebar 预览 PDB / mmCIF / MRC 密度图 / 小分子和 Chimera .cmm 标记（含 .gz），提供 BioViewer 工作区标签，以及 bio_open / bio_add 工具",
+		settingsGroupTabs: "标签页",
+		settingsGroupSources: "线索来源",
+		settingsGroupAppearance: "外观",
+		clueSettingsGroupsAria: "设置分组",
+		clueSourcesIntro: "选择要使用的来源。需要时，在这里安装依赖或连接账号。",
+		clueSourcesEnableAll: "全开来源",
+		clueSourcesDisableAll: "全关来源",
+		clueSourcesMentionAll: "全开 @",
+		clueSourcesMentionNone: "全关 @",
+		clueSourcesBatchScope: "批量操作只作用于当前已注册的来源；之后新增的来源默认开启。",
+		clueSourceToggleAria: "启用来源：{source}",
+		clueSourceMentionAria: "@ 候选：{source}",
+		clueSourceConfigureAria: "配置来源：{source}",
+		clueConfigure: "配置",
+		cluePacksName: "线索包",
+		cluePacksMentionAria: "@ 候选：线索包",
+		cluePacksDesc: "本地线索包的独立 @ 开关，不是远程来源。",
+		clueSourcesEmpty: "还没有注册任何线索来源。",
+		clueSourcesLoadFailed: "加载来源列表失败。",
+		clueSourcesUnavailable: "来源插件未加载；已保留原有偏好与引用。",
+		clueAddSource: "添加来源插件",
+		clueAddSourceDesc: "来源以 DSH 插件形式安装；安装插件与安装它需要的 CLI 是两件事。这里只提供来源插件的发现指引，不会自动安装。",
+		clueSourceCatalogGithubName: "GitHub Issue 与 PR",
+		clueSourceCatalogGithubDesc: "以线索形式阅读 Issue 与 Pull Request，透过共享的 gh CLI 读取。随 dsh-better-sidebar 作为内置来源提供：无需单独的来源插件，该命令会安装或更新核心插件；安装本插件不会安装 gh CLI。",
+		clueSourceCatalogGithubCategory: "GitHub",
+		clueSourceCatalogFeishuName: "飞书文档与任务",
+		clueSourceCatalogFeishuDesc: "以线索形式阅读飞书文档、知识库页面与任务，透过共享的 lark-cli 连接读取。随 dsh-better-sidebar 作为内置来源提供：无需单独的来源插件，该命令会安装或更新核心插件；安装本插件不会安装 lark-cli，也不会授权账号。",
+		clueSourceCatalogFeishuCategory: "飞书",
+		clueStateUnchecked: "未检测",
+		clueStateMissing: "缺少依赖",
+		clueStateIncompatible: "版本不兼容",
+		clueStateInstalling: "安装中",
+		clueStateNotConfigured: "未配置",
+		clueStateAuthorizing: "授权中",
+		clueStateAuthExpired: "授权过期",
+		clueStateNotAuthorized: "未授权",
+		clueStateRequestFailed: "请求失败",
+		clueStateReady: "就绪",
+		clueConfigTitle: "来源设置：{source}",
+		clueDependencyHeading: "命令行依赖",
+		clueDependencyActualPath: "实际路径",
+		clueDependencyVersion: "版本",
+		clueDependencyCompat: "兼容性",
+		clueDependencyRequirement: "最低 {minimum} · 推荐 {recommended}",
+		clueDependencyManualPath: "手动路径",
+		clueDependencyPathPlaceholder: "可执行文件的绝对路径",
+		clueDependencyPathInvalid: "请输入绝对路径",
+		clueDependencyClearPath: "清除手动路径",
+		clueDependencyRecheck: "重新检测",
+		clueDependencyApplyPath: "使用路径",
+		clueDependencyInstall: "一键安装",
+		clueDependencyNotInstalled: "未检测到",
+		clueDependencyPlanTitle: "安装计划：{name} {version}",
+		clueDependencyPlanTarget: "安装到 {path}",
+		clueDependencyPlanConfirm: "确认并安装",
+		clueDependencyPlanPlatform: "平台 / 架构",
+		clueDependencyPlanDistribution: "分发来源",
+		clueDistributionArchive: "官方压缩包",
+		clueDistributionNpm: "npm 包",
+		clueDistributionNone: "无",
+		clueDependencyPlanSystemInstall: "现有系统安装",
+		clueDependencyPlanSystemInstallNone: "未检测到",
+		clueDependencyPlanSystemInstallCompatible: "版本兼容",
+		clueDependencyPlanSystemInstallIncompatible: "版本不兼容",
+		clueDependencyPlanExpires: "计划有效期至 {time}",
+		clueConnectionQrAria: "授权二维码",
+		clueConnectionLastKnown: "最后已知：",
+		clueDependencyInstallCancel: "取消安装",
+		clueDependencyInstallUnavailable: "当前平台不支持自动安装。",
+		clueDependencyManualInstall: "手动安装",
+		clueDependencyInstallFailed: "安装失败",
+		clueDependencyInstallCancelled: "安装已取消",
+		clueStageQueued: "排队中",
+		clueStageDownloading: "下载中",
+		clueStageVerifying: "校验中",
+		clueStageExtracting: "解压中",
+		clueStageProbing: "检测中",
+		clueActionDownloadArchive: "下载官方安装包",
+		clueActionVerifySha256: "校验 SHA-256",
+		clueActionExtractArchive: "解压安装包",
+		clueActionInstallNpmLocal: "安装本地 npm 包",
+		clueActionProbeVersion: "探测版本",
+		clueActionReplaceManagedCopy: "替换受管副本",
+		clueConnectionHeading: "连接与授权",
+		clueConnectionConfiguration: "应用配置",
+		clueConnectionAuthorization: "授权",
+		clueConnectionAccount: "账号",
+		clueConnectionAuthorize: "开始授权",
+		clueConnectionReconnect: "重新授权",
+		clueConnectionGrantScope: "补充权限",
+		clueConnectionCancel: "取消授权",
+		clueConnectionCheck: "我已完成，检查状态",
+		clueConnectionUrl: "验证网址",
+		clueConnectionCode: "验证码",
+		clueConnectionQrPayload: "二维码内容",
+		clueConnectionExpires: "有效期至 {time}",
+		clueConnectionDenied: "授权被拒绝",
+		clueConnectionScope: "权限不足",
+		clueViewBrowse: "资料",
+		clueBrowserSelectionMode: "选择",
+		clueBrowserMoreRow: "更多操作：{title}",
+		clueViewPacks: "资料包",
+		clueSourceLabel: "资料来源",
+		clueLocalFilesName: "本地文件",
+		clueSettingsWindowTitle: "侧边栏设置",
+		clueBrowserPinsFailed: "置顶线索加载失败，可重试；下方浏览不受影响。",
+		cluePacksHint: "打开包管理 · @ 插入资料",
+		clueBrowserRefreshing: "更新中…",
+		clueBrowserResolveAction: "识别",
+		clueClearSearch: "清除搜索",
+		clueTabTitle: "线索收集(beta)",
+		guideDescClues: "本地文件、飞书与 GitHub 的上下文信息中心",
+		clueFeishuDocsName: "飞书文档",
+		clueFeishuTasksName: "飞书任务",
+		clueTabNoWorkspace: "当前会话还没有关联工作区。先打开一个工作区会话，再收集线索。",
+		clueTabHelpAria: "查看线索收集帮助",
+		clueTabSettingsAria: "打开线索来源设置",
+		clueTabUnavailable: "线索服务不可用。",
+		cluePacksHeading: "线索包",
+		cluePacksSearchPlaceholder: "搜索线索包",
+		cluePacksNew: "新建",
+		cluePacksCreate: "创建",
+		cluePacksNamePlaceholder: "线索包名称",
+		cluePacksUntitled: "未命名线索包",
+		cluePacksEmpty: "把相关文件、文档和议题收进一个包，下次一起引用。",
+		cluePacksNoMatch: "没有匹配的线索包，试试其他名称。",
+		cluePacksMembers: "{n} 个成员",
+		cluePacksInsertAria: "插入线索包：{name}",
+		cluePacksManageAria: "管理线索包：{name}",
+		clueInsertFailed: "插入失败，草稿已保留。",
+		clueInsertStale: "线索准备好前草稿已变化；草稿未改动。请重新输入 @ 插入。",
+		cluePinFailed: "置顶操作失败。",
+		clueSettingsSaveFailed: "保存设置失败。",
+		clueBrowserHeading: "来源浏览",
+		clueBrowserSearchPlaceholder: "关键词、资源链接或文件路径",
+		clueBrowserSearchAction: "搜索",
+		clueBrowserSearchNeeded: "搜索关键词，或粘贴链接直接添加资源。",
+		clueAuthPermissions: "授权权限",
+		clueAuthPermissionsHint: "仅选择需要的权限，可稍后增加。",
+		clueAuthPermissionDocsRead: "查看云盘与文档",
+		clueAuthPermissionDocsSearch: "搜索文档",
+		clueAuthPermissionDocsEdit: "编辑文档",
+		clueAuthPermissionWikiRead: "查看知识库",
+		clueAuthPermissionTasksRead: "查看任务",
+		clueAuthPermissionTasksEdit: "修改任务",
+		clueAuthPermissionsEmpty: "至少选择一项权限。",
+		cluePackDeleteConfirm: "删除线索包“{name}”？其中的线索会保留。",
+		clueScopeUseDefault: "使用默认范围",
+		clueScopeNoDefault: "当前工作区没有可识别的 GitHub 仓库，请选择仓库。",
+		clueBrowserScopeHeading: "浏览范围",
+		clueBrowserScopeNeeded: "尚未选择范围",
+		clueBrowserSearchScopeNeeded: "搜索前请选择具体文件夹或知识库",
+		clueBrowserSearchGlobalHint: "未选择范围：将在整个账号可见的文档中搜索。",
+		clueBrowserScopeEdit: "选择范围",
+		clueBrowserScopeApply: "保存范围",
+		clueBrowserScopeInvalid: "范围无效，请检查填写内容。",
+		clueBrowserScopeGithubRepo: "GitHub 仓库",
+		clueBrowserScopeGithubRepoPlaceholder: "owner/repo 或仓库 URL",
+		clueBrowserScopeGithubState: "状态",
+		clueBrowserStateOpen: "打开",
+		clueBrowserStateClosed: "已关闭",
+		clueBrowserStateAll: "全部",
+		clueBrowserScopeDocsDriveRoot: "我的云空间根目录",
+		clueBrowserScopeDocsFolder: "指定文件夹",
+		clueBrowserScopeDocsWiki: "知识库空间",
+		clueBrowserScopeDocsWikiAll: "全部知识库",
+		clueBrowserScopeTokenPlaceholder: "文件夹 token",
+		clueBrowserScopeSpacePlaceholder: "space id（my_library 表示个人库）",
+		clueBrowserScopeFilesPath: "子目录（留空为工作区根目录）",
+		clueBrowserScopeFilesPathPlaceholder: "例如 docs/",
+		clueBrowserScopeFilesRoot: "工作区根目录",
+		clueBrowserScopeTasksHint: "默认浏览我负责的任务，可按完成状态筛选。",
+		clueBrowserPinsHeading: "置顶",
+		clueBrowserPinnedBadge: "已置顶",
+		clueBrowserPin: "置顶",
+		clueBrowserUnpin: "取消置顶",
+		clueBrowserInsert: "插入资料",
+		clueBrowserEmpty: "当前范围还没有线索，可调整范围或粘贴资源链接。",
+		clueBrowserNoResults: "没有找到匹配项，试试其他关键词或调整范围。",
+		clueBrowserResolveHeading: "识别到的资源",
+		clueBrowserResolveHint: "选择插入资料或置顶，不会修改原资源。",
+		clueBrowserResolveEmpty: "没有识别到资源。粘贴完整的资源 URL 或路径。",
+		clueBrowserUnsupported: "该来源不支持浏览列表，请使用搜索或直接粘贴资源 URL。",
+		clueBrowserSearchUnsupported: "该来源不支持搜索，请浏览列表或直接粘贴资源 URL。",
+		clueBrowserLimited: "结果已被来源截断。",
+		clueBrowserAllDisabled: "还没有启用的来源，前往设置选择要使用的来源。",
+		clueBrowserOpenSettings: "打开设置",
+		clueBrowserSelectRow: "选择 {title}",
+		clueSelectionRemove: "取消选择：{title}",
+		clueBrowserUnpinRow: "取消置顶 {title}",
+		clueBrowserInsertRow: "插入 {title}",
+		clueBrowserSelected: "已选 {n} 项",
+		clueBrowserInsertSelected: "插入资料",
+		clueBrowserAddToPack: "加入线索包",
+		clueBrowserNoPacks: "还没有线索包",
+		clueDetailFailed: "无法读取该线索",
+		clueDetailOpenSource: "打开原始来源",
+		clueDetailReadOnly: "此资源为只读，可查看或插入引用，但不能编辑。",
+		clueDetailReadOnlyType: "此来源类型为只读，可查看或插入引用，但不能编辑。",
+		clueDetailReadOnlyArchived: "仓库已归档，GitHub 拒绝写入。",
+		clueDetailReadOnlyPermission: "你对这个资源只有只读权限。",
+		clueDetailReadOnlySize: "资源过大，可读取但不能保存编辑。",
+		clueResourceStateOpen: "进行中",
+		clueResourceStateClosed: "已关闭",
+		clueResourceStateMerged: "已合并",
+		clueResourceStateDraft: "草稿",
+		clueResourceStateActive: "未完成",
+		clueResourceStateCompleted: "已完成",
+		clueResourceAuthor: "发起人",
+		clueResourceAssignees: "负责人",
+		clueResourceDue: "截止",
+		cluePrChecks: "CI",
+		cluePrReview: "评审",
+		cluePrMerge: "合并",
+		cluePrChecksSuccess: "通过",
+		cluePrChecksFailure: "失败",
+		cluePrChecksPending: "运行中",
+		cluePrChecksExpected: "排队",
+		cluePrChecksError: "错误",
+		cluePrChecksCount: "{count} 项检查",
+		cluePrReviewApproved: "已批准",
+		cluePrReviewChanges: "要求修改",
+		cluePrReviewRequired: "待评审",
+		cluePrConflict: "冲突",
+		cluePrMergeUnknown: "未知",
+		clueResourceRepository: "仓库",
+		clueResourceComments: "评论",
+		clueResourceUnknownPerson: "未知",
+		clueResourceCached: "本地缓存",
+		clueResourceRefreshing: "正在刷新",
+		clueResourceEditLoading: "正在准备编辑",
+		clueResourceBody: "正文",
+		clueResourceDetails: "详细信息",
+		clueSelectionReview: "查看已选资料",
+		clueClearFilters: "清除筛选",
+		clueSettingsAdvanced: "高级设置",
+		clueSettingsModified: "已修改 {count} 项",
+		clueResourceFilter: "状态",
+		clueResourceFilterAll: "全部",
+		clueHelpTitle: "三步使用资料",
+		clueHelpClose: "关闭帮助",
+		clueHelpClueLabel: "资料线索",
+		clueHelpPackLabel: "线索包",
+		clueHelpPackBody: "多条一起用？勾选资料，加入线索包。",
+		clueHelpSelectLabel: "选资料",
+		clueHelpSelectBody: "选来源，点标题预览。",
+		clueHelpInsertLabel: "插入",
+		clueHelpInsertBody: "点引用按钮，或在聊天中 @。",
+		clueHelpReadLabel: "发送",
+		clueHelpReadBody: "模型需要时再读正文。",
+		clueHelpDone: "开始使用",
+		cluePackName: "线索包名称",
+		cluePackInsert: "插入包引用",
+		cluePackConflict: "该线索包已被其他窗口修改，请重新读取后再保存。",
+		cluePackUnsaved: "未保存的包名称",
+		cluePackMembers: "成员（{n}）",
+		cluePackNoMembers: "还没有成员。用“添加成员”把线索收进来。",
+		cluePackAddMembers: "添加成员",
+		cluePackBack: "返回",
+		cluePackAddSelected: "加入所选",
+		cluePackPickSource: "选择一个来源开始浏览。",
+		cluePackMemberUnresolved: "来源不可用",
+		cluePackRemoveMember: "移出线索包：{title}",
+		cluePackMemberRemoved: "已移除成员，原资源与旧引用未删除。",
+		cluePackMembersAdded: "已将所选线索加入 {name}。",
+		cluePackSaveFailed: "保存线索包失败。",
+		cluePackBindingHeading: "工作区绑定",
+		cluePackBindingHint: "在此工作区的新会话中自动提供引用，读取时获取最新内容。",
+		cluePackBindingUnbindHint: "解绑不会删除线索，也不会删除旧会话里的引用。",
+		cluePackBindingChoose: "选择工作区",
+		clueBindingFailed: "工作区绑定操作失败。",
+		clueBindingNotInWorkspace: "这条线索不在所选工作区：请先在该工作区添加它，再绑定。",
+		cluePackBind: "绑定",
+		cluePackUnbind: "解绑",
+		cluePackBound: "已绑定",
+		clueDetailMissing: "找不到这条线索。",
+		cluePackMissing: "找不到这个线索包。",
+		clueShareTitle: "分享线索包",
+		clueShareExport: "导出",
+		clueShareImport: "导入",
+		clueShareMode: "分享内容",
+		clueShareModeSnapshot: "含快照内容（可离线读取）",
+		clueShareModeReference: "仅引用（接收方需来源与授权）",
+		clueFeishuRevision: "版本",
+		clueFeishuContentTruncated: "为保持窗口响应，预览内容已截断。",
+		clueFeishuShowFullContent: "显示完整内容",
+		clueFeishuShowLess: "收起",
+		clueFeishuLimitedFragment: "这是长文档中的一个片段。",
+		clueFeishuEmptyContent: "此文档没有文本内容。",
+		clueFeishuInvalidDocument: "无法预览此文档数据。",
+		clueFeishuTitle: "标题",
+		clueFeishuDescription: "描述",
+		clueFeishuEmptyDescription: "没有描述。",
+		clueFeishuStart: "开始",
+		clueFeishuDue: "截止",
+		clueFeishuAllDay: "全天",
+		clueFeishuCompleted: "已完成",
+		clueFeishuSetTime: "设置时间",
+		clueFeishuTitleRequired: "需要任务标题。",
+		clueFeishuDocsTitleRequired: "需要文档标题。",
+		clueFeishuStartAfterDue: "开始时间不能晚于截止时间。",
+		clueFeishuAllDayMismatch: "开始与截止必须同为全天或同为具体时间。",
+		clueFeishuTaskGuid: "任务 GUID",
+		clueFeishuNoTime: "未设置",
+		clueFeishuOpen: "打开",
+		clueFeishuDocsEditScopeNote: "只有文本块可编辑（标题、段落、标题层级、列表、待办、引用与代码）；表格、标注、网格、图片及其他复杂块保持只读。Markdown 是只读投影，不能作为保存输入。",
+		clueFeishuBlocks: "文本块",
+		clueFeishuBlockReadOnly: "只读块",
+		clueFeishuNoBlocks: "此文档没有可编辑的文本块。",
+		clueFeishuSourceLink: "在飞书中打开",
+		clueFeishuResourceLink: "打开资源",
+		clueFeishuFetchedAt: "获取于",
+		clueFeishuFreshness: "新鲜度",
+		clueFeishuFreshnessLive: "实时",
+		clueFeishuFreshnessSnapshot: "快照",
+		clueFeishuFragmentBlocks: "这是长 XML 文档中由完整块组成的片段。",
+		clueFeishuFragmentBytes: "这是长文档的原始字节片段，标记可能被拆分。",
+		clueFeishuUpdatedAt: "更新于",
+		clueFeishuMarkdownReadOnly: "Markdown 是此文档的只读投影。",
+		clueFeishuInvalidTask: "无法预览此任务数据。",
+		clueFeishuInvalidTime: "此时间不是有效的时刻。",
+		clueFeishuGenericValidation: "此值无效。",
+		clueMentionsIncludeContentSuffix: "（包含内容）",
+		clueMentionsReferenceDescription: "{source} · {type}",
+		clueMentionsContentDescription: "发送时读取 {source} · {type} 的最新内容",
+		clueMentionsPackContentDescription: "发送时读取 {n} 个成员的最新内容",
+		clueMentionsContentFailure: "{what} 读取失败{detail}；未发送任何内容，草稿已保留。",
+		clueMentionsContentLimit: "包含内容为 {size} 个字符，超过 {max} 个字符上限；未发送任何内容，草稿已保留。",
+		clueMentionsRefMalformed: "内容引用格式错误；草稿已保留。",
+		clueMentionsRefUnknownKind: "内容引用类型未知；草稿已保留。",
+		clueMentionsRefUnserializableId: "内容引用的 id 无法序列化；草稿已保留。",
+		clueMentionsRefMissingWorkspace: "内容引用缺少工作区；草稿已保留。",
+		clueMentionsRefInvalidSession: "内容引用的会话无效；草稿已保留。",
+		clueMentionsRefEmptyWorkspace: "内容引用需要工作区 id。",
+		clueMentionsRefEmptySession: "内容引用的会话 id 不能为空。",
+		clueMentionsRefKindMismatch: "内容引用属于另一种引用类型，无法在这里序列化；草稿已保留。",
+		clueMentionsContentMissing: "{kind} {token} 已不在其工作区中；草稿已保留。",
+		clueMentionsPackMemberLimit: "线索包 {token} 有 {count} 个成员，超过 {max} 个成员的内容上限；草稿已保留。",
+		clueMentionsPackMemberMissing: "线索包 {token} 的成员 {memberId} 已不存在；草稿已保留。",
+		clueMentionsPackMemberNotTokenSafe: "线索包 {token} 含有无法表示为稳定令牌的成员 id；草稿已保留。",
+		clueMentionsPartialRead: "{token} 大于单次读取页（下一偏移：{next}）；包含它会截断内容，因此草稿已保留。",
+		clueMentionsContentSection: "包含当前内容",
+		cluePackInsertFailed: "该线索包无法插入；草稿保持不变。",
+		clueSharePacks: "选择线索包",
+		clueSharePreview: "预览所选内容",
+		clueShareInspect: "检查来源引用",
+		clueShareExportAction: "导出 .cluepack",
+		clueSharePackCount: "{n} 个线索包",
+		clueShareItems: "{n} 条线索",
+		clueShareSources: "{n} 个来源",
+		clueSharePortable: "可移植引用",
+		clueShareNotPortable: "仅本机可解析",
+		clueShareImportHint: "选择 .cluepack 文件后先预览，再确认导入。不会修改原资源、安装依赖或自动授权。",
+		clueShareChooseFile: "选择文件",
+		clueShareNoFile: "尚未选择文件。",
+		clueShareSnapshots: "快照 {n} 个",
+		clueShareUnresolved: "未解析 {n} 条",
+		clueShareMissingSources: "缺少来源：{sources}",
+		clueShareSnapshotRow: "导入快照",
+		clueShareImportAction: "导入 .cluepack",
+		clueShareDone: "完成",
+		clueSharePartial: "部分完成：{n} 个问题",
+		clueShareAcceptPartial: "接受已导入的部分",
+		clueShareReset: "重置",
+		clueShareCancelled: "已取消，已提交的内容保留。",
+		clueShareProgress: "进行中：{phase}（{done}/{total}）",
+		clueSharePhaseCollect: "收集",
+		clueSharePhaseRead: "读取",
+		clueSharePhaseContent: "内容",
+		clueSharePhaseArchive: "打包",
+		clueSharePhaseValidate: "校验",
+		clueSharePhaseClue: "线索",
+		clueSharePhaseSnapshot: "快照",
+		clueSharePhasePack: "线索包",
+		clueSharePhaseDone: "完成",
+		clueShareFailed: "分享操作失败。",
+		clueShareInvalidFile: "无法读取该文件。",
+		clueSharePreviewEmpty: "选择至少一个线索包。",
+		clueDetailConflict: "该线索已被其他来源修改，保存已中止；你的修改仍在窗口中。",
+		clueDetailReload: "重新读取",
+		clueTabWorkspaceAria: "切换浏览工作区",
+		clueDetailUnsaved: "有未保存的修改：先保存，或在底栏放弃修改。",
+		clueDetailDiscard: "放弃修改",
+		clueWindowSurfaceTitle: "窗口打开位置",
+		clueWindowSurfaceDesc: "详情、线索包、分享与来源配置的默认承载方式。",
+		clueWindowSurfaceSidebar: "侧栏标签页",
+		clueWindowSurfaceFloating: "浮动窗口",
+		clueAuthCopyLink: "复制授权链接",
+		timelineTitle: "时间线",
+		timelineTasksSection: "任务",
+		timelinePreviousTree: "上一项计划",
+		timelineNextTree: "下一项计划",
+		timelineTreeChoice: "选择计划",
+		timelineTreeActions: "计划操作",
+		timelinePlanDetails: "计划详情与讨论",
+		timelineImportTree: "导入任务树",
+		timelineExportTree: "导出任务树",
+		timelineDeleteTree: "删除任务树",
+		timelineDeleteTreeHint: "确定要删除「{title}」及其讨论吗？此操作无法撤销。",
+		timelineCheckpointHint: "选择 .timeline.json 文件以恢复或复制任务树。",
+		timelineChooseCheckpoint: "选择 .timeline.json 文件",
+		timelineTaskCount: "{count} 项任务",
+		timelineContinueCheckpoint: "导入后通知智能体继续执行",
+		timelineCopyCheckpoint: "创建新副本（即使当前会话已存在该计划）",
+		timelineIdleRequired: "会话运行中时无法导入或删除任务树。",
+		timelineTransferFailed: "导入或导出失败。",
+		timelineTreeNotifyUnknown: "任务树已更新，但未能立即通知智能体，将在下一轮生效。",
+		timelinePluginUnavailable: "官方时间线插件未启用",
+		timelinePluginUnavailableDesc: "请在「插件 → 更多 → 时间线」中启用官方时间线插件后使用此页面。",
+		timelineTreeUnavailable: "所选计划已不可用。",
+		timelineOpenActiveTree: "打开当前活动计划",
+		timelineEmptyTasks: "暂无任务计划",
+		timelinePlanHint: "智能体规划多步骤任务后，任务树和进度会实时显示在这里。",
+		timelineProgress: "总进度",
+		timelineLeafTasks: "项叶子任务",
+		timelineElapsed: "已用",
+		timelineRemaining: "预计剩余",
+		timelineUnknown: "未知",
+		timelineEstimateCalculated: "预计剩余时间",
+		timelineEstimateHint: "根据已用时间与当前加权完成进度按比例推算，仅供参考。",
+		timelineEstimateHelp: "预估说明",
+		timelineFoldDoneCount: "已完成 {count} 项",
+		timelineKindTask: "任务",
+		timelineModeParallel: "并行",
+		timelineModeSerial: "串行",
+		timelineCompletedWork: "已完成 {count} 项 · {percent}%",
+		timelineActiveWork: "进行中 {count} 项 · {percent}%",
+		timelinePendingWork: "待开始 {count} 项 · {percent}%",
+		timelineBlockedWork: "已阻塞 {count} 项 · {percent}%",
+		timelineStatusPending: "待开始",
+		timelineStatusActive: "进行中",
+		timelineStatusPaused: "已暂停",
+		timelineStatusBlocked: "已阻塞",
+		timelineStatusDone: "已完成",
+		timelineStatusRetired: "已弃用",
+		timelinePriority: "优先级",
+		timelinePriorityHint: "调整任务优先级（P0 最高），智能体将优先处理高优先级工作。",
+		timelinePriorityP0: "紧急",
+		timelinePriorityP1: "高",
+		timelinePriorityP2: "中",
+		timelinePriorityP3: "低",
+		timelineNoPriority: "无",
+		timelineInheritedPriority: "继承自上级",
+		timelineDurationWeight: "权重",
+		timelineWeightHint: "权重决定该任务在同级汇总进度中的占比。",
+		timelineExecutionMode: "执行方式",
+		timelineCompletedUnits: "完成度",
+		timelineUpdatedAt: "最近更新",
+		timelineCreatedAt: "创建时间",
+		timelineTaskDescription: "目标说明",
+		timelineLatestNote: "最新进展备注",
+		timelineTaskHistory: "改动历史",
+		timelineDetails: "详情",
+		timelineEmptyTaskHistory: "暂无改动记录。",
+		timelineDetailUnavailable: "该条目已从当前会话移除。",
+		timelinePlanTarget: "计划",
+		timelineTaskTarget: "任务",
+		timelineRollup: "汇总报告",
+		timelineLevel: "第 {level} 级",
+		timelineReportDuration: "时长",
+		timelineToolCalls: "次工具调用",
+		timelineToolCallsShort: "次调用",
+		timelineSavedPeriod: "报告周期",
+		timelineCoveredWork: "有效工作时长",
+		timelineReportProgress: "进展摘要",
+		timelineUncertainties: "待确认事项",
+		timelineUserActions: "需要你的操作",
+		timelineChildReports: "包含的下级报告",
+		timelineSelectReport: "请选择一份报告查看详情。",
+		timelineReportsDisabled: "定时报告已关闭，已保存的历史报告仍可查看。",
+		timelineReportError: "最近一次报告生成失败：{error}",
+		timelineReportHierarchy: "报告层级筛选",
+		timelineFilterAll: "全部",
+		timelineFilterUnresolved: "待回复",
+		timelineShowNoActivity: "显示无活动时段 ({count})",
+		timelineHideNoActivity: "隐藏无活动时段 ({count})",
+		timelineToday: "今天",
+		timelineYesterday: "昨天",
+		timelineUnderSecond: "<1s",
+		timelineNoActivityLabel: "无活动",
+		timelineParallelBranch: "第 {index} 路",
+		timelineTotalElapsed: "总耗时 {duration}",
+		timelineEstimatedFinishAt: "预计 {time} 完成",
+		timelineEstimateIdleHint: "按目前的速度与任务权重推算：已用时间 ×（1 − 进度）÷ 进度。智能体当前空闲或已暂停，仅供进度参考。",
+		timelineCollapseChildReports: "收起下级报告",
+		timelineRelatedReports: "相关时段报告",
+		timelineEstimatedEnd: "预计完成时间",
+		timelineEstimatedTotal: "预计总耗时",
+		timelineWindowTasks: "此时段推进的任务",
+		timelineFilterUnfinished: "未完成",
+		timelineFilterActive: "进行中",
+		timelineFilterBlocked: "阻塞/暂停",
+		timelineFilterEmpty: "当前筛选下暂无任务",
+		timelineWorkDuration: "工作 {duration}",
+		timelineSectionChronicle: "时间脉络",
+		timelineActiveWorkDuration: "活跃 {duration}",
+		timelineCalendarSpan: "日历跨度",
+		timelineSpotlightAction: "待操作",
+		timelineQuickComment: "快速讨论",
+		timelineStageWeightShare: "权重 {percent}%",
+		timelineChronicleAll: "全部脉络",
+		timelineChronicleReports: "周期报告",
+		timelineChronicleMilestones: "任务演进",
+		timelineChronicleDiscussions: "讨论",
+		timelineMilestoneBurst: "推进 {count} 项任务",
+		timelineHiatusGap: "休止 {duration}",
+		timelineChronicleEmpty: "当前筛选下暂无时间脉络记录。",
+		timelineEffectiveWindow: "活跃时段",
+		timelineCoverageWindow: "覆盖时段",
+		timelineInspectRollup: "查看下级汇总（{levels}）",
+		timelineExpandMoreTasks: "展开其余 {count} 项",
+		timelineCollapseMoreTasks: "收起",
+		timelineDiscussionHistory: "本会话全部讨论",
+		timelineDiscussionsCount: "{total} 条",
+		timelineDiscussionsCountOpen: "{total} 条 · {open} 待回复",
+		timelineAnnotations: "讨论与请求",
+		timelineEmptyAnnotations: "暂无讨论记录。",
+		timelineAnnotationUser: "用户",
+		timelineAnnotationAgent: "智能体",
+		timelineControlRequest: "控制请求",
+		timelineAddAnnotation: "添加讨论",
+		timelineAnnotationPlaceholder: "写下反馈、追问或调整要求，将同步保存并通知智能体…",
+		timelineSendAnnotation: "发送并保存",
+		timelineAnnotationSaved: "已保存并通知智能体。",
+		timelineAnnotationNotifyFailed: "已保存，等待智能体下轮处理。",
+		timelineAnnotationSaveFailed: "保存讨论失败，请重试。",
+		timelineAnnotationOpen: "待回复",
+		timelineAnnotationResolved: "已回复",
+		timelineAnnotationRequestPrompt: "请查看以上讨论并在时间线中回复。",
+		timelineDiscussionMessage: "讨论内容",
+		timelineDiscussionRef: "讨论编号",
+		timelineTaskControls: "任务控制",
+		timelineControlHint: "请求智能体在安全节点更新状态。",
+		timelineControlWaitingHint: "已发送请求，等待智能体确认…",
+		timelineControlUnconfirmedHint: "尚未收到确认，点击可重试通知。",
+		timelineControlApplied: "已生效",
+		timelineControlUnavailable: "对象已不可用",
+		timelineControlAnswered: "已答复",
+		timelineControlSuperseded: "已被新请求替代",
+		timelineControlWaiting: "等待确认",
+		timelineControlDeliveryUnknown: "已保存，投递状态未知",
+		timelinePausePlan: "暂停整棵计划",
+		timelineResumePlan: "继续整棵计划",
+		timelinePauseTask: "暂停任务",
+		timelineResumeTask: "继续任务",
+		timelinePausePending: "正在请求暂停…",
+		timelineResumePending: "正在请求继续…",
+		timelineRetryPause: "重试暂停",
+		timelineRetryResume: "重试继续",
+		timelineTaskCompleted: "已完成",
+		timelineSendingRequest: "正在发送请求…",
+		timelineControlFailed: "发送控制请求失败。",
+		timelinePriorityFailed: "保存优先级失败。",
+		timelinePauseRequest: "请暂停此工作并在任务树中确认。",
+		timelineResumeRequest: "请继续此工作并在任务树中确认。",
+		timelineControlReplyPrompt: "请应用此请求并在时间线中回复确认。",
+		settingsTimelineTitle: "时间线（官方插件增强）",
+		settingsTimelineTakeoverTitle: "使用增强版时间线页面",
+		settingsTimelineTakeoverDesc: "接管官方时间线标签页的界面，保留其数据与报告引擎；关闭可恢复官方原版页面。",
+		settingsTimelineFoldLevelTitle: "默认折叠等级",
+		settingsTimelineFoldLevelDesc: "控制已完成任务的默认自动折叠力度；最高等级会自动折叠已完成的主任务及其子任务。",
+		settingsTimelineFoldStage: "最高等级（完成的主任务默认折叠子任务）",
+		settingsTimelineFoldLeaf: "仅折叠已完成叶子任务",
+		settingsTimelineFoldNone: "不自动折叠（全部展开）",
+		timelineFoldLevelStageShort: "主任务折叠",
+		timelineFoldLevelLeafShort: "叶子折叠",
+		timelineFoldLevelNoneShort: "全部展开"
 	};
 	/** The en dictionary (key-set-equal to zh, enforced by the type annotation). */
 	const en = {
+		selectionSettings: "Selection actions",
+		selectionEnabled: "Enable selection popup",
+		selectionSettingsDesc: "Configure selection actions, rewrite prompts and translation. Rewrites update the source; insertions only fill drafts.",
+		selectionAutoRun: "Run rewrites immediately",
+		selectionAutoRunDesc: "When off, place the instruction and selection in a new side-chat draft for you to send.",
+		selectionHumanize: "Naturalize",
+		selectionCustom: "Custom action",
+		selectionPrompt: "Prompt",
+		selectionActionName: "Action name",
+		selectionAddAction: "Add action",
+		selectionLanguage: "Translation language",
+		selectionUiLanguage: "Follow UI language",
+		selectionModel: "Translation model",
+		selectionFollowModel: "Follow conversation model",
+		selectionInsertMain: "Insert into main",
+		selectionInsertSide: "Insert into side chat",
+		selectionBack: "Back",
+		selectionReset: "Reset to default",
+		selectionOrderUp: "Move up",
+		selectionOrderDown: "Move down",
+		selectionUnavailable: "Save pending edits first. Read-only resources cannot be rewritten.",
+		selectionLanguageHint: "Leave empty to follow the UI, or enter a language name or code.",
+		clueBrowserRevealUnavailable: "Cannot locate this file in the file tree. Its workspace, session or path is unavailable or unsupported.",
+		clueBrowserRevealRootMismatch: "Cannot locate this file because this session's file tree uses a different working directory or linked worktree.",
+		clueBrowserRevealQueued: "Reveal requested for the workspace session. Return to that session to view its file tree.",
+		clueSelectionContinue: "Continue writing",
+		clueSelectionTarget: "Send action to",
+		clueSelectionTargetMain: "Main conversation",
+		clueSelectionTargetSide: "Side conversation",
+		clueSelectionMenu: "Selection actions",
+		clueSelectionInsert: "Insert selection",
+		clueSelectionExplain: "Explain",
+		clueSelectionRewrite: "Rewrite",
+		clueSelectionExpand: "Expand",
+		clueSelectionShorten: "Shorten",
+		clueSelectionTranslate: "Translate",
+		clueSelectionFailed: "Could not start the action.",
+		clueSelectionWriterHeld: "Another DSH instance is using this conversation. Retry after it releases it.",
+		cluePreviewImageUnavailable: "This image cannot be previewed.",
+		cluePreviewBlockUnavailable: "This block cannot be previewed here.",
+		cluePreviewStatus: "Status",
+		cluePrChecksSkipped: "Skipped",
+		cluePrChecksNeutral: "Neutral",
+		cluePrChecksCancelled: "Cancelled",
+		cluePrChecksNone: "No checks",
+		cluePrChecksPartial: "Showing {shown} of {total} checks",
+		cluePrMergeBehind: "Branch needs updating",
+		cluePrMergeBlocked: "Merge blocked",
+		cluePrMergeWaiting: "Waiting for checks or review",
+		cluePrMergeReady: "Ready to merge",
+		clueAuthPermissionDocsCommentsRead: "Read document comments",
+		clueAuthPermissionDocsCommentsWrite: "Post document comments",
+		clueAuthPermissionTasksCommentsRead: "Read task comments",
+		clueAuthPermissionTasksCommentsWrite: "Post task comments and replies",
+		clueAuthPermissionPeopleRead: "Resolve people's display names",
+		clueDiscussionHeading: "Comments and reviews",
+		clueDiscussionDocumentOnly: "Whole-document comments; inline comments are not included.",
+		clueDiscussionEmpty: "No comments yet.",
+		clueDiscussionNotCaptured: "Comments were not captured in this snapshot.",
+		clueDiscussionUnavailable: "Comments are unavailable. Retry to load them.",
+		clueDiscussionMore: "Load more comments",
+		clueDiscussionReadMore: "Continue reading",
+		clueDiscussionCursorError: "The source repeated a page cursor. Refresh to continue.",
+		clueCommentWrite: "Write a comment",
+		clueCommentPost: "Post comment",
+		clueCommentReply: "Reply",
+		clueCommentReplyTo: "Reply to",
+		clueCommentQuoteReply: "Quoted reply",
+		clueCommentMoreReplies: "Load more replies",
+		clueCommentResolved: "Resolved",
+		clueReviewApproved: "Approved",
+		clueReviewChangesRequested: "Changes requested",
+		clueReviewCommented: "Reviewed with comments",
+		clueReviewDismissed: "Review dismissed",
+		clueReviewPending: "Review pending",
+		clueBodyVersionChanged: "The document changed while reading. Refresh before continuing.",
+		clueBodyContinuationUnsupported: "This body cannot be joined safely. Open the original source.",
+		clueDetailActions: "Resource actions",
+		clueBrowserScopeUp: "Up one level",
+		clueBrowserEnterFolder: "Open folder",
+		clueBrowserRevealTree: "Reveal in file tree",
+		windowDock: "Return to sidebar",
+		windowFloat: "Float window",
+		windowFloatingHint: "This content is open in a floating window.",
 		files: "Files",
 		guideDescFiles: "Browse the workspace tree; click a file to preview or edit",
 		guideDescGit: "Git changes and this session's file edits, in one tab",
 		guideDescSubagent: "Workflow graph, team task board, and background jobs, live",
 		guideDescSidechat: "An independent follow-up thread inheriting this session's context",
 		guideDescTerminal: "A real shell (xterm + pty) with reconnect",
-		guideDescBrowser: "An embedded browser that can take over chat links",
 		changesSessionEmpty: "No file operations in this session yet",
 		changesRead: "Read",
 		changesMdReading: "Reading",
@@ -21657,6 +22306,16 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		explorerExcludeAdd: "Add",
 		explorerExcludeRemove: "Remove",
 		editorTreeToggle: "File tree panel",
+		editorFileNotFound: "File not found: {path}",
+		editorMarkdownPathHint: "Markdown may have consumed a backslash in this Windows path. Try forward slashes or put the path in a code block.",
+		editorPathRepairSearching: "Checking possible Windows paths…",
+		editorPathRepairNone: "No unique matching path was found. Check the path and retry.",
+		editorPathRepairChoices: "Multiple possible paths were found. Choose the correct path:",
+		editorPathRepairFailed: "Could not check repaired paths: {message}",
+		editorCopyPath: "Copy path",
+		editorOpenInFileManager: "Open in file manager",
+		editorCopyPathFailed: "Could not copy the path",
+		editorRevealPathFailed: "Could not open this path in the file manager",
 		editorPathPlaceholder: "File path (relative to the session directory or absolute), Enter to open",
 		editorSearchPlaceholder: "Search files by name…",
 		editorSearchNoResults: "No matching files",
@@ -21682,7 +22341,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		openWithSettingsSshDesc: "Empty = local workspace; with a user@host or SSH alias, VSCode-family openers switch to the vscode-remote/ssh-remote protocol and the File Manager / Zed / non-VSCode-family custom editors are hidden from the menu",
 		openWithSettingsSshPlaceholder: "user@host or SSH alias",
 		openWithSettingsCustomTitle: "Custom editors",
-		openWithSettingsCustomDesc: "Name + URL template ({path} placeholder) + VSCode-family flag; in remote mode only VSCode-family editors can open a remote path",
 		openWithSettingsAdd: "Add",
 		openWithSettingsName: "Name",
 		openWithSettingsTemplate: "e.g. cursor://file/{path}",
@@ -21719,34 +22377,29 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		gitStatusRenamed: "Renamed",
 		gitStatusConflict: "Conflicted",
 		changesClean: "No changes in the working tree",
-		changesNewFile: "New file",
 		changesStageFailed: "Staging failed: {message}",
 		changesOpGone: "This operation is no longer in the session log",
 		newTab: "New tab",
 		brokenSymlink: "Broken symlink",
 		close: "Close",
+		windowMaximize: "Maximize",
+		windowRestore: "Restore",
+		windowBack: "Back",
+		windowSaving: "Saving…",
+		windowUnknownFormat: "This format cannot be previewed",
+		windowUnknownFormatHint: "No preview renderer is registered for this format; the raw data is shown read-only.",
+		windowReadOnly: "Read-only",
 		closeOtherTabs: "Close Other Tabs",
 		tabUnread: "There is a new page you have not viewed",
 		closeLeftTabs: "Close Tabs to the Left",
 		closeRightTabs: "Close Tabs to the Right",
 		closeAllTabs: "Close All Tabs",
 		revealTabInFileManager: "Reveal in File Manager",
-		pinTerminal: "Pin Terminal",
-		pinAgentTerminal: "Pin Agent Terminal",
-		pinToWorkspace: "Pin to Workspace",
-		pinToGlobal: "Pin Globally",
-		unpinTerminal: "Unpin",
 		collapseBottomPanel: "Collapse bottom panel",
 		expandBottomPanel: "Expand bottom panel",
 		terminalError: "Terminal connection failed",
 		terminalConnectFailed: "Terminal failed to connect repeatedly",
 		terminalRetry: "Retry",
-		terminalWaitBanner: "Agent is waiting for {needle}",
-		terminalSkipWait: "Skip wait",
-		terminalDepsFailed: "Terminal dependency node-pty failed to load",
-		terminalDepsHint: "Run the command below in a terminal or cmd on the DSH machine to repair it, then retry (node-pty stays in sync with the DSH core version):",
-		terminalDepsProfile: " (detected profile: {profile})",
-		terminalShellNotFound: "Configured shell not found: {name} — check the shell path under Settings → Side card → Terminal",
 		terminalUnavailable: "The host provides no terminal capability",
 		terminalGone: "That terminal no longer exists — start a new one",
 		terminalNew: "New terminal",
@@ -21770,6 +22423,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		saveConflict: "The file changed on disk since it was loaded. The save was stopped; your edits are still in the editor.",
 		saveConflictReload: "Reload from disk",
 		previewOnlyNotice: "File is too large ({size}) — paged preview only; editable up to {limit}",
+		previewLongLineNotice: "File has a very long line ({size}) — paged preview only",
 		largeFileEmpty: "(empty file)",
 		pagedLineRange: "Lines {from}–{to}",
 		loadAll: "Load all",
@@ -21804,6 +22458,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		error: "Failed to load",
 		retry: "Retry",
 		notRepo: "This directory is not a git repository",
+		initRepo: "Initialize Git repository",
 		statusTruncated: "Too many changes; showing the first 2,000 entries",
 		stage: "Stage",
 		unstage: "Unstage",
@@ -21829,7 +22484,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		suggestCommitError: "Failed to generate commit message",
 		suggestCommitEmpty: "No pending changes to summarize",
 		commitModelTitle: "Commit message model",
-		commitModelDesc: "Pick the model that drafts commit messages; by default it follows the model of the current conversation.",
 		commitModelFollow: "Follow the conversation",
 		commitModelSearchPlaceholder: "Search: type provider/model",
 		commitModelCurrent: "Current: {route}",
@@ -21849,6 +22503,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		changes: "Git",
 		changesGitLens: "Git",
 		graphAllBranches: "All branches",
+		graphAuto: "Auto",
+		graphBranchSearch: "Filter branches",
+		graphSelectedCount: "{count} selected",
+		confirm: "Confirm",
 		graphBranchFilter: "Branch filter",
 		graphEmpty: "No commits",
 		graphLoadError: "Failed to load commit history",
@@ -21865,6 +22523,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		changesContentTab: "Content",
 		changesNoCommit: "No commit selected",
 		changesNoContent: "Nothing to show here",
+		commitFiles: "{count} files",
+		commitFilesMore: "{count} more files",
+		commitFileDeleted: "This file was deleted in this commit",
+		commitFileBinary: "Binary file — no text preview",
 		changesReadNoDiff: "A read has no diff",
 		changesClosePreview: "Close preview",
 		changesResizePreview: "Resize preview",
@@ -21898,7 +22560,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		timeYesterday: "yesterday",
 		loadMore: "Load more",
 		produced: "Produced",
-		showInFolder: "Show in folder",
 		disconnected: "Terminal disconnected, reconnecting…",
 		exited: "Terminal process exited",
 		noSession: "Select a conversation to use the sidebar",
@@ -21934,8 +22595,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		uploadTooLarge: "File too large (over the upload limit)",
 		uploadCancelled: "Upload cancelled",
 		settingsNav: "Side card",
-		settingsIntro: "Manage what the side card shows and how it behaves",
-		settingsPopupDesc: "Configure related options for {feature}",
 		settingsDone: "Done",
 		settingsOpenToolsTitle: "Inject the sidebar-open tool for the model",
 		settingsOpenToolsDesc: "When enabled, the model can actively open files, folders, and HTTP(S) pages in the sidebar through the sidebar_open tool (off by default)",
@@ -21957,26 +22616,34 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		settingsTasksAutoFoldIdleDesc: "Automatically fold idle teammates once 3 or more are waiting for new instructions; on by default",
 		settingsJobsAutoCollapseTitle: "Auto-collapse the background jobs drawer",
 		settingsJobsAutoCollapseDesc: "Automatically collapse the background jobs drawer when there are 8 or more agents in total; the manual toggle still works; on by default",
-		settingsToolsTitle: "Inject terminal tools for the model",
-		settingsToolsDesc: "When enabled, the model can create and drive sidebar terminals through the 8 terminal_* tools (off by default)",
-		settingsBottomTerminalTitle: "Auto-open a terminal on the bottom panel's first expansion",
-		settingsBottomTerminalDesc: "When the bottom panel is expanded for the first time in a session, try to open a fresh terminal tab there (the terminal quota still applies; on by default)",
-		settingsFontFamilyTitle: "Terminal font family",
-		settingsFontFamilyDesc: "Custom terminal font family (a CSS font-family stack like \"JetBrains Mono\", monospace; leave empty to follow the theme's monospace font)",
-		settingsFontFamilyPlaceholder: "\"JetBrains Mono\", monospace",
-		settingsFontSizeTitle: "Terminal font size",
-		settingsShellTitle: "Shell path",
-		settingsShellDesc: "Shell spawned for UI and model terminals (absolute path or bare executable). Empty keeps the legacy order: yaml config.shell → $SHELL / login shell / Windows powershell.exe. Applies to terminals opened afterwards",
-		settingsShellPlaceholder: "e.g. /bin/zsh (empty = auto)",
-		settingsShellArgsTitle: "Shell arguments",
-		settingsShellArgsDesc: "Explicit shell arguments, space-separated; when non-empty they fully replace the defaults (same contract as the yaml shellArgs)",
-		settingsShellArgsPlaceholder: "e.g. -l (empty = defaults)",
-		settingsFontSizeDesc: "Terminal font size in px (9–32, default 13)",
-		settingsTabsTitle: "Sidebar content",
+		settingsHostTabsTitle: "Provided by DSH or another plugin",
+		settingsHostTabsDesc: "These pages come from DSH or another plugin; this plugin cannot turn them off here",
+		settingsEditorFilesNote: "When off, DSH's built-in Files page takes over",
+		settingsStartPageTitle: "Start page",
+		settingsStartPageDesc: "Choose the start page card rows, visibility, and order; these switches only affect start page entries",
+		settingsGuideRowsTitle: "Maximum rows",
+		settingsGuideRowsDesc: "Two cards per row on a wide pane, one on a narrow one; cards beyond the row budget go under More. 6 rows by default, at least 1",
+		settingsGuideTakeoverTitle: "Take over the start page",
+		settingsGuideTakeoverDesc: "When off, the DSH start page returns; other plugin features are unaffected",
+		settingsGuideAlignTitle: "Vertical alignment",
+		settingsGuideAlignDesc: "Where the cards sit when they are shorter than the pane; taller content always scrolls from the top",
+		settingsGuideAlignCenter: "Center",
+		settingsGuideAlignTop: "Top",
+		settingsGuideShow: "Show on the start page",
+		settingsGuideEnable: "Enable",
+		settingsGuideReset: "Reset order",
+		guideMore: "More",
+		guideOrder: "Reorder",
+		guideBrowsePlugins: "Browse more plugins",
+		guideCreatePlugin: "Create your plugin",
+		guideCreatePrompt: "Create a DSH plugin with a right sidebar entry.",
+		guideEmpty: "Nothing to show",
+		guideShellEmpty: "No shells available",
+		guideShellFailed: "Failed to load shells: {error}",
 		settingsViewersTitle: "File viewers",
 		settingsMobileTitle: "Mobile",
 		settingsMobileNoAutoOpenTitle: "Don't auto-open on narrow screens",
-		settingsMobileNoAutoOpenDesc: "On a phone / narrow viewport, a new subagent or background job no longer switches to the Tasks page by itself (you can still open it by hand)",
+		settingsMobileNoAutoOpenDesc: "On a phone / tablet / narrow viewport, a new subagent or background job no longer switches to the Tasks page by itself (you can still open it by hand)",
 		settingsMobileTreeTitle: "Default the Tasks page to the tree",
 		settingsMobileTreeDesc: "On a phone / narrow viewport the Tasks page opens as the classic tree instead of the workflow graph; the in-page toggle still switches it ad hoc",
 		settingsGeneralTitle: "General",
@@ -21986,15 +22653,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		viewerCode: "Code",
 		viewerHtml: "HTML",
 		viewerJsonl: "JSONL",
-		browser: "Browser",
-		browserPlaceholder: "Enter a URL, e.g. example.com",
-		browserGo: "Go",
-		browserBack: "Back",
-		browserForward: "Forward",
-		browserStart: "Enter a URL to start browsing (sandbox mode)",
-		browserBlockedScheme: "Blocked: only http/https URLs are allowed",
-		browserBlockedLoopback: "Blocked: local and internal addresses cannot be browsed here",
-		browserInvalid: "Invalid URL",
+		viewerMedia: "Media",
+		mediaUnplayable: "This file cannot be played (unsupported codec or damaged file)",
 		htmlNoSandboxWarning: "Sandbox off: this HTML runs with full GUI privileges (re-enable in settings)",
 		sandboxStatusOn: "Sandbox mode: on · pages cannot access the GUI's data or local files; logins and third-party cookies may not work",
 		sandboxUnlock: "Temporarily disable (unsafe)",
@@ -22005,70 +22665,30 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		settingsHtmlSandboxDesc: "With the sandbox off, previewed HTML runs with the same origin as the GUI: it can read session files, local storage and call internal APIs. Only enable for fully trusted files",
 		settingsEditorGitGutterTitle: "Editor uncommitted-change markers",
 		settingsEditorGitGutterDesc: "Tint the line-number gutter of the code editor for uncommitted changes and show that line's blame (author, time and commit summary) on hover; off hides every marker",
-		settingsBrowserSandboxTitle: "Disable browser sandbox (unsafe)",
-		settingsBrowserSandboxDesc: "With the sandbox off, any visited site runs with the same origin as the GUI: it can read session data and act as your logged-in session. Only enable for fully trusted sites",
-		settingsBrowserLoopbackTitle: "Allowed local addresses",
-		settingsBrowserLoopbackDesc: "Comma-separated allowlist of loopback addresses (e.g. localhost:5174 or 127.0.0.1:8080) the sidebar browser may visit; empty blocks all local addresses by default. The sandbox still applies — pages cannot read GUI data",
-		settingsBrowserLoopbackPlaceholder: "e.g. localhost:5174, 127.0.0.1:8080",
-		browserOpenExternal: "Open in browser",
-		browserEmbedBlocked: "{host} refused to be embedded",
-		browserEmbedBlockedDesc: "The site forbids being displayed inside other pages (X-Frame-Options / frame-ancestors), so it cannot load in the sidebar. Open it directly in your browser instead.",
-		browserEmbedAnyway: "Load anyway",
 		subagent: "Tasks",
 		subagentMainAgent: "Main agent",
 		subagentEmpty: "No subagents",
-		subagentEmptyDesc: "Subagents spawned under the main agent will appear here",
 		subagentInactive: "Inactive",
 		subagentModeOneShot: "One-shot",
 		subagentModeContinuable: "Continuable",
 		subagentCount: "{count} subagents",
 		subagentCountRunning: "{count} subagents · {running} running",
 		subagentThinking: "Thinking…",
-		sideChat: "Side Chat (beta)",
+		sideChat: "Side Chat",
 		sideChatNew: "New thread",
-		sideChatUntitled: "New thread",
+		sideChatActions: "Side conversation actions",
+		sideChatNeedsTurn: "Send a message in the main conversation first, then start a side conversation",
 		sideChatEmpty: "No side conversations",
 		sideChatEmptyDesc: "Every side conversation is its own tab in the tab strip — it inherits the current session's context and never enters the main conversation",
-		sideChatCreating: "Creating side conversation…",
-		sideChatRetry: "Retry",
+		sideChatOfficialTitle: "Official side chat plugin required",
+		sideChatOfficialDesc: "Side conversations come from the official plugin: the fork, transcript and composer are all the host's. Install and enable it to start using them.",
+		sideChatOfficialInstall: "Install and enable",
+		sideChatOfficialInstalling: "Installing and enabling…",
+		sideChatOfficialReady: "Installed and enabled — reload the page to use side conversations",
+		sideChatOfficialRestart: "Installed and enabled — restart DSH to activate it",
+		sideChatOfficialFailed: "Install failed",
 		sideChatThreads: "Switch thread / new",
 		sideChatSave: "Save as new session",
-		sideChatSaveTitle: "Promote this thread to a top-level session in the main session list",
-		sideChatArchive: "Archive this side conversation (find it again via “Show archived” in the session list)",
-		sideChatArchiveRunning: "This thread is running — stop it before archiving",
-		sideChatArchiveBlocked: "A side conversation can never be found again once archived (the host session list hides side conversations in every filter), so archiving is disabled — use “Save as new session” first to keep it",
-		sideChatSaved: "Saved as a new session",
-		sideChatNoTurn: "Save is available after the first completed turn",
-		sideChatPendingDrop: "The last unanswered follow-up will not be included in the saved session",
-		sideChatQueued: "Queued",
-		sideChatSending: "Sending…",
-		sideChatDequeue: "Remove from the queue",
-		sideChatRunError: "Run failed: {message}",
-		sideChatModel: "Model",
-		sideChatModelInherit: "Inherit the main conversation (no model catalog available)",
-		sideChatReasoning: "Reasoning effort",
-		sideChatFirstPlaceholder: "Ask the first question — context inherited…",
-		sideChatComposerPlaceholder: "Ask a follow-up…",
-		sideChatThinking: "Deep diving…",
-		sideChatThink: "Thinking",
-		sideChatInjection: "Context injected",
-		sideChatAddImages: "Add images",
-		sideChatRemoveImage: "Remove {name}",
-		sideChatImagesDisabled: "Image attachments are unavailable",
-		sideChatImageFormat: "Choose PNG, JPEG, WebP or GIF images",
-		sideChatImageLimit: "Image count or size limit exceeded",
-		sideChatImageReadError: "Could not read image",
-		sideChatImageOwnerChanged: "Conversation changed while sending",
-		sideChatSendUncertain: "Connection lost. The message may have been accepted. Your draft is kept; check the conversation before retrying.",
-		sideChatImageLoading: "Loading image…",
-		sideChatImageUnavailable: "Image unavailable",
-		sideChatImage: "Image",
-		sideChatSend: "Send",
-		sideChatCancelTitle: "Abort the running turn (queued work is kept)",
-		sideChatError: "Side Chat error: {message}",
-		sideChatTurnUsage: "Input {input} tok · Output {output} tok",
-		sideChatDeliverables: "Present files",
-		sideChatDeliverableOpen: "Open {name}",
 		sideChatBlockCollapse: "Collapse",
 		sideChatBlockCollapseAria: "Collapse",
 		sideChatBlockExpand: "Expand {hidden} lines",
@@ -22084,12 +22704,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		codeBlockTitle: "Code block",
 		codeBlockWrap: "Wrap lines",
 		codeBlockUnwrap: "Do not wrap lines",
-		sideChatBlockWindow: "{shown} of {total} lines",
-		sideChatConnDisconnected: "Disconnected, reconnect now",
-		sideChatConnConnecting: "Reconnecting…",
-		sideChatConnRecovered: "Connection restored",
-		sideChatConnReconnectAction: "Reconnect now",
-		sideChatConnRestartAction: "Restart connection",
 		jobs: "Background jobs",
 		jobsCount: "{count} background jobs",
 		jobsCountRunning: "{count} background jobs · {running} running",
@@ -22103,7 +22717,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		jobDurationHours: "{hours}h {minutes}m",
 		jobViewOutput: "View output",
 		jobNoOutput: "No output yet",
-		jobNotReadYet: "Waiting for the model to read this job; its output appears here once the model runs job_output",
 		jobOutputTruncated: "Output truncated",
 		jobOutputError: "Failed to read output",
 		jobKill: "Kill",
@@ -22141,11 +22754,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		tasksNodeDuration: "Duration",
 		tasksNodeOpenMain: "Open in the main window",
 		tasksNodeMode: "Mode",
-		tasksNodeModel: "Model",
 		tasksNodeTeamRole: "Team role",
 		tasksStateRunning: "Running",
 		tasksStateIdle: "Idle",
-		tasksStateProvisioning: "Provisioning",
 		tasksStateDone: "Done",
 		tasksStateError: "Error",
 		tasksKindSubagent: "Subagent",
@@ -22187,14 +22798,12 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		jobCopyOutput: "Copy output",
 		jobCopied: "Copied",
 		jobFollowTail: "Follow latest",
-		jobDragHint: "Drag to move",
 		workflowRunning: "Running",
 		workflowCompleted: "Completed",
 		workflowCancelled: "Cancelled",
 		workflowFailed: "Failed",
 		workflowPhaseUnnamed: "Unnamed phase",
 		workflowMembers: "{done}/{total} members",
-		jobsAutoCollapsed: "Auto-collapsed (many agents)",
 		contextDiagnostics: "Context diagnostics",
 		contextDiagnosticsTarget: "Current session",
 		contextDiagnosticsFailed: "Could not open Context diagnostics for \"{label}\"",
@@ -22205,11 +22814,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		contextDiagnosticsDismiss: "Dismiss",
 		catalogLoadFailed: "{count} branches failed to load",
 		addPluginsTabCard: "Add tab plugins",
-		addPluginsTabCardDesc: "Register a new sidebar page",
 		addPluginsViewerCard: "Add preview plugins",
-		addPluginsViewerCardDesc: "Register a file-type preview",
-		addPluginsTabDesc: "Sidebar pages (tabs) can be extended by plugins. Plugins register through the ctx.betterSidebar service; clicking Install copies the install command — paste it into a terminal where your DSH profile lives and run it.",
-		addPluginsViewerDesc: "File previewers can be extended by plugins. Plugins register through the ctx.betterSidebar service; clicking Install copies the install command — paste it into a terminal where your DSH profile lives and run it.",
 		addPluginsBrowseMore: "Browse more plugins on GitHub (topic: dsh-better-sidebar)",
 		addPluginsSearch: "Search by plugin name or description…",
 		addPluginsNoMatch: "No plugins match",
@@ -22227,7 +22832,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginServerDeckDesc: "Server card dashboard: one card per host showing online status, OS, uptime and CPU/mem/disk usage with latency; click a card to open an interactive xterm.js terminal; one-click ~/.ssh/config import (git-hosting aliases auto-skipped). Registers a native \"Servers\" tab when better-sidebar is installed and keeps its standalone drawer as a fallback",
 		pluginSentinelDesc: "Condition-driven agent wakeup: file/process/port/http/command/webhook sensors wake dormant sessions when conditions fire; registers a \"Sentinel\" tab with the server-wide watch table",
 		pluginSidebarQaDesc: "Select-and-ask: Select conversation text → ask in the right-side panel → a dedicated follow-up session (❓追问) in the same workspace; a fast no-thinking model compresses the main context and injects it with the quote, without interrupting the main conversation. Follow-ups nest, continue, and archive",
-		pluginSidenoteDesc: "Codex-style side chat + selection annotations: fork the current session into a persistent side panel (archived out of the session list, multi-instance, /side command, survives reload, model follows the main session); select assistant text → numbered badge + note editor → an \"N annotations\" chip that rides your next message, or ask straight into a side chat",
+		pluginSidenoteDesc: "Explore a side question with the main conversation’s context, without explaining it again. Annotate chat replies and bring useful question–answer pairs back to the main conversation. Collect excerpts with sources and page numbers from Better Sidebar’s native PDF, Word and PowerPoint previews. Keep the familiar native composer, messages and tool cards.",
 		pluginSshTunnelDesc: "SSH Tunnel tab: multi-host inventory + per-project grants + local secrets; SSHManager tool (exec/SFTP/session strategies); center interactive terminal and dual-pane SFTP",
 		pluginSuhuangScrollDesc: "Connect the local Suhuang Scroll Runtime to DSH settings and better-sidebar for model configuration, connection tests, and continuous grading controls; requires Suhuang Scroll Runtime and dsh-better-sidebar",
 		pluginVideoPreviewDesc: "Inline video preview (.mp4/.webm/.mov/.mkv/.avi etc.) for the better-sidebar editor, backed by a dedicated /video host route with HTTP Range (206) support — scrubbing works and playback starts before the whole file is fetched",
@@ -22246,6 +22851,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginFileTraceDesc: "Records every file the model reads, writes, or edits; grouped list with content and line diffs, Markdown reading mode and secret redaction; standalone floating window without better-sidebar",
 		pluginMnemeName: "dsh-mneme Memory Library",
 		pluginMnemeDesc: "Cross-session memory engine: autoDream background consolidation, session summarization and user profile; SQLite + human-editable Markdown mirrors, fully offline and private. Registers a \"Memory Library\" tab (memories/entities/status/settings views) when better-sidebar is present and keeps its standalone sidebar panel as a fallback",
+		pluginSessionSourcesName: "Session Sources",
+		pluginSessionSourcesDesc: "Recover images, files, and explicit HTTP/HTTPS links from the current conversation with per-session isolation, preview, download, re-attach, and source details; keeps a native panel fallback without better-sidebar",
 		pluginEgoBrowserName: "ego-browser Agent Browser",
 		pluginBetterOverleafName: "dsh-better-overleaf Overleaf Tab",
 		pluginDocsPanelName: "dsh-docs-panel Global Docs",
@@ -22267,34 +22874,609 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pluginAudioName: "Audio Preview",
 		pluginTurnOutlineName: "dsh-turn-outline Turn Outline",
 		pluginTurnOutlineDesc: "Fold the session into user turns (input + tool steps + output) and click any step to jump back to its exact spot in the conversation — no LLM calls, read-only",
-		pluginDshMemoryDeltaName: "dsh-memory-delta Memory"
+		pluginZoteroWorkspaceName: "dsh-zotero-workspace Zotero Workspace",
+		pluginZoteroWorkspaceDesc: "Bring the Zotero library into the right sidebar: collection tree, item list/detail and server-side search, read the rendered PDF and parsed Markdown in place, and put the citation plus file paths into the current conversation; read-only local API, no MCP",
+		pluginDshMemoryDeltaName: "dsh-memory-delta Memory",
+		pluginPrInboxName: "dsh-pr-inbox PR Inbox",
+		pluginPrInboxDesc: "The current workspace's GitHub PRs in three buckets — authored by me / needs my review / merged by me — with in-panel body, comment summaries and changed files; read-only through your local gh login",
+		pluginBioviewerName: "BioViewer",
+		pluginBioviewerDesc: "Mol* file preview (PDB / mmCIF / MRC maps / small molecules and Chimera .cmm, including .gz) for the better-sidebar editor, plus a BioViewer workspace tab and bio_open / bio_add tools",
+		settingsGroupTabs: "Tabs",
+		settingsGroupSources: "Clue sources",
+		settingsGroupAppearance: "Appearance",
+		clueSettingsGroupsAria: "Settings groups",
+		clueSourcesIntro: "Choose the sources you use. Connect an account or install a dependency here when needed.",
+		clueSourcesEnableAll: "Enable all sources",
+		clueSourcesDisableAll: "Disable all sources",
+		clueSourcesMentionAll: "Enable all @",
+		clueSourcesMentionNone: "Disable all @",
+		clueSourcesBatchScope: "Batch actions apply to the currently registered sources only; sources added later stay enabled by default.",
+		clueSourceToggleAria: "Enable source: {source}",
+		clueSourceMentionAria: "@ candidates: {source}",
+		clueSourceConfigureAria: "Configure source: {source}",
+		clueConfigure: "Configure",
+		cluePacksName: "Clue packs",
+		cluePacksMentionAria: "@ candidates: clue packs",
+		cluePacksDesc: "An independent @ switch for the local clue-pack library; it is not a remote source.",
+		clueSourcesEmpty: "No clue sources are registered yet.",
+		clueSourcesLoadFailed: "Could not load the source list.",
+		clueSourcesUnavailable: "The source plugin is not loaded; its preferences and references were kept.",
+		clueAddSource: "Add source plugin",
+		clueAddSourceDesc: "Sources ship as DSH plugins; installing the plugin and installing the CLI it needs are separate steps. This entry only points you to source plugins — it does not install anything.",
+		clueSourceCatalogGithubName: "GitHub Issues & PRs",
+		clueSourceCatalogGithubDesc: "Issues and pull requests as clues, read through the shared gh CLI. Ships with dsh-better-sidebar as a built-in source: no separate source plugin is needed, and the command installs or updates the core plugin. Installing this plugin does not install the gh CLI.",
+		clueSourceCatalogGithubCategory: "GitHub",
+		clueSourceCatalogFeishuName: "Feishu Docs & Tasks",
+		clueSourceCatalogFeishuDesc: "Feishu documents, wiki pages and tasks as clues, read through the shared lark-cli connection. Ships with dsh-better-sidebar as a built-in source: no separate source plugin is needed, and the command installs or updates the core plugin. Installing this plugin does not install lark-cli or authorize an account.",
+		clueSourceCatalogFeishuCategory: "Feishu",
+		clueStateUnchecked: "Not checked",
+		clueStateMissing: "Missing dependency",
+		clueStateIncompatible: "Incompatible version",
+		clueStateInstalling: "Installing",
+		clueStateNotConfigured: "Not configured",
+		clueStateAuthorizing: "Authorizing",
+		clueStateAuthExpired: "Authorization expired",
+		clueStateNotAuthorized: "Not authorized",
+		clueStateRequestFailed: "Request failed",
+		clueStateReady: "Ready",
+		clueConfigTitle: "Source settings: {source}",
+		clueDependencyHeading: "CLI dependency",
+		clueDependencyActualPath: "Actual path",
+		clueDependencyVersion: "Version",
+		clueDependencyCompat: "Compatibility",
+		clueDependencyRequirement: "Minimum {minimum} · Recommended {recommended}",
+		clueDependencyManualPath: "Manual path",
+		clueDependencyPathPlaceholder: "Absolute path to the executable",
+		clueDependencyPathInvalid: "Enter an absolute path",
+		clueDependencyClearPath: "Clear manual path",
+		clueDependencyRecheck: "Recheck",
+		clueDependencyApplyPath: "Use path",
+		clueDependencyInstall: "One-click install",
+		clueDependencyNotInstalled: "Not detected",
+		clueDependencyPlanTitle: "Install plan: {name} {version}",
+		clueDependencyPlanTarget: "Install to {path}",
+		clueDependencyPlanConfirm: "Confirm and install",
+		clueDependencyPlanPlatform: "Platform / architecture",
+		clueDependencyPlanDistribution: "Distribution",
+		clueDistributionArchive: "Official archive",
+		clueDistributionNpm: "npm package",
+		clueDistributionNone: "none",
+		clueDependencyPlanSystemInstall: "Existing system install",
+		clueDependencyPlanSystemInstallNone: "None detected",
+		clueDependencyPlanSystemInstallCompatible: "compatible",
+		clueDependencyPlanSystemInstallIncompatible: "incompatible",
+		clueDependencyPlanExpires: "Plan expires {time}",
+		clueConnectionQrAria: "Authorization QR code",
+		clueConnectionLastKnown: "Last known:",
+		clueDependencyInstallCancel: "Cancel install",
+		clueDependencyInstallUnavailable: "Automatic install is not available on this platform.",
+		clueDependencyManualInstall: "Manual install",
+		clueDependencyInstallFailed: "Install failed",
+		clueDependencyInstallCancelled: "Install cancelled",
+		clueStageQueued: "Queued",
+		clueStageDownloading: "Downloading",
+		clueStageVerifying: "Verifying",
+		clueStageExtracting: "Extracting",
+		clueStageProbing: "Probing",
+		clueActionDownloadArchive: "Download the official archive",
+		clueActionVerifySha256: "Verify SHA-256",
+		clueActionExtractArchive: "Extract the archive",
+		clueActionInstallNpmLocal: "Install the local npm package",
+		clueActionProbeVersion: "Probe the version",
+		clueActionReplaceManagedCopy: "Replace the managed copy",
+		clueConnectionHeading: "Connection and authorization",
+		clueConnectionConfiguration: "Application configuration",
+		clueConnectionAuthorization: "Authorization",
+		clueConnectionAccount: "Account",
+		clueConnectionAuthorize: "Authorize",
+		clueConnectionReconnect: "Re-authorize",
+		clueConnectionGrantScope: "Grant access",
+		clueConnectionCancel: "Cancel authorization",
+		clueConnectionCheck: "I’m done — check status",
+		clueConnectionUrl: "Verification URL",
+		clueConnectionCode: "Verification code",
+		clueConnectionQrPayload: "QR payload",
+		clueConnectionExpires: "Expires {time}",
+		clueConnectionDenied: "Authorization denied",
+		clueConnectionScope: "Insufficient permissions",
+		clueViewBrowse: "Resources",
+		clueBrowserSelectionMode: "Select",
+		clueBrowserMoreRow: "More actions: {title}",
+		clueViewPacks: "Collections",
+		clueSourceLabel: "Source",
+		clueLocalFilesName: "Local files",
+		clueSettingsWindowTitle: "Sidebar settings",
+		clueBrowserPinsFailed: "Could not load pinned clues. Retry, or keep browsing below.",
+		cluePacksHint: "Open to organize · @ adds to your draft",
+		clueBrowserRefreshing: "Refreshing…",
+		clueBrowserResolveAction: "Resolve",
+		clueClearSearch: "Clear search",
+		clueTabTitle: "Clues (beta)",
+		guideDescClues: "A context hub for local files, Feishu and GitHub",
+		clueFeishuDocsName: "Feishu docs",
+		clueFeishuTasksName: "Feishu tasks",
+		clueTabNoWorkspace: "This session has no workspace yet. Open a workspace session, then collect clues.",
+		clueTabHelpAria: "Show clues help",
+		clueTabSettingsAria: "Open clue source settings",
+		clueTabUnavailable: "The clue service is unavailable.",
+		cluePacksHeading: "Clue packs",
+		cluePacksSearchPlaceholder: "Search clue packs",
+		cluePacksNew: "New",
+		cluePacksCreate: "Create",
+		cluePacksNamePlaceholder: "Pack name",
+		cluePacksUntitled: "Untitled pack",
+		cluePacksEmpty: "Collect related files, documents and issues into a pack to reference together.",
+		cluePacksNoMatch: "No matching packs. Try another name.",
+		cluePacksMembers: "{n} members",
+		cluePacksInsertAria: "Insert pack: {name}",
+		cluePacksManageAria: "Manage pack: {name}",
+		clueInsertFailed: "Insert failed; the draft was left unchanged.",
+		clueInsertStale: "The draft changed before the clue was ready; the draft was left unchanged. Type @ again to insert it.",
+		cluePinFailed: "The pin operation failed.",
+		clueSettingsSaveFailed: "Saving the settings failed.",
+		clueBrowserHeading: "Browse sources",
+		clueBrowserSearchPlaceholder: "Keyword, resource link or file path",
+		clueBrowserSearchAction: "Search",
+		clueBrowserSearchNeeded: "Search a keyword or paste a link to add a resource directly.",
+		clueAuthPermissions: "Authorization permissions",
+		clueAuthPermissionsHint: "Choose only the permissions you need. You can add more later.",
+		clueAuthPermissionDocsRead: "View drive files and documents",
+		clueAuthPermissionDocsSearch: "Search documents",
+		clueAuthPermissionDocsEdit: "Edit documents",
+		clueAuthPermissionWikiRead: "View wikis",
+		clueAuthPermissionTasksRead: "View tasks",
+		clueAuthPermissionTasksEdit: "Edit tasks",
+		clueAuthPermissionsEmpty: "Choose at least one permission.",
+		cluePackDeleteConfirm: "Delete “{name}”? Its clues will remain available.",
+		clueScopeUseDefault: "Use default range",
+		clueScopeNoDefault: "No GitHub repository was detected in this workspace. Choose a repository.",
+		clueBrowserScopeHeading: "Browse range",
+		clueBrowserScopeNeeded: "No range chosen yet",
+		clueBrowserSearchScopeNeeded: "Choose a specific folder or wiki space before searching.",
+		clueBrowserSearchGlobalHint: "No range chosen: searching all documents visible to this account.",
+		clueBrowserScopeEdit: "Choose range",
+		clueBrowserScopeApply: "Save range",
+		clueBrowserScopeInvalid: "Invalid range; check the value.",
+		clueBrowserScopeGithubRepo: "GitHub repository",
+		clueBrowserScopeGithubRepoPlaceholder: "owner/repo or repository URL",
+		clueBrowserScopeGithubState: "State",
+		clueBrowserStateOpen: "Open",
+		clueBrowserStateClosed: "Closed",
+		clueBrowserStateAll: "All",
+		clueBrowserScopeDocsDriveRoot: "My Drive root",
+		clueBrowserScopeDocsFolder: "A folder",
+		clueBrowserScopeDocsWiki: "A wiki space",
+		clueBrowserScopeDocsWikiAll: "All wiki spaces",
+		clueBrowserScopeTokenPlaceholder: "Folder token",
+		clueBrowserScopeSpacePlaceholder: "space id (my_library = personal library)",
+		clueBrowserScopeFilesPath: "Subdirectory (empty = workspace root)",
+		clueBrowserScopeFilesPathPlaceholder: "e.g. docs/",
+		clueBrowserScopeFilesRoot: "Workspace root",
+		clueBrowserScopeTasksHint: "Browse tasks assigned to me. Filter by completion.",
+		clueBrowserPinsHeading: "Pinned",
+		clueBrowserPinnedBadge: "Pinned",
+		clueBrowserPin: "Pin",
+		clueBrowserUnpin: "Unpin",
+		clueBrowserInsert: "Insert resources",
+		clueBrowserEmpty: "Nothing in this range yet. Adjust the range or paste a resource link.",
+		clueBrowserNoResults: "No matches. Try another keyword or adjust the range.",
+		clueBrowserResolveHeading: "Recognized resource",
+		clueBrowserResolveHint: "Insert a draft reference or pin it. The original resource stays unchanged.",
+		clueBrowserResolveEmpty: "Nothing recognized. Paste a full resource URL or path.",
+		clueBrowserUnsupported: "This source does not support browsing; search or paste a resource URL.",
+		clueBrowserSearchUnsupported: "This source does not support search; browse the list or paste a resource URL.",
+		clueBrowserLimited: "The source capped the result.",
+		clueBrowserAllDisabled: "No sources enabled. Choose the sources you want to use in settings.",
+		clueBrowserOpenSettings: "Open settings",
+		clueBrowserSelectRow: "Select {title}",
+		clueSelectionRemove: "Remove {title} from selection",
+		clueBrowserUnpinRow: "Unpin {title}",
+		clueBrowserInsertRow: "Insert {title}",
+		clueBrowserSelected: "{n} selected",
+		clueBrowserInsertSelected: "Insert resources",
+		clueBrowserAddToPack: "Add to pack",
+		clueBrowserNoPacks: "No clue packs yet",
+		clueDetailFailed: "Could not read this clue",
+		clueDetailOpenSource: "Open the original resource",
+		clueDetailReadOnly: "This resource is read-only; you can view or reference it but not edit it.",
+		clueDetailReadOnlyType: "This source type is read-only; you can view or reference it but not edit it.",
+		clueDetailReadOnlyArchived: "The repository is archived, so GitHub rejects writes.",
+		clueDetailReadOnlyPermission: "You have read-only permission for this resource.",
+		clueDetailReadOnlySize: "The resource is too large to save an edit; it stays readable.",
+		clueResourceStateOpen: "Open",
+		clueResourceStateClosed: "Closed",
+		clueResourceStateMerged: "Merged",
+		clueResourceStateDraft: "Draft",
+		clueResourceStateActive: "Incomplete",
+		clueResourceStateCompleted: "Completed",
+		clueResourceAuthor: "Author",
+		clueResourceAssignees: "Assignees",
+		clueResourceDue: "Due",
+		cluePrChecks: "CI",
+		cluePrReview: "Review",
+		cluePrMerge: "Merge",
+		cluePrChecksSuccess: "Passed",
+		cluePrChecksFailure: "Failing",
+		cluePrChecksPending: "Running",
+		cluePrChecksExpected: "Queued",
+		cluePrChecksError: "Error",
+		cluePrChecksCount: "{count} checks",
+		cluePrReviewApproved: "Approved",
+		cluePrReviewChanges: "Changes requested",
+		cluePrReviewRequired: "Review required",
+		cluePrConflict: "Conflicts",
+		cluePrMergeUnknown: "Unknown",
+		clueResourceRepository: "Repository",
+		clueResourceComments: "Comments",
+		clueResourceUnknownPerson: "Unknown",
+		clueResourceCached: "Local copy",
+		clueResourceRefreshing: "Refreshing",
+		clueResourceEditLoading: "Loading editor",
+		clueResourceBody: "Content",
+		clueResourceDetails: "Details",
+		clueSelectionReview: "Review selected resources",
+		clueClearFilters: "Clear filters",
+		clueSettingsAdvanced: "Advanced settings",
+		clueSettingsModified: "{count} modified",
+		clueResourceFilter: "Status",
+		clueResourceFilterAll: "All",
+		clueHelpTitle: "Use resources in three steps",
+		clueHelpClose: "Close help",
+		clueHelpClueLabel: "Resource clue",
+		clueHelpPackLabel: "Clue pack",
+		clueHelpPackBody: "Using several together? Select resources and add to a pack.",
+		clueHelpSelectLabel: "Choose",
+		clueHelpSelectBody: "Pick a source. Open a title to preview.",
+		clueHelpInsertLabel: "Insert",
+		clueHelpInsertBody: "Click the reference icon or type @ in chat.",
+		clueHelpReadLabel: "Send",
+		clueHelpReadBody: "The model reads content when needed.",
+		clueHelpDone: "Got it",
+		cluePackName: "Pack name",
+		cluePackInsert: "Insert pack reference",
+		cluePackConflict: "This pack changed elsewhere; reload before saving again.",
+		cluePackUnsaved: "Unsaved pack name",
+		cluePackMembers: "Members ({n})",
+		cluePackNoMembers: "No members yet. Use \"Add members\" to collect clues.",
+		cluePackAddMembers: "Add members",
+		cluePackBack: "Back",
+		cluePackAddSelected: "Add selected",
+		cluePackPickSource: "Pick a source to start browsing.",
+		cluePackMemberUnresolved: "Source unavailable",
+		cluePackRemoveMember: "Remove from pack: {title}",
+		cluePackMemberRemoved: "Member removed; the resource and existing references were not deleted.",
+		cluePackMembersAdded: "Selected clues were added to {name}.",
+		cluePackSaveFailed: "Saving the pack failed.",
+		cluePackBindingHeading: "Workspace binding",
+		cluePackBindingHint: "New sessions in this workspace receive these references automatically; content is read live.",
+		cluePackBindingUnbindHint: "Unbinding deletes neither the clues nor references in old sessions.",
+		cluePackBindingChoose: "Choose a workspace",
+		clueBindingFailed: "The workspace binding operation failed.",
+		clueBindingNotInWorkspace: "This clue is not in the selected workspace; add it there before binding.",
+		cluePackBind: "Bind",
+		cluePackUnbind: "Unbind",
+		cluePackBound: "Bound",
+		clueDetailMissing: "That clue no longer exists.",
+		cluePackMissing: "That clue pack no longer exists.",
+		clueShareTitle: "Share clue packs",
+		clueShareExport: "Export",
+		clueShareImport: "Import",
+		clueShareMode: "Share content",
+		clueShareModeSnapshot: "Include snapshot content (readable offline)",
+		clueShareModeReference: "References only (the receiver needs the source and authorization)",
+		clueFeishuRevision: "Revision",
+		clueFeishuContentTruncated: "Preview limited to keep the window responsive.",
+		clueFeishuShowFullContent: "Show full content",
+		clueFeishuShowLess: "Show less",
+		clueFeishuLimitedFragment: "This is one fragment of a longer document.",
+		clueFeishuEmptyContent: "This document has no text content.",
+		clueFeishuInvalidDocument: "This document payload could not be previewed.",
+		clueFeishuTitle: "Title",
+		clueFeishuDescription: "Description",
+		clueFeishuEmptyDescription: "No description.",
+		clueFeishuStart: "Start",
+		clueFeishuDue: "Due",
+		clueFeishuAllDay: "All day",
+		clueFeishuCompleted: "Completed",
+		clueFeishuSetTime: "Set time",
+		clueFeishuTitleRequired: "A task title is required.",
+		clueFeishuDocsTitleRequired: "A document title is required.",
+		clueFeishuStartAfterDue: "The start must not be later than the due time.",
+		clueFeishuAllDayMismatch: "The start and due times must both be all-day or both be timed.",
+		clueFeishuTaskGuid: "Task GUID",
+		clueFeishuNoTime: "Not set",
+		clueFeishuOpen: "Open",
+		clueFeishuDocsEditScopeNote: "Only text blocks are editable (title, paragraphs, headings, lists, todos, quotes and code); tables, callouts, grids, images and other complex blocks stay read-only. Markdown is a read-only projection and never a save input.",
+		clueFeishuBlocks: "Text blocks",
+		clueFeishuBlockReadOnly: "Read-only block",
+		clueFeishuNoBlocks: "This document has no editable text blocks.",
+		clueFeishuSourceLink: "Open in Feishu",
+		clueFeishuResourceLink: "Open resource",
+		clueFeishuFetchedAt: "Fetched",
+		clueFeishuFreshness: "Freshness",
+		clueFeishuFreshnessLive: "Live",
+		clueFeishuFreshnessSnapshot: "Snapshot",
+		clueFeishuFragmentBlocks: "This is a fragment made of whole blocks from a longer XML document.",
+		clueFeishuFragmentBytes: "This is a raw byte fragment of a longer document; markup may be split.",
+		clueFeishuUpdatedAt: "Updated",
+		clueFeishuMarkdownReadOnly: "Markdown is a read-only projection of this document.",
+		clueFeishuInvalidTask: "This task payload could not be previewed.",
+		clueFeishuInvalidTime: "This time is not a valid instant.",
+		clueFeishuGenericValidation: "This value is not valid.",
+		clueMentionsIncludeContentSuffix: " (include content)",
+		clueMentionsReferenceDescription: "{source} · {type}",
+		clueMentionsContentDescription: "At send: current content from {source} · {type}",
+		clueMentionsPackContentDescription: "At send: current content of {n} member(s)",
+		clueMentionsContentFailure: "{what} could not be read{detail}; no content was sent and the draft was kept",
+		clueMentionsContentLimit: "the included content is {size} characters, over the {max}-character limit; nothing was sent and the draft was kept",
+		clueMentionsRefMalformed: "the content reference is malformed; the draft was kept",
+		clueMentionsRefUnknownKind: "the content reference has an unknown kind; the draft was kept",
+		clueMentionsRefUnserializableId: "the content reference has an unserializable id; the draft was kept",
+		clueMentionsRefMissingWorkspace: "the content reference has no workspace; the draft was kept",
+		clueMentionsRefInvalidSession: "the content reference has an invalid session; the draft was kept",
+		clueMentionsRefEmptyWorkspace: "a content reference needs a workspace id",
+		clueMentionsRefEmptySession: "a content reference session id cannot be empty",
+		clueMentionsRefKindMismatch: "a content reference belongs to a different reference kind and cannot be serialized here; the draft was kept",
+		clueMentionsContentMissing: "{kind} {token} no longer exists in its workspace; the draft was kept",
+		clueMentionsPackMemberLimit: "pack {token} has {count} members, over the {max}-member content limit; the draft was kept",
+		clueMentionsPackMemberMissing: "pack {token} member {memberId} no longer exists; the draft was kept",
+		clueMentionsPackMemberNotTokenSafe: "pack {token} has a member id that cannot be represented as a stable token; the draft was kept",
+		clueMentionsPartialRead: "{token} is larger than one read page (next offset: {next}); including it would truncate the content, so the draft was kept",
+		clueMentionsContentSection: "Include current content",
+		cluePackInsertFailed: "That clue pack could not be inserted; the draft was left unchanged.",
+		clueSharePacks: "Choose packs",
+		clueSharePreview: "Preview selection",
+		clueShareInspect: "Check source references",
+		clueShareExportAction: "Export .cluepack",
+		clueSharePackCount: "{n} packs",
+		clueShareItems: "{n} clues",
+		clueShareSources: "{n} sources",
+		clueSharePortable: "portable reference",
+		clueShareNotPortable: "resolvable on this machine only",
+		clueShareImportHint: "Choose a .cluepack file, preview it, then confirm import. Originals stay unchanged; nothing is installed or authorized.",
+		clueShareChooseFile: "Choose file",
+		clueShareNoFile: "No file chosen yet.",
+		clueShareSnapshots: "{n} snapshots",
+		clueShareUnresolved: "{n} unresolved",
+		clueShareMissingSources: "Missing sources: {sources}",
+		clueShareSnapshotRow: "imported snapshot",
+		clueShareImportAction: "Import .cluepack",
+		clueShareDone: "Done",
+		clueSharePartial: "Partial: {n} issues",
+		clueShareAcceptPartial: "Accept the imported subset",
+		clueShareReset: "Reset",
+		clueShareCancelled: "Cancelled; committed items were kept.",
+		clueShareProgress: "Working: {phase} ({done}/{total})",
+		clueSharePhaseCollect: "Collecting",
+		clueSharePhaseRead: "Reading",
+		clueSharePhaseContent: "Content",
+		clueSharePhaseArchive: "Packing",
+		clueSharePhaseValidate: "Validating",
+		clueSharePhaseClue: "Clues",
+		clueSharePhaseSnapshot: "Snapshots",
+		clueSharePhasePack: "Packs",
+		clueSharePhaseDone: "Done",
+		clueShareFailed: "The share operation failed.",
+		clueShareInvalidFile: "That file could not be read.",
+		clueSharePreviewEmpty: "Choose at least one pack.",
+		clueDetailConflict: "This clue changed elsewhere; the save was refused and your edit is still in the window.",
+		clueDetailReload: "Re-read",
+		clueTabWorkspaceAria: "Switch browse workspace",
+		clueDetailUnsaved: "Unsaved edits: save first, or discard them from the footer.",
+		clueDetailDiscard: "Discard edits",
+		clueWindowSurfaceTitle: "Open clue windows in",
+		clueWindowSurfaceDesc: "Default presentation for details, packs, sharing and source configuration.",
+		clueWindowSurfaceSidebar: "Sidebar tab",
+		clueWindowSurfaceFloating: "Floating window",
+		clueAuthCopyLink: "Copy authorization link",
+		timelineTitle: "Timeline",
+		timelineTasksSection: "Tasks",
+		timelinePreviousTree: "Previous plan",
+		timelineNextTree: "Next plan",
+		timelineTreeChoice: "Select plan",
+		timelineTreeActions: "Plan actions",
+		timelinePlanDetails: "Plan details & discussions",
+		timelineImportTree: "Import task tree",
+		timelineExportTree: "Export task tree",
+		timelineDeleteTree: "Delete task tree",
+		timelineDeleteTreeHint: "Delete \"{title}\" and its discussions? This cannot be undone.",
+		timelineCheckpointHint: "Choose a .timeline.json file to restore or duplicate a task tree.",
+		timelineChooseCheckpoint: "Choose .timeline.json file",
+		timelineTaskCount: "{count} tasks",
+		timelineContinueCheckpoint: "Ask the agent to continue after import",
+		timelineCopyCheckpoint: "Create a new copy even if this plan already exists",
+		timelineIdleRequired: "Cannot import or delete while the session is running.",
+		timelineTransferFailed: "Transfer failed.",
+		timelineTreeNotifyUnknown: "Saved, but the agent could not be notified immediately; it will see it on the next turn.",
+		timelinePluginUnavailable: "Official Timeline plugin is not enabled",
+		timelinePluginUnavailableDesc: "Enable the official Timeline plugin under Plugins → More → Timeline to use this tab.",
+		timelineTreeUnavailable: "The selected plan is no longer available.",
+		timelineOpenActiveTree: "Open active plan",
+		timelineEmptyTasks: "No task plan yet",
+		timelinePlanHint: "When the agent plans multi-step work, the task tree and progress appear here live.",
+		timelineProgress: "Progress",
+		timelineLeafTasks: "leaf tasks",
+		timelineElapsed: "Elapsed",
+		timelineRemaining: "Remaining",
+		timelineUnknown: "Unknown",
+		timelineEstimateCalculated: "Estimated remaining time",
+		timelineEstimateHint: "Proportional estimate based on elapsed time and weighted progress.",
+		timelineEstimateHelp: "Estimate details",
+		timelineFoldDoneCount: "{count} completed",
+		timelineKindTask: "Task",
+		timelineModeParallel: "Parallel",
+		timelineModeSerial: "Serial",
+		timelineCompletedWork: "Completed {count} · {percent}%",
+		timelineActiveWork: "Active {count} · {percent}%",
+		timelinePendingWork: "Pending {count} · {percent}%",
+		timelineBlockedWork: "Blocked {count} · {percent}%",
+		timelineStatusPending: "Pending",
+		timelineStatusActive: "Active",
+		timelineStatusPaused: "Paused",
+		timelineStatusBlocked: "Blocked",
+		timelineStatusDone: "Done",
+		timelineStatusRetired: "Retired",
+		timelinePriority: "Priority",
+		timelinePriorityHint: "Set task priority (P0 is highest) to guide the agent next.",
+		timelinePriorityP0: "Urgent",
+		timelinePriorityP1: "High",
+		timelinePriorityP2: "Medium",
+		timelinePriorityP3: "Low",
+		timelineNoPriority: "None",
+		timelineInheritedPriority: "Inherited",
+		timelineDurationWeight: "Weight",
+		timelineWeightHint: "Weight determines this task share in sibling rollup progress.",
+		timelineExecutionMode: "Execution",
+		timelineCompletedUnits: "Completed units",
+		timelineUpdatedAt: "Updated",
+		timelineCreatedAt: "Created",
+		timelineTaskDescription: "Description",
+		timelineLatestNote: "Latest update",
+		timelineTaskHistory: "Revision history",
+		timelineDetails: "Details",
+		timelineEmptyTaskHistory: "No revisions yet.",
+		timelineDetailUnavailable: "This item is no longer in the session.",
+		timelinePlanTarget: "Plan",
+		timelineTaskTarget: "Task",
+		timelineRollup: "Summary report",
+		timelineLevel: "Level {level}",
+		timelineReportDuration: "Duration",
+		timelineToolCalls: "tool calls",
+		timelineToolCallsShort: "calls",
+		timelineSavedPeriod: "Cadence",
+		timelineCoveredWork: "Active work",
+		timelineReportProgress: "Progress",
+		timelineUncertainties: "Uncertainties",
+		timelineUserActions: "User actions",
+		timelineChildReports: "Included reports",
+		timelineSelectReport: "Select a report to view details.",
+		timelineReportsDisabled: "Scheduled reports are turned off. Saved reports remain viewable.",
+		timelineReportError: "Latest report failed: {error}",
+		timelineReportHierarchy: "Filter reports by level",
+		timelineFilterAll: "All",
+		timelineFilterUnresolved: "Unresolved",
+		timelineShowNoActivity: "Show idle periods ({count})",
+		timelineHideNoActivity: "Hide idle periods ({count})",
+		timelineToday: "Today",
+		timelineYesterday: "Yesterday",
+		timelineUnderSecond: "<1s",
+		timelineNoActivityLabel: "No activity",
+		timelineParallelBranch: "Lane {index}",
+		timelineTotalElapsed: "Total {duration}",
+		timelineEstimatedFinishAt: "ETA {time}",
+		timelineEstimateIdleHint: "Rough estimate from pace and task weights: elapsed × (1 − progress) ÷ progress. Agent is currently idle or paused.",
+		timelineCollapseChildReports: "Hide child reports",
+		timelineRelatedReports: "Related reports",
+		timelineEstimatedEnd: "Est. completion",
+		timelineEstimatedTotal: "Est. total duration",
+		timelineWindowTasks: "Tasks progressed in window",
+		timelineFilterUnfinished: "Open",
+		timelineFilterActive: "Active",
+		timelineFilterBlocked: "Blocked",
+		timelineFilterEmpty: "No tasks match this filter",
+		timelineWorkDuration: "Work {duration}",
+		timelineSectionChronicle: "Chronicle",
+		timelineActiveWorkDuration: "Active {duration}",
+		timelineCalendarSpan: "Calendar span",
+		timelineSpotlightAction: "Action needed",
+		timelineQuickComment: "Quick comment",
+		timelineStageWeightShare: "{percent}% weight",
+		timelineChronicleAll: "All",
+		timelineChronicleReports: "Reports",
+		timelineChronicleMilestones: "Milestones",
+		timelineChronicleDiscussions: "Discussions",
+		timelineMilestoneBurst: "{count} task updates",
+		timelineHiatusGap: "{duration} hiatus",
+		timelineChronicleEmpty: "No timeline events match this filter.",
+		timelineEffectiveWindow: "Active window",
+		timelineCoverageWindow: "Coverage window",
+		timelineInspectRollup: "Inspect child rollups ({levels})",
+		timelineExpandMoreTasks: "Show {count} more",
+		timelineCollapseMoreTasks: "Collapse",
+		timelineDiscussionHistory: "All session discussions",
+		timelineDiscussionsCount: "{total}",
+		timelineDiscussionsCountOpen: "{total} · {open} open",
+		timelineAnnotations: "Discussions",
+		timelineEmptyAnnotations: "No discussions yet.",
+		timelineAnnotationUser: "You",
+		timelineAnnotationAgent: "Agent",
+		timelineControlRequest: "Control request",
+		timelineAddAnnotation: "Discuss",
+		timelineAnnotationPlaceholder: "Write feedback, a question, or an adjustment to save and notify the agent…",
+		timelineSendAnnotation: "Save & notify",
+		timelineAnnotationSaved: "Saved and sent to agent.",
+		timelineAnnotationNotifyFailed: "Saved; agent will see it on the next turn.",
+		timelineAnnotationSaveFailed: "Failed to save discussion.",
+		timelineAnnotationOpen: "Open",
+		timelineAnnotationResolved: "Replied",
+		timelineAnnotationRequestPrompt: "Please review this discussion and reply in Timeline.",
+		timelineDiscussionMessage: "Message",
+		timelineDiscussionRef: "Discussion id",
+		timelineTaskControls: "Task controls",
+		timelineControlHint: "Ask the agent to update status at a safe point.",
+		timelineControlWaitingHint: "Request sent; waiting for confirmation…",
+		timelineControlUnconfirmedHint: "Not yet confirmed; click to retry.",
+		timelineControlApplied: "Applied",
+		timelineControlUnavailable: "Unavailable",
+		timelineControlAnswered: "Answered",
+		timelineControlSuperseded: "Superseded",
+		timelineControlWaiting: "Pending",
+		timelineControlDeliveryUnknown: "Saved; delivery unconfirmed",
+		timelinePausePlan: "Pause plan",
+		timelineResumePlan: "Resume plan",
+		timelinePauseTask: "Pause task",
+		timelineResumeTask: "Resume task",
+		timelinePausePending: "Requesting pause…",
+		timelineResumePending: "Requesting resume…",
+		timelineRetryPause: "Retry pause",
+		timelineRetryResume: "Retry resume",
+		timelineTaskCompleted: "Completed",
+		timelineSendingRequest: "Sending…",
+		timelineControlFailed: "Failed to send control request.",
+		timelinePriorityFailed: "Failed to save priority.",
+		timelinePauseRequest: "Please pause this work and confirm in the plan.",
+		timelineResumeRequest: "Please resume this work and confirm in the plan.",
+		timelineControlReplyPrompt: "Apply this request and confirm in Timeline.",
+		settingsTimelineTitle: "Timeline (Official Plugin Enhancement)",
+		settingsTimelineTakeoverTitle: "Use enhanced Timeline view",
+		settingsTimelineTakeoverDesc: "Replace the official Timeline tab body while keeping its data and report engine; turn off to restore the stock view.",
+		settingsTimelineFoldLevelTitle: "Default fold level",
+		settingsTimelineFoldLevelDesc: "Control how aggressively completed tasks fold by default; highest level collapses completed main tasks along with their subtasks.",
+		settingsTimelineFoldStage: "Highest (collapse completed main tasks)",
+		settingsTimelineFoldLeaf: "Completed leaf tasks only",
+		settingsTimelineFoldNone: "Off (expand all)",
+		timelineFoldLevelStageShort: "Fold stages",
+		timelineFoldLevelLeafShort: "Fold leaves",
+		timelineFoldLevelNoneShort: "Expand all"
 	};
+	/** Lazily loaded non-zh/en dictionaries, keyed by host locale id. */
+	let localeDicts = {};
 	/**
-	* The active locale id ('zh' | 'en'): the DSH locale service's snapshot when
-	* attached, else the browser language.
+	* The active locale id: the DSH locale service's snapshot when attached, else
+	* the browser language.
 	*/
 	function activeLocale() {
 		return (typeof navigator !== "undefined" ? navigator.language : "") ?? "en";
 	}
 	/** Translate a copy key; `{name}` placeholders interpolate from `params`. */
 	function t(key, params) {
-		let text = void 0;
-		if (text === void 0) text = (activeLocale().toLowerCase().startsWith("zh") ? zh : en)[key];
-		if (text === void 0) text = key;
+		let text = dictFor(activeLocale())[key] ?? en[key] ?? key;
 		if (params !== void 0) for (const [name, value] of Object.entries(params)) text = text.replaceAll(`{${name}}`, String(value));
 		return text;
 	}
+	/** The dictionary of one locale id: exact id, then its base language, else en. */
+	function dictFor(locale) {
+		const id = locale.toLowerCase();
+		if (id.startsWith("zh")) return zh;
+		return localeDicts[id] ?? localeDicts[id.split("-")[0]] ?? en;
+	}
 	/**
-	* A signature of the effective UI language: the DSH locale service's active
-	* id plus the better-locale override id when one is actually in force (the
-	* override only borrows DSH's `en` slot, so it is inert while DSH is on
-	* `zh`). `t()` resolves copy from exactly these two inputs, so a component
-	* that caches localized text OUTSIDE React state — e.g. CodeMirror's
-	* `phrases` facet, which is baked into an EditorState — can use this string
-	* as an effect dependency to know when to re-resolve it.
+	* A signature of the effective UI language: the active locale id plus how many
+	* lazy dictionaries are loaded. Components that cache localized text OUTSIDE
+	* React state (CodeMirror's `phrases` facet) use it as an effect dependency.
 	*/
 	function localeSignature() {
-		return `:`;
+		return `${activeLocale()}:${Object.keys(localeDicts).length}`;
 	}
 	/** Format an ISO 8601 author date relative to now (刚刚 / N 分钟前 / N 小时前 / 昨天 / date). */
 	function relativeTime(iso) {
@@ -22309,8 +23491,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const pad = (value) => String(value).padStart(2, "0");
 		return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 	}
-	//#endregion
-	//#region src/client/ui/git-status.ts
+	// src/client/ui/git-status.ts
 	/**
 	* The plugin's ONE git-status store.
 	*
@@ -22613,8 +23794,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			slot.snapshot = snapshot;
 			slot.error = false;
 			changed = true;
-		}).catch(() => {
+		}).catch((error) => {
 			if (generation !== slot.generation) return;
+			console.warn("[dsh-better-sidebar] git status refresh failed", error);
 			if (!slot.error) {
 				slot.error = true;
 				changed = true;
@@ -22735,248 +23917,57 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			dirHasChanges
 		};
 	}
-	//#endregion
-	//#region \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/sidebar.module.css.mjs
-	const css$2 = "[data-dsh-panel-host]{z-index:25;pointer-events:none;height:100dvh;position:fixed;inset:0;overflow:clip}html[data-platform] body>[data-dsh-better-sidebar],[data-dsh-panel-host]{-webkit-app-region:initial!important}[data-dsh-panel-host]>*{-webkit-app-region:no-drag}[data-dockkit-float-resize]{z-index:2}[data-dsh-panel-host][data-dsh-panel-host-degraded]{position:absolute;top:0;left:0}.nArs4W_dockFallback{z-index:40;align-items:center;gap:2px;display:inline-flex;position:fixed}.nArs4W_toggleButton{width:28px;height:28px;color:var(--dsw-alias-label-secondary);cursor:pointer;transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out), color var(--ds-transition-duration-slow) var(--ds-ease-in-out);background:0 0;border:none;border-radius:50%;justify-content:center;align-items:center;display:flex}.nArs4W_toggleButton:hover:not(:disabled):not([aria-disabled=true]){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_toggleButton:disabled,.nArs4W_toggleButton[aria-disabled=true]{opacity:.4;cursor:default}.nArs4W_panelBody{flex:1;min-width:0;min-height:0;display:flex}.nArs4W_bottomPanel{z-index:40;background:var(--dsw-alias-bg-layer-1);border-top:1px solid var(--dsw-alias-border-l2);pointer-events:auto;padding-bottom:env(safe-area-inset-bottom);transition:transform var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out);flex-direction:column;display:flex;position:absolute;bottom:0}.nArs4W_bottomPanelHidden{pointer-events:none;visibility:hidden;transition:transform var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), visibility 0s linear var(--ds-transition-duration-slow);transform:translateY(102%)}.nArs4W_bottomPanel[data-dragging]{transition:none}.nArs4W_bottomPanel{contain:layout style}body[data-dsh-sidebar-dragging] .nArs4W_panel,body[data-dsh-sidebar-dragging] .nArs4W_bottomPanel{will-change:transform}.nArs4W_bottomResize{cursor:row-resize;z-index:2;touch-action:none;height:8px;position:absolute;top:-4px;left:0;right:0}.nArs4W_bottomResizeActive{background:var(--dsw-alias-interactive-bg-hover-accent)}.nArs4W_bottomClose{z-index:4;width:28px;height:28px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:none;border-radius:50%;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex;position:absolute;top:3px;right:6px}.nArs4W_bottomClose:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_bottomPanel .nArs4W_tabBar{padding-right:40px}.nArs4W_toggleButton,.nArs4W_tabBar{-webkit-app-region:no-drag}.nArs4W_iconButton{width:28px;height:28px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:none;border-radius:50%;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex}.nArs4W_iconButton:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_iconButton:disabled{opacity:.4;cursor:default}.nArs4W_workbench,.nArs4W_split{flex:1;min-width:0;min-height:0;display:flex}.nArs4W_splitRow{flex-direction:row}.nArs4W_splitCol{flex-direction:column}.nArs4W_splitChild{display:flex;position:relative;overflow:hidden}.nArs4W_divider{z-index:3;touch-action:none;flex:none;position:relative}.nArs4W_dividerRow:after,.nArs4W_dividerCol:after{content:\"\";background:var(--dsw-alias-border-l2);transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out);position:absolute}.nArs4W_dividerRow{cursor:col-resize;width:7px;margin:0 -2px}.nArs4W_dividerRow:after{width:1px;top:0;bottom:0;left:50%;transform:translate(-50%)}.nArs4W_dividerCol{cursor:row-resize;height:7px;margin:-2px 0}.nArs4W_dividerCol:after{height:1px;top:50%;left:0;right:0;transform:translateY(-50%)}.nArs4W_divider:hover:after,.nArs4W_dividerActive:after{background:var(--dsw-alias-interactive-bg-hover-accent)}.nArs4W_pane{background:var(--dsw-alias-bg-base);flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;position:relative}.nArs4W_paneDrop{outline:1px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.nArs4W_dropOverlay{z-index:6;pointer-events:none;background:var(--dsw-alias-interactive-bg-hover-accent);opacity:.5;position:absolute}.nArs4W_dropLeft{width:25%;top:0;bottom:0;left:0}.nArs4W_dropRight{width:25%;top:0;bottom:0;right:0}.nArs4W_dropUp{height:25%;top:0;left:0;right:0}.nArs4W_dropDown{height:25%;bottom:0;left:0;right:0}.nArs4W_dropCenter{outline:2px dashed var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-2px;background:0 0;inset:25%}.nArs4W_paneContent{flex-direction:column;flex:1;min-height:0;display:flex;overflow:hidden}.nArs4W_chipIcon{flex:none;align-items:center;margin-right:6px;display:inline-flex}.nArs4W_chipUnread{background:var(--dsw-alias-danger);vertical-align:middle;border-radius:50%;width:6px;height:6px;margin-left:6px;display:inline-block}.nArs4W_tabUnreadDot{background:var(--dsw-alias-danger);border-radius:50%;flex:none;width:7px;height:7px}.nArs4W_paneTab{flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_paneTabHidden{display:none}.nArs4W_paneEmptyCards{flex:1;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-content:start;gap:12px;min-height:0;padding:12px;display:grid;overflow:hidden}.nArs4W_paneCard{box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l4);background:var(--dsw-alias-bg-layer-1);min-width:0;min-height:56px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-s-strong-14);cursor:pointer;text-align:left;border-radius:24px;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:14px 20px;display:flex}.nArs4W_paneCard>svg{color:var(--dsw-alias-label-secondary);flex:none}.nArs4W_paneCard:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l4)}.nArs4W_paneCard:disabled{opacity:.45;cursor:default}.nArs4W_tabBar{border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);flex:none;align-items:stretch;height:34px;display:flex}.nArs4W_tabBarDrop{outline:1px dashed var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.nArs4W_tabList{scrollbar-width:none;flex:1;min-width:0;display:flex;overflow-x:auto}.nArs4W_tabList::-webkit-scrollbar{display:none}.nArs4W_tab{min-width:64px;max-width:160px;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-secondary);border-right:1px solid var(--dsw-alias-border-l1);cursor:pointer;user-select:none;background:0 0;flex:none;align-items:center;gap:4px;padding:0 4px 0 10px;display:flex}.nArs4W_tab:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_tabActive{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-active)}.nArs4W_tabTitle{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.nArs4W_tabBadge{min-width:16px;height:15px;font:var(--dsw-font-xxxs-strong-11);background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-brand-primary);border-radius:8px;flex:none;justify-content:center;align-items:center;padding:0 4px;display:inline-flex}.nArs4W_tabClose{width:18px;height:18px;color:var(--dsw-alias-label-tertiary);cursor:pointer;background:0 0;border:none;border-radius:4px;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex}.nArs4W_tabClose:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_tabBarPlus{background:var(--dsw-alias-bg-layer-1);width:22px;height:22px;color:var(--dsw-alias-label-tertiary);cursor:pointer;border:none;border-radius:5px;flex:none;justify-content:center;align-self:center;align-items:center;margin:0 6px;padding:0;display:inline-flex;position:sticky;right:0}.nArs4W_tabBarPlus:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_tabBarRightActions{flex:0 auto;justify-content:flex-end;align-items:center;gap:2px;min-width:0;padding-right:4px;display:flex;overflow:hidden}.nArs4W_explorer{flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_explorerHeader{flex:none;justify-content:space-between;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;display:flex}.nArs4W_explorerRoot{font:var(--dsw-font-s-14);color:var(--dsw-alias-label-secondary);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.nArs4W_explorerBody{flex:1;min-height:0;padding:4px 8px 8px;overflow:hidden auto}.nArs4W_explorerRow{box-sizing:border-box;width:100%;max-width:100%;height:28px;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-primary);text-align:left;cursor:pointer;white-space:nowrap;animation:nArs4W_dsh-row-in .15s var(--ds-ease-in-out);background:0 0;border:none;border-radius:4px;align-items:center;gap:6px;padding:0 8px;display:flex;position:relative}.nArs4W_explorerRow:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_explorerRowSelected{background:var(--dsw-alias-interactive-bg-active)}.nArs4W_explorerRowSelected:before{content:\"\";background:var(--dsw-alias-state-business-primary);border-radius:1px;width:2px;position:absolute;top:4px;bottom:4px;left:0}.nArs4W_explorerGitName[data-git-tone=modified]{color:var(--dsw-alias-state-warn-primary)}.nArs4W_explorerGitName[data-git-tone=added],.nArs4W_explorerGitName[data-git-tone=untracked]{color:var(--dsw-alias-state-success-primary)}.nArs4W_explorerGitName[data-git-tone=deleted]{color:var(--dsw-alias-state-error-primary)}.nArs4W_explorerGitName[data-git-tone=renamed]{color:var(--dsw-alias-state-business-primary)}.nArs4W_explorerGitName[data-git-tone=copied]{color:var(--dsw-alias-state-success-primary)}.nArs4W_explorerGitName[data-git-tone=conflict]{color:var(--dsw-alias-state-error-primary)}.nArs4W_explorerDirChanged{color:var(--dsw-alias-state-business-primary)}.nArs4W_explorerRowRevealed{background:var(--dsw-alias-state-business-tertiary)}.nArs4W_explorerRowRevealed+.nArs4W_explorerRowRevealed{border-top-left-radius:0;border-top-right-radius:0}.nArs4W_explorerRowRevealed:has(+.nArs4W_explorerRowRevealed){border-bottom-right-radius:0;border-bottom-left-radius:0}.nArs4W_explorerDir{font:var(--dsw-font-xxs-strong-12)}.nArs4W_explorerHidden{opacity:.45}.nArs4W_explorerSymlink{color:var(--dsw-alias-label-tertiary);flex:none}.nArs4W_explorerBroken .nArs4W_explorerName{color:var(--dsw-alias-state-error-primary)}.nArs4W_explorerName{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.nArs4W_explorerRenaming{cursor:text}.nArs4W_explorerRenameInput{box-sizing:border-box;border:1px solid var(--dsw-alias-state-business-primary);background:var(--dsw-alias-bg-layer-1);min-width:0;height:22px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);border-radius:3px;flex:auto;padding:0 6px}.nArs4W_explorerRenameInput:focus{border-color:var(--dsw-alias-state-business-primary);outline:none}.nArs4W_explorerActionError{box-sizing:border-box;border:1px solid var(--dsw-alias-state-error-primary);background:var(--dsw-alias-bg-layer-1);border-radius:8px;align-items:flex-start;gap:6px;width:100%;margin-bottom:4px;padding:6px 8px;display:flex}.nArs4W_explorerActionErrorText{overflow-wrap:anywhere;min-width:0;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);flex:auto}.nArs4W_explorerSelectionBar{z-index:1;box-sizing:border-box;background:var(--dsw-alias-bg-layer-2);border-radius:4px;align-items:center;gap:6px;width:100%;min-height:28px;margin-top:4px;padding:2px 8px;display:flex;position:sticky;bottom:0}.nArs4W_explorerSelectionText{text-overflow:ellipsis;white-space:nowrap;min-width:0;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-secondary);flex:auto;overflow:hidden}.nArs4W_explorerSelectionActions{flex-wrap:wrap;flex:none;justify-content:flex-end;gap:4px;max-width:72%;display:flex}.nArs4W_explorerAppIcon{object-fit:contain;width:14px;height:14px;display:block}.nArs4W_explorerHiddenPane{display:none}.nArs4W_explorerRef,.nArs4W_explorerCopied{margin-left:auto}.nArs4W_explorerRef{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);height:20px;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-strong-11);cursor:pointer;border-radius:999px;flex:none;align-items:center;padding:0 8px;display:none}.nArs4W_explorerRef:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_explorerRow:hover .nArs4W_explorerRef,.nArs4W_explorerRow:focus-within .nArs4W_explorerRef{display:inline-flex}.nArs4W_explorerCopied{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary);flex:none}.nArs4W_explorerError{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);cursor:default}@keyframes nArs4W_dsh-row-in{0%{opacity:0}}.nArs4W_explorerEmpty{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);text-align:center;padding:16px}.nArs4W_explorerRowDropTarget{background:var(--dsw-alias-interactive-bg-hover-accent);outline:1px dashed var(--dsw-alias-state-business-primary);outline-offset:-1px}.nArs4W_uploadDropMask{z-index:1001;pointer-events:none;background:color-mix(in srgb, var(--dsw-alias-bg-base) 62%, transparent);animation:nArs4W_dsh-row-in .15s var(--ds-ease-in-out);position:fixed;inset:0}.nArs4W_uploadDropZone{z-index:1002;pointer-events:none;border:2px dashed var(--dsw-alias-border-l2);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 4%, transparent);animation:nArs4W_dsh-row-in .15s var(--ds-ease-in-out);border-radius:8px;justify-content:center;align-items:flex-start;padding:12px;display:flex;position:fixed}.nArs4W_uploadDropHero{flex-direction:column;align-items:center;gap:8px;max-width:100%;padding-top:8px;display:flex}.nArs4W_uploadDropArtPrimary{color:var(--dsw-alias-state-business-primary)}.nArs4W_uploadDropArtAccent{color:var(--dsw-alias-state-business-tertiary)}.nArs4W_uploadDropArtCut{color:var(--dsw-alias-bg-layer-1)}.nArs4W_uploadDropZonePill{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);max-width:100%;height:28px;box-shadow:var(--dsw-shadow-lv2);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxxs-11);border-radius:999px;align-items:center;gap:6px;padding:0 12px;display:flex}.nArs4W_uploadDropZoneText{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.nArs4W_uploadDropChatHint{z-index:1003;pointer-events:none;animation:nArs4W_dsh-row-in .15s var(--ds-ease-in-out);justify-content:center;align-items:center;padding:24px;display:flex;position:fixed;top:0;bottom:0;left:0}.nArs4W_uploadDropChatCard{text-align:center;max-width:100%;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-strong-12);flex-direction:column;align-items:center;gap:10px;display:flex}.nArs4W_uploadOverlay{z-index:30;background:var(--dsw-alias-bg-mask-1);backdrop-filter:var(--dsw-mask-blur);animation:nArs4W_dsh-row-in .15s var(--ds-ease-in-out);justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.nArs4W_uploadOverlayCard{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);min-width:240px;max-width:min(420px,100% - 48px);box-shadow:var(--dsw-shadow-lv3);border-radius:8px;flex-direction:column;gap:10px;padding:16px;display:flex}.nArs4W_uploadOverlayTitle{font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-primary);align-items:center;gap:6px;display:flex}.nArs4W_uploadOverlayTitle>svg{flex:none}.nArs4W_uploadOverlayTitle>span{white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}.nArs4W_uploadOverlayProgress{background:var(--dsw-alias-border-l2);border-radius:3px;height:6px;overflow:hidden}.nArs4W_uploadOverlayProgressFill{background:var(--dsw-alias-interactive-bg-hover-accent);height:100%;transition:width .15s var(--ds-ease-in-out);border-radius:3px}.nArs4W_uploadOverlayStatus{min-height:1em;font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.nArs4W_uploadOverlayCancel{border:1px solid var(--dsw-alias-border-l2);height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-strong-12);cursor:pointer;background:0 0;border-radius:4px;align-self:flex-end;padding:0 12px}.nArs4W_uploadOverlayCancel:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l2)}.nArs4W_uploadOverlayCancel:disabled{opacity:.4;cursor:default}.nArs4W_editor{flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_editorHeader{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:6px;padding:6px 8px;display:flex}.nArs4W_editorTitle{min-width:0;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-secondary);text-overflow:ellipsis;white-space:nowrap;flex:1;overflow:hidden}.nArs4W_editorPathInput{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);min-width:0;height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);border-radius:6px;flex:1;padding:0 10px}.nArs4W_editorPathInput:focus{border-color:var(--dsw-alias-border-l2);outline:none}.nArs4W_editorTreeToggleActive{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-active)}.nArs4W_editorBody{flex:1;min-height:0;display:flex}.nArs4W_editorMain{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex}.nArs4W_editorTreeDock{border-left:1px solid var(--dsw-alias-border-l1);flex:none;min-height:0;display:flex;position:relative}.nArs4W_editorTreeResize{cursor:col-resize;touch-action:none;z-index:3;width:6px;position:absolute;top:0;bottom:0;left:0}.nArs4W_editorTreeResize:hover{background:var(--dsw-alias-border-l2)}.nArs4W_editorTreePanel{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;position:relative}.nArs4W_editorTreePanelFull{flex:1}.nArs4W_editorTreeSearch{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:6px;padding:6px 8px;display:flex}.nArs4W_editorSearchInput{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);min-width:0;height:26px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);border-radius:6px;flex:1;padding:0 10px}.nArs4W_editorSearchInput:focus{border-color:var(--dsw-alias-border-l2);outline:none}.nArs4W_editorSearchHint{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);padding:8px 12px}.nArs4W_editorSearchResult{box-sizing:border-box;width:100%;height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);text-align:left;cursor:pointer;background:0 0;border:none;border-radius:4px;align-items:center;gap:6px;padding:0 8px;line-height:28px;display:flex;overflow:hidden}.nArs4W_editorSearchResultDir{color:var(--dsw-alias-label-secondary)}.nArs4W_editorSearchResultLabel{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.nArs4W_editorSearchResult:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_editorStatus{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary)}.nArs4W_editorStatusError{color:var(--dsw-alias-state-error-primary)}.nArs4W_dirtyDot{background:var(--dsw-alias-state-warn-primary);border-radius:50%;flex:none;width:7px;height:7px}.nArs4W_editorPlaceholder{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);text-align:center;flex:1;justify-content:center;align-items:center;padding:16px;display:flex}.nArs4W_orphanedType{opacity:.7;overflow-wrap:anywhere;margin-top:8px;font-size:12px;display:block}.nArs4W_editorBinary{text-align:center;flex-direction:column;flex:1;justify-content:center;align-items:center;gap:12px;padding:24px 16px;display:flex}.nArs4W_editorBinaryNotice{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary)}.nArs4W_editorDownloadLink{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-strong-12);cursor:pointer;transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out), border-color var(--ds-transition-duration-slow) var(--ds-ease-in-out);border-radius:6px;align-items:center;gap:6px;padding:6px 14px;text-decoration:none;display:inline-flex}.nArs4W_editorDownloadLink:hover{background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l2)}.nArs4W_editorError{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);padding:12px 16px}.nArs4W_editorBanner{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-state-warn-tertiary);flex:none;padding:4px 8px}.nArs4W_editorBannerAction{font:inherit;color:inherit;cursor:pointer;background:0 0;border:0;margin-left:8px;padding:0;text-decoration:underline}.nArs4W_editorGitAdd{color:var(--dsw-alias-state-success-primary)}.nArs4W_editorGitMod{color:var(--dsw-alias-state-warn-primary)}.nArs4W_editorGitDel{color:var(--dsw-alias-state-error-primary)}.nArs4W_editorGitBarGutter{width:2px;min-width:2px}.nArs4W_editorGitBar,.nArs4W_editorGitBarSpacer{width:2px;height:100%}.nArs4W_editorGitBarAdd{background:var(--dsw-alias-state-success-primary)}.nArs4W_editorGitBarMod{background:var(--dsw-alias-state-warn-primary)}.nArs4W_editorGitBarDel{background:var(--dsw-alias-state-error-primary)}.nArs4W_editorBlame{max-width:420px;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-primary);padding:4px 8px}.nArs4W_editorBlameHead{color:var(--dsw-alias-label-secondary)}.nArs4W_editorBlameSummary{color:var(--dsw-alias-label-primary);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}.nArs4W_sandboxStatus{font:var(--dsw-font-xxxs-11);flex:none;align-items:center;gap:8px;padding:4px 10px;display:flex}.nArs4W_sandboxStatusOn{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-bottom:1px solid var(--dsw-alias-border-l1)}.nArs4W_sandboxStatusOff{color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent)}.nArs4W_sandboxDot{background:var(--dsw-alias-state-success-primary);border-radius:50%;flex:none;width:6px;height:6px}.nArs4W_sandboxStatusOff .nArs4W_sandboxDot{background:var(--dsw-alias-state-error-primary)}.nArs4W_sandboxStatusText{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.nArs4W_sandboxAction{border:1px solid var(--dsw-alias-border-l2);font:inherit;color:inherit;cursor:pointer;background:0 0;border-radius:6px;flex:none;padding:2px 8px}.nArs4W_sandboxAction:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_editorHtml{background:var(--dsw-alias-bg-base);border:none;flex:1;width:100%;min-height:0}.nArs4W_browser{flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_browserBar{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:4px;padding:6px 8px;display:flex}.nArs4W_browserInput{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);min-width:0;height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);border-radius:6px;flex:1;padding:0 10px}.nArs4W_browserInput:focus{border-color:var(--dsw-alias-border-l2);outline:none}.nArs4W_browserMessage{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-state-warn-tertiary);flex:none;padding:4px 12px}.nArs4W_browserFrame{background:var(--dsw-alias-bg-base);border:none;flex:1;width:100%;min-height:0}.nArs4W_browserStart{text-align:center;min-height:0;font:var(--dsw-font-xs-13);color:var(--dsw-alias-label-tertiary);flex:1;justify-content:center;align-items:center;padding:20px;display:flex}.nArs4W_browserBlocked{text-align:center;min-height:0;color:var(--dsw-alias-state-warn-primary);flex-direction:column;flex:1;justify-content:center;align-items:center;gap:6px;padding:24px;display:flex}.nArs4W_browserBlockedTitle{font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-primary)}.nArs4W_browserBlockedDesc{max-width:280px;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-secondary)}.nArs4W_browserBlockedActions{gap:8px;margin-top:6px;display:flex}.nArs4W_browserBlockedButton{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxxs-11);cursor:pointer;border-radius:6px;padding:4px 12px}.nArs4W_browserBlockedButton:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_editorCm{background:0 0;flex:1;min-height:0;overflow:hidden}.nArs4W_editorCmHidden{display:none}.nArs4W_editorCm .cm-editor{height:100%}.nArs4W_editorCm .cm-scroller{padding:12px 16px}.nArs4W_editorCm .cm-editor.cm-focused{outline:none}.nArs4W_editorModeToggle{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);border-radius:6px;flex:none;align-items:center;gap:2px;padding:2px;display:inline-flex}.nArs4W_editorModeButton{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);cursor:pointer;background:0 0;border:none;border-radius:4px;padding:2px 8px}.nArs4W_editorModeButton:hover{color:var(--dsw-alias-label-primary)}.nArs4W_editorModeActive{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary)}.nArs4W_editorMd{min-height:0;font:var(--dsw-font-xs-13);flex:1;padding:12px 16px;overflow-y:auto}.nArs4W_editorMd .md-code-block:not([data-mermaid-processed])>div:first-child{z-index:auto;position:static}.nArs4W_mermaidWrap{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);content-visibility:auto;contain-intrinsic-size:auto 240px;contain:layout paint style;border-radius:6px;margin:6px 0;overflow:hidden}.nArs4W_mermaidHeader{border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;display:flex}.nArs4W_mermaidInfo{font:var(--dsw-font-xxxs-strong-11);color:var(--dsw-alias-label-tertiary)}.nArs4W_mermaidCopy{height:20px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-11);cursor:pointer;background:0 0;border:none;border-radius:4px;align-items:center;gap:4px;padding:0 6px;display:inline-flex}.nArs4W_mermaidCopy:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_mermaidBody{cursor:zoom-in;justify-content:center;padding:10px;display:flex;overflow:auto}.nArs4W_mermaidBody svg{max-width:100%;height:auto}.nArs4W_mermaidPending{flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px 24px;display:flex}.nArs4W_mermaidPendingBar{background:var(--dsw-alias-bg-layer-2);border-radius:5px;width:min(320px,70%);height:10px;animation:1.4s ease-in-out infinite nArs4W_mermaidPendingPulse;display:block}.nArs4W_mermaidPendingBar:nth-child(2){width:min(240px,55%);animation-delay:.15s}.nArs4W_mermaidPendingBar:nth-child(3){width:min(160px,40%);animation-delay:.3s}@keyframes nArs4W_mermaidPendingPulse{0%,to{opacity:.45}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.nArs4W_mermaidPendingBar{animation:none}}.nArs4W_mermaidError{border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxxs-11);padding:6px 10px}.nArs4W_mermaidErrorDetail{color:var(--dsw-alias-label-tertiary);white-space:pre-wrap;word-break:break-word;margin-top:2px;display:block}.nArs4W_mermaidCode{font:var(--dsw-font-xxxs-11);margin:0;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}.nArs4W_mermaidMarkdown .md-code-block[data-mermaid-processed]{display:contents}.nArs4W_mermaidModal{z-index:1000;background:var(--dsw-alias-bg-mask-1);backdrop-filter:blur(2px);flex-direction:column;justify-content:center;align-items:center;display:flex;position:fixed;inset:0;-webkit-app-region:initial!important}.nArs4W_mermaidModalToolbar{z-index:10;gap:8px;display:flex;position:absolute;top:16px;right:16px}.nArs4W_mermaidModalButton{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);width:36px;height:36px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xs-strong-13);cursor:pointer;border-radius:8px;justify-content:center;align-items:center;display:inline-flex}.nArs4W_mermaidModalButton:hover{background:var(--dsw-alias-interactive-bg-hover)}.nArs4W_mermaidModalStage{justify-content:center;align-items:center;width:90vw;height:80vh;display:flex;position:relative;overflow:hidden}.nArs4W_mermaidModalStage svg{cursor:grab;transform-origin:50%;user-select:none;-webkit-user-drag:none;background:var(--dsw-alias-bg-layer-1);border-radius:12px;max-width:none;max-height:none;padding:16px}.nArs4W_mermaidModalStage svg:active{cursor:grabbing}.nArs4W_mermaidModalHint{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);pointer-events:none;position:absolute;bottom:16px;left:50%;transform:translate(-50%)}.nArs4W_selectionPopup{z-index:60;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-specific-menu);height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxxs-strong-11);white-space:nowrap;cursor:pointer;border-radius:6px;align-items:center;padding:0 10px;display:inline-flex;position:fixed;transform:translate(-50%,calc(-100% - 8px))}.nArs4W_selectionPopup:hover{background:var(--dsw-alias-interactive-bg-hover-solid)}.nArs4W_editorPdf{background:var(--dsw-alias-bg-base);flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_editorPdfToolbar{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;justify-content:flex-end;padding:6px 8px;display:flex}.nArs4W_editorPdfStage{flex:1;min-height:0;display:flex;position:relative}.nArs4W_editorPdfFrame{background:var(--dsw-alias-bg-base);border:none;flex:1;width:100%;min-height:0}.nArs4W_editorPdfFrameBlocked{pointer-events:none}.nArs4W_editorPdfDragShield{z-index:4;pointer-events:none;background:0 0;position:absolute;inset:0}.nArs4W_editorPdfDragShieldActive{pointer-events:auto}body[data-dsh-tab-dragging] .nArs4W_editorPdfFrame{pointer-events:none!important}body[data-dsh-tab-dragging] .nArs4W_editorPdfDragShield{pointer-events:auto!important}.nArs4W_boundaryError{z-index:50;background:var(--dsw-alias-bg-layer-1);border-left:1px solid var(--dsw-alias-border-l2);font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);flex-direction:column;align-items:flex-start;gap:8px;padding:16px;display:flex;position:fixed;top:0;bottom:0;right:0;overflow:auto}.nArs4W_terminalRetry{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-strong-11);cursor:pointer;border-radius:999px;flex:none;padding:1px 8px}.nArs4W_terminalRetry:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_tabBoundaryError{min-height:0;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);flex-direction:column;flex:1;align-items:flex-start;gap:8px;padding:12px 16px;display:flex;overflow:auto}.nArs4W_nativeTabHost{flex-direction:column;height:100%;min-height:0;display:flex}.nArs4W_gitEmpty{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);padding:4px 12px 8px}.nArs4W_gitPlaceholder{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);text-align:center;padding:16px}.nArs4W_gitError{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);white-space:pre-wrap;padding:8px 12px}.nArs4W_gitDiffTab{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;overflow:hidden auto}.nArs4W_gitDiffTabHeader{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;display:flex}.nArs4W_gitDiffTabTitle{text-overflow:ellipsis;white-space:nowrap;min-width:0;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-primary);flex:1;overflow:hidden}.nArs4W_toggleButton:focus-visible,.nArs4W_bottomClose:focus-visible,.nArs4W_iconButton:focus-visible,.nArs4W_tab:focus-visible,.nArs4W_tabClose:focus-visible,.nArs4W_tabBarPlus:focus-visible,.nArs4W_paneCard:focus-visible,.nArs4W_explorerRow:focus-visible,.nArs4W_explorerRef:focus-visible,.nArs4W_terminalRetry:focus-visible,.nArs4W_editorModeButton:focus-visible,.nArs4W_editorDownloadLink:focus-visible,.nArs4W_editorPptxButton:focus-visible,.nArs4W_editorDocxZoomRange:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}@media (prefers-reduced-motion:reduce){.nArs4W_bottomPanel,.nArs4W_bottomPanelHidden,.nArs4W_toggleButton,.nArs4W_tab,.nArs4W_tabBarPlus,.nArs4W_paneCard,.nArs4W_explorerRow,.nArs4W_divider,.nArs4W_dividerRow:after,.nArs4W_dividerCol:after{transition:none;animation:none}}@media (width<=767px){.nArs4W_tab{min-width:48px;max-width:128px}}.nArs4W_openWithLabel{align-items:center;gap:8px;width:100%;min-width:0;display:flex}.nArs4W_openWithName{text-overflow:ellipsis;white-space:nowrap;flex:auto;min-width:0;overflow:hidden}.nArs4W_openWithChevron{color:var(--dsw-alias-label-tertiary);flex:none}.nArs4W_openWithPin{width:16px;height:16px;color:var(--dsw-alias-label-tertiary);cursor:pointer;border-radius:5px;flex:none;justify-content:center;align-items:center;display:inline-flex}.nArs4W_openWithPin:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_openWithPinActive{color:var(--dsw-alias-state-business-primary)}.nArs4W_editorHtmlBlock{margin:8px 0}.nArs4W_editorHtmlBlock img,.nArs4W_editorHtmlBlock video{max-width:100%}.nArs4W_editorHtmlBlock details{margin:4px 0;padding:4px 0}.nArs4W_editorHtmlBlock summary,.nArs4W_editorMd details>summary{cursor:pointer}.nArs4W_tocBar{z-index:7;pointer-events:none;justify-content:flex-end;height:0;display:flex;position:sticky;top:0}.nArs4W_tocButton{pointer-events:auto;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);width:26px;height:26px;color:var(--dsw-alias-label-secondary);cursor:pointer;border-radius:6px;justify-content:center;align-items:center;margin:4px 2px 0 0;padding:0;display:inline-flex}.nArs4W_tocButton:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_tocPanel{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);width:min(300px,82%);max-height:60vh;box-shadow:var(--dsw-shadow-lv2);pointer-events:auto;border-radius:8px;flex-direction:column;padding:4px;display:flex;position:absolute;top:32px;right:2px;overflow-y:auto}.nArs4W_tocItem{min-width:0;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxs-12);text-align:left;cursor:pointer;background:0 0;border:none;border-radius:6px;align-items:baseline;gap:8px;padding:4px 8px;display:flex}.nArs4W_tocItem:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.nArs4W_tocItem[data-level=\"2\"]{padding-left:18px}.nArs4W_tocItem[data-level=\"3\"]{padding-left:28px}.nArs4W_tocItem[data-level=\"4\"]{padding-left:38px}.nArs4W_tocItem[data-level=\"5\"]{padding-left:48px}.nArs4W_tocItem[data-level=\"6\"]{padding-left:58px}.nArs4W_tocItemLevel{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary);flex:none}.nArs4W_tocItemText{text-overflow:ellipsis;white-space:nowrap;flex:auto;min-width:0;overflow:hidden}@keyframes nArs4W_dsh-toc-flash{0%,60%{background:var(--dsw-alias-interactive-bg-hover)}to{background:0 0}}.nArs4W_tocFlash{border-radius:4px;animation:1.2s ease-out nArs4W_dsh-toc-flash}.nArs4W_largeFile{flex-direction:column;flex:1;min-height:0;display:flex}.nArs4W_largeFileNotice{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-state-warn-tertiary);flex:none;align-items:baseline;gap:8px;padding:4px 8px;display:flex}.nArs4W_largeFileDownload{color:inherit;text-decoration:underline}.nArs4W_largeFileNoticeAction{font:inherit;color:inherit;cursor:pointer;background:0 0;border:1px solid;border-radius:4px;margin-left:auto;padding:0 6px}.nArs4W_largeFileNoticeAction:disabled{opacity:.5;cursor:default}.nArs4W_largeFileBody{flex:1;min-height:0;overflow:auto}.nArs4W_largeFileRecords{padding:4px 0}.nArs4W_largeFileList{margin:0;padding:0;list-style:none}.nArs4W_largeFileRecord{gap:8px;padding:2px 8px;display:flex}.nArs4W_largeFileRecordExpanded{background:var(--dsw-alias-bg-layer-1)}.nArs4W_largeFileRecordInvalid{color:var(--dsw-alias-state-error-primary)}.nArs4W_largeFileRecordNo{text-align:right;min-width:4ch;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary);user-select:none;flex:none}.nArs4W_largeFileRecordBody{flex:1;min-width:0}.nArs4W_largeFileRecordSummary{text-align:left;width:100%;font:var(--ds-font-family-code);color:var(--dsw-alias-label-primary);white-space:pre;text-overflow:ellipsis;cursor:pointer;background:0 0;border:0;padding:0;font-size:12px;display:block;overflow:hidden}.nArs4W_largeFileRecordSummary:disabled{cursor:default}.nArs4W_largeFileRecordRaw{font:var(--ds-font-family-code);white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;margin:2px 0 0;font-size:12px}.nArs4W_largeFileRecordTree{font:var(--ds-font-family-code);margin-top:2px;font-size:12px}.nArs4W_largeFileLines{font:var(--ds-font-family-code);white-space:pre;padding:4px 0;font-size:12px}.nArs4W_largeFileLine{gap:8px;padding:0 8px;display:flex}.nArs4W_largeFileLineNo{text-align:right;min-width:5ch;color:var(--dsw-alias-label-tertiary);user-select:none;flex:none}.nArs4W_largeFileLineText{color:var(--dsw-alias-label-primary);flex:none}.nArs4W_largeFilePager{border-top:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);flex:none;align-items:center;gap:4px;padding:2px 8px;display:flex}.nArs4W_largeFilePageLabel{text-align:center;min-width:0;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-secondary);white-space:nowrap;text-overflow:ellipsis;flex:1;overflow:hidden}";
-	const tagId = "dsh-better-sidebar/sidebar.module.css";
-	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/editor/editor.module.css.mjs
+	const css$17 = ".BI_BLW_editor{flex-direction:column;flex:1;min-height:0;display:flex}.BI_BLW_editorHeader{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:6px;padding:6px 8px;display:flex}.BI_BLW_editorTitle{min-width:0;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-secondary);text-overflow:ellipsis;white-space:nowrap;flex:1;overflow:hidden}.BI_BLW_editorPathInput{flex:1;min-width:0}.BI_BLW_editorTreeToggleActive{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-active)}.BI_BLW_editorBody{flex:1;min-height:0;display:flex}.BI_BLW_editorMain{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex}.BI_BLW_editorTreeDock{border-left:1px solid var(--dsw-alias-border-l1);flex:none;min-height:0;display:flex;position:relative}.BI_BLW_editorTreeResize{cursor:col-resize;touch-action:none;z-index:3;width:6px;position:absolute;top:0;bottom:0;left:0}.BI_BLW_editorTreeResize:hover{background:var(--dsw-alias-border-l2)}.BI_BLW_editorStatus{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary)}.BI_BLW_editorStatusError{color:var(--dsw-alias-state-error-primary)}.BI_BLW_dirtyDot{background:var(--dsw-alias-state-warn-primary);border-radius:50%;flex:none;width:7px;height:7px}.BI_BLW_editorPlaceholder{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);text-align:center;flex:1;justify-content:center;align-items:center;padding:16px;display:flex}.BI_BLW_editorError{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-state-error-primary);padding:12px 16px}.BI_BLW_editorErrorHint{color:var(--dsw-alias-label-secondary);margin-top:8px}.BI_BLW_editorErrorCandidates,.BI_BLW_editorErrorActions{flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;display:flex}.BI_BLW_editorErrorCandidates{flex-direction:column;align-items:flex-start}.BI_BLW_editorBanner{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-state-warn-tertiary);flex:none;padding:4px 8px}.BI_BLW_editorBannerAction{color:inherit;margin-left:8px;text-decoration:underline}.BI_BLW_editorGitAdd{color:var(--dsw-alias-state-success-primary)}.BI_BLW_editorGitMod{color:var(--dsw-alias-state-warn-primary)}.BI_BLW_editorGitDel{color:var(--dsw-alias-state-error-primary)}.BI_BLW_editorGitBarGutter{width:2px;min-width:2px}.BI_BLW_editorGitBar,.BI_BLW_editorGitBarSpacer{width:2px;height:100%}.BI_BLW_editorGitBarAdd{background:var(--dsw-alias-state-success-primary)}.BI_BLW_editorGitBarMod{background:var(--dsw-alias-state-warn-primary)}.BI_BLW_editorGitBarDel{background:var(--dsw-alias-state-error-primary)}.BI_BLW_editorBlame{max-width:420px;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-primary);padding:4px 8px}.BI_BLW_editorBlameHead{color:var(--dsw-alias-label-secondary)}.BI_BLW_editorBlameSummary{color:var(--dsw-alias-label-primary);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}.BI_BLW_editorHtml{background:var(--dsw-alias-bg-base);border:none;flex:1;width:100%;min-height:0}.BI_BLW_editorCm{background:0 0;flex:1;min-height:0;overflow:hidden}.BI_BLW_editorCmHidden{display:none}.BI_BLW_editorCm .cm-editor{height:100%}.BI_BLW_editorCm .cm-scroller{padding:12px 16px}.BI_BLW_editorCm .cm-editor.cm-focused{outline:none}.BI_BLW_editorModeToggle{border:none;flex:none;padding:0}.BI_BLW_editorModeButton{font:var(--dsw-font-xxxs-11)}.BI_BLW_editorMd{min-height:0;font:var(--dsw-font-xs-13);flex:1;padding:12px 16px;overflow-y:auto}.BI_BLW_editorMd .md-code-block:not([data-mermaid-processed])>div:first-child{z-index:auto;position:static}.BI_BLW_editorMd details>summary{cursor:pointer}.BI_BLW_selectionPopup{z-index:60;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-button-floating-fill);height:28px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxxs-strong-11);white-space:nowrap;cursor:pointer;border-radius:6px;align-items:center;padding:0 10px;display:inline-flex;position:fixed;transform:translate(-50%,calc(-100% - 8px))}.BI_BLW_selectionPopup:hover,.BI_BLW_selectionPopup:focus-visible{background:var(--dsw-alias-button-floating-hover)}";
+	const tagId$15 = "dsh-better-sidebar/editor.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$15) + "]") === null) {
 		const tag = document.createElement("style");
 		tag.dataset.plugin = "dsh-better-sidebar";
-		tag.dataset.pluginCss = tagId;
-		tag.textContent = css$2;
+		tag.dataset.pluginCss = tagId$15;
+		tag.textContent = css$17;
 		document.head.appendChild(tag);
 	}
-	var sidebar_module_css_default = {
-		"editorSearchInput": "nArs4W_editorSearchInput",
-		"editorPdfToolbar": "nArs4W_editorPdfToolbar",
-		"largeFileLineText": "nArs4W_largeFileLineText",
-		"tabBarDrop": "nArs4W_tabBarDrop",
-		"uploadOverlayProgressFill": "nArs4W_uploadOverlayProgressFill",
-		"browserFrame": "nArs4W_browserFrame",
-		"explorerSelectionText": "nArs4W_explorerSelectionText",
-		"terminalRetry": "nArs4W_terminalRetry",
-		"editorPdfStage": "nArs4W_editorPdfStage",
-		"uploadOverlayTitle": "nArs4W_uploadOverlayTitle",
-		"browserBar": "nArs4W_browserBar",
-		"largeFileRecord": "nArs4W_largeFileRecord",
-		"uploadDropHero": "nArs4W_uploadDropHero",
-		"tocItemText": "nArs4W_tocItemText",
-		"editorPdfFrameBlocked": "nArs4W_editorPdfFrameBlocked",
-		"tabUnreadDot": "nArs4W_tabUnreadDot",
-		"boundaryError": "nArs4W_boundaryError",
-		"largeFileRecords": "nArs4W_largeFileRecords",
-		"editorGitAdd": "nArs4W_editorGitAdd",
-		"editorBlameSummary": "nArs4W_editorBlameSummary",
-		"explorerHiddenPane": "nArs4W_explorerHiddenPane",
-		"paneTab": "nArs4W_paneTab",
-		"largeFileNotice": "nArs4W_largeFileNotice",
-		"explorerBroken": "nArs4W_explorerBroken",
-		"explorerEmpty": "nArs4W_explorerEmpty",
-		"uploadOverlayCard": "nArs4W_uploadOverlayCard",
-		"editorBanner": "nArs4W_editorBanner",
-		"browserStart": "nArs4W_browserStart",
-		"divider": "nArs4W_divider",
-		"editorStatus": "nArs4W_editorStatus",
-		"tabBadge": "nArs4W_tabBadge",
-		"dsh-toc-flash": "nArs4W_dsh-toc-flash",
-		"panel": "nArs4W_panel",
-		"largeFileLines": "nArs4W_largeFileLines",
-		"explorerRowDropTarget": "nArs4W_explorerRowDropTarget",
-		"tabBar": "nArs4W_tabBar",
-		"chipIcon": "nArs4W_chipIcon",
-		"editorError": "nArs4W_editorError",
-		"dropDown": "nArs4W_dropDown",
-		"editorGitBarDel": "nArs4W_editorGitBarDel",
-		"editorBlame": "nArs4W_editorBlame",
-		"editorBody": "nArs4W_editorBody",
-		"editorDownloadLink": "nArs4W_editorDownloadLink",
-		"explorer": "nArs4W_explorer",
-		"sandboxDot": "nArs4W_sandboxDot",
-		"uploadDropZonePill": "nArs4W_uploadDropZonePill",
-		"gitEmpty": "nArs4W_gitEmpty",
-		"largeFilePager": "nArs4W_largeFilePager",
-		"uploadDropChatHint": "nArs4W_uploadDropChatHint",
-		"mermaidModalHint": "nArs4W_mermaidModalHint",
-		"editorPptxButton": "nArs4W_editorPptxButton",
-		"editorTreeToggleActive": "nArs4W_editorTreeToggleActive",
-		"editorPdf": "nArs4W_editorPdf",
-		"largeFileDownload": "nArs4W_largeFileDownload",
-		"editorTreeResize": "nArs4W_editorTreeResize",
-		"bottomClose": "nArs4W_bottomClose",
-		"editorTreePanelFull": "nArs4W_editorTreePanelFull",
-		"uploadDropMask": "nArs4W_uploadDropMask",
-		"browserMessage": "nArs4W_browserMessage",
-		"explorerRenameInput": "nArs4W_explorerRenameInput",
-		"openWithName": "nArs4W_openWithName",
-		"sandboxStatusText": "nArs4W_sandboxStatusText",
-		"sandboxStatusOff": "nArs4W_sandboxStatusOff",
-		"tocItem": "nArs4W_tocItem",
-		"nativeTabHost": "nArs4W_nativeTabHost",
-		"mermaidModal": "nArs4W_mermaidModal",
-		"editorGitBarGutter": "nArs4W_editorGitBarGutter",
-		"largeFileRecordNo": "nArs4W_largeFileRecordNo",
-		"tab": "nArs4W_tab",
-		"dividerActive": "nArs4W_dividerActive",
-		"tabClose": "nArs4W_tabClose",
-		"mermaidMarkdown": "nArs4W_mermaidMarkdown",
-		"editorPlaceholder": "nArs4W_editorPlaceholder",
-		"largeFileLine": "nArs4W_largeFileLine",
-		"gitDiffTab": "nArs4W_gitDiffTab",
-		"largeFileRecordRaw": "nArs4W_largeFileRecordRaw",
-		"explorerCopied": "nArs4W_explorerCopied",
-		"openWithLabel": "nArs4W_openWithLabel",
-		"editorPdfDragShieldActive": "nArs4W_editorPdfDragShieldActive",
-		"gitError": "nArs4W_gitError",
-		"dividerRow": "nArs4W_dividerRow",
-		"browserBlockedDesc": "nArs4W_browserBlockedDesc",
-		"mermaidPendingBar": "nArs4W_mermaidPendingBar",
-		"split": "nArs4W_split",
-		"explorerError": "nArs4W_explorerError",
-		"openWithChevron": "nArs4W_openWithChevron",
-		"largeFileRecordSummary": "nArs4W_largeFileRecordSummary",
-		"uploadDropChatCard": "nArs4W_uploadDropChatCard",
-		"uploadOverlayProgress": "nArs4W_uploadOverlayProgress",
-		"pane": "nArs4W_pane",
-		"largeFileList": "nArs4W_largeFileList",
-		"explorerHidden": "nArs4W_explorerHidden",
-		"bottomResize": "nArs4W_bottomResize",
-		"uploadDropArtAccent": "nArs4W_uploadDropArtAccent",
-		"explorerDirChanged": "nArs4W_explorerDirChanged",
-		"editorDocxZoomRange": "nArs4W_editorDocxZoomRange",
-		"iconButton": "nArs4W_iconButton",
-		"largeFileRecordExpanded": "nArs4W_largeFileRecordExpanded",
-		"tabList": "nArs4W_tabList",
-		"editorGitBarAdd": "nArs4W_editorGitBarAdd",
-		"explorerRef": "nArs4W_explorerRef",
-		"explorerSymlink": "nArs4W_explorerSymlink",
-		"editorMain": "nArs4W_editorMain",
-		"gitDiffTabHeader": "nArs4W_gitDiffTabHeader",
-		"splitCol": "nArs4W_splitCol",
-		"explorerHeader": "nArs4W_explorerHeader",
-		"largeFileNoticeAction": "nArs4W_largeFileNoticeAction",
-		"paneCard": "nArs4W_paneCard",
-		"uploadOverlayCancel": "nArs4W_uploadOverlayCancel",
-		"browserBlockedButton": "nArs4W_browserBlockedButton",
-		"editorModeButton": "nArs4W_editorModeButton",
-		"mermaidInfo": "nArs4W_mermaidInfo",
-		"tocButton": "nArs4W_tocButton",
-		"browser": "nArs4W_browser",
-		"dropLeft": "nArs4W_dropLeft",
-		"editorSearchHint": "nArs4W_editorSearchHint",
-		"browserBlocked": "nArs4W_browserBlocked",
-		"editorHtml": "nArs4W_editorHtml",
-		"chipUnread": "nArs4W_chipUnread",
-		"editorPathInput": "nArs4W_editorPathInput",
-		"tocBar": "nArs4W_tocBar",
-		"tabBarRightActions": "nArs4W_tabBarRightActions",
-		"uploadDropZoneText": "nArs4W_uploadDropZoneText",
-		"mermaidModalToolbar": "nArs4W_mermaidModalToolbar",
-		"largeFileBody": "nArs4W_largeFileBody",
-		"explorerSelectionActions": "nArs4W_explorerSelectionActions",
-		"largeFileRecordTree": "nArs4W_largeFileRecordTree",
-		"bottomPanelHidden": "nArs4W_bottomPanelHidden",
-		"mermaidError": "nArs4W_mermaidError",
-		"mermaidModalButton": "nArs4W_mermaidModalButton",
-		"toggleButton": "nArs4W_toggleButton",
-		"panelBody": "nArs4W_panelBody",
-		"mermaidPendingPulse": "nArs4W_mermaidPendingPulse",
-		"editorGitMod": "nArs4W_editorGitMod",
-		"mermaidCode": "nArs4W_mermaidCode",
-		"uploadOverlay": "nArs4W_uploadOverlay",
-		"editorTreePanel": "nArs4W_editorTreePanel",
-		"editorSearchResultDir": "nArs4W_editorSearchResultDir",
-		"orphanedType": "nArs4W_orphanedType",
-		"mermaidErrorDetail": "nArs4W_mermaidErrorDetail",
-		"editorBinary": "nArs4W_editorBinary",
-		"editorCmHidden": "nArs4W_editorCmHidden",
-		"tabBoundaryError": "nArs4W_tabBoundaryError",
-		"uploadDropArtPrimary": "nArs4W_uploadDropArtPrimary",
-		"largeFileLineNo": "nArs4W_largeFileLineNo",
-		"paneTabHidden": "nArs4W_paneTabHidden",
-		"sandboxStatus": "nArs4W_sandboxStatus",
-		"editorMd": "nArs4W_editorMd",
-		"dividerCol": "nArs4W_dividerCol",
-		"browserBlockedActions": "nArs4W_browserBlockedActions",
-		"splitRow": "nArs4W_splitRow",
-		"editorPdfFrame": "nArs4W_editorPdfFrame",
-		"gitDiffTabTitle": "nArs4W_gitDiffTabTitle",
-		"tabTitle": "nArs4W_tabTitle",
-		"sandboxStatusOn": "nArs4W_sandboxStatusOn",
-		"dropRight": "nArs4W_dropRight",
-		"mermaidHeader": "nArs4W_mermaidHeader",
-		"editorGitBar": "nArs4W_editorGitBar",
-		"editorStatusError": "nArs4W_editorStatusError",
-		"splitChild": "nArs4W_splitChild",
-		"largeFileRecordBody": "nArs4W_largeFileRecordBody",
-		"editorGitBarMod": "nArs4W_editorGitBarMod",
-		"editorModeActive": "nArs4W_editorModeActive",
-		"uploadOverlayStatus": "nArs4W_uploadOverlayStatus",
-		"tabBarPlus": "nArs4W_tabBarPlus",
-		"explorerActionError": "nArs4W_explorerActionError",
-		"explorerRowRevealed": "nArs4W_explorerRowRevealed",
-		"editorBlameHead": "nArs4W_editorBlameHead",
-		"explorerRoot": "nArs4W_explorerRoot",
-		"paneDrop": "nArs4W_paneDrop",
-		"selectionPopup": "nArs4W_selectionPopup",
-		"dropUp": "nArs4W_dropUp",
-		"dsh-row-in": "nArs4W_dsh-row-in",
-		"uploadDropZone": "nArs4W_uploadDropZone",
-		"editorPdfDragShield": "nArs4W_editorPdfDragShield",
-		"largeFilePageLabel": "nArs4W_largeFilePageLabel",
-		"explorerBody": "nArs4W_explorerBody",
-		"dockFallback": "nArs4W_dockFallback",
-		"mermaidCopy": "nArs4W_mermaidCopy",
-		"mermaidWrap": "nArs4W_mermaidWrap",
-		"gitPlaceholder": "nArs4W_gitPlaceholder",
-		"mermaidPending": "nArs4W_mermaidPending",
-		"explorerDir": "nArs4W_explorerDir",
-		"explorerGitName": "nArs4W_explorerGitName",
-		"editorBinaryNotice": "nArs4W_editorBinaryNotice",
-		"explorerRowSelected": "nArs4W_explorerRowSelected",
-		"editorGitDel": "nArs4W_editorGitDel",
-		"openWithPinActive": "nArs4W_openWithPinActive",
-		"editorSearchResult": "nArs4W_editorSearchResult",
-		"editor": "nArs4W_editor",
-		"editorBannerAction": "nArs4W_editorBannerAction",
-		"explorerActionErrorText": "nArs4W_explorerActionErrorText",
-		"tocFlash": "nArs4W_tocFlash",
-		"editorHtmlBlock": "nArs4W_editorHtmlBlock",
-		"explorerRow": "nArs4W_explorerRow",
-		"editorSearchResultLabel": "nArs4W_editorSearchResultLabel",
-		"editorCm": "nArs4W_editorCm",
-		"tocPanel": "nArs4W_tocPanel",
-		"browserBlockedTitle": "nArs4W_browserBlockedTitle",
-		"paneEmptyCards": "nArs4W_paneEmptyCards",
-		"explorerAppIcon": "nArs4W_explorerAppIcon",
-		"workbench": "nArs4W_workbench",
-		"bottomPanel": "nArs4W_bottomPanel",
-		"mermaidBody": "nArs4W_mermaidBody",
-		"uploadDropArtCut": "nArs4W_uploadDropArtCut",
-		"editorTreeSearch": "nArs4W_editorTreeSearch",
-		"mermaidModalStage": "nArs4W_mermaidModalStage",
-		"openWithPin": "nArs4W_openWithPin",
-		"largeFile": "nArs4W_largeFile",
-		"editorHeader": "nArs4W_editorHeader",
-		"dropOverlay": "nArs4W_dropOverlay",
-		"explorerName": "nArs4W_explorerName",
-		"editorModeToggle": "nArs4W_editorModeToggle",
-		"tocItemLevel": "nArs4W_tocItemLevel",
-		"dirtyDot": "nArs4W_dirtyDot",
-		"paneContent": "nArs4W_paneContent",
-		"largeFileRecordInvalid": "nArs4W_largeFileRecordInvalid",
-		"tabActive": "nArs4W_tabActive",
-		"browserInput": "nArs4W_browserInput",
-		"dropCenter": "nArs4W_dropCenter",
-		"explorerRenaming": "nArs4W_explorerRenaming",
-		"editorTitle": "nArs4W_editorTitle",
-		"explorerSelectionBar": "nArs4W_explorerSelectionBar",
-		"editorGitBarSpacer": "nArs4W_editorGitBarSpacer",
-		"editorTreeDock": "nArs4W_editorTreeDock",
-		"sandboxAction": "nArs4W_sandboxAction",
-		"bottomResizeActive": "nArs4W_bottomResizeActive"
+	var editor_module_css_default = {
+		"editorTreeToggleActive": ["BI_BLW_editorTreeToggleActive"].join(" "),
+		"editorGitBarSpacer": ["BI_BLW_editorGitBarSpacer"].join(" "),
+		"dirtyDot": ["BI_BLW_dirtyDot"].join(" "),
+		"editorStatus": ["BI_BLW_editorStatus"].join(" "),
+		"editorErrorCandidates": ["BI_BLW_editorErrorCandidates"].join(" "),
+		"editor": ["BI_BLW_editor"].join(" "),
+		"editorGitMod": ["BI_BLW_editorGitMod"].join(" "),
+		"editorGitBarMod": ["BI_BLW_editorGitBarMod"].join(" "),
+		"editorBannerAction": ["BI_BLW_editorBannerAction"].join(" "),
+		"editorBody": ["BI_BLW_editorBody"].join(" "),
+		"editorGitDel": ["BI_BLW_editorGitDel"].join(" "),
+		"editorError": ["BI_BLW_editorError"].join(" "),
+		"editorBanner": ["BI_BLW_editorBanner"].join(" "),
+		"editorGitBarDel": ["BI_BLW_editorGitBarDel"].join(" "),
+		"editorHtml": ["BI_BLW_editorHtml"].join(" "),
+		"editorCm": ["BI_BLW_editorCm"].join(" "),
+		"editorMd": ["BI_BLW_editorMd"].join(" "),
+		"editorCmHidden": ["BI_BLW_editorCmHidden"].join(" "),
+		"editorGitBarAdd": ["BI_BLW_editorGitBarAdd"].join(" "),
+		"editorTitle": ["BI_BLW_editorTitle"].join(" "),
+		"editorMain": ["BI_BLW_editorMain"].join(" "),
+		"editorErrorHint": ["BI_BLW_editorErrorHint"].join(" "),
+		"editorBlameSummary": ["BI_BLW_editorBlameSummary"].join(" "),
+		"editorGitAdd": ["BI_BLW_editorGitAdd"].join(" "),
+		"editorGitBarGutter": ["BI_BLW_editorGitBarGutter"].join(" "),
+		"editorPathInput": ["BI_BLW_editorPathInput"].join(" "),
+		"editorErrorActions": ["BI_BLW_editorErrorActions"].join(" "),
+		"editorStatusError": ["BI_BLW_editorStatusError"].join(" "),
+		"editorGitBar": ["BI_BLW_editorGitBar"].join(" "),
+		"editorBlameHead": ["BI_BLW_editorBlameHead"].join(" "),
+		"editorModeButton": ["BI_BLW_editorModeButton"].join(" "),
+		"selectionPopup": ["BI_BLW_selectionPopup"].join(" "),
+		"editorBlame": ["BI_BLW_editorBlame"].join(" "),
+		"editorHeader": ["BI_BLW_editorHeader"].join(" "),
+		"editorModeToggle": ["BI_BLW_editorModeToggle"].join(" "),
+		"editorTreeResize": ["BI_BLW_editorTreeResize"].join(" "),
+		"editorPlaceholder": ["BI_BLW_editorPlaceholder"].join(" "),
+		"editorTreeDock": ["BI_BLW_editorTreeDock"].join(" ")
 	};
-	//#endregion
-	//#region src/client/editor-git-gutter.ts
+	// src/client/editor/editor-git-gutter.ts
 	/**
 	* The editor's uncommitted-change gutter (issue #212), kept deliberately
 	* close to what VS Code shows and nothing more: the line-number gutter tints
@@ -23008,15 +23999,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	/** The line-number ink of each class (the file tree's own tone mapping:
 	*  added/untracked green, modified amber, deleted red). */
 	const GIT_LINE_CLASS = {
-		add: sidebar_module_css_default.editorGitAdd ?? "",
-		mod: sidebar_module_css_default.editorGitMod ?? "",
-		del: sidebar_module_css_default.editorGitDel ?? ""
+		add: editor_module_css_default.editorGitAdd ?? "",
+		mod: editor_module_css_default.editorGitMod ?? "",
+		del: editor_module_css_default.editorGitDel ?? ""
 	};
 	/** The class of the thin left bar's filled element, per class. */
 	const GIT_BAR_CLASS = {
-		add: sidebar_module_css_default.editorGitBarAdd ?? "",
-		mod: sidebar_module_css_default.editorGitBarMod ?? "",
-		del: sidebar_module_css_default.editorGitBarDel ?? ""
+		add: editor_module_css_default.editorGitBarAdd ?? "",
+		mod: editor_module_css_default.editorGitBarMod ?? "",
+		del: editor_module_css_default.editorGitBarDel ?? ""
 	};
 	/** Structural class of the bar gutter (also the DOM hook tests query). */
 	const GIT_BAR_GUTTER_CLASS = "cm-dsh-git-gutter";
@@ -23093,7 +24084,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		toDOM() {
 			const bar = document.createElement("div");
-			bar.className = this.kind === null ? sidebar_module_css_default.editorGitBarSpacer ?? "" : `${sidebar_module_css_default.editorGitBar ?? ""} ${GIT_BAR_CLASS[this.kind]}`;
+			bar.className = this.kind === null ? editor_module_css_default.editorGitBarSpacer ?? "" : `${editor_module_css_default.editorGitBar ?? ""} ${GIT_BAR_CLASS[this.kind]}`;
 			return bar;
 		}
 	};
@@ -23108,7 +24099,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	});
 	/** The bar gutter, ordered BEFORE the line numbers by the caller. */
 	const gitBarGutter = gutter({
-		class: `${sidebar_module_css_default.editorGitBarGutter ?? ""} ${GIT_BAR_GUTTER_CLASS}`,
+		class: `${editor_module_css_default.editorGitBarGutter ?? ""} ${GIT_BAR_GUTTER_CLASS}`,
 		lineMarker: (view, block) => {
 			const kind = view.state.field(gitLineKindsField).get(view.state.doc.lineAt(block.from).number);
 			return kind === void 0 ? null : new GitBarMarker(kind);
@@ -23196,14 +24187,14 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	/** The tooltip body: plain text, two lines (who/when, then the summary). */
 	function blameTooltipDom(entry) {
 		const dom = document.createElement("div");
-		dom.className = sidebar_module_css_default.editorBlame ?? "";
+		dom.className = editor_module_css_default.editorBlame ?? "";
 		const head = document.createElement("div");
-		head.className = sidebar_module_css_default.editorBlameHead ?? "";
+		head.className = editor_module_css_default.editorBlameHead ?? "";
 		head.textContent = [entry.author, relativeTime(entry.date)].filter((part) => part !== "").join(" · ");
 		dom.append(head);
 		if (entry.summary !== "") {
 			const summary = document.createElement("div");
-			summary.className = sidebar_module_css_default.editorBlameSummary ?? "";
+			summary.className = editor_module_css_default.editorBlameSummary ?? "";
 			summary.textContent = entry.summary;
 			dom.append(summary);
 		}
@@ -23286,8 +24277,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		]);
 		return kinds;
 	}
-	//#endregion
-	//#region src/client/markdown-frontmatter.ts
+	// src/client/editor/markdown-frontmatter.ts
 	/**
 	* Return the Markdown source used by preview renderers.
 	*
@@ -23313,8 +24303,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return source;
 	}
-	//#endregion
-	//#region src/client/markdown-code.ts
+	// src/client/editor/markdown-code.ts
 	/**
 	* The ONE code-region mask the two markdown source rewriters share
 	* (`markdown-images.ts` for image destinations, `markdown-navigation.ts` for
@@ -23341,8 +24330,19 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	*/
 	/** A backtick or tilde fence: three or more, at up to three spaces of indent. */
 	const FENCE_RE = /^ {0,3}(`{3,}|~{3,})([^\n]*)$/gm;
-	/** An inline code span: a backtick run, then the next run of the SAME length. */
-	const CODE_SPAN_RE = /(`+)[\s\S]*?\1/g;
+	/**
+	* An inline code span: a backtick run, then the next run of the SAME length.
+	*
+	* A span is INLINE, so it may wrap a line ending but never a blank line — that
+	* ends the paragraph. Without the bound, one stray backtick paired with a run
+	* half a document later: the "span" then covered whole sections (and, after
+	* the fence pass, the fence placeholders inside them), so the image/link
+	* rewrites skipped every destination in that region — and a single-pass
+	* restore could not put the swallowed fences back (see
+	* {@link maskCodeRegions}). CRLF documents spell the blank line `\r\n\r\n`,
+	* so the `\r` is allowed too.
+	*/
+	const CODE_SPAN_RE = /(`+)(?:(?!\n[ \t\r]*\n)[\s\S])*?\1/g;
 	/** A masked region's placeholder: NUL + index + NUL. */
 	const MASK_RE = /\u0000(\d+)\u0000/g;
 	/**
@@ -23363,7 +24363,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	*  The tail may carry a CRLF terminator: `\r` is the line's ending, not
 	*  content, and reading it as content left every fence in a CRLF document
 	*  unclosed — the masked region then ran to the end of the file and the link /
-	*  image passes skipped everything after the first fence. */
+	*  rewrite passes skipped everything after the first fence. */
 	function closesFence(line, marker, length) {
 		if (line.charAt(0) !== marker) return false;
 		let run = 0;
@@ -23427,24 +24427,86 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		for (const [start, end] of fenceRegions(text).reverse()) fenced = fenced.slice(0, start) + mask(text.slice(start, end)) + fenced.slice(end);
 		return {
 			masked: fenced.replace(CODE_SPAN_RE, (span) => mask(span)),
-			restore: (value) => value.replace(MASK_RE, (_m, index) => masks[Number(index)] ?? "")
+			restore: (value) => {
+				let restored = value;
+				for (let pass = 0; pass <= masks.length; pass += 1) {
+					const next = restored.replace(MASK_RE, (_m, index) => masks[Number(index)] ?? "");
+					if (next === restored) return restored;
+					restored = next;
+				}
+				return restored;
+			}
 		};
 	}
-	//#endregion
-	//#region src/client/markdown-images.ts
+	// src/client/editor/markdown-images.ts
 	/**
 	* True for a destination that is a remote URL — an absolute `scheme:` URL
 	* that is not a Windows drive path (`C:\...`). http/https/data/mailto etc.
-	* all match here and are handed back to `MarkdownText` untouched.
+	* all match here.
 	*/
 	function isRemoteUrl(dest) {
 		return /^[a-z][a-z0-9+.-]*:/i.test(dest) && !/^[A-Za-z]:[\\/]/.test(dest);
 	}
 	/**
+	* A `data:` image the renderer's vocabulary may show. Markdown-syntax
+	* destinations never render a bare `data:` URL (the shared renderer only
+	* shows absolute http(s) unless the owner's `pathImages` vouches for the
+	* target), but the vocabulary itself accepts `data:`. Local previews may
+	* therefore pass an image data URI through, which is also how a pasted
+	* screenshot survives a self-contained document. Only `data:image/` is
+	* admitted: `data:text/html` and friends stay inert alt text.
+	* @param destination - One authored image destination.
+	* @returns The trimmed data URI, or undefined when it is not an image data URI.
+	*/
+	function imageDataUrl(destination) {
+		const trimmed = destination.trim();
+		return /^data:image\//i.test(trimmed) ? trimmed : void 0;
+	}
+	/**
+	* The local path of an authored `file:` URL, or undefined when the
+	* destination is not a well-formed file URL. This is how a Markdown file can
+	* name a local image with the browser's own file-URL spelling
+	* (`file:///C:/pics/a.png`, `file:///home/me/a.png`) without the preview ever
+	* handing the `file:` scheme to the renderer: the path goes through the same
+	* session media route as every other local image. VSCode's Markdown preview
+	* does the equivalent through its webview resource provider.
+	*
+	* A non-empty host is a UNC path (`file://server/share/a.png` ->
+	* `//server/share/a.png`); `localhost` is the local machine. Query and hash
+	* are not part of a local filename and are dropped.
+	* @param destination - One authored image destination.
+	* @returns The local path, or undefined when this is not a file URL.
+	*/
+	function fileUrlToLocalPath(destination) {
+		const trimmed = destination.trim();
+		if (!/^file:/i.test(trimmed)) return void 0;
+		let url;
+		try {
+			url = new URL(trimmed);
+		} catch {
+			return;
+		}
+		if (url.protocol !== "file:" || url.username !== "" || url.password !== "") return void 0;
+		let pathname;
+		try {
+			pathname = decodeURIComponent(url.pathname);
+		} catch {
+			return;
+		}
+		if (pathname === "" || pathname === "/" || pathname.includes("\0")) return void 0;
+		const host = url.hostname;
+		if (host !== "" && host.toLowerCase() !== "localhost") {
+			if (/^[A-Za-z]:$/.test(host)) return normalizeLocalPath(`${host}${pathname}`);
+			return `//${host}${pathname}`;
+		}
+		const local = /^\/[A-Za-z]:[\\/]/.test(pathname) ? pathname.slice(1) : pathname;
+		return local.startsWith("//") ? local : normalizeLocalPath(local);
+	}
+	/**
 	* Collapse `.`/`..` segments of an absolute local path, preserving its root
 	* (POSIX `/`), its Windows drive (`C:\`), or its UNC `\\server\share`
 	* prefix. The host's `requireAbsolute` (`path.resolve`) normalizes anyway,
-	* but producing a canonical path here keeps the `/sidebar/file` URL clean.
+	* but producing a canonical path here keeps the media URLs clean.
 	* Shared with the markdown navigation resolver (`markdown-navigation.ts`),
 	* which canonicalizes a claimed link target the same way.
 	*/
@@ -23464,111 +24526,142 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return `${path.startsWith("/") ? "/" : path.startsWith("\\") ? "\\\\" : ""}${out.join(separator)}`;
 	}
 	/**
-	* Resolve one media destination against the session's media route: local
-	* (relative or absolute) paths become absolute `/sidebar/file` URLs, resolved
-	* through `baseUrl` so the shared MarkdownText http(s) allowlist accepts them
-	* AND a reverse-proxy prefix is preserved, while remote URLs, `#`-anchors and
-	* empty destinations are returned untouched. Shared by the markdown image rewriter below and by the
-	* preview's raw-HTML sanitizer (`markdown-html.tsx`, which meets the same
-	* allowlist when rendering `<img src="./x.png">` inside HTML blocks).
+	* The absolute spelling of one target for routes that require it (the desktop
+	* shell's host `api/file`): a relative target joins the session workspace
+	* root. Returns undefined when the target is relative and no root is known —
+	* the caller then falls back to alt text instead of an absolute-path 400.
+	* @param target - A target produced by {@link markdownImageTarget}.
+	* @param cwd - The session workspace root, when known.
+	* @returns The absolute target, or undefined.
 	*/
-	function resolveLocalMediaDest(dest, scope, filePath, baseUrl) {
-		const slash = Math.max(filePath.lastIndexOf("/"), filePath.lastIndexOf("\\"));
-		return resolveMediaDest(dest, scope, slash === -1 ? "/" : filePath.slice(0, slash + 1), baseUrl);
+	function absoluteTarget(target, cwd) {
+		if (isAbsolutePath$1(target)) return target;
+		if (cwd === void 0 || cwd === "") return void 0;
+		return normalizeLocalPath(`${cwd.replace(/[\\/]+$/, "")}/${target}`);
 	}
 	/**
-	* One media destination against a base DIRECTORY (already path-separated):
-	* the shared body of the file and prose variants. `undefined` leaves relative
-	* destinations untouched — without a base there is nothing to resolve them
-	* against, and a bare relative URL would just fail the host allowlist.
+	* Percent-decode one authored destination exactly once (the renderer hands
+	* the rewrite hook the spelling the author wrote). A malformed escape is
+	* refused rather than thrown.
+	* @param value - The authored destination.
+	* @returns The decoded destination, or undefined for a malformed escape.
 	*/
-	function resolveMediaDest(dest, scope, directory, baseUrl) {
-		const trimmed = dest.trim();
-		if (trimmed === "" || trimmed.startsWith("#")) return dest;
-		if (isRemoteUrl(trimmed)) return dest;
-		const absolute = isAbsolutePath$1(trimmed);
-		if (!absolute && directory === void 0) return dest;
-		const candidate = absolute ? trimmed : `${directory ?? ""}${trimmed}`;
+	function decodeDestination(value) {
+		try {
+			return decodeURIComponent(value);
+		} catch {
+			return;
+		}
+	}
+	/**
+	* The absolute local target of one markdown destination, or undefined when
+	* the destination is not a local path this vocabulary serves. Relative
+	* destinations resolve against the opened file's own directory; remote URLs,
+	* `#`-anchors, empty destinations and queries are refused (the renderer keeps
+	* its alt-text fallback for those).
+	* The result may still be RELATIVE when the opened file's path is relative
+	* (an editor tab opened from a chat address can carry a workspace-relative
+	* path). The plugin media route accepts that together with `cwd`; the desktop
+	* shell's host file route does not — see {@link absoluteTarget}.
+	* @param destination - One decoded image destination.
+	* @param filePath - The path of the opened `.md` file.
+	* @returns The normalized target path, or undefined.
+	*/
+	function markdownImageTarget(destination, filePath) {
+		const dest = destination.trim();
+		if (dest === "" || dest.startsWith("#") || isRemoteUrl(dest)) return void 0;
+		if (dest.includes("?") || /^[\\/]{2}/.test(dest)) return void 0;
+		const slash = Math.max(filePath.lastIndexOf("/"), filePath.lastIndexOf("\\"));
+		const directory = slash === -1 ? "/" : filePath.slice(0, slash + 1);
+		return normalizeLocalPath(isAbsolutePath$1(dest) ? dest : directory + dest);
+	}
+	/**
+	* Absolute URL of the plugin's session media route for one local image,
+	* resolved against the page base (browser deployments).
+	* @param target - Local image path (absolute, or relative to `scope.cwd` when
+	* the opened file itself carries a workspace-relative path).
+	* @param scope - The session scope (sessionId + cwd) for the media route.
+	* @param baseUrl - The page base (`hostHttpBase()`); injected for pure tests.
+	* @returns The absolute media URL.
+	*/
+	function markdownMediaUrl(target, scope, baseUrl) {
 		const params = new URLSearchParams({
 			sessionId: scope.sessionId,
-			path: normalizeLocalPath(candidate)
+			path: target
 		});
 		if (scope.cwd !== void 0 && scope.cwd !== "") params.set("cwd", scope.cwd);
 		return hostRouteUrl(`sidebar/file?${params.toString()}`, baseUrl).href;
 	}
 	/**
-	* One inline image: alt text, destination, and the optional CommonMark title.
-	* A destination may be angle-delimited (`<…>` — how the spec carries a path
-	* containing spaces); the title may be double-quoted, single-quoted or
-	* parenthesized. Both are preserved by {@link rewriteImageDestinations}.
+	* Absolute URL of the Host's authenticated file route on the page base — the
+	* only local-file image shape the desktop shell page can display (see the
+	* module comment).
+	* @param target - Absolute local path of the image.
+	* @param baseUrl - The page base (`dsh-app://app/`); injected for pure tests.
+	* @returns The absolute file URL.
 	*/
-	const INLINE_IMAGE_RE = /!\[([^\]]*)\]\(\s*(<[^>\n]*>|[^)\s]+)(\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)/g;
-	/** A reference definition's destination: angle-delimited or bare. */
-	const REFERENCE_DEST_RE = /^(\s*\[([^\]]+)\]:\s*)(<[^>]+>|[^\s]+)/gm;
+	function desktopFileUrl(target, baseUrl) {
+		return hostRouteUrl(`api/file?${new URLSearchParams({ path: target }).toString()}`, baseUrl).href;
+	}
 	/**
-	* Rewrite markdown image destinations that point at local files into
-	* absolute `/sidebar/file` media URLs. Relative destinations resolve against
-	* the opened file's directory (normalizing `.`/`..` segments); absolute
-	* local paths pass through. Remote (http/https/data/mailto) and `#`-anchor
-	* destinations are left untouched for `MarkdownText`. Reference-style images
-	* (`![x][id]` + `[id]: url`) are covered by rewriting their definition lines.
-	* A destination may be angle-delimited (`![a](<./cat image.png>)`) and an
-	* inline image may carry a title (`![a](./x.png "title")`); the delimiter and
-	* title are preserved while only the destination is rewritten.
-	*
-	* Code regions — inline spans AND fenced blocks, the latter opened by ``` ``` ```
-	* OR `~~~` (see `markdown-code.ts`, the mask both source rewriters share) — are
-	* masked before rewriting so documentation that demonstrates `![alt](./img.png)`
-	* is not mutated into a `/sidebar/file` URL. Reference definitions are only
-	* rewritten when their label is actually referenced by an image (collapsed
-	* `[![][id]]`, full `![alt][id]`, or shortcut `![]` referencing the next
-	* definition) — a plain link `[text][id]` must not have its destination
-	* redirected to the media route.
-	* @param text - The raw markdown source (inline + reference images).
+	* Build the `pathImages` vocabulary for one markdown surface: `MarkdownText`
+	* asks it for an authored local image destination and gets back a displayable
+	* absolute URL on the page base, so the same code works in a browser and in
+	* the desktop shell. An authored `data:image/` URI is passed through as-is;
+	* every other `data:` payload stays rejected.
+	* @param scope - The session scope (sessionId + cwd) for the plugin media route.
+	* @param filePath - The path of the opened `.md` file (may be workspace-relative).
+	* @param baseUrl - The page base; defaults to `hostHttpBase()`.
+	* @returns The owner's local-path image vocabulary.
+	*/
+	function createMarkdownPathImages(scope, filePath, baseUrl = hostHttpBase()) {
+		let desktop = false;
+		try {
+			desktop = new URL(baseUrl).protocol === "dsh-app:";
+		} catch {}
+		return { resolve: (destination) => {
+			const dataUrl = imageDataUrl(destination);
+			if (dataUrl !== void 0) return dataUrl;
+			const filePathFromUrl = fileUrlToLocalPath(destination);
+			if (filePathFromUrl !== void 0) {
+				if (!desktop && scope !== void 0) return markdownMediaUrl(filePathFromUrl, scope, baseUrl);
+				return desktopFileUrl(filePathFromUrl, baseUrl);
+			}
+			const decoded = decodeDestination(destination);
+			if (decoded === void 0) return void 0;
+			const target = markdownImageTarget(decoded, filePath);
+			if (target === void 0) return void 0;
+			if (!desktop && scope !== void 0) return markdownMediaUrl(target, scope, baseUrl);
+			const absolute = absoluteTarget(target, scope?.cwd);
+			return absolute === void 0 ? void 0 : desktopFileUrl(absolute, baseUrl);
+		} };
+	}
+	/**
+	* Resolve one raw-HTML media destination to a displayable URL: local
+	* (relative or absolute) paths become absolute page-base `/sidebar/file` URLs,
+	* while remote URLs, `#`-anchors and empty destinations are returned
+	* untouched. Used by the preview's raw-HTML sanitizer (`MarkdownHtml.tsx`),
+	* whose `<img src>` renders as plain DOM; markdown-syntax images go through
+	* {@link createMarkdownPathImages} instead.
+	* @param dest - One `src`/`poster` value from the sanitized HTML.
 	* @param scope - The session scope (sessionId + cwd) for the media route.
-	* @param filePath - The absolute path of the opened `.md` file.
-	* @param baseUrl - The injected transport base (`hostTransportBase()` in the
-	* renderers); injected so the core rewrite stays pure and unit-testable.
-	* @returns The markdown with local image destinations rewritten in place.
+	* @param filePath - The path of the opened `.md` file (may be workspace-relative).
+	* @param baseUrl - The page base (`hostHttpBase()`); injected for pure tests.
+	* @returns The rewritten source (untouched for remote/anchor/empty values).
 	*/
-	function rewriteLocalImageUrls(text, scope, filePath, baseUrl) {
-		const slash = Math.max(filePath.lastIndexOf("/"), filePath.lastIndexOf("\\"));
-		const directory = slash === -1 ? "/" : filePath.slice(0, slash + 1);
-		return rewriteImageDestinations(text, (dest) => resolveMediaDest(dest, scope, directory, baseUrl));
+	function resolveLocalMediaDest(dest, scope, filePath, baseUrl) {
+		const trimmed = dest.trim();
+		if (trimmed === "" || trimmed.startsWith("#")) return dest;
+		const filePathFromUrl = fileUrlToLocalPath(trimmed);
+		if (filePathFromUrl !== void 0) return markdownMediaUrl(filePathFromUrl, scope, baseUrl);
+		if (isRemoteUrl(trimmed)) return dest;
+		const decoded = decodeDestination(trimmed);
+		if (decoded === void 0) return dest;
+		const target = markdownImageTarget(decoded, filePath);
+		if (target === void 0) return dest;
+		return markdownMediaUrl(target, scope, baseUrl);
 	}
-	/**
-	* The masking + destination rewrite both variants share: code regions and
-	* plain-link reference definitions stay out of it, and only the definitions an
-	* image actually references are redirected.
-	*
-	* Text with no image syntax at all returns untouched: both regexes below key on
-	* `![`, so the masking pass would only be paid for to be undone.
-	*/
-	function rewriteImageDestinations(text, resolve) {
-		if (!text.includes("![")) return text;
-		const { masked, restore } = maskCodeRegions(text);
-		const inline = masked.replace(INLINE_IMAGE_RE, (_match, alt, rawDest, title) => {
-			const delimited = rawDest.startsWith("<") && rawDest.endsWith(">");
-			const destination = resolve(delimited ? rawDest.slice(1, -1) : rawDest);
-			return `![${alt}](${delimited ? `<${destination}>` : destination}${title ?? ""})`;
-		});
-		const imageLabels = /* @__PURE__ */ new Set();
-		const labelRe = /!\[([^\]]*)\](?:\[((?:[^\][]|\[[^\]]*\])*)\])?/g;
-		let labelMatch;
-		while ((labelMatch = labelRe.exec(inline)) !== null) {
-			const alt = labelMatch[1] ?? "";
-			const ref = labelMatch[2];
-			imageLabels.add(ref !== void 0 && ref !== "" ? ref.toLowerCase() : alt.toLowerCase());
-		}
-		return restore(inline.replace(REFERENCE_DEST_RE, (match, head, label, rawDest) => {
-			if (!imageLabels.has(label.toLowerCase())) return match;
-			const delimited = rawDest.startsWith("<") && rawDest.endsWith(">");
-			const destination = resolve(delimited ? rawDest.slice(1, -1) : rawDest);
-			return `${head}${delimited ? `<${destination}>` : destination}`;
-		}));
-	}
-	//#endregion
-	//#region src/client/markdown-navigation.ts
+	// src/client/editor/markdown-navigation.ts
 	/**
 	* Cross-file / anchor navigation for the markdown the PLUGIN draws (the editor
 	* preview, the side-chat transcript, the changes reading pane, a task note).
@@ -23581,9 +24674,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* us, its `parseFileLink` accepts a fragment ONLY in the line grammar
 	* (`#L24` / `#L24-L30`); a heading fragment (`./other.md#标题`) makes the whole
 	* destination invalid, so the link would render as inert prose. That is why
-	* this module owns a SOURCE rewrite as well as a DOM pass — the same shape
-	* `markdown-images.ts` already has (images are rewritten into absolute
-	* `/sidebar/file` URLs because the renderer refuses relative ones):
+	* this module owns a SOURCE rewrite as well as a DOM pass. Markdown images
+	* take the vocabulary route instead (the owning surface's `pathImages`, see
+	* `markdown-images.ts`), which is why the source rewrite below skips a
+	* reference definition an image uses:
 	*
 	* - {@link rewriteLocalMarkdownLinks} (source, before rendering): a claimed
 	*   link's non-line fragment is carried past the host parser as `%23` (an
@@ -23870,8 +24964,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* Code regions are masked first (see `maskCodeRegions` — fenced blocks opened
 	* by ``` ``` ``` OR `~~~`, and inline code spans), so documentation that
 	* demonstrates `[x](./a.md#标题)` is not mutated. Image destinations are left
-	* to `rewriteLocalImageUrls` (which must run FIRST: it rewrites the definitions
-	* an image uses into absolute media URLs, which this pass then ignores).
+	* to the renderer's local-image vocabulary (`pathImages`), so
+	* a reference definition an IMAGE uses is skipped here as well — neutering it
+	* would take the image away from that vocabulary. A definition used only by
+	* links is still pinned inert like any other unclaimed local destination.
 	* @param text - the markdown source about to be rendered.
 	* @param docPath - the rendered document's absolute path (relative-link base).
 	* @param cwd - the session workspace root, the base for prose surfaces.
@@ -23879,11 +24975,28 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	*/
 	function rewriteLocalMarkdownLinks(text, docPath, cwd, allLocalFiles = false) {
 		const { masked, restore } = maskCodeRegions(text);
+		/** Reference labels image syntax resolves through, so those definitions are
+		*  left for the renderer's `pathImages` vocabulary instead of being pinned
+		*  inert. The label grammar image syntax uses: full `![alt][id]`,
+		*  collapsed `![][id]` and the shortcut `![alt]` (which resolves to the
+		*  label text itself). Code regions are already masked, so an example inside
+		*  a fence is never harvested. */
+		const imageLabels = /* @__PURE__ */ new Set();
+		{
+			const labelRe = /!\[([^\]]*)\](?:\[((?:[^\][]|\[[^\]]*\])*)\])?/g;
+			let match;
+			while ((match = labelRe.exec(masked)) !== null) {
+				const alt = match[1] ?? "";
+				const ref = match[2];
+				imageLabels.add((ref !== void 0 && ref !== "" ? ref : alt).toLowerCase());
+			}
+		}
 		return restore(masked.replace(/(?<!!)\[((?:[^[\]]|\[[^\]]*\])*)\]\((<[^<>\n]*>|[^)\s]+)((?:\s+"[^"]*")?)\)/g, (_match, label, destination, title) => {
 			const bracketed = destination.startsWith("<") && destination.endsWith(">");
 			const rewritten = rewriteDestination(bracketed ? destination.slice(1, -1) : destination, docPath, cwd, allLocalFiles);
 			return `[${label}](${bracketed ? `<${rewritten}>` : rewritten}${title})`;
-		}).replace(/^(\s*\[([^\]]+)\]:\s*)(<[^>]+>|[^\s]+)/gm, (_match, head, _label, destination) => {
+		}).replace(/^(\s*\[([^\]]+)\]:\s*)(<[^>]+>|[^\s]+)/gm, (match, head, label, destination) => {
+			if (imageLabels.has(label.toLowerCase())) return match;
 			const bracketed = destination.startsWith("<") && destination.endsWith(">");
 			const rewritten = rewriteDestination(bracketed ? destination.slice(1, -1) : destination, docPath, cwd, allLocalFiles);
 			return `${head}${bracketed ? `<${rewritten}>` : rewritten}`;
@@ -24016,8 +25129,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pendingAnchors.delete(key);
 		return Date.now() - entry.at > PENDING_TTL_MS ? null : entry.fragment;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+lr@1.4.10/node_modules/@lezer/lr/dist/index.js
+	// node_modules/.pnpm/@lezer+lr@1.4.10/node_modules/@lezer/lr/dist/index.js
 	/**
 	A parse stack. These are used internally by the parser to track
 	parsing progress. They also provide some properties and methods
@@ -25507,8 +26619,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return spec.get;
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+javascript@1.5.4/node_modules/@lezer/javascript/dist/index.js
+	// node_modules/.pnpm/@lezer+javascript@1.5.4/node_modules/@lezer/javascript/dist/index.js
 	const noSemi = 316;
 	const noSemiType = 317;
 	const incdec = 1;
@@ -25993,8 +27104,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		],
 		tokenPrec: 15201
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+autocomplete@6.20.3/node_modules/@codemirror/autocomplete/dist/index.js
+	// node_modules/.pnpm/@codemirror+autocomplete@6.20.3/node_modules/@codemirror/autocomplete/dist/index.js
 	/**
 	An instance of this is passed to completion source functions.
 	*/
@@ -26492,8 +27602,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	closedBracket.startSide = 1;
 	closedBracket.endSide = -1;
 	typeof navigator == "object" && navigator.userAgent;
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-javascript@6.2.5/node_modules/@codemirror/lang-javascript/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-javascript@6.2.5/node_modules/@codemirror/lang-javascript/dist/index.js
 	/**
 	A collection of JavaScript-related
 	[snippets](https://codemirror.net/6/docs/ref/#autocomplete.snippet).
@@ -26861,8 +27970,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		})]);
 		return true;
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+json@1.0.3/node_modules/@lezer/json/dist/index.js
+	// node_modules/.pnpm/@lezer+json@1.0.3/node_modules/@lezer/json/dist/index.js
 	const jsonHighlighting = styleTags({
 		String: tags$1.string,
 		Number: tags$1.number,
@@ -26911,8 +28019,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		topRules: { "JsonText": [0, 1] },
 		tokenPrec: 0
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-json@6.0.2/node_modules/@codemirror/lang-json/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-json@6.0.2/node_modules/@codemirror/lang-json/dist/index.js
 	/**
 	A language provider that provides JSON parsing.
 	*/
@@ -26937,8 +28044,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function json$1() {
 		return new LanguageSupport(jsonLanguage);
 	}
-	//#endregion
-	//#region src/client/lang-jsonl.ts
+	// src/client/editor/lang-jsonl.ts
 	/**
 	* A per-line JSON language for JSONL / NDJSON editing.
 	*
@@ -27070,8 +28176,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const rest = stream.string.slice(stream.pos);
 		return /^\s*:/.test(rest);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+markdown@1.7.2/node_modules/@lezer/markdown/dist/index.js
+	// node_modules/.pnpm/@lezer+markdown@1.7.2/node_modules/@lezer/markdown/dist/index.js
 	var CompositeBlock = class CompositeBlock {
 		static create(type, value, from, parentHash, end) {
 			let hash = parentHash + (parentHash << 8) + type + (value << 4) | 0;
@@ -29021,8 +30126,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		}]
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+html@1.3.13/node_modules/@lezer/html/dist/index.js
+	// node_modules/.pnpm/@lezer+html@1.3.13/node_modules/@lezer/html/dist/index.js
 	const scriptText = 55;
 	const StartCloseScriptTag = 1;
 	const styleText = 56;
@@ -29492,8 +30596,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return null;
 		});
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+css@1.3.6/node_modules/@lezer/css/dist/index.js
+	// node_modules/.pnpm/@lezer+css@1.3.6/node_modules/@lezer/css/dist/index.js
 	const descendantOp = 148;
 	const Unit = 1;
 	const identifier$4 = 149;
@@ -29755,8 +30858,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		],
 		tokenPrec: 2444
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-css@6.3.1/node_modules/@codemirror/lang-css/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-css@6.3.1/node_modules/@codemirror/lang-css/dist/index.js
 	let _properties = null;
 	function properties$1() {
 		if (!_properties && typeof document == "object" && document.body) {
@@ -30661,11 +31763,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	/**
 	Language support for CSS.
 	*/
-	function css$1() {
+	function css$16() {
 		return new LanguageSupport(cssLanguage, cssLanguage.data.of({ autocomplete: cssCompletionSource }));
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-html@6.4.12/node_modules/@codemirror/lang-html/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-html@6.4.12/node_modules/@codemirror/lang-html/dist/index.js
 	const Targets = [
 		"_blank",
 		"_self",
@@ -31602,7 +32703,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			htmlLanguage.data.of({ autocomplete: htmlCompletionSourceWith(config) }),
 			config.autoCloseTags !== false ? autoCloseTags$1 : [],
 			javascript$1().support,
-			css$1().support
+			css$16().support
 		]);
 	}
 	const selfClosers = /*@__PURE__*/ new Set(/*@__PURE__*/ "area base br col command embed frame hr img input keygen link meta param source track wbr menuitem".split(" "));
@@ -31660,8 +32761,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		})]);
 		return true;
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-markdown@6.5.2/node_modules/@codemirror/lang-markdown/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-markdown@6.5.2/node_modules/@codemirror/lang-markdown/dist/index.js
 	const data = /*@__PURE__*/ defineLanguageFacet({ commentTokens: { block: {
 		open: "<!--",
 		close: "-->"
@@ -32122,8 +33222,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		});
 		return true;
 	} });
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+python@1.1.19/node_modules/@lezer/python/dist/index.js
+	// node_modules/.pnpm/@lezer+python@1.1.19/node_modules/@lezer/python/dist/index.js
 	const printKeyword = 1;
 	const indent$3 = 194;
 	const dedent$2 = 195;
@@ -32579,8 +33678,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}],
 		tokenPrec: 7668
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-python@6.2.1/node_modules/@codemirror/lang-python/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-python@6.2.1/node_modules/@codemirror/lang-python/dist/index.js
 	const cache$2 = /*@__PURE__*/ new NodeWeakMap();
 	const ScopeNodes$1 = /*@__PURE__*/ new Set([
 		"Script",
@@ -33006,8 +34104,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function python() {
 		return new LanguageSupport(pythonLanguage, [pythonLanguage.data.of({ autocomplete: localCompletionSource$1 }), pythonLanguage.data.of({ autocomplete: globalCompletion })]);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+xml@1.0.6/node_modules/@lezer/xml/dist/index.js
+	// node_modules/.pnpm/@lezer+xml@1.0.6/node_modules/@lezer/xml/dist/index.js
 	const StartTag = 1;
 	const StartCloseTag = 2;
 	const MissingCloseTag = 3;
@@ -33157,8 +34254,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		topRules: { "Document": [0, 6] },
 		tokenPrec: 0
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-xml@6.1.0/node_modules/@codemirror/lang-xml/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-xml@6.1.0/node_modules/@codemirror/lang-xml/dist/index.js
 	function tagName(doc, tag) {
 		let name = tag && tag.getChild("TagName");
 		return name ? doc.sliceString(name.from, name.to) : "";
@@ -33468,8 +34564,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		})]);
 		return true;
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+yaml@1.0.4/node_modules/@lezer/yaml/dist/index.js
+	// node_modules/.pnpm/@lezer+yaml@1.0.4/node_modules/@lezer/yaml/dist/index.js
 	const blockEnd = 63;
 	const eof$1 = 64;
 	const DirectiveEnd = 1;
@@ -33847,8 +34942,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return new LanguageSupport(yamlLanguage);
 	}
 	tags$1.meta;
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-sql@6.10.0/node_modules/@codemirror/lang-sql/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-sql@6.10.0/node_modules/@codemirror/lang-sql/dist/index.js
 	const whitespace = 36;
 	const LineComment = 1;
 	const BlockComment = 2;
@@ -34467,8 +35561,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	The standard SQL dialect.
 	*/
 	const StandardSQL = /*@__PURE__*/ SQLDialect.define({});
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+java@1.1.3/node_modules/@lezer/java/dist/index.js
+	// node_modules/.pnpm/@lezer+java@1.1.3/node_modules/@lezer/java/dist/index.js
 	const javaHighlighting = styleTags({
 		null: tags$1.null,
 		instanceof: tags$1.operatorKeyword,
@@ -34697,8 +35790,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}],
 		tokenPrec: 7144
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-java@6.0.2/node_modules/@codemirror/lang-java/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-java@6.0.2/node_modules/@codemirror/lang-java/dist/index.js
 	/**
 	A language provider based on the [Lezer Java
 	parser](https://github.com/lezer-parser/java), extended with
@@ -34743,8 +35835,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function java$1() {
 		return new LanguageSupport(javaLanguage);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+cpp@1.1.6/node_modules/@lezer/cpp/dist/index.js
+	// node_modules/.pnpm/@lezer+cpp@1.1.6/node_modules/@lezer/cpp/dist/index.js
 	const RawString$1 = 1;
 	const templateArgsEndFallback = 2;
 	const MacroName = 3;
@@ -35172,8 +36263,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		],
 		tokenPrec: 24852
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-cpp@6.0.3/node_modules/@codemirror/lang-cpp/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-cpp@6.0.3/node_modules/@codemirror/lang-cpp/dist/index.js
 	/**
 	A language provider based on the [Lezer C++
 	parser](https://github.com/lezer-parser/cpp), extended with
@@ -35226,8 +36316,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function cpp$1() {
 		return new LanguageSupport(cppLanguage);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+rust@1.0.2/node_modules/@lezer/rust/dist/index.js
+	// node_modules/.pnpm/@lezer+rust@1.0.2/node_modules/@lezer/rust/dist/index.js
 	const closureParamDelim = 1;
 	const tpOpen = 2;
 	const tpClose = 3;
@@ -35571,8 +36660,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}],
 		tokenPrec: 15596
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-rust@6.0.2/node_modules/@codemirror/lang-rust/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-rust@6.0.2/node_modules/@codemirror/lang-rust/dist/index.js
 	/**
 	A syntax provider based on the [Lezer Rust
 	parser](https://github.com/lezer-parser/rust), extended with
@@ -35614,8 +36702,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function rust() {
 		return new LanguageSupport(rustLanguage);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+go@1.0.1/node_modules/@lezer/go/dist/index.js
+	// node_modules/.pnpm/@lezer+go@1.0.1/node_modules/@lezer/go/dist/index.js
 	const insertedSemi = 177;
 	const space$1 = 179;
 	const identifier$1 = 184;
@@ -35854,8 +36941,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}],
 		tokenPrec: 5451
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-go@6.0.1/node_modules/@codemirror/lang-go/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-go@6.0.1/node_modules/@codemirror/lang-go/dist/index.js
 	/**
 	A collection of Go-related [snippets](https://codemirror.net/6/docs/ref/#autocomplete.snippet).
 	*/
@@ -36086,8 +37172,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		let completions = snippets.concat(keywords$14);
 		return new LanguageSupport(goLanguage, [goLanguage.data.of({ autocomplete: ifNotIn(dontComplete, completeFromList(completions)) }), goLanguage.data.of({ autocomplete: localCompletionSource })]);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@lezer+php@1.0.5/node_modules/@lezer/php/dist/index.js
+	// node_modules/.pnpm/@lezer+php@1.0.5/node_modules/@lezer/php/dist/index.js
 	const castOpen = 1;
 	const HeredocString = 2;
 	const interpolatedStringContent = 275;
@@ -36539,8 +37624,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}],
 		tokenPrec: 29889
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-php@6.0.2/node_modules/@codemirror/lang-php/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-php@6.0.2/node_modules/@codemirror/lang-php/dist/index.js
 	/**
 	A language provider based on the [Lezer PHP
 	parser](https://github.com/lezer-parser/php), extended with
@@ -36611,8 +37695,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			top: config.plain ? "Program" : "Template"
 		}), support);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+lang-vue@0.1.3/node_modules/@codemirror/lang-vue/dist/index.js
+	// node_modules/.pnpm/@codemirror+lang-vue@0.1.3/node_modules/@codemirror/lang-vue/dist/index.js
 	const parser = /*@__PURE__*/ LRParser.deserialize({
 		version: 14,
 		states: "%pOVOWOOObQPOOOpOSO'#C_OOOO'#Cp'#CpQVOWOOQxQPOOO!TQQOOQ!YQPOOOOOO,58y,58yO!_OSO,58yOOOO-E6n-E6nO!dQQO'#CqQ{QPOOO!iQPOOQ{QPOOO!qQPOOOOOO1G.e1G.eOOQO,59],59]OOQO-E6o-E6oO!yOpO'#CiO#RO`O'#CiQOQPOOO#ZO#tO'#CmO#fO!bO'#CmOOQO,59T,59TO#qOpO,59TO#vO`O,59TOOOO'#Cr'#CrO#{O#tO,59XOOQO,59X,59XOOOO'#Cs'#CsO$WO!bO,59XOOQO1G.o1G.oOOOO-E6p-E6pOOQO1G.s1G.sOOOO-E6q-E6q",
@@ -36696,8 +37779,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return new LanguageSupport(base.language == baseHTML.language ? vueLanguage : makeVue(base.language), [base.support, base.language.data.of({ closeBrackets: { brackets: ["{", "\""] } })]);
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/shell.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/shell.js
 	var words$5 = {};
 	function define(style, dict) {
 		for (var i = 0; i < dict.length; i++) words$5[dict[i]] = style;
@@ -36918,8 +38000,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			commentTokens: { line: "#" }
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/toml.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/toml.js
 	const toml = {
 		name: "toml",
 		startState: function() {
@@ -36976,8 +38057,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		},
 		languageData: { commentTokens: { line: "#" } }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/nginx.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/nginx.js
 	function words$4(str) {
 		var obj = {}, words = str.split(" ");
 		for (var i = 0; i < words.length; ++i) obj[words[i]] = true;
@@ -37096,8 +38176,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		},
 		languageData: { indentOnInput: /^\s*\}$/ }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/simple-mode.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/simple-mode.js
 	function simpleMode(states) {
 		ensureState(states, "start");
 		var states_ = {}, meta = states.languageData || {}, hasIndentation = false;
@@ -37220,8 +38299,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return pos < 0 ? 0 : state.indent[pos];
 		};
 	}
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/dockerfile.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/dockerfile.js
 	var from = "from";
 	var fromRegex = new RegExp("^(\\s*)\\b(" + from + ")\\b", "i");
 	var shells = [
@@ -37424,8 +38502,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		],
 		languageData: { commentTokens: { line: "#" } }
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/properties.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/properties.js
 	const properties = {
 		name: "properties",
 		token: function(stream, state) {
@@ -37470,8 +38547,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			};
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/clike.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/clike.js
 	function Context$4(indented, column, type, info, align, prev) {
 		this.indented = indented;
 		this.column = column;
@@ -38212,8 +39288,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		}
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/swift.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/swift.js
 	function wordSet(words) {
 		var set = {};
 		for (var i = 0; i < words.length; i++) set[words[i]] = true;
@@ -38527,8 +39602,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			] }
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/css.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/css.js
 	function mkCSS(parserConfig) {
 		parserConfig = {
 			...defaults,
@@ -40249,8 +41323,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return tokenCComment$1(stream, state);
 		} }
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/sass.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/sass.js
 	const propertyKeywords$1 = new Set(keywords$10.properties);
 	const colorKeywords$1 = new Set(keywords$10.colors);
 	const valueKeywords$1 = new Set(keywords$10.values);
@@ -40581,8 +41654,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: keywords$10.all
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/stylus.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/stylus.js
 	var tagKeywords_ = [
 		"a",
 		"abbr",
@@ -42314,8 +43386,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: hintWords
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/ruby.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/ruby.js
 	function wordObj$1(words) {
 		var o = {};
 		for (var i = 0, e = words.length; i < e; ++i) o[words[i]] = true;
@@ -42631,8 +43702,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: keywordList
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/lua.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/lua.js
 	function prefixRE(words) {
 		return new RegExp("^(?:" + words.join("|") + ")", "i");
 	}
@@ -42910,8 +43980,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/perl.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/perl.js
 	function look(stream, c) {
 		return stream.string.charAt(stream.pos + (c || 0));
 	}
@@ -43704,8 +44773,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			wordChars: "$"
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/r.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/r.js
 	function wordObj(words) {
 		var res = {};
 		for (var i = 0; i < words.length; ++i) res[words[i]] = true;
@@ -43906,8 +44974,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: commonAtoms.concat(commonBuiltins, commonKeywords$1)
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/groovy.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/groovy.js
 	function words$2(str) {
 		var obj = {}, words = str.split(" ");
 		for (var i = 0; i < words.length; ++i) obj[words[i]] = true;
@@ -44128,8 +45195,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			] }
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/powershell.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/powershell.js
 	function buildRegexp(patterns, options) {
 		options = options || {};
 		var prefix = options.prefix !== void 0 ? options.prefix : "^";
@@ -44428,8 +45494,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		} }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/diff.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/diff.js
 	var TOKEN_NAMES = {
 		"+": "inserted",
 		"-": "deleted",
@@ -44449,8 +45514,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return token_name;
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/protobuf.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/protobuf.js
 	function wordRegexp$2(words) {
 		return new RegExp("^((" + words.join(")|(") + "))\\b", "i");
 	}
@@ -44512,8 +45576,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		token: tokenBase$5,
 		languageData: { autocomplete: keywordArray }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/cmake.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/cmake.js
 	var variable_regex = /({)?[a-zA-Z0-9_]+(})?/;
 	function tokenString$3(stream, state) {
 		var current, prev, found_var = false;
@@ -44571,8 +45634,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return tokenize(stream, state);
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/javascript.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/javascript.js
 	function mkJavaScript(parserConfig) {
 		var statementIndent = parserConfig.statementIndent;
 		var jsonldMode = parserConfig.jsonld;
@@ -45529,8 +46591,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		name: "typescript",
 		typescript: true
 	});
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/pug.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/pug.js
 	var ATTRS_NEST = {
 		"{": "}",
 		"(": ")",
@@ -45899,8 +46960,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		copyState,
 		token: nextToken
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/tcl.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/tcl.js
 	function parseWords(str) {
 		var obj = {}, words = str.split(" ");
 		for (var i = 0; i < words.length; ++i) obj[words[i]] = true;
@@ -46004,8 +47064,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		},
 		languageData: { commentTokens: { line: "#" } }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/haskell.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/haskell.js
 	function switchState(source, setState, f) {
 		setState(f);
 		return f(source, setState);
@@ -46161,8 +47220,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		} }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/clojure.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/clojure.js
 	var atoms$2 = [
 		"false",
 		"nil",
@@ -47020,8 +48078,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: [].concat(atoms$2, specialForms, coreSymbols)
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/erlang.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/erlang.js
 	var typeWords = [
 		"-type",
 		"-spec",
@@ -47606,8 +48663,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		indent: indenter,
 		languageData: { commentTokens: { line: "%" } }
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/julia.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/julia.js
 	function wordRegexp$1(words, end, pre) {
 		if (typeof pre === "undefined") pre = "";
 		if (typeof end === "undefined") end = "\\b";
@@ -47963,8 +49019,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: keywordsList.concat(builtinsList)
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/pascal.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/pascal.js
 	function words$1(str) {
 		var obj = {}, words = str.split(" ");
 		for (var i = 0; i < words.length; ++i) obj[words[i]] = true;
@@ -48064,8 +49119,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			} }
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/vb.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/vb.js
 	var ERRORCLASS = "error";
 	function wordRegexp(words) {
 		return new RegExp("^((" + words.join(")|(") + "))\\b", "i");
@@ -48403,8 +49457,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			autocomplete: openingKeywords.concat(middleKeywords).concat(endKeywords).concat(operatorKeywords).concat(commonKeywords).concat(commontypes)
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/vhdl.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/vhdl.js
 	function words(str) {
 		var obj = {}, words = str.split(",");
 		for (var i = 0; i < words.length; ++i) {
@@ -48561,8 +49614,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			commentTokens: { line: "--" }
 		}
 	};
-	//#endregion
-	//#region node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/stex.js
+	// node_modules/.pnpm/@codemirror+legacy-modes@6.5.3/node_modules/@codemirror/legacy-modes/mode/stex.js
 	function mkStex(mathMode) {
 		function pushCommand(state, command) {
 			state.cmdState.push(command);
@@ -48752,8 +49804,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	}
 	const stex = mkStex(false);
 	mkStex(true);
-	//#endregion
-	//#region src/client/lang.ts
+	// src/client/editor/lang.ts
 	/**
 	* Syntax highlighting for the file editor: extension → CodeMirror language
 	* mapping. The key derivation is pure and unit-tested; the factories pull in
@@ -48867,7 +49918,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		md: () => markdown(),
 		python: () => python(),
 		html: () => html$2(),
-		css: () => css$1(),
+		css: () => css$16(),
 		xml: () => xml$1(),
 		yaml: () => yaml(),
 		sql: () => sql(),
@@ -48965,8 +50016,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return null;
 		}
 	}
-	//#endregion
-	//#region src/client/one-dark-palette.ts
+	// src/client/editor/one-dark-palette.ts
 	/**
 	* The single source for the syntax color families the app's code surfaces
 	* use: one-dark for the dark scheme, one-light for the light scheme. Two
@@ -49027,8 +50077,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		/** Markdown links — the light family's dedicated link blue (dark rides blue). */
 		link: "#4078f2"
 	};
-	//#endregion
-	//#region src/client/cm-themes.ts
+	// src/client/editor/cm-themes.ts
 	/**
 	* CodeMirror 6 theme pieces for the sidebar editor. The editor surface
 	* (background, caret, gutter) rides the DSH theme tokens so it blends with
@@ -49259,8 +50308,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return this.compartment.reconfigure(cmThemeExtensions(dark));
 		}
 	};
-	//#endregion
-	//#region src/client/cm-search.ts
+	// src/client/editor/cm-search.ts
 	/**
 	* Find-in-file for the sidebar editor: CodeMirror's own search extension,
 	* wired into every TextEditor view (code and markdown alike, edit and
@@ -49388,8 +50436,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return this.compartment.reconfigure(EditorState.phrases.of(searchPhrases()));
 		}
 	};
-	//#endregion
-	//#region src/client/editor-draft-backup.ts
+	// src/client/editor/editor-draft-backup.ts
 	/**
 	* Durable backups of unsaved editor drafts.
 	*
@@ -49455,9 +50502,13 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		try {
 			const parsed = JSON.parse(raw);
 			if (typeof parsed !== "object" || parsed === null) return void 0;
-			const { text, savedAt } = parsed;
+			const { text, savedAt, baseMtimeMs } = parsed;
 			if (typeof text !== "string" || typeof savedAt !== "number") return void 0;
-			return {
+			return typeof baseMtimeMs === "number" ? {
+				text,
+				savedAt,
+				baseMtimeMs
+			} : {
 				text,
 				savedAt
 			};
@@ -49492,14 +50543,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 	}
 	/** Persist one draft, dropping older ones when storage is full. */
-	function writeDraft(key, text) {
+	function writeDraft(key, text, baseMtimeMs) {
 		const store = storage();
 		if (store === void 0) return;
 		if (text.length === 0 || text.length > 2e5) return;
 		if (readStored(key)?.text === text) return;
 		const payload = JSON.stringify({
 			text,
-			savedAt: Date.now()
+			savedAt: Date.now(),
+			baseMtimeMs
 		});
 		try {
 			store.setItem(STORAGE_PREFIX + key, payload);
@@ -49523,8 +50575,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const keys = [...pending];
 		pending.clear();
 		for (const key of keys) {
-			const text = sources.get(key)?.();
-			if (text !== null && text !== void 0) writeDraft(key, text);
+			const source = sources.get(key);
+			const text = source?.read();
+			if (text !== null && text !== void 0) writeDraft(key, text, source?.readBase?.() ?? void 0);
 		}
 	}
 	/**
@@ -49535,17 +50588,22 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* @param sessionId - the session owning the tab.
 	* @param path - the file the draft belongs to.
 	* @param read - the live document's text, or null.
+	* @param readBase - the mtime the live document is based on, stored with the draft.
 	* @returns the disposer (idempotent; a newer source for the same file wins).
 	*/
-	function registerDraftSource(sessionId, path, read) {
+	function registerDraftSource(sessionId, path, read, readBase) {
 		const key = keyOf(sessionId, path);
-		sources.set(key, read);
+		const source = {
+			read,
+			readBase
+		};
+		sources.set(key, source);
 		if (sources.size > SOURCE_LIMIT) {
 			const oldest = sources.keys().next().value;
 			if (oldest !== void 0 && oldest !== key) sources.delete(oldest);
 		}
 		return () => {
-			if (sources.get(key) === read) sources.delete(key);
+			if (sources.get(key) === source) sources.delete(key);
 		};
 	}
 	/**
@@ -49564,9 +50622,18 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			flushDraftBackups();
 		}, DRAFT_BACKUP_THROTTLE_MS);
 	}
+	/** Whether two spellings are the SAME document — byte-equal, or equal once
+	*  line endings are normalized CRLF/CR → LF. Line endings are not content:
+	*  CodeMirror keeps every document with `\n` endings whatever the file used,
+	*  so the live document of a freshly opened CRLF file differs from the bytes
+	*  it was loaded from by line endings alone. */
+	function sameDocument(a, b) {
+		return a === b || a.replace(/\r\n?/g, "\n") === b.replace(/\r\n?/g, "\n");
+	}
 	/**
 	* The pending draft of one file, if its content differs from the bytes on
-	* disk; otherwise the stale entry is dropped.
+	* disk (line endings aside, see {@link sameDocument}); otherwise the stale
+	* entry is dropped.
 	* @param sessionId - the session owning the tab.
 	* @param path - the file the draft belongs to.
 	* @param content - the bytes just loaded from disk.
@@ -49575,11 +50642,20 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function readDraftBackup(sessionId, path, content) {
 		const entry = readStored(keyOf(sessionId, path));
 		if (entry === void 0) return null;
-		if (entry.text === content) {
+		if (sameDocument(entry.text, content)) {
 			clearDraftBackup(sessionId, path);
 			return null;
 		}
 		return entry.text;
+	}
+	/**
+	* The mtime one file's stored draft was typed against.
+	* @param sessionId - the session owning the tab.
+	* @param path - the file the draft belongs to.
+	* @returns the baseline, or undefined when the entry carries none.
+	*/
+	function draftBackupBaseMtime(sessionId, path) {
+		return readStored(keyOf(sessionId, path))?.baseMtimeMs;
 	}
 	/** Drop one file's backup (saved, discarded, or restored). Idempotent. */
 	function clearDraftBackup(sessionId, path) {
@@ -49587,8 +50663,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		pending.delete(key);
 		storage()?.removeItem(STORAGE_PREFIX + key);
 	}
-	//#endregion
-	//#region src/client/quote-flash.ts
+	// src/client/sidechat/quote-flash.ts
 	/**
 	* The landing flash: when a navigation lands the editor on a source range
 	* (a quote chip's lines), those lines wash in the theme's hover-accent color
@@ -49697,8 +50772,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function viewDestroyed(view) {
 		return view.dom.isConnected === false;
 	}
-	//#endregion
-	//#region src/client/theme.ts
+	// src/client/shell/theme.ts
 	/**
 	* Live theme access for surfaces that cannot consume the token colors
 	* directly — xterm's palette and CodeMirror's theme extensions need concrete
@@ -49741,8 +50815,728 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			observer.disconnect();
 		};
 	}
-	//#endregion
-	//#region src/client/SandboxStatusBar.tsx
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/loading-indicator.module.css.mjs
+	const css$14 = ".uQQUoa_root{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);display:flex}.uQQUoa_inline{display:inline-flex}.uQQUoa_centered{box-sizing:border-box;text-align:center;flex-direction:column;flex:1;justify-content:center;align-self:stretch;min-height:96px;padding:24px}.uQQUoa_track{opacity:.18}.uQQUoa_glyph{color:var(--dsw-alias-brand-primary);flex:none;animation:1s linear infinite uQQUoa_loading-rotate;display:inline-flex}.uQQUoa_glyph>svg{display:block}.uQQUoa_label{overflow-wrap:anywhere;min-width:0}@keyframes uQQUoa_loading-rotate{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.uQQUoa_glyph{animation:none}}";
+	const tagId$14 = "dsh-better-sidebar/loading-indicator.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$14) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$14;
+		tag.textContent = css$14;
+		document.head.appendChild(tag);
+	}
+	var loading_indicator_module_css_default = {
+		"glyph": ["uQQUoa_glyph"].join(" "),
+		"label": ["uQQUoa_label"].join(" "),
+		"centered": ["uQQUoa_centered"].join(" "),
+		"inline": ["uQQUoa_inline"].join(" "),
+		"root": ["uQQUoa_root"].join(" "),
+		"loading-rotate": ["uQQUoa_loading-rotate"].join(" "),
+		"track": ["uQQUoa_track"].join(" ")
+	};
+	// src/client/ui/LoadingIndicator.tsx
+	function LoadingIndicator({ label, inline = false, centered = false, size = centered ? 24 : 14, className, role = "status" }) {
+		const text = label === void 0 ? t("loading") : label;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+			className: clsx(loading_indicator_module_css_default.root, inline && loading_indicator_module_css_default.inline, centered && loading_indicator_module_css_default.centered, className),
+			role,
+			"aria-live": role === "presentation" || role === "none" ? void 0 : "polite",
+			"aria-label": text === "" ? t("loading") : void 0,
+			"data-loading-indicator": true,
+			"data-kind": "loading",
+			"data-centered": centered || void 0,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: loading_indicator_module_css_default.glyph,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("svg", {
+					width: size,
+					height: size,
+					viewBox: "0 0 24 24",
+					fill: "none",
+					focusable: "false",
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("circle", {
+						className: loading_indicator_module_css_default.track,
+						cx: "12",
+						cy: "12",
+						r: "9",
+						stroke: "currentColor",
+						strokeWidth: "2"
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", {
+						d: "M12 3a9 9 0 0 1 9 9",
+						stroke: "currentColor",
+						strokeWidth: "2",
+						strokeLinecap: "round"
+					})]
+				})
+			}), text === "" || text === null ? null : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: loading_indicator_module_css_default.label,
+				children: text
+			})]
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/design.module.css.mjs
+	const css$13 = ":root{--ds-sidebar-accent:var(--dsw-alias-state-business-primary);--ds-sidebar-success-ink:color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-secondary));--ds-sidebar-success-fill:color-mix(in srgb, var(--dsw-alias-state-success-primary) 68%, var(--dsw-alias-label-secondary));--ds-sidebar-space-1:4px;--ds-sidebar-space-2:8px;--ds-sidebar-space-3:12px;--ds-sidebar-space-4:16px;--ds-sidebar-space-6:24px;--ds-sidebar-gutter:12px;--ds-sidebar-control-height:32px;--ds-sidebar-control-sm:26px;--ds-workbench-bar:28px;--ds-sidebar-icon-size:32px;--ds-sidebar-radius:6px;--ds-sidebar-window-radius:12px;--ds-sidebar-content-width:800px;--ds-sidebar-shadow-floating:var(--dsw-shadow-lv2);--ds-sidebar-shadow-popover:var(--dsw-shadow-lv3)}.TYsURq_surface{--ds-sidebar-accent:var(--dsw-alias-state-business-primary);--ds-sidebar-success-ink:color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-secondary));--ds-sidebar-success-fill:color-mix(in srgb, var(--dsw-alias-state-success-primary) 68%, var(--dsw-alias-label-secondary));--ds-sidebar-shadow-floating:var(--dsw-shadow-lv2);--ds-sidebar-shadow-popover:var(--dsw-shadow-lv3);--dsw-radius-sm:var(--ds-sidebar-radius);--dsw-radius-md:var(--ds-sidebar-radius);--dsw-radius-panel:var(--ds-sidebar-window-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);accent-color:var(--ds-sidebar-accent);font-size:13px;line-height:20px}";
+	const tagId$13 = "dsh-better-sidebar/design.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$13) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$13;
+		tag.textContent = css$13;
+		document.head.appendChild(tag);
+	}
+	var design_module_css_default = { "surface": ["TYsURq_surface"].join(" ") };
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/kit.module.css.mjs
+	const css$12 = ".U62vHa_button{appearance:none;box-sizing:border-box;justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);min-height:var(--ds-sidebar-control-height);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-secondary);font:inherit;white-space:nowrap;cursor:pointer;background:0 0;padding:4px 12px;font-size:13px;line-height:20px;display:inline-flex;position:relative}.U62vHa_buttonSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.U62vHa_buttonXs{gap:var(--ds-sidebar-space-1);min-height:22px;padding:1px 6px;font-size:11px;line-height:16px}.U62vHa_buttonLabel{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);display:inline-flex}.U62vHa_button:hover:not(:disabled):not([aria-disabled=true]){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_buttonPrimary{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground);border-color:#0000;}.U62vHa_buttonPrimary:hover:not(:disabled):not([aria-disabled=true]){background:var(--dsw-alias-button-primary-hover);color:var(--dsw-alias-label-primary-foreground)}.U62vHa_buttonGhost{border-color:#0000}.U62vHa_buttonLink{min-height:0;color:var(--dsw-alias-link);background:0 0;border:0;border-radius:2px;padding:0;text-decoration:none}.U62vHa_buttonLink:hover:not(:disabled):not([aria-disabled=true]){color:var(--dsw-alias-link);background:0 0;text-decoration:underline}.U62vHa_button:disabled,.U62vHa_button[aria-disabled=true]{opacity:.4;cursor:default}.U62vHa_button:focus-visible,.U62vHa_input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}.U62vHa_button[aria-busy=true]>.U62vHa_buttonLabel{opacity:0}.U62vHa_buttonSpinner{justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.U62vHa_input{appearance:none;box-sizing:border-box;min-width:0;max-width:100%;min-height:var(--ds-sidebar-control-height);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;padding:5px 8px;font-size:13px;line-height:20px}.U62vHa_input:disabled{opacity:.4;cursor:default}.U62vHa_input[aria-invalid=true]{border-color:var(--dsw-alias-state-error-primary)}@media (pointer:coarse){.U62vHa_button,.U62vHa_input{min-height:44px}}.U62vHa_iconButton{appearance:none;box-sizing:border-box;color:var(--dsw-alias-label-secondary);cursor:pointer;border-radius:var(--ds-sidebar-radius);background:0 0;border:none;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex}.U62vHa_iconButtonMd{width:var(--ds-sidebar-icon-size);height:var(--ds-sidebar-icon-size)}.U62vHa_iconButtonSm{width:var(--ds-sidebar-control-sm);height:var(--ds-sidebar-control-sm);border-radius:var(--ds-sidebar-radius)}.U62vHa_iconButtonXs{border-radius:4px;width:20px;height:20px}.U62vHa_iconButton:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_iconButton:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-1px}.U62vHa_iconButton:disabled{opacity:.4;cursor:default}.U62vHa_iconButtonActive{color:var(--dsw-alias-state-business-primary)}.U62vHa_iconButtonDanger{color:var(--dsw-alias-state-error-primary)}@media (pointer:coarse){.U62vHa_iconButton{width:44px;height:44px}}.U62vHa_chip{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);height:22px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-11);white-space:nowrap;cursor:pointer;background:0 0;align-items:center;gap:4px;padding:0 8px;display:inline-flex}.U62vHa_chip:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_chip:disabled{opacity:.4;cursor:default}.U62vHa_chipActive,.U62vHa_chipActive:hover{background:var(--dsw-alias-interactive-bg-hover-accent);border-color:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-label-primary)}.U62vHa_chipLabel{text-overflow:ellipsis;min-width:0;overflow:hidden}.U62vHa_chipCount{color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}.U62vHa_chipActive .U62vHa_chipCount{color:var(--dsw-alias-label-secondary)}.U62vHa_sectionHeader{box-sizing:border-box;border-bottom:1px solid var(--dsw-alias-border-l1);width:100%;height:28px;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-secondary);align-items:center;gap:6px;padding:0 12px;display:flex}.U62vHa_sectionLabel{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.U62vHa_sectionCount{font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);flex:none}.U62vHa_sectionAction{flex:none;align-items:center;margin-left:auto;display:inline-flex}.U62vHa_notice{box-sizing:border-box;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);white-space:pre-wrap}.U62vHa_noticeWell{padding:4px 12px 8px}.U62vHa_noticePage{text-align:center;padding:16px}.U62vHa_noticeInline{padding:0;font-size:12px;line-height:1.45}.U62vHa_noticeError{color:var(--dsw-alias-state-error-primary)}.U62vHa_noticeWarn{color:var(--dsw-alias-state-warn-primary)}.U62vHa_noticeHint{color:var(--dsw-alias-label-tertiary)}.U62vHa_confirmDialog.U62vHa_confirmDialog{border:1px solid var(--dsw-alias-border-l2);box-shadow:none;gap:var(--ds-sidebar-space-4);border-radius:var(--ds-sidebar-window-radius);background:var(--dsw-alias-bg-layer-1);max-height:100%;padding-bottom:0}.U62vHa_dialogSm.U62vHa_dialogSm{width:min(420px,100vw - 32px);max-width:100%}.U62vHa_dialogMd.U62vHa_dialogMd{width:min(560px,100vw - 32px);max-width:100%}.U62vHa_dialogLg.U62vHa_dialogLg{width:min(calc(var(--ds-sidebar-content-width) + var(--ds-sidebar-gutter) * 2), 100%);max-width:100%}.U62vHa_confirmContent{flex:auto;min-height:0;overflow-y:auto}.U62vHa_confirmContent>div:first-child{padding:var(--ds-sidebar-gutter)}.U62vHa_confirmContent>div:last-child{padding:0 var(--ds-sidebar-gutter);margin-top:0}.U62vHa_confirmDialog>:last-child{padding:var(--ds-sidebar-space-3) var(--ds-sidebar-gutter);border-top:1px solid var(--dsw-alias-border-l1);flex:none}.U62vHa_confirmAction{min-height:var(--ds-sidebar-control-height)}.U62vHa_confirmDanger{--dsw-alias-button-primary-fill:var(--dsw-alias-state-error-primary);--dsw-alias-label-primary-foreground:light-dark(var(--dsw-alias-label-primary),var(--dsw-alias-bg-base));--dsw-alias-button-primary-hover:color-mix(in srgb, var(--dsw-alias-state-error-primary) 88%, light-dark(var(--dsw-alias-bg-base),var(--dsw-alias-label-primary)))}.U62vHa_confirmDesc{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-primary);margin:0;font-size:13px;line-height:20px}.U62vHa_dialogBody{gap:var(--ds-sidebar-space-3);flex-direction:column;min-width:0;display:flex}@media (pointer:coarse){.U62vHa_confirmAction{min-height:44px}.U62vHa_confirmContent>div:first-child>button{width:44px;height:44px}}.U62vHa_statusBadge{font:var(--dsw-font-xxxs-strong-11);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);border-radius:2px;flex:none;align-items:center;gap:4px;padding:0 4px;display:inline-flex}.U62vHa_statusBadgeLeading{flex:none;align-items:center;display:inline-flex}.U62vHa_statusBadgeSoft{border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);height:20px;padding:0 6px}.U62vHa_statusBadge[data-tone=modified],.U62vHa_statusBadge[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.U62vHa_statusBadge[data-tone=added],.U62vHa_statusBadge[data-tone=untracked],.U62vHa_statusBadge[data-tone=success]{color:var(--ds-sidebar-success-ink)}.U62vHa_statusBadge[data-tone=deleted],.U62vHa_statusBadge[data-tone=conflict],.U62vHa_statusBadge[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.U62vHa_statusBadge[data-tone=renamed],.U62vHa_statusBadge[data-tone=write],.U62vHa_statusBadge[data-tone=business]{color:var(--dsw-alias-state-business-primary)}.U62vHa_statusBadge[data-tone=read]{color:var(--dsw-alias-state-success-primary)}.U62vHa_statusBadge[data-tone=edit]{color:var(--dsw-alias-state-warn-primary)}.U62vHa_statusBadge[data-tone=neutral]{color:var(--dsw-alias-label-tertiary)}.U62vHa_statusBadgeSoft[data-tone=business]{border-color:color-mix(in srgb, var(--dsw-alias-state-business-primary) 30%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=success]{border-color:color-mix(in srgb, var(--ds-sidebar-success-ink) 28%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--ds-sidebar-success-fill) 9%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=warn]{border-color:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 32%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=error]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 32%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_downloadLink{align-items:center;gap:var(--ds-sidebar-space-2);border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-strong-12);cursor:pointer;transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out), border-color var(--ds-transition-duration-slow) var(--ds-ease-in-out);border-radius:6px;padding:6px 14px;text-decoration:none;display:inline-flex}.U62vHa_downloadLink:hover{background:var(--dsw-alias-interactive-bg-hover)}.U62vHa_downloadLink:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.U62vHa_downloadLinkInline{color:inherit;font:inherit;background:0 0;border:0;border-radius:0;padding:0;text-decoration:underline}.U62vHa_downloadLinkInline:hover{background:0 0}.U62vHa_fileChip{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);min-width:0;max-width:100%;height:22px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-11);align-items:center;gap:6px;padding:0 8px;display:inline-flex}.U62vHa_fileChipIcon{flex:none;display:inline-flex}.U62vHa_fileChipName{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.U62vHa_fileChipSize{color:var(--dsw-alias-label-tertiary);flex:none}.U62vHa_fileChip[data-unavailable=true]{opacity:.4}";
+	const tagId$12 = "dsh-better-sidebar/kit.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$12) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$12;
+		tag.textContent = css$12;
+		document.head.appendChild(tag);
+	}
+	var kit_module_css_default = {
+		"iconButtonActive": ["U62vHa_iconButtonActive"].join(" "),
+		"downloadLinkInline": ["U62vHa_downloadLinkInline"].join(" "),
+		"fileChipName": ["U62vHa_fileChipName"].join(" "),
+		"chipActive": ["U62vHa_chipActive"].join(" "),
+		"buttonPrimary": ["U62vHa_buttonPrimary", "U62vHa_button"].join(" "),
+		"input": ["U62vHa_input"].join(" "),
+		"sectionAction": ["U62vHa_sectionAction"].join(" "),
+		"notice": ["U62vHa_notice"].join(" "),
+		"noticeError": ["U62vHa_noticeError"].join(" "),
+		"noticePage": ["U62vHa_noticePage"].join(" "),
+		"iconButtonSm": ["U62vHa_iconButtonSm"].join(" "),
+		"dialogBody": ["U62vHa_dialogBody"].join(" "),
+		"statusBadgeSoft": ["U62vHa_statusBadgeSoft"].join(" "),
+		"fileChipSize": ["U62vHa_fileChipSize"].join(" "),
+		"fileChipIcon": ["U62vHa_fileChipIcon"].join(" "),
+		"sectionLabel": ["U62vHa_sectionLabel"].join(" "),
+		"confirmDesc": ["U62vHa_confirmDesc"].join(" "),
+		"dialogSm": ["U62vHa_dialogSm"].join(" "),
+		"noticeInline": ["U62vHa_noticeInline"].join(" "),
+		"confirmDialog": ["U62vHa_confirmDialog"].join(" "),
+		"button": ["U62vHa_button"].join(" "),
+		"buttonLink": ["U62vHa_buttonLink"].join(" "),
+		"confirmContent": ["U62vHa_confirmContent"].join(" "),
+		"iconButtonMd": ["U62vHa_iconButtonMd"].join(" "),
+		"buttonGhost": ["U62vHa_buttonGhost"].join(" "),
+		"chipLabel": ["U62vHa_chipLabel"].join(" "),
+		"sectionCount": ["U62vHa_sectionCount"].join(" "),
+		"statusBadge": ["U62vHa_statusBadge"].join(" "),
+		"dialogLg": ["U62vHa_dialogLg"].join(" "),
+		"chipCount": ["U62vHa_chipCount"].join(" "),
+		"confirmDanger": ["U62vHa_confirmDanger"].join(" "),
+		"statusBadgeLeading": ["U62vHa_statusBadgeLeading"].join(" "),
+		"sectionHeader": ["U62vHa_sectionHeader"].join(" "),
+		"buttonSpinner": ["U62vHa_buttonSpinner"].join(" "),
+		"buttonSm": ["U62vHa_buttonSm"].join(" "),
+		"noticeWell": ["U62vHa_noticeWell"].join(" "),
+		"dialogMd": ["U62vHa_dialogMd"].join(" "),
+		"chip": ["U62vHa_chip"].join(" "),
+		"downloadLink": ["U62vHa_downloadLink"].join(" "),
+		"noticeHint": ["U62vHa_noticeHint"].join(" "),
+		"confirmAction": ["U62vHa_confirmAction"].join(" "),
+		"iconButton": ["U62vHa_iconButton"].join(" "),
+		"iconButtonDanger": ["U62vHa_iconButtonDanger"].join(" "),
+		"noticeWarn": ["U62vHa_noticeWarn"].join(" "),
+		"fileChip": ["U62vHa_fileChip"].join(" "),
+		"iconButtonXs": ["U62vHa_iconButtonXs"].join(" "),
+		"buttonLabel": ["U62vHa_buttonLabel"].join(" "),
+		"buttonXs": ["U62vHa_buttonXs"].join(" ")
+	};
+	// src/client/ui/kit.tsx
+	/**
+	* The plugin's GLOBAL UI atoms — the one place the files page, the changes
+	* page, the tasks page and every future page take their row chrome, badges,
+	* state lines and confirmations from.
+	*
+	* Why they exist: the repo carried 14 duplicated empty/error/hint classes
+	* across four stylesheets (two of them byte-identical), two copies of the
+	* Cancel/Confirm modal, five icon-button recipes (including a class-NAME
+	* collision: `.iconButton` was a 28px circle in one sheet and a 24px square
+	* in another) and five chip/toggle recipes. These components own those
+	* pictures ONCE, cut to the plugin's native scale (see
+	* `docs/plans/2026-09-27-files-changes-uiux.md` §1): 12px body, 11px meta,
+	* 28px controls/rows, 2/3/4/8px radii, one accent.
+	*
+	* Skin contract: every paint comes from `kit.module.css` and resolves to a
+	* `--dsw-*` / `--ds-*` token (`tests/theme.spec.ts` scans the sheet).
+	*/
+	/**
+	* A 32px (`md`), 26px (`sm`), or 20px (`xs`) square glyph button — the ONE
+	* icon button of the plugin. Callers that need a pressed state pass `active`;
+	* the danger tone only recolors the glyph/hover, never the geometry.
+	*/
+	const IconButton = (0, react.forwardRef)(function IconButton(props, ref) {
+		const { icon, label, title, onClick, size = "md", active, disabled, danger, className, ...nativeProps } = props;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+			...nativeProps,
+			ref,
+			type: "button",
+			"data-size": size,
+			className: clsx(kit_module_css_default.iconButton, size === "xs" ? kit_module_css_default.iconButtonXs : size === "sm" ? kit_module_css_default.iconButtonSm : kit_module_css_default.iconButtonMd, active === true && kit_module_css_default.iconButtonActive, danger === true && kit_module_css_default.iconButtonDanger, className),
+			"aria-label": label,
+			title: title ?? label,
+			disabled,
+			"aria-pressed": active ?? nativeProps["aria-pressed"],
+			onClick: (event) => {
+				onClick(event);
+			},
+			children: icon
+		});
+	});
+	/** A shared text action. Busy actions keep their label and width while waiting. */
+	const ActionButton = (0, react.forwardRef)(function ActionButton({ variant = "outline", busy, disabled, className, children, type = "button", size = "md", danger, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
+			...props,
+			ref,
+			type,
+			disabled: disabled || busy,
+			"aria-busy": busy || void 0,
+			"data-variant": variant,
+			"data-size": size,
+			className: clsx(kit_module_css_default.button, variant === "primary" && kit_module_css_default.buttonPrimary, variant === "ghost" && kit_module_css_default.buttonGhost, variant === "link" && kit_module_css_default.buttonLink, size === "xs" && kit_module_css_default.buttonXs, size === "sm" && kit_module_css_default.buttonSm, danger && kit_module_css_default.confirmDanger, className),
+			children: [busy && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: kit_module_css_default.buttonSpinner,
+				"aria-hidden": true,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, {
+					inline: true,
+					size: 14,
+					label: "",
+					role: "presentation"
+				})
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: kit_module_css_default.buttonLabel,
+				children
+			})]
+		});
+	});
+	/**
+	* The ONE download affix: a real anchor carrying `download`, so the file goes
+	* to disk instead of opening a tab. `button` is the bordered pill a fallback
+	* pane offers as its way out; `inline` is the underlined escape hatch a notice
+	* bar puts beside its sentence. Four surfaces cut this recipe by hand before
+	* (binary download, media fallback, PDF toolbar, large-file notice).
+	*/
+	function DownloadLink(props) {
+		const { href, children, variant = "button", className } = props;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
+			className: clsx(kit_module_css_default.downloadLink, variant === "inline" && kit_module_css_default.downloadLinkInline, className),
+			href,
+			download: true,
+			children
+		});
+	}
+	/**
+	* The plugin's state lines: empty / loading / error / warn / hint.
+	* `tone` picks the geometry (`page` = centered 16px block, `well` = the
+	* compact 4/12/8 line inside a list, `inline` = 10px micro copy).
+	*/
+	function Notice(props) {
+		const tone = props.tone ?? "well";
+		if (props.kind === "loading") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, {
+			label: props.children,
+			inline: tone === "inline",
+			centered: tone === "page",
+			role: props.role,
+			className: clsx(kit_module_css_default.notice, tone === "page" ? kit_module_css_default.noticePage : tone === "inline" ? kit_module_css_default.noticeInline : kit_module_css_default.noticeWell, kit_module_css_default.noticeHint, props.className)
+		});
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			className: clsx(kit_module_css_default.notice, tone === "page" ? kit_module_css_default.noticePage : tone === "inline" ? kit_module_css_default.noticeInline : kit_module_css_default.noticeWell, props.kind === "error" && kit_module_css_default.noticeError, props.kind === "warn" && kit_module_css_default.noticeWarn, props.kind === "hint" && kit_module_css_default.noticeHint, props.className),
+			"data-kind": props.kind,
+			role: props.role ?? (props.kind === "error" ? "alert" : void 0),
+			children: props.children
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/workbench-section.module.css.mjs
+	const css$11 = ".IuVBOG_root{box-sizing:border-box;flex-direction:column;width:100%;min-width:0;min-height:0;display:flex}.IuVBOG_root[data-open=true]{flex:auto}.IuVBOG_root[data-open=false]{flex:none}.IuVBOG_root[data-size=compact][data-open=true]{flex:0 auto;max-height:40%}.IuVBOG_header{box-sizing:border-box;min-height:var(--ds-workbench-bar,28px);height:var(--ds-workbench-bar,28px);border-top:1px solid var(--dsw-alias-border-l2);background:0 0;flex:none;align-items:center;display:flex}.IuVBOG_heading{min-width:0;font:inherit;flex:auto;margin:0}.IuVBOG_toggle{box-sizing:border-box;width:100%;min-width:0;min-height:var(--ds-workbench-bar,28px);color:var(--dsw-alias-label-secondary);text-align:left;cursor:pointer;background:0 0;border:0;border-radius:0;align-items:center;gap:6px;padding:0 8px;font-size:13px;font-weight:500;line-height:20px;display:flex}.IuVBOG_toggle:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.IuVBOG_toggle:active{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}.IuVBOG_toggle:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,var(--dsw-alias-label-primary));outline-offset:-2px}.IuVBOG_root[data-level=\"1\"]>.IuVBOG_header .IuVBOG_toggle{padding-inline-start:20px}.IuVBOG_chevron{width:12px;height:20px;color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;display:inline-flex}.IuVBOG_chevron svg{flex:none;display:block}.IuVBOG_icon{color:var(--dsw-alias-label-secondary);flex:none;justify-content:center;align-items:center;display:inline-flex}.IuVBOG_icon svg{flex:none;width:14px;height:14px;display:block}.IuVBOG_title{text-overflow:ellipsis;white-space:nowrap;flex:auto;min-width:0;overflow:hidden}.IuVBOG_count{color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums;flex:none;padding:0 2px;font-size:11px;line-height:16px}.IuVBOG_actions{flex:none;align-items:center;gap:2px;padding-inline-end:6px;display:flex}.IuVBOG_body{box-sizing:border-box;flex-direction:column;flex:auto;min-width:0;min-height:0;display:flex}.IuVBOG_body[hidden]{display:none}@media (hover:none),(pointer:coarse){.IuVBOG_header,.IuVBOG_toggle{min-height:44px}}@media (prefers-reduced-motion:reduce){.IuVBOG_toggle{transition:none}}";
+	const tagId$11 = "dsh-better-sidebar/workbench-section.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$11) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$11;
+		tag.textContent = css$11;
+		document.head.appendChild(tag);
+	}
+	["IuVBOG_count"].join(" "), ["IuVBOG_chevron"].join(" "), ["IuVBOG_root"].join(" "), ["IuVBOG_header"].join(" "), ["IuVBOG_heading"].join(" "), ["IuVBOG_title"].join(" "), ["IuVBOG_actions"].join(" "), ["IuVBOG_body"].join(" "), ["IuVBOG_icon"].join(" "), ["IuVBOG_toggle"].join(" ");
+	// src/client/ui/WorkbenchSection.tsx
+	/**
+	* One collapsible workbench section: the VSCode-style `>` bar.
+	*
+	* The header is a native button inside its heading, so Enter/Space activation,
+	* focus order and the pressed/expanded announcement come from the platform.
+	* `actions` sit BESIDE that button (never inside it): a toolbar control must
+	* stay clickable without collapsing or expanding the section.
+	*
+	* The body stays mounted while collapsed (`hidden`), which is what lets a
+	* caller's draft — a range form, a search box, an uncommitted selection — come
+	* back exactly as it was left. The owning page controls `open`; this component
+	* only requests the next value through `onOpenChange`.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/workbench-stack.module.css.mjs
+	const css$10 = ".f4yntq_stack{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;overflow-y:auto}.f4yntq_stackPane{flex:none;min-width:0;display:flex}.f4yntq_stackPane>*{width:100%;min-width:0}.f4yntq_stackPane[data-expanded=true]{flex:1 0 112px;min-height:112px}.f4yntq_sash{cursor:row-resize;touch-action:none;box-sizing:border-box;background:var(--dsw-alias-border-l2) content-box;outline:none;flex:0 0 7px;padding-block:3px;position:relative}.f4yntq_sash+.f4yntq_stackPane>div>div:first-child{border-top:0}.f4yntq_sash:hover,.f4yntq_sash:focus-visible,.f4yntq_sash:active{background-color:var(--ds-sidebar-accent)}@media (pointer:coarse){.f4yntq_stackPane[data-expanded=true]{flex-basis:156px;min-height:156px}.f4yntq_sash{flex-basis:14px;padding-block:6px 7px}}";
+	const tagId$10 = "dsh-better-sidebar/workbench-stack.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$10) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$10;
+		tag.textContent = css$10;
+		document.head.appendChild(tag);
+	}
+	["f4yntq_stack"].join(" "), ["f4yntq_stackPane"].join(" "), ["f4yntq_sash"].join(" ");
+	// src/client/ui/WorkbenchStack.tsx
+	/** A vertical workbench stack. A sash redistributes only the two nearest open sections. */
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/menu.module.css.mjs
+	const css$9 = ".fBzyka_menu.fBzyka_menu,.fBzyka_menu [role=menu]{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);box-shadow:none;backdrop-filter:none;font:var(--dsw-font-xxs-12);border-radius:8px;font-size:13px;line-height:20px}.fBzyka_menu [data-menu-material]{background:var(--dsw-alias-bg-layer-2);backdrop-filter:none}.fBzyka_menu [role=menuitem]{min-height:28px;font:inherit;border-radius:4px}.fBzyka_menu [role=separator]{border-width:1px}@media (pointer:coarse){.fBzyka_menu [role=menuitem]{min-height:44px}}";
+	const tagId$9 = "dsh-better-sidebar/menu.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$9) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$9;
+		tag.textContent = css$9;
+		document.head.appendChild(tag);
+	}
+	var menu_module_css_default = { "menu": ["fBzyka_menu"].join(" ") };
+	// src/client/ui/Menu.tsx
+	const MenuSurface = (0, react.forwardRef)(function MenuSurface({ className, role = "menu", ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.MenuSurface, {
+			...props,
+			ref,
+			role,
+			className: clsx(design_module_css_default.surface, menu_module_css_default.menu, className)
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/select-menu.module.css.mjs
+	const css$8 = ".tQaXqq_root{width:100%;min-width:0;max-width:100%;display:flex}.tQaXqq_trigger{justify-content:space-between;align-items:center;gap:var(--ds-sidebar-space-2);text-align:start;cursor:pointer;width:100%;display:inline-flex;}.tQaXqq_triggerSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.tQaXqq_trigger:hover,.tQaXqq_trigger[aria-expanded=true]{background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-label-tertiary)}.tQaXqq_trigger:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.tQaXqq_trigger:disabled{opacity:.4;cursor:default}.tQaXqq_trigger>svg{flex:none}.tQaXqq_label{text-overflow:ellipsis;white-space:nowrap;text-align:start;flex:1;min-width:0;overflow:hidden}.tQaXqq_list{overscroll-behavior:contain;max-width:calc(100vw - 24px);max-height:min(320px,100dvh - 24px);overflow-y:auto}.tQaXqq_optionCopy{flex-direction:column;gap:2px;min-width:0;display:flex}.tQaXqq_optionDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);white-space:normal;overflow-wrap:anywhere}@media (pointer:coarse){.tQaXqq_trigger{min-height:44px}}";
+	const tagId$8 = "dsh-better-sidebar/select-menu.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$8) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$8;
+		tag.textContent = css$8;
+		document.head.appendChild(tag);
+	}
+	["tQaXqq_root"].join(" "), ["tQaXqq_trigger", kit_module_css_default["input"]].join(" "), ["tQaXqq_label"].join(" "), ["tQaXqq_triggerSm"].join(" "), ["tQaXqq_optionDescription"].join(" "), ["tQaXqq_list"].join(" "), ["tQaXqq_optionCopy"].join(" ");
+	// src/client/ui/SelectMenu.tsx
+	/** Shared single and multiple choice control with host placement and keyboard behavior. */
+	// src/client/shell/ime-guard.ts
+	/** The CONSERVATIVE decision, for non-intercepting callers where misreading a
+	*  composition key costs more than ignoring an ordinary one: a bare 229 counts
+	*  even outside a composition window. Pure — reads no module state, so it
+	*  answers the same before, during and after a composition. */
+	function isLikelyImeKey(event) {
+		return event.isComposing === true || event.keyCode === 229;
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/controls.module.css.mjs
+	const css$7 = ".KSVoXa_inputSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.KSVoXa_number{font-variant-numeric:tabular-nums}.KSVoXa_textarea{resize:vertical;width:100%;min-height:80px;line-height:20px;display:block}.KSVoXa_checkbox{vertical-align:middle;flex:none;justify-content:center;align-items:center;width:20px;height:20px;display:inline-flex;position:relative}.KSVoXa_checkboxInput{opacity:0;cursor:pointer;width:100%;height:100%;margin:0;position:absolute;inset:0}.KSVoXa_checkboxBox{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-base);width:16px;height:16px;color:var(--dsw-alias-label-primary-foreground);pointer-events:none;border-radius:4px;justify-content:center;align-items:center;display:inline-flex}.KSVoXa_checkboxBox svg{visibility:hidden}.KSVoXa_checkboxInput:checked+.KSVoXa_checkboxBox{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.KSVoXa_checkboxInput:checked+.KSVoXa_checkboxBox svg{visibility:visible}.KSVoXa_checkboxInput:indeterminate+.KSVoXa_checkboxBox{background:var(--dsw-alias-interactive-bg-active)}.KSVoXa_checkboxInput:indeterminate+.KSVoXa_checkboxBox:after{content:\"\";background:var(--dsw-alias-label-primary);width:8px;height:1px}.KSVoXa_checkboxInput:focus-visible+.KSVoXa_checkboxBox{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.KSVoXa_checkboxInput:disabled{cursor:default}.KSVoXa_checkboxInput:disabled+.KSVoXa_checkboxBox{opacity:.4}.KSVoXa_switch{cursor:pointer;background:0 0;border:0;flex:none;justify-content:center;align-items:center;width:36px;min-height:28px;padding:0;display:inline-flex}.KSVoXa_switchTrack{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-interactive-bg-active);border-radius:12px;align-items:center;width:32px;height:18px;padding:2px;display:flex}.KSVoXa_switchThumb{background:var(--dsw-alias-label-secondary);border-radius:50%;width:12px;height:12px;transition:transform .1s}.KSVoXa_switch[aria-checked=true] .KSVoXa_switchTrack{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.KSVoXa_switch[aria-checked=true] .KSVoXa_switchThumb{background:var(--dsw-alias-label-primary-foreground);transform:translate(14px)}.KSVoXa_switch:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:6px}.KSVoXa_switch:disabled{opacity:.4;cursor:default}.KSVoXa_tabs{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:4px;min-width:0;padding:4px;display:flex}.KSVoXa_tab{min-height:var(--ds-sidebar-control-sm);color:var(--dsw-alias-label-secondary);padding:2px 10px;}.KSVoXa_tab[aria-selected=true]{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary);font-weight:600}.KSVoXa_tabsSegmented{background:var(--dsw-alias-bg-module-platform);border:0;border-radius:8px;gap:2px;padding:3px}.KSVoXa_tabSegmented{min-width:0;min-height:28px;color:var(--dsw-alias-label-secondary);white-space:nowrap;text-overflow:ellipsis;background:0 0;border:0;border-radius:6px;flex:1 1 0;padding:2px 6px;font-size:13px;font-weight:500;line-height:20px;overflow:hidden}.KSVoXa_tabSegmented[aria-selected=true]{background:var(--dsw-alias-bg-layer-3);border:.5px solid var(--dsw-alias-border-l3);color:var(--dsw-alias-label-primary)}.KSVoXa_tabSegmented:disabled{opacity:.4}.KSVoXa_tabsUnderline{border-bottom:0;align-items:stretch;gap:24px;padding:0}.KSVoXa_tabUnderline{min-height:28px;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xs-13);background:0 0;border:0;border-radius:0;padding:0;font-weight:500;position:relative}.KSVoXa_tabUnderline:hover:not(:disabled):not([aria-disabled=true]){color:var(--dsw-alias-label-primary);background:0 0}.KSVoXa_tabUnderline:after{content:\"\";background:0 0;border-radius:2px;height:2px;position:absolute;bottom:-1px;left:0;right:0}.KSVoXa_tabUnderline[aria-selected=true]{color:var(--dsw-alias-state-business-primary);background:0 0;font-weight:500}.KSVoXa_tabUnderline[aria-selected=true]:after{background:var(--dsw-alias-state-business-primary)}.KSVoXa_tabUnderline:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-2px}.KSVoXa_settingRow{border-bottom:1px solid var(--dsw-alias-border-l1);justify-content:space-between;align-items:center;gap:24px;min-width:0;padding:12px 0;display:flex}.KSVoXa_settingCopy{flex:1;min-width:0}.KSVoXa_settingLabel{color:var(--dsw-alias-label-primary);font:inherit}.KSVoXa_settingDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);overflow-wrap:anywhere;margin-top:4px}.KSVoXa_settingControl{flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0;max-width:60%;display:flex}@media (width<=480px){.KSVoXa_settingRow{flex-direction:column;align-items:flex-start;gap:8px}.KSVoXa_settingControl{justify-content:flex-start;width:100%;max-width:100%}}@media (pointer:coarse){.KSVoXa_checkbox,.KSVoXa_switch{min-width:44px;min-height:44px}.KSVoXa_tab,.KSVoXa_tabSegmented,.KSVoXa_tabUnderline{min-height:44px}}@media (prefers-reduced-motion:reduce){.KSVoXa_switchThumb{transition:none}}";
+	const tagId$7 = "dsh-better-sidebar/controls.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$7) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$7;
+		tag.textContent = css$7;
+		document.head.appendChild(tag);
+	}
+	var controls_module_css_default = {
+		"number": ["KSVoXa_number"].join(" "),
+		"checkboxInput": ["KSVoXa_checkboxInput"].join(" "),
+		"tabsSegmented": ["KSVoXa_tabsSegmented"].join(" "),
+		"tabSegmented": ["KSVoXa_tabSegmented"].join(" "),
+		"tabUnderline": ["KSVoXa_tabUnderline"].join(" "),
+		"switch": ["KSVoXa_switch"].join(" "),
+		"tabs": ["KSVoXa_tabs"].join(" "),
+		"checkbox": ["KSVoXa_checkbox"].join(" "),
+		"switchTrack": ["KSVoXa_switchTrack"].join(" "),
+		"checkboxBox": ["KSVoXa_checkboxBox"].join(" "),
+		"tab": [
+			"KSVoXa_tab",
+			kit_module_css_default["button"],
+			kit_module_css_default["buttonGhost"]
+		].join(" "),
+		"settingRow": ["KSVoXa_settingRow"].join(" "),
+		"settingCopy": ["KSVoXa_settingCopy"].join(" "),
+		"settingDescription": ["KSVoXa_settingDescription"].join(" "),
+		"inputSm": ["KSVoXa_inputSm"].join(" "),
+		"textarea": ["KSVoXa_textarea"].join(" "),
+		"settingLabel": ["KSVoXa_settingLabel"].join(" "),
+		"settingControl": ["KSVoXa_settingControl"].join(" "),
+		"tabsUnderline": ["KSVoXa_tabsUnderline"].join(" "),
+		"switchThumb": ["KSVoXa_switchThumb"].join(" ")
+	};
+	// src/client/ui/controls.tsx
+	const TextInput = (0, react.forwardRef)(function TextInput({ className, type = "text", size = "md", noDrag, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+			...props,
+			...noDrag === true ? { "data-window-no-drag": "" } : {},
+			ref,
+			type,
+			"data-size": size,
+			className: clsx(kit_module_css_default.input, size === "sm" && controls_module_css_default.inputSm, className)
+		});
+	});
+	(0, react.forwardRef)(function NumberInput({ className, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TextInput, {
+			...props,
+			ref,
+			type: "number",
+			className: clsx(controls_module_css_default.number, className)
+		});
+	});
+	(0, react.forwardRef)(function TextArea({ className, noDrag, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("textarea", {
+			...props,
+			...noDrag === true ? { "data-window-no-drag": "" } : {},
+			ref,
+			className: clsx(kit_module_css_default.input, controls_module_css_default.textarea, className)
+		});
+	});
+	(0, react.forwardRef)(function Checkbox({ className, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+			className: controls_module_css_default.checkbox,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+				...props,
+				ref,
+				type: "checkbox",
+				className: clsx(controls_module_css_default.checkboxInput, className)
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: controls_module_css_default.checkboxBox,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("svg", {
+					viewBox: "0 0 16 16",
+					width: "14",
+					height: "14",
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", {
+						d: "m3 8 3 3 7-7",
+						fill: "none",
+						stroke: "currentColor",
+						strokeWidth: "1.5",
+						strokeLinecap: "round",
+						strokeLinejoin: "round"
+					})
+				})
+			})]
+		});
+	});
+	(0, react.forwardRef)(function ToggleSwitch({ checked, onChange, onClick, className, type = "button", ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+			...props,
+			ref,
+			type,
+			role: "switch",
+			"aria-checked": checked,
+			className: clsx(controls_module_css_default.switch, className),
+			onClick: (event) => {
+				onClick?.(event);
+				if (!event.defaultPrevented) onChange(!checked);
+			},
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: controls_module_css_default.switchTrack,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: controls_module_css_default.switchThumb })
+			})
+		});
+	});
+	/** Automatic activation, roving focus and one Tab stop per tablist. */
+	function Tabs({ value, options, onChange, ariaLabel, className, variant = "plain" }) {
+		const id = (0, react.useId)();
+		const list = (0, react.useRef)(null);
+		const enabled = options.filter((option) => !option.disabled);
+		const segmented = variant === "segmented";
+		const underline = variant === "underline";
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			ref: list,
+			"aria-orientation": "horizontal",
+			role: "tablist",
+			"aria-label": ariaLabel,
+			"data-variant": variant,
+			className: clsx(controls_module_css_default.tabs, segmented && controls_module_css_default.tabsSegmented, underline && controls_module_css_default.tabsUnderline, className),
+			children: options.map((option) => /* @__PURE__ */ (0, react.createElement)("button", {
+				...Object.fromEntries(Object.entries(option).filter(([key]) => key.startsWith("data-"))),
+				key: option.value,
+				type: "button",
+				role: "tab",
+				id: option.id ?? id + option.value,
+				"aria-controls": option.controls,
+				"aria-selected": value === option.value,
+				disabled: option.disabled,
+				title: option.title,
+				tabIndex: value === option.value || !enabled.some((item) => item.value === value) && option === enabled[0] ? 0 : -1,
+				className: clsx(controls_module_css_default.tab, segmented && controls_module_css_default.tabSegmented, underline && controls_module_css_default.tabUnderline),
+				onClick: () => {
+					onChange(option.value);
+				},
+				onKeyDown: (event) => {
+					if (event.altKey || event.ctrlKey || event.metaKey || isLikelyImeKey(event.nativeEvent)) return;
+					if (![
+						"ArrowLeft",
+						"ArrowRight",
+						"Home",
+						"End"
+					].includes(event.key) || enabled.length === 0) return;
+					event.preventDefault();
+					const current = enabled.findIndex((item) => item.value === option.value);
+					const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+					const step = event.key === "ArrowRight" !== rtl ? 1 : -1;
+					const index = event.key === "Home" ? 0 : event.key === "End" ? enabled.length - 1 : (current + step + enabled.length) % enabled.length;
+					const next = enabled[index];
+					onChange(next.value);
+					const focusNext = () => {
+						(list.current?.querySelectorAll("[role=\"tab\"]")[options.indexOf(next)])?.focus();
+					};
+					focusNext();
+					queueMicrotask(focusNext);
+				}
+			}, option.label))
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/patterns.module.css.mjs
+	const css$6 = ".T-p4YG_factList{flex-direction:column;min-width:0;margin:0;padding:0;display:flex}.T-p4YG_factRow{align-items:baseline;gap:var(--ds-sidebar-space-1) var(--ds-sidebar-space-3);min-width:0;font:var(--dsw-font-xxs-12);flex-wrap:wrap;padding:3px 0;display:flex}.T-p4YG_factLabel{min-width:72px;color:var(--dsw-alias-label-tertiary);flex:none}.T-p4YG_factValue{overflow-wrap:anywhere;min-width:0;color:var(--dsw-alias-label-primary);flex:160px}.T-p4YG_factAction{flex:none}.T-p4YG_factRow[data-tone=error] .T-p4YG_factValue{color:var(--dsw-alias-state-error-primary)}.T-p4YG_factRow[data-tone=warn] .T-p4YG_factValue{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_factRow[data-tone=success] .T-p4YG_factValue{color:var(--dsw-alias-state-success-primary)}.T-p4YG_factRow[data-tone=business] .T-p4YG_factValue{color:var(--dsw-alias-state-business-primary)}.T-p4YG_mono{font-family:var(--dsw-font-mono,var(--ds-font-family-code));font-variant-numeric:tabular-nums}.T-p4YG_listRow{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;min-height:30px;padding:4px var(--ds-sidebar-space-2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);display:flex}.T-p4YG_listRow:hover{background:var(--dsw-alias-interactive-bg-hover)}.T-p4YG_listRow[data-selected=true]{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}.T-p4YG_listRow[data-dimmed=true]{color:var(--dsw-alias-label-tertiary)}.T-p4YG_listRow[data-disabled=true]{opacity:.4}.T-p4YG_listRow[data-disabled=true]:hover{background:0 0}.T-p4YG_listRowLeading{color:var(--dsw-alias-label-tertiary);flex:none;align-items:center;display:inline-flex}.T-p4YG_listRowMain{text-align:start;flex-direction:column;flex:auto;gap:1px;min-width:0;display:flex}.T-p4YG_listRowName{white-space:nowrap;text-overflow:ellipsis;min-width:0;font-size:13px;line-height:18px;overflow:hidden}.T-p4YG_listRowTitle{appearance:none;min-width:0;color:inherit;font:inherit;text-align:start;cursor:pointer;background:0 0;border:0;flex-direction:column;flex:auto;align-items:stretch;gap:1px;padding:0;display:flex}.T-p4YG_listRowTitle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;border-radius:var(--ds-sidebar-radius)}.T-p4YG_listRowSubtitle{min-width:0;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.T-p4YG_listRowMeta{align-items:center;gap:var(--ds-sidebar-space-2);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;flex:none;display:inline-flex}.T-p4YG_listRowActions{opacity:0;flex:none;align-items:center;gap:2px;display:inline-flex}.T-p4YG_listRowActions>button{color:var(--dsw-alias-label-tertiary)}.T-p4YG_listRow:hover .T-p4YG_listRowActions,.T-p4YG_listRow:focus-within .T-p4YG_listRowActions,.T-p4YG_listRow[data-selected=true] .T-p4YG_listRowActions{opacity:1}@media (pointer:coarse){.T-p4YG_listRow{min-height:44px}.T-p4YG_listRowActions{opacity:1}}.T-p4YG_empty{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);text-align:center;flex-direction:column;display:flex}.T-p4YG_emptyPage{padding:var(--ds-sidebar-gutter)}.T-p4YG_emptyWell{padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3) var(--ds-sidebar-space-3)}.T-p4YG_emptyIcon{color:var(--dsw-alias-label-tertiary);display:inline-flex}.T-p4YG_emptyTitle{color:var(--dsw-alias-label-secondary)}.T-p4YG_emptyDescription{overflow-wrap:anywhere;max-width:34em}.T-p4YG_emptyActions{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);margin-top:var(--ds-sidebar-space-1);flex-wrap:wrap;display:inline-flex}.T-p4YG_errorBlock{box-sizing:border-box;align-items:flex-start;gap:var(--ds-sidebar-space-2);min-width:0;padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxs-12);display:flex}.T-p4YG_errorBody{flex-direction:column;flex:auto;gap:2px;min-width:0;display:flex}.T-p4YG_errorMessage{overflow-wrap:anywhere}.T-p4YG_errorDetail{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_errorAction{flex:none}.T-p4YG_field{gap:var(--ds-sidebar-space-1);min-width:0;padding:var(--ds-sidebar-space-2) 0;flex-direction:column;display:flex}.T-p4YG_fieldLabel{color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-strong-11)}.T-p4YG_fieldDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_fieldError{color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_fieldInline{align-items:center;gap:var(--ds-sidebar-space-3);flex-direction:row}.T-p4YG_fieldInline .T-p4YG_fieldControl{flex:auto;min-width:0}.T-p4YG_fieldControl{min-width:0}.T-p4YG_choiceGrid{gap:var(--ds-sidebar-space-1);border:0;flex-direction:column;min-width:0;margin:0;padding:0;display:flex}.T-p4YG_choice{box-sizing:border-box;align-items:flex-start;gap:var(--ds-sidebar-space-2);min-width:0;padding:var(--ds-sidebar-space-2);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);cursor:pointer;display:flex;position:relative}.T-p4YG_choice:hover{background:var(--dsw-alias-interactive-bg-hover)}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked){border-color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-interactive-bg-hover-accent)}.T-p4YG_choice:has(.T-p4YG_choiceInput:focus-visible){outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}.T-p4YG_choice:has(.T-p4YG_choiceInput:disabled){opacity:.5;cursor:default}.T-p4YG_choiceInput{opacity:0;width:100%;height:100%;cursor:inherit;margin:0;position:absolute;inset:0}.T-p4YG_choiceMark{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);width:14px;height:14px;color:var(--dsw-alias-label-primary-foreground);border-radius:50%;flex:none;justify-content:center;align-items:center;margin-top:3px;display:inline-flex}.T-p4YG_choice[data-type=checkbox] .T-p4YG_choiceMark{border-radius:3px}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked) .T-p4YG_choiceMark{border-color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-state-business-primary)}.T-p4YG_choiceMarkGlyph{visibility:hidden}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked) .T-p4YG_choiceMarkGlyph{visibility:visible}.T-p4YG_choiceBody{flex-direction:column;flex:auto;gap:1px;min-width:0;display:flex}.T-p4YG_choiceTitle{overflow-wrap:anywhere;min-width:0}.T-p4YG_choiceMeta{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_choiceIcon{color:var(--dsw-alias-label-tertiary);flex:none;display:inline-flex}@media (pointer:coarse){.T-p4YG_choice{min-height:44px}}.T-p4YG_statusLine{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;min-height:24px;padding:0 var(--ds-sidebar-space-3);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;display:flex}.T-p4YG_statusLine[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.T-p4YG_statusLine[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_statusLine[data-tone=success]{color:var(--dsw-alias-state-success-primary)}.T-p4YG_statusLine[data-tone=business]{color:var(--dsw-alias-state-business-primary)}.T-p4YG_statusLineIcon{flex:none;display:inline-flex}.T-p4YG_statusLineText{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.T-p4YG_statusLineMeta{flex:none}.T-p4YG_statusLineAction{flex:none;align-items:center;margin-left:auto;display:inline-flex}.T-p4YG_statusLinePlain{padding:0}.T-p4YG_actionFooter{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-height:var(--ds-sidebar-control-height);padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);border-top:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);display:flex}.T-p4YG_actionFooterBleed{margin:auto calc(-1 * var(--ds-sidebar-gutter)) calc(-1 * var(--ds-sidebar-gutter));padding:var(--ds-sidebar-space-3) var(--ds-sidebar-gutter);flex:none}.T-p4YG_actionFooterStart{text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;flex:1;min-width:0;overflow:hidden}.T-p4YG_actionFooterEnd{align-items:center;gap:var(--ds-sidebar-space-2);flex:none;margin-left:auto;display:inline-flex}@media (pointer:coarse){.T-p4YG_actionFooter{min-height:44px}}.T-p4YG_callout{box-sizing:border-box;gap:var(--ds-sidebar-space-1);min-width:0;padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);flex-direction:column;display:flex}.T-p4YG_callout[data-tone=business]{border-color:color-mix(in srgb, var(--dsw-alias-state-business-primary) 26%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=warn]{border-color:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 30%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=error]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=success]{border-color:color-mix(in srgb, var(--ds-sidebar-success-ink) 26%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--ds-sidebar-success-fill) 5%, var(--dsw-alias-bg-base))}.T-p4YG_calloutLabel{font:var(--dsw-font-xxxs-strong-11);color:var(--dsw-alias-label-secondary)}.T-p4YG_callout[data-tone=business] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-business-primary)}.T-p4YG_callout[data-tone=warn] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_callout[data-tone=error] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-error-primary)}.T-p4YG_callout[data-tone=success] .T-p4YG_calloutLabel{color:var(--ds-sidebar-success-ink)}.T-p4YG_calloutBody{overflow-wrap:anywhere;min-width:0}.T-p4YG_disclosure{min-width:0}.T-p4YG_disclosureSummary{box-sizing:border-box;cursor:pointer;user-select:none;min-height:28px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxs-12);align-items:center;gap:6px;padding:2px 0;list-style:none;display:flex}.T-p4YG_disclosureSummary::-webkit-details-marker{display:none}.T-p4YG_disclosureSummary:hover{color:var(--dsw-alias-label-primary)}.T-p4YG_disclosureSummary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:var(--ds-sidebar-radius)}.T-p4YG_disclosureChevron{color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;transition:transform .14s;display:inline-flex}.T-p4YG_disclosure[open]>.T-p4YG_disclosureSummary>.T-p4YG_disclosureChevron{transform:rotate(90deg)}.T-p4YG_disclosureLabel{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.T-p4YG_disclosureMeta{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;flex:none;margin-inline-start:auto}.T-p4YG_disclosureBody{min-width:0;padding-top:var(--ds-sidebar-space-1)}@media (prefers-reduced-motion:reduce){.T-p4YG_disclosureChevron{transition:none}}@media (pointer:coarse){.T-p4YG_disclosureSummary{min-height:44px}}.T-p4YG_fallbackPane{min-height:0;padding:var(--ds-sidebar-space-4) var(--ds-sidebar-space-3);text-align:center;flex:1;justify-content:center;align-items:center;display:flex}";
+	const tagId$6 = "dsh-better-sidebar/patterns.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$6) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$6;
+		tag.textContent = css$6;
+		document.head.appendChild(tag);
+	}
+	var patterns_module_css_default = {
+		"errorBlock": ["T-p4YG_errorBlock"].join(" "),
+		"listRowTitle": ["T-p4YG_listRowTitle"].join(" "),
+		"fallbackPane": ["T-p4YG_fallbackPane"].join(" "),
+		"errorDetail": ["T-p4YG_errorDetail"].join(" "),
+		"fieldLabel": ["T-p4YG_fieldLabel"].join(" "),
+		"statusLine": ["T-p4YG_statusLine"].join(" "),
+		"listRowActions": ["T-p4YG_listRowActions"].join(" "),
+		"disclosureChevron": ["T-p4YG_disclosureChevron"].join(" "),
+		"disclosureLabel": ["T-p4YG_disclosureLabel"].join(" "),
+		"factLabel": ["T-p4YG_factLabel"].join(" "),
+		"listRow": ["T-p4YG_listRow"].join(" "),
+		"statusLineText": ["T-p4YG_statusLineText"].join(" "),
+		"disclosureSummary": ["T-p4YG_disclosureSummary"].join(" "),
+		"factAction": ["T-p4YG_factAction"].join(" "),
+		"calloutBody": ["T-p4YG_calloutBody"].join(" "),
+		"disclosureBody": ["T-p4YG_disclosureBody"].join(" "),
+		"choiceInput": ["T-p4YG_choiceInput"].join(" "),
+		"choiceMark": ["T-p4YG_choiceMark"].join(" "),
+		"empty": ["T-p4YG_empty"].join(" "),
+		"emptyTitle": ["T-p4YG_emptyTitle"].join(" "),
+		"factValue": ["T-p4YG_factValue"].join(" "),
+		"disclosure": ["T-p4YG_disclosure"].join(" "),
+		"mono": ["T-p4YG_mono"].join(" "),
+		"field": ["T-p4YG_field"].join(" "),
+		"fieldInline": ["T-p4YG_fieldInline"].join(" "),
+		"choiceMeta": ["T-p4YG_choiceMeta"].join(" "),
+		"disclosureMeta": ["T-p4YG_disclosureMeta"].join(" "),
+		"choice": ["T-p4YG_choice"].join(" "),
+		"choiceIcon": ["T-p4YG_choiceIcon"].join(" "),
+		"factList": ["T-p4YG_factList"].join(" "),
+		"listRowMain": ["T-p4YG_listRowMain"].join(" "),
+		"callout": ["T-p4YG_callout"].join(" "),
+		"listRowLeading": ["T-p4YG_listRowLeading"].join(" "),
+		"choiceMarkGlyph": ["T-p4YG_choiceMarkGlyph"].join(" "),
+		"errorBody": ["T-p4YG_errorBody"].join(" "),
+		"emptyIcon": ["T-p4YG_emptyIcon"].join(" "),
+		"fieldDescription": ["T-p4YG_fieldDescription"].join(" "),
+		"fieldError": ["T-p4YG_fieldError"].join(" "),
+		"choiceGrid": ["T-p4YG_choiceGrid"].join(" "),
+		"statusLineIcon": ["T-p4YG_statusLineIcon"].join(" "),
+		"choiceBody": ["T-p4YG_choiceBody"].join(" "),
+		"choiceTitle": ["T-p4YG_choiceTitle"].join(" "),
+		"errorMessage": ["T-p4YG_errorMessage"].join(" "),
+		"emptyPage": ["T-p4YG_emptyPage"].join(" "),
+		"actionFooter": ["T-p4YG_actionFooter"].join(" "),
+		"statusLinePlain": ["T-p4YG_statusLinePlain"].join(" "),
+		"listRowSubtitle": ["T-p4YG_listRowSubtitle"].join(" "),
+		"fieldControl": ["T-p4YG_fieldControl"].join(" "),
+		"actionFooterStart": ["T-p4YG_actionFooterStart"].join(" "),
+		"errorAction": ["T-p4YG_errorAction"].join(" "),
+		"calloutLabel": ["T-p4YG_calloutLabel"].join(" "),
+		"listRowName": ["T-p4YG_listRowName"].join(" "),
+		"emptyWell": ["T-p4YG_emptyWell"].join(" "),
+		"statusLineMeta": ["T-p4YG_statusLineMeta"].join(" "),
+		"actionFooterBleed": ["T-p4YG_actionFooterBleed"].join(" "),
+		"factRow": ["T-p4YG_factRow"].join(" "),
+		"emptyActions": ["T-p4YG_emptyActions"].join(" "),
+		"statusLineAction": ["T-p4YG_statusLineAction"].join(" "),
+		"emptyDescription": ["T-p4YG_emptyDescription"].join(" "),
+		"actionFooterEnd": ["T-p4YG_actionFooterEnd"].join(" "),
+		"listRowMeta": ["T-p4YG_listRowMeta"].join(" ")
+	};
+	// src/client/ui/patterns.tsx
+	/** The one empty state: glyph, one-line title, optional description, actions. */
+	function EmptyState({ icon, title, description, actions, tone = "well", className, ...dataProps }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			...dataProps,
+			className: clsx(patterns_module_css_default.empty, tone === "page" ? patterns_module_css_default.emptyPage : patterns_module_css_default.emptyWell, className),
+			children: [
+				icon !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyIcon,
+					children: icon
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyTitle,
+					children: title
+				}),
+				description !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyDescription,
+					children: description
+				}),
+				actions !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyActions,
+					children: actions
+				})
+			]
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/source-switcher.module.css.mjs
+	const css$5 = "._9ox-gG_root{width:100%;min-width:0;display:block;container-type:inline-size}._9ox-gG_wide{min-width:0;display:block}._9ox-gG_narrow{min-width:0;display:none}._9ox-gG_tabs{box-sizing:border-box;width:100%}._9ox-gG_tabs>[role=tab]{flex-basis:auto;font-size:12px}._9ox-gG_tabLabel{justify-content:center;align-items:center;gap:6px;min-width:0;max-width:100%;display:inline-flex}._9ox-gG_tabIcon{flex:none;align-items:center;display:inline-flex}._9ox-gG_tabIcon svg{display:block}._9ox-gG_tabText{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}._9ox-gG_select{border-color:var(--dsw-alias-border-l1);background:0 0;justify-content:flex-start;gap:4px;width:100%;min-height:26px;padding:2px 6px;font-size:12px;font-weight:500;line-height:16px;display:flex}._9ox-gG_select>svg:last-child{margin-inline-start:auto}@media (hover:none),(pointer:coarse){._9ox-gG_select{min-height:44px}}@container (width<=519px){._9ox-gG_wide{display:none}._9ox-gG_narrow{display:block}}";
+	const tagId$5 = "dsh-better-sidebar/source-switcher.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$5) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$5;
+		tag.textContent = css$5;
+		document.head.appendChild(tag);
+	}
+	["_9ox-gG_tabs"].join(" "), ["_9ox-gG_wide"].join(" "), ["_9ox-gG_tabLabel"].join(" "), ["_9ox-gG_root"].join(" "), ["_9ox-gG_tabText"].join(" "), ["_9ox-gG_select"].join(" "), ["_9ox-gG_tabIcon"].join(" "), ["_9ox-gG_narrow"].join(" ");
+	// src/client/ui/SourceSwitcher.tsx
+	/**
+	* The shared single-source switcher: a full-width segmented track when the
+	* surface is wide enough, and the same values as a select on narrow surfaces
+	* (the Linear/VSCode rule: never a row of clipped buttons).
+	*
+	* Both forms render from ONE item list; CSS container queries pick the visible
+	* one, so no measurement observer is involved. The hidden form is
+	* `display: none` and therefore out of the tab order.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/search-field.module.css.mjs
+	const css$4 = ".CwxplG_root{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-base);width:100%;min-width:0;min-height:32px;color:var(--dsw-alias-label-tertiary);border-radius:6px;align-items:center;gap:6px;padding:0 8px;display:flex}.CwxplG_root:focus-within{border-color:var(--dsw-alias-state-business-primary)}.CwxplG_icon{width:16px;height:16px;color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;display:inline-flex}.CwxplG_input{width:100%;min-width:0;color:var(--dsw-alias-label-primary);font:inherit;background:0 0;border:0;outline:none;flex:1;padding:0;font-size:13px;line-height:20px}.CwxplG_input::placeholder{color:var(--dsw-alias-label-tertiary)}.CwxplG_input:focus-visible{outline:none}.CwxplG_trailing{flex:none;align-items:center;gap:2px;display:inline-flex}@media (pointer:coarse){.CwxplG_root{min-height:44px}.CwxplG_input{min-height:42px}}";
+	const tagId$4 = "dsh-better-sidebar/search-field.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$4) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$4;
+		tag.textContent = css$4;
+		document.head.appendChild(tag);
+	}
+	var search_field_module_css_default = {
+		"root": ["CwxplG_root"].join(" "),
+		"input": ["CwxplG_input"].join(" "),
+		"icon": ["CwxplG_icon"].join(" "),
+		"trailing": ["CwxplG_trailing"].join(" ")
+	};
+	(0, react.forwardRef)(function SearchField({ icon, trailing, onClear, clearLabel, className, inputClassName, type = "text", ...input }, ref) {
+		const hasValue = typeof input.value === "string" ? input.value.length > 0 : typeof input.value === "number" ? true : Array.isArray(input.value) && input.value.length > 0;
+		const showClear = onClear !== void 0 && hasValue && input.disabled !== true;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			className: clsx(search_field_module_css_default.root, className),
+			role: "search",
+			children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: search_field_module_css_default.icon,
+					"aria-hidden": "true",
+					children: icon ?? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconSearchOutlineRegular, { size: 14 })
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+					...input,
+					ref,
+					type,
+					className: clsx(search_field_module_css_default.input, inputClassName)
+				}),
+				(showClear || trailing !== void 0) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+					className: search_field_module_css_default.trailing,
+					children: [showClear && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+						size: "xs",
+						icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconCloseOutlineRegular, { size: 12 }),
+						label: clearLabel ?? "",
+						onClick: () => {
+							onClear();
+						}
+					}), trailing]
+				})
+			]
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/sidebar-toolbar.module.css.mjs
+	const css$3 = ".eLWfhq_toolbar{box-sizing:border-box;flex:none;align-items:center;gap:4px;min-width:0;min-height:32px;padding:0 8px;display:flex}.eLWfhq_start{flex:1;align-items:center;gap:4px;min-width:0;display:flex}.eLWfhq_end{flex:none;align-items:center;gap:2px;display:flex}@media (pointer:coarse){.eLWfhq_toolbar{min-height:44px}}";
+	const tagId$3 = "dsh-better-sidebar/sidebar-toolbar.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$3) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$3;
+		tag.textContent = css$3;
+		document.head.appendChild(tag);
+	}
+	["eLWfhq_end"].join(" "), ["eLWfhq_toolbar"].join(" "), ["eLWfhq_start"].join(" ");
+	// src/client/ui/use-scroll-load.ts
+	/**
+	* `useScrollLoad`: fetch the next page when the end sentinel approaches.
+	*
+	* The hook is deliberately caller-driven: it never owns a cursor, a page
+	* store or an in-flight latch. It only answers "the reader is near the end
+	* and the owner says another page exists" by invoking `onLoad`; the owner's
+	* synchronous in-flight guard is the single authority on duplicate requests.
+	*
+	* Three independent paths keep a list filled:
+	* - an IntersectionObserver on the sentinel, rooted at the scroll box;
+	* - a scroll listener on that box as the fallback (and the only path where
+	*   IntersectionObserver is unavailable);
+	* - one short-list fill at effect time, skipped while the box has no layout
+	*   (a hidden native-tab body reports `clientHeight === 0`).
+	*
+	* The effect is torn down when `enabled`/`hasMore` goes false, `loading`
+	* changes, or the component unmounts. `version` is the owner's re-arm key: a
+	* new page (or a filter reset) bumps it so the observer is recreated and the
+	* sentinel is evaluated again.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/shell/workbench.module.css.mjs
+	const css$2 = ".Z7igRG_workbench,.Z7igRG_split{flex:1;min-width:0;min-height:0;display:flex}.Z7igRG_splitRow{flex-direction:row}.Z7igRG_splitCol{flex-direction:column}.Z7igRG_splitChild{display:flex;position:relative;overflow:hidden}.Z7igRG_divider{z-index:3;touch-action:none;flex:none;position:relative}.Z7igRG_dividerRow:after,.Z7igRG_dividerCol:after{content:\"\";background:var(--dsw-alias-border-l2);transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out);position:absolute}.Z7igRG_dividerRow{cursor:col-resize;width:7px;margin:0 -2px}.Z7igRG_dividerRow:after{width:1px;top:0;bottom:0;left:50%;transform:translate(-50%)}.Z7igRG_dividerCol{cursor:row-resize;height:7px;margin:-2px 0}.Z7igRG_dividerCol:after{height:1px;top:50%;left:0;right:0;transform:translateY(-50%)}.Z7igRG_divider:hover:after,.Z7igRG_dividerActive:after{background:var(--dsw-alias-interactive-bg-hover-accent)}.Z7igRG_pane{background:var(--dsw-alias-bg-base);flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;position:relative}.Z7igRG_paneDrop{outline:1px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.Z7igRG_dropOverlay{z-index:6;pointer-events:none;background:var(--dsw-alias-interactive-bg-hover-accent);opacity:.5;position:absolute}.Z7igRG_paneContent{flex-direction:column;flex:1;min-height:0;display:flex;overflow:hidden}.Z7igRG_tabUnreadDot{background:var(--dsw-alias-state-error-primary);border-radius:50%;flex:none;width:7px;height:7px}.Z7igRG_paneTab{flex-direction:column;flex:1;min-height:0;display:flex}.Z7igRG_paneTabHidden{display:none}.Z7igRG_paneEmptyCards{flex:1;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-content:start;gap:12px;min-height:0;padding:12px;display:grid;overflow:hidden auto}.Z7igRG_paneCard{box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l4);background:var(--dsw-alias-bg-layer-1);min-width:0;min-height:56px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-s-strong-14);cursor:pointer;text-align:left;border-radius:24px;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:14px 20px;display:flex}.Z7igRG_paneCard>svg{color:var(--dsw-alias-label-secondary);flex:none}.Z7igRG_paneCard:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l4)}.Z7igRG_paneCard:disabled{opacity:.45;cursor:default}.Z7igRG_tabBar{border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);-webkit-app-region:no-drag;flex:none;align-items:stretch;height:34px;display:flex}[data-dsh-bottom-panel] .Z7igRG_tabBar{padding-right:40px}.Z7igRG_tabBarDrop{outline:1px dashed var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.Z7igRG_tabList{scrollbar-width:none;flex:1;min-width:0;display:flex;overflow-x:auto}.Z7igRG_tabList::-webkit-scrollbar{display:none}.Z7igRG_tab{min-width:64px;max-width:160px;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-secondary);border-right:1px solid var(--dsw-alias-border-l1);cursor:pointer;user-select:none;background:0 0;flex:none;align-items:center;gap:4px;padding:0 4px 0 10px;display:flex}.Z7igRG_tab:hover{background:var(--dsw-alias-interactive-bg-hover)}.Z7igRG_tabActive{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-active)}.Z7igRG_tabTitle{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.Z7igRG_tabClose{width:18px;height:18px;color:var(--dsw-alias-label-tertiary);cursor:pointer;background:0 0;border:none;border-radius:4px;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex}.Z7igRG_tabClose:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.Z7igRG_tabBarPlus{background:var(--dsw-alias-bg-layer-1);width:22px;height:22px;color:var(--dsw-alias-label-tertiary);cursor:pointer;border:none;border-radius:5px;flex:none;justify-content:center;align-self:center;align-items:center;margin:0 6px;padding:0;display:inline-flex;position:sticky;right:0}.Z7igRG_tabBarPlus:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.Z7igRG_tabBarRightActions{flex:0 auto;justify-content:flex-end;align-items:center;gap:2px;min-width:0;padding-right:4px;display:flex;overflow:hidden}.Z7igRG_orphanedType{opacity:.7;overflow-wrap:anywhere;margin-top:8px;font-size:12px;display:block}.Z7igRG_sandboxStatus{font:var(--dsw-font-xxxs-11);flex:none;align-items:center;gap:8px;padding:4px 10px;display:flex}.Z7igRG_sandboxStatusOn{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-bottom:1px solid var(--dsw-alias-border-l1)}.Z7igRG_sandboxStatusOff{color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent)}.Z7igRG_sandboxDot{background:var(--dsw-alias-state-success-primary);border-radius:50%;flex:none;width:6px;height:6px}.Z7igRG_sandboxStatusOff .Z7igRG_sandboxDot{background:var(--dsw-alias-state-error-primary)}.Z7igRG_sandboxStatusText{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.Z7igRG_sandboxAction{border:1px solid var(--dsw-alias-border-l2);font:inherit;color:inherit;cursor:pointer;background:0 0;border-radius:6px;flex:none;padding:2px 8px}.Z7igRG_sandboxAction:hover{background:var(--dsw-alias-interactive-bg-hover)}.Z7igRG_tab:focus-visible,.Z7igRG_tabClose:focus-visible,.Z7igRG_tabBarPlus:focus-visible,.Z7igRG_paneCard:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}@media (prefers-reduced-motion:reduce){.Z7igRG_tab,.Z7igRG_tabBarPlus,.Z7igRG_paneCard,.Z7igRG_divider,.Z7igRG_dividerRow:after,.Z7igRG_dividerCol:after{transition:none;animation:none}}@media (width<=767px){.Z7igRG_tab{min-width:48px;max-width:128px}}";
+	const tagId$2 = "dsh-better-sidebar/workbench.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$2) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$2;
+		tag.textContent = css$2;
+		document.head.appendChild(tag);
+	}
+	var workbench_module_css_default = {
+		"tabActive": ["Z7igRG_tabActive"].join(" "),
+		"pane": ["Z7igRG_pane"].join(" "),
+		"splitRow": ["Z7igRG_splitRow"].join(" "),
+		"tabTitle": ["Z7igRG_tabTitle"].join(" "),
+		"sandboxStatus": ["Z7igRG_sandboxStatus"].join(" "),
+		"tabBar": ["Z7igRG_tabBar"].join(" "),
+		"tabBarDrop": ["Z7igRG_tabBarDrop"].join(" "),
+		"tabUnreadDot": ["Z7igRG_tabUnreadDot"].join(" "),
+		"tabList": ["Z7igRG_tabList"].join(" "),
+		"sandboxStatusText": ["Z7igRG_sandboxStatusText"].join(" "),
+		"paneTab": ["Z7igRG_paneTab"].join(" "),
+		"dividerActive": ["Z7igRG_dividerActive"].join(" "),
+		"splitCol": ["Z7igRG_splitCol"].join(" "),
+		"dividerRow": ["Z7igRG_dividerRow"].join(" "),
+		"sandboxStatusOff": ["Z7igRG_sandboxStatusOff"].join(" "),
+		"paneEmptyCards": ["Z7igRG_paneEmptyCards"].join(" "),
+		"sandboxStatusOn": ["Z7igRG_sandboxStatusOn"].join(" "),
+		"sandboxDot": ["Z7igRG_sandboxDot"].join(" "),
+		"workbench": ["Z7igRG_workbench"].join(" "),
+		"divider": ["Z7igRG_divider"].join(" "),
+		"sandboxAction": ["Z7igRG_sandboxAction"].join(" "),
+		"paneDrop": ["Z7igRG_paneDrop"].join(" "),
+		"paneCard": ["Z7igRG_paneCard"].join(" "),
+		"dividerCol": ["Z7igRG_dividerCol"].join(" "),
+		"tabBarPlus": ["Z7igRG_tabBarPlus"].join(" "),
+		"orphanedType": ["Z7igRG_orphanedType"].join(" "),
+		"tabBarRightActions": ["Z7igRG_tabBarRightActions"].join(" "),
+		"split": ["Z7igRG_split"].join(" "),
+		"paneTabHidden": ["Z7igRG_paneTabHidden"].join(" "),
+		"paneContent": ["Z7igRG_paneContent"].join(" "),
+		"tabClose": ["Z7igRG_tabClose"].join(" "),
+		"tab": ["Z7igRG_tab"].join(" "),
+		"dropOverlay": ["Z7igRG_dropOverlay"].join(" "),
+		"splitChild": ["Z7igRG_splitChild"].join(" ")
+	};
+	// src/client/shell/SandboxStatusBar.tsx
 	/**
 	* The live sandbox status row of the two built-in web surfaces (HTML
 	* preview and the browser tab): a green "sandbox on" state with a one-tap
@@ -49761,17 +51555,17 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (sandboxed) {
 			const copy = t("sandboxStatusOn");
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: clsx(sidebar_module_css_default.sandboxStatus, sidebar_module_css_default.sandboxStatusOn),
+				className: clsx(workbench_module_css_default.sandboxStatus, workbench_module_css_default.sandboxStatusOn),
 				children: [
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: sidebar_module_css_default.sandboxDot }),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: workbench_module_css_default.sandboxDot }),
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-						className: sidebar_module_css_default.sandboxStatusText,
+						className: workbench_module_css_default.sandboxStatusText,
 						title: copy,
 						children: copy
 					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: sidebar_module_css_default.sandboxAction,
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+						size: "sm",
+						className: workbench_module_css_default.sandboxAction,
 						onClick: onUnlock,
 						children: t("sandboxUnlock")
 					})
@@ -49779,25 +51573,25 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			});
 		}
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-			className: clsx(sidebar_module_css_default.sandboxStatus, sidebar_module_css_default.sandboxStatusOff),
+			className: clsx(workbench_module_css_default.sandboxStatus, workbench_module_css_default.sandboxStatusOff),
+			role: "alert",
 			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: sidebar_module_css_default.sandboxDot }),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: workbench_module_css_default.sandboxDot }),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-					className: sidebar_module_css_default.sandboxStatusText,
+					className: workbench_module_css_default.sandboxStatusText,
 					title: dangerCopy,
 					children: dangerCopy
 				}),
-				local && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-					type: "button",
-					className: sidebar_module_css_default.sandboxAction,
+				local && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+					size: "sm",
+					className: workbench_module_css_default.sandboxAction,
 					onClick: onRestore,
 					children: t("sandboxRestore")
 				})
 			]
 		});
 	}
-	//#endregion
-	//#region src/client/conversation-draft.ts
+	// src/client/sidechat/conversation-draft.ts
 	/**
 	* The separating space an append needs on its left — one space, but never
 	* doubled against existing whitespace. Both the string append and the span
@@ -49850,13 +51644,14 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* `foldClipboardOffset` alone is not enough: a command chip (`/goal `, present
 	* while `phase === 'claimed'`) collapses to one detect character but never
 	* appears in `occurrences` — the host only collects reference chips. The chip
-	* covers exactly `claim.token`, a prefix of the draft, so its own characters
+	* covers `claim.token.trimEnd()`; its separator remains a separate text node,
+	* so only the command's own characters
 	* fold away and one placeholder takes their place.
 	*/
 	function appendOffset(snapshot) {
 		const { draft, claim } = snapshot;
 		const occurrences = snapshot.occurrences ?? [];
-		const token = snapshot.phase === "claimed" && claim !== void 0 && draft.startsWith(claim.token) ? claim.token : "";
+		const token = snapshot.phase === "claimed" && claim !== void 0 && draft.startsWith(claim.token.trimEnd()) ? claim.token.trimEnd() : "";
 		if (token === "") return foldClipboardOffset(draft, occurrences, draft.length);
 		const rest = draft.slice(token.length);
 		return 1 + foldClipboardOffset(rest, occurrences.filter((occurrence) => occurrence.offset >= token.length).map((occurrence) => ({
@@ -49888,7 +51683,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			const snapshot = input.state.getSnapshot();
 			if (input.insertReference === void 0 || snapshot.draftRev === void 0) return false;
 			if (snapshot.phase === "adjudicating" || snapshot.phase === "submitting") return false;
-			before = snapshot.draftRev;
 			const at = appendOffset(snapshot);
 			if (at === void 0) return false;
 			let rev = snapshot.draftRev;
@@ -49907,9 +51701,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				rev = afterSpace.draftRev ?? rev;
 				start = at + 1;
 			}
+			before = rev;
 			const chip = {
 				source: reference.source ?? "reference",
-				ref: reference.ref ?? reference.text,
+				ref: reference.ref ?? ("text" in reference ? reference.text : reference.label),
 				label: reference.label,
 				...reference.appearance === void 0 ? {} : { appearance: reference.appearance },
 				clipboardText: reference.clipboardText ?? reference.label
@@ -49949,6 +51744,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* the host does not publish here.
 	*/
 	function appendToDraft(ctx, sessionId, text) {
+		let before;
 		try {
 			const actx = ctx.sessions.scope(sessionId);
 			if (actx === void 0) {
@@ -49962,6 +51758,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 			const input = conversation.input.for(actx);
 			const snapshot = input.state.getSnapshot();
+			if (snapshot.phase === "adjudicating" || snapshot.phase === "submitting") return false;
+			before = snapshot.draftRev;
 			const draft = snapshot.draft;
 			if ((snapshot.occurrences ?? []).length > 0 || snapshot.phase === "claimed") {
 				const at = appendOffset(snapshot);
@@ -49983,7 +51781,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			return true;
 		} catch (error) {
 			console.warn("[dsh-better-sidebar] draft insert failed:", error);
-			return false;
+			return revisionChanged(ctx, sessionId, before);
 		}
 	}
 	/**
@@ -49995,8 +51793,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function insertReferenceOrText(ctx, sessionId, reference) {
 		return insertDraftReference(ctx, sessionId, reference) || appendToDraft(ctx, sessionId, reference.text);
 	}
-	//#endregion
-	//#region src/client/selection-popup.ts
+	// src/client/sidechat/selection-popup.ts
 	/**
 	* The floating "add selection to conversation" popup shared by the text
 	* viewers (markdown preview + the catch-all code viewer): a viewport-anchored
@@ -50036,13 +51833,17 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const popupRef = (0, react.useRef)(null);
 		/** The portaled button itself (for the outside-click guard). */
 		const buttonRef = (0, react.useRef)(null);
+		/** The whole popup surface (a menu may be wider than its legacy button). */
+		const popupSurfaceRef = (0, react.useRef)(null);
 		/** The surface visibility observer (created lazily on open). */
 		const observerRef = (0, react.useRef)(null);
-		const show = (insert, left, top) => {
+		const show = (insert, left, top, selection = typeof insert === "string" ? insert : "", bottom = top) => {
 			const next = {
 				insert,
+				selection,
 				left: Math.min(Math.max(left, 80), window.innerWidth - 80),
-				top
+				top,
+				bottom: Math.max(top, bottom)
 			};
 			popupRef.current = next;
 			setPopup(next);
@@ -50062,10 +51863,16 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				if (popupRef.current === null) return;
 				const button = buttonRef.current;
 				if (button !== null && (button === event.target || button.contains(event.target))) return;
+				const surface = popupSurfaceRef.current;
+				if (surface !== null && (surface === event.target || surface.contains(event.target))) return;
 				hide();
 			};
 			const onKeyDown = (event) => {
-				if (event.key === "Escape" && popupRef.current !== null) hide();
+				if (event.key === "Escape" && popupSurfaceRef.current?.getAttribute("data-selection-submenu") === "true") return;
+				if (event.key === "Escape" && popupRef.current !== null && !isLikelyImeKey(event)) {
+					event.preventDefault();
+					hide();
+				}
 			};
 			const onVisibilityChange = () => {
 				if (document.hidden && popupRef.current !== null) hide();
@@ -50103,11 +51910,709 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return {
 			popup,
 			buttonRef,
+			popupRef: popupSurfaceRef,
 			show,
 			hide,
 			commit
 		};
 	}
+	// src/client/shell/breakpoints.ts
+	/**
+	* Narrow-viewport ("mobile") breakpoint for the sidebar. Width-based, shared
+	* by the layout logic (JS) and the style gates (CSS). The CSS side pairs
+	* with this file via `@media (max-width: 767px)` rules (sidebar.module.css)
+	* — 767px ≡ widths below NARROW_MAX_WIDTH, documented at both ends.
+	*
+	* "Real narrow" on purpose: the mobile layout (one full-screen drawer, the
+	* bottom panel's tabs merged into the right sidebar) is a phone / portrait
+	* tablet experience. The value is deliberately NOT aligned to the DSH app
+	* shell's own 1024px breakpoint — 1024px windows (small laptops, split
+	* panes) keep the desktop two-panel layout.
+	*/
+	/**
+	* Live narrow-viewport flag for components. Reads `window.innerWidth` and
+	* re-measures on resize (rAF-throttled, the repo's existing drag pattern).
+	* Deliberately avoids `matchMedia` (jsdom does not implement it) — the
+	* resize listener is equally exact for a breakpoint that never changes
+	* while the page is open.
+	*/
+	function useViewportSize() {
+		const [size, setSize] = (0, react.useState)(() => ({
+			width: typeof window === "undefined" ? 0 : window.innerWidth,
+			height: typeof window === "undefined" ? 0 : window.innerHeight
+		}));
+		(0, react.useEffect)(() => {
+			if (typeof window === "undefined") return;
+			let frame = null;
+			const measure = () => {
+				frame = null;
+				setSize({
+					width: window.innerWidth,
+					height: window.innerHeight
+				});
+			};
+			const onResize = () => {
+				if (frame === null) frame = requestAnimationFrame(measure);
+			};
+			window.addEventListener("resize", onResize);
+			return () => {
+				window.removeEventListener("resize", onResize);
+				if (frame !== null) cancelAnimationFrame(frame);
+			};
+		}, []);
+		return size;
+	}
+	// src/shared/selection-settings.ts
+	/** One persisted selection-menu document, shared by settings and the lazy editor. */
+	const REWRITE_ACTIONS = [
+		"expand",
+		"humanize",
+		"shorten",
+		"continue"
+	];
+	const REWRITE_PROMPTS = {
+		expand: "Expand the selected passage with useful detail consistent with its context. Do not invent facts.",
+		humanize: "Rewrite the selected passage in natural, specific language. Remove formulaic AI phrasing while preserving its meaning, facts and tone.",
+		shorten: "Shorten the selected passage while retaining its important facts and meaning.",
+		continue: "Continue writing after the selected passage, matching its context and style. Preserve existing content and do not invent facts."
+	};
+	const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value) ? value : {};
+	/** Normalize unknown persisted input once; old/removed action IDs do not survive. */
+	function selectionSettingsOf(prefs) {
+		const raw = object(prefs.pluginSettings?.clues?.selection);
+		const customs = [];
+		const ids = /* @__PURE__ */ new Set();
+		if (Array.isArray(raw.customActions)) for (const value of raw.customActions.slice(0, 20)) {
+			const item = object(value);
+			if (typeof item.id !== "string" || !/^custom-[A-Za-z0-9_-]+$/u.test(item.id) || ids.has(item.id) || typeof item.name !== "string" || item.name.trim() === "" || typeof item.prompt !== "string" || item.prompt.trim() === "") continue;
+			ids.add(item.id);
+			customs.push({
+				id: item.id,
+				name: item.name.slice(0, 100),
+				prompt: item.prompt.slice(0, 8192)
+			});
+		}
+		const all = [...REWRITE_ACTIONS, ...customs.map((item) => item.id)];
+		const order = (value, defaults) => [.../* @__PURE__ */ new Set([...Array.isArray(value) ? value.filter((id) => typeof id === "string" && defaults.includes(id)) : [], ...defaults])];
+		return {
+			enabled: raw.enabled !== false,
+			autoRun: raw.autoRun !== false,
+			disabled: Object.fromEntries(Object.entries(object(raw.disabled)).filter(([, value]) => value === true)),
+			menuOrder: order(raw.menuOrder, ["rewrite", "translate"]),
+			rewriteOrder: order(raw.rewriteOrder, all),
+			prompts: Object.fromEntries(Object.entries(object(raw.prompts)).filter(([id, value]) => REWRITE_ACTIONS.includes(id) && typeof value === "string").map(([id, value]) => [id, value.slice(0, 8192)])),
+			customActions: customs,
+			translationLanguage: typeof raw.translationLanguage === "string" ? raw.translationLanguage.slice(0, 100) : "",
+			translationModel: typeof raw.translationModel === "string" ? raw.translationModel.slice(0, 500) : ""
+		};
+	}
+	function selectionPrompt(settings, id) {
+		return settings.customActions.find((item) => item.id === id)?.prompt ?? settings.prompts[id] ?? REWRITE_PROMPTS[id] ?? "";
+	}
+	// src/clues/error.ts
+	/**
+	* The fixed clue error vocabulary, in its own module on purpose.
+	*
+	* Both the host bundle (`lib/index.js`, through `wire.ts`) and the public
+	* `./clues` artifact (`lib/clues.js`) need this class, and error identity is
+	* `instanceof`-based: if each artifact bundled its own copy, a source plugin
+	* that throws `ClueError` from `dsh-better-sidebar/clues` would be normalized
+	* as an unknown failure by the host. `tsdown.config.ts` therefore externalizes
+	* this module from the host bundle onto `./clues.js`, so both artifacts share
+	* exactly one class object. Keep this file free of `node:*` imports as well as
+	* of every other clue module (cycles would make that externalization fragile).
+	*/
+	/**
+	* Fixed error categories of the clue surface. Transports never leak original
+	* stdout/stderr, auth headers, tokens or environment secrets into these.
+	*/
+	const CLUE_ERROR_CATEGORIES = [
+		"source-missing",
+		"dependency-missing",
+		"dependency-incompatible",
+		"auth-required",
+		"permission-denied",
+		"not-found",
+		"unsupported",
+		"rate-limited",
+		"conflict",
+		"cancelled",
+		"timeout",
+		"invalid-request",
+		"failed"
+	];
+	/** One clue failure with its machine-readable category. */
+	var ClueError = class extends Error {
+		category;
+		meta;
+		/**
+		* @param category - the fixed failure category.
+		* @param message - a safe, user-renderable message (never a token/stdout).
+		* @param meta - optional non-secret structured context.
+		*/
+		constructor(category, message, meta) {
+			super(message);
+			this.category = category;
+			this.meta = meta;
+			this.name = "ClueError";
+		}
+	};
+	// src/client/clues/copy.ts
+	/**
+	* Shared clue error copy (S9 glue).
+	*
+	* S1/S2/S3/S4 already sanitize their failures: the wire carries a stable
+	* category plus a message that never contains stdout/stderr, tokens or paths.
+	* The UI still owes the reader an ACTIONABLE distinction — "authorize the
+	* source" is not "install the CLI", and neither is "no results". This module
+	* maps the categories that have a concrete next step to localized copy and
+	* leaves the rest to the caller's fallback.
+	*/
+	/** Whether a rejected value is the shared clue error class. */
+	function isClueError(error) {
+		return error instanceof ClueError;
+	}
+	/**
+	* The category carried by a NORMALIZED error shape, or undefined.
+	*
+	* The client normally receives a {@link ClueError} only in tests: over the
+	* wire the host writes the SAME category as the envelope's `code` (see
+	* `writeError`), which the typed transport surfaces as `SidebarApiError`.
+	* Reading only `instanceof ClueError` therefore classified every real
+	* conflict/auth/dependency failure as a generic failure and hid the
+	* actionable copy. Accept both shapes.
+	*/
+	function normalizedCategoryOf(error) {
+		if (isClueError(error)) return error.category;
+		const code = error?.code;
+		if (typeof code === "string" && CLUE_ERROR_CATEGORIES.includes(code)) return code;
+	}
+	/** The category of a rejected clue call, or `failed` for anything else. */
+	function categoryOf(error) {
+		return normalizedCategoryOf(error) ?? "failed";
+	}
+	/**
+	* Localized next-step copy for the categories that have one.
+	* @param category - the stable S1 category.
+	* @returns the copy, or undefined to use the caller's fallback.
+	*/
+	function clueErrorHint(category) {
+		switch (category) {
+			case "auth-required": return t("clueStateNotAuthorized");
+			case "permission-denied": return t("clueConnectionScope");
+			case "dependency-missing":
+			case "dependency-incompatible": return t("clueStateMissing");
+			case "source-missing": return t("clueSourcesUnavailable");
+			default: return;
+		}
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/clues/selection-actions.module.css.mjs
+	const css$1 = ".volz2q_surface{display:contents}.volz2q_menu,.volz2q_flyout{box-sizing:border-box;z-index:1100;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-1));max-height:calc(100vh - 16px);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);border-radius:8px;flex-direction:column;gap:1px;padding:4px;display:flex;position:fixed;overflow-y:auto}.volz2q_menu{transform:translate(-50%,calc(-100% - 8px))}.volz2q_flyout{z-index:1101}.volz2q_rewrite>span{flex:1}.volz2q_chevron{margin-inline-start:auto;padding-inline-start:8px}.volz2q_translationView{overflow:hidden}.volz2q_translationView .volz2q_translation{flex:1;min-height:0;overflow-y:auto}.volz2q_menuBelow{transform:translate(-50%,8px)}.volz2q_insertGroup{border-top:1px solid var(--dsw-alias-border-l1);flex:none;gap:4px;margin-top:4px;padding-top:4px;display:flex}.volz2q_insertGroup>button{white-space:normal;flex:1;justify-content:center}.volz2q_translation{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:var(--dsw-font-xxs-12);padding:8px}.volz2q_item{border-radius:var(--ds-sidebar-radius);min-height:28px;color:inherit;font:inherit;text-align:start;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:0 0;border:0;justify-content:flex-start;align-items:center;padding:0 8px;font-size:12px;line-height:18px;display:flex}.volz2q_item:hover,.volz2q_item:focus-visible{background:var(--dsw-alias-interactive-bg-hover-solid,var(--dsw-alias-interactive-bg-hover));outline:none}.volz2q_item:disabled{color:var(--dsw-alias-label-tertiary);cursor:default}.volz2q_item:disabled:hover{background:0 0}.volz2q_error{color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxxs-11);white-space:normal;margin:4px 6px 2px}@media (pointer:coarse){.volz2q_item{min-height:44px;padding:0 10px}}";
+	const tagId$1 = "dsh-better-sidebar/selection-actions.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$1) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$1;
+		tag.textContent = css$1;
+		document.head.appendChild(tag);
+	}
+	var selection_actions_module_css_default = {
+		"translation": ["volz2q_translation"].join(" "),
+		"error": ["volz2q_error"].join(" "),
+		"surface": ["volz2q_surface"].join(" "),
+		"rewrite": ["volz2q_rewrite"].join(" "),
+		"translationView": ["volz2q_translationView"].join(" "),
+		"chevron": ["volz2q_chevron"].join(" "),
+		"flyout": ["volz2q_flyout"].join(" "),
+		"menu": ["volz2q_menu"].join(" "),
+		"menuBelow": ["volz2q_menuBelow"].join(" "),
+		"insertGroup": ["volz2q_insertGroup"].join(" "),
+		"item": ["volz2q_item"].join(" ")
+	};
+	// src/client/clues/SelectionActions.tsx
+	/**
+	* UI19 selection actions: the ONE menu a rendered clue body (and the shared
+	* text editor) opens for a non-empty text selection.
+	*
+	* Two integration seams, deliberately separate:
+	* - `ResourceSelectionActions` wraps a rendered body/comments surface with the
+	*   metadata the menu needs and captures native selections inside it;
+	* - `setClueSelectionActionContext` is the page-wide bridge the parent
+	*   installs once to supply `onInsert` (and, when the wrapper is not in the
+	*   tree, the workspace/resource target the text editor should use).
+	*
+	* The menu itself never reads or mutates the composer draft. `insert` routes
+	* through the bridge; every other action sends the RAW selected text to the
+	* typed `clues.actions.start` wire method, where the host owns the agent turn.
+	*/
+	const SELECTION_BRIDGE_KEY = Symbol.for("dsh-better-sidebar.clue-selection-bridge");
+	function selectionBridge() {
+		const page = globalThis;
+		return page[SELECTION_BRIDGE_KEY] ??= {
+			context: void 0,
+			starter: void 0,
+			listeners: /* @__PURE__ */ new Set(),
+			settings: selectionSettingsOf({})
+		};
+	}
+	function useSelectionMenuSettings() {
+		return (0, react.useSyncExternalStore)(subscribeClueSelectionActionContext, () => selectionBridge().settings, () => selectionBridge().settings);
+	}
+	/** Send one selection action through `clues.actions.start`. */
+	function startClueSelectionAction(request) {
+		const starter = selectionBridge().starter;
+		if (starter !== void 0) return starter(request);
+		return call$1("clues.actions.start", { ...request });
+	}
+	/** The current page-owned bridge value (including event-time reads after HMR). */
+	function getClueSelectionActionContext() {
+		return selectionBridge().context;
+	}
+	/** Subscribe across bundles; the idempotent disposer releases this listener. */
+	function subscribeClueSelectionActionContext(listener) {
+		const listeners = selectionBridge().listeners;
+		listeners.add(listener);
+		return () => {
+			listeners.delete(listener);
+		};
+	}
+	(0, react.createContext)(void 0);
+	/** Subscribe to the module bridge (the editor's legacy insert fallback uses it). */
+	function useClueSelectionActionContext() {
+		return (0, react.useSyncExternalStore)(subscribeClueSelectionActionContext, getClueSelectionActionContext, getClueSelectionActionContext);
+	}
+	/** Typed selection labels from the integrated locale dictionaries. */
+	const CLUE_SELECTION_LOCALE_KEYS = {
+		menu: "clueSelectionMenu",
+		insert: "clueSelectionInsert",
+		explain: "clueSelectionExplain",
+		rewrite: "clueSelectionRewrite",
+		expand: "clueSelectionExpand",
+		humanize: "selectionHumanize",
+		custom: "selectionCustom",
+		continue: "clueSelectionContinue",
+		target: "clueSelectionTarget",
+		main: "clueSelectionTargetMain",
+		side: "clueSelectionTargetSide",
+		shorten: "clueSelectionShorten",
+		translate: "clueSelectionTranslate",
+		failed: "clueSelectionFailed"
+	};
+	/** The localized label of one key, checked against the integrated dictionary. */
+	function clueSelectionLabel(key) {
+		return t(CLUE_SELECTION_LOCALE_KEYS[key]);
+	}
+	/** The localized label of one menu action. */
+	function clueSelectionActionLabel(action) {
+		return clueSelectionLabel(action);
+	}
+	/**
+	* Request-safe resource: the server's `clues.actions.start` scope is exactly
+	* `clueId` OR `sourceId+typeId+locator`; the session is its own field and a
+	* paged read's `offset` is not an action target. Never forward UI-only keys.
+	*/
+	function requestResourceOf(resource) {
+		const { sessionId: _sessionId, offset: _offset, ...rest } = resource;
+		return rest;
+	}
+	/**
+	* The presentational menu. Both the wrapper and the shared TextEditor render
+	* this same component in a portal, so keyboard, dismissal and wire behavior
+	* cannot drift between surfaces.
+	*/
+	function SelectionActionMenu(props) {
+		const { workspaceId, sessionId, resource, selection, insert, left, top, bottom } = props;
+		const settings = useSelectionMenuSettings();
+		const viewport = useViewportSize();
+		const [submenu, setSubmenu] = (0, react.useState)(false);
+		const [busy, setBusy] = (0, react.useState)(null);
+		const [failure, setFailure] = (0, react.useState)(null);
+		const [translation, setTranslation] = (0, react.useState)(null);
+		const menuRef = (0, react.useRef)(null);
+		const flyoutRef = (0, react.useRef)(null);
+		const rewriteRef = (0, react.useRef)(null);
+		const enterFlyout = (0, react.useRef)(false);
+		const flyoutId = (0, react.useId)();
+		const [flyoutPosition, setFlyoutPosition] = (0, react.useState)({
+			top: 8,
+			maxHeight: viewport.height - 16
+		});
+		const busyRef = (0, react.useRef)(false);
+		const controller = (0, react.useRef)(null);
+		const lastRequest = (0, react.useRef)(null);
+		const attachRef = (element) => {
+			if (props.containerRef !== void 0) props.containerRef.current = element;
+		};
+		(0, react.useEffect)(() => () => {
+			controller.current?.abort();
+		}, []);
+		(0, react.useEffect)(() => {
+			menuRef.current?.querySelector("button:not(:disabled)")?.focus({ preventScroll: true });
+		}, [translation]);
+		const closeSubmenu = (0, react.useCallback)(() => {
+			if (flyoutRef.current?.contains(document.activeElement)) rewriteRef.current?.focus({ preventScroll: true });
+			setSubmenu(false);
+		}, []);
+		const grace = (0, _deepseek_ai_dsh_client_ui_primitives_client.usePointerGrace)(closeSubmenu);
+		const openSubmenu = (enter) => {
+			grace.cancel();
+			enterFlyout.current = enter && !submenu;
+			if (submenu && enter) flyoutRef.current?.querySelector("[data-clue-selection-action]:not(:disabled)")?.focus({ preventScroll: true });
+			setSubmenu(true);
+		};
+		(0, react.useEffect)(() => {
+			if (!submenu) return;
+			const onEscape = (event) => {
+				if (event.key !== "Escape" || isLikelyImeKey(event)) return;
+				event.preventDefault();
+				event.stopPropagation();
+				closeSubmenu();
+			};
+			document.addEventListener("keydown", onEscape, true);
+			return () => document.removeEventListener("keydown", onEscape, true);
+		}, [submenu, closeSubmenu]);
+		const onKeyDown = (event) => {
+			if (isLikelyImeKey(event.nativeEvent)) return;
+			if (event.key === "Escape" || submenu && event.key === "ArrowLeft") {
+				event.preventDefault();
+				event.stopPropagation();
+				if (submenu) closeSubmenu();
+				else props.onClose?.();
+				return;
+			}
+			if (![
+				"ArrowDown",
+				"ArrowUp",
+				"Home",
+				"End"
+			].includes(event.key)) return;
+			event.preventDefault();
+			event.stopPropagation();
+			const activeMenu = flyoutRef.current?.contains(document.activeElement) ? flyoutRef.current : menuRef.current;
+			const items = Array.from(activeMenu?.querySelectorAll("button:not(:disabled)") ?? []);
+			const current = items.indexOf(document.activeElement);
+			items[event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : event.key === "ArrowDown" ? (current + 1) % items.length : (current - 1 + items.length) % items.length]?.focus();
+		};
+		const run = async (id) => {
+			if (busyRef.current) return;
+			busyRef.current = true;
+			grace.cancel();
+			closeSubmenu();
+			setBusy(id);
+			setFailure(null);
+			try {
+				if (id === "insertMain" || id === "insertSide") {
+					const reference = props.reference ?? {
+						label: selection.trim().split("\n")[0].slice(0, 80),
+						text: insert
+					};
+					if (await props.onInsert?.({
+						workspaceId,
+						sessionId,
+						resource,
+						selection,
+						insert,
+						reference,
+						target: id === "insertSide" ? "side" : "main"
+					}) === false || props.onInsert === void 0) throw new Error(t("clueInsertFailed"));
+					props.onClose?.();
+				} else if (id === "translate") {
+					const abort = new AbortController();
+					controller.current = abort;
+					const route = settings.translationModel;
+					const slash = route.indexOf("/");
+					const result = await call$1("selection.translate", {
+						sessionId,
+						text: selection,
+						language: settings.translationLanguage || selectionBridge().language?.() || navigator.language,
+						...slash < 1 ? {} : { model: {
+							provider: route.slice(0, slash),
+							model: route.slice(slash + 1)
+						} }
+					}, abort.signal);
+					if (!abort.signal.aborted) setTranslation(result.text);
+				} else {
+					if (workspaceId === void 0 || resource === void 0) throw new Error(t("selectionUnavailable"));
+					const custom = settings.customActions.find((action) => action.id === id);
+					const action = custom === void 0 ? id : "custom";
+					const instruction = selectionPrompt(settings, id);
+					const payload = {
+						workspaceId,
+						sessionId,
+						resource: requestResourceOf(resource),
+						action,
+						target: "side",
+						selection,
+						instruction,
+						actionLabel: custom?.name ?? clueSelectionActionLabel(action),
+						prepareOnly: !settings.autoRun,
+						...props.comment === true ? { comment: true } : {}
+					};
+					const key = JSON.stringify(payload);
+					if (lastRequest.current?.key !== key) lastRequest.current = {
+						key,
+						id: crypto.randomUUID()
+					};
+					await startClueSelectionAction({
+						...payload,
+						requestId: lastRequest.current.id
+					});
+					props.onClose?.();
+				}
+			} catch (error) {
+				if (!controller.current?.signal.aborted) {
+					const raw = error instanceof Error ? error.message : String(error);
+					const message = /another DSH instance/u.test(raw) ? t("clueSelectionWriterHeld") : clueErrorHint(categoryOf(error)) ?? raw;
+					setFailure({
+						message,
+						action: id
+					});
+				}
+			} finally {
+				busyRef.current = false;
+				setBusy(null);
+			}
+		};
+		const selTop = Math.max(8, Math.min(top, viewport.height - 56));
+		const selBottom = Math.max(selTop, Math.min(bottom ?? top, viewport.height - 8));
+		const aboveHeight = Math.max(0, selTop - 16);
+		const belowHeight = Math.max(0, viewport.height - selBottom - 16);
+		const desiredHeight = translation === null ? 160 : 320;
+		const fullViewportSelection = aboveHeight < 64 && belowHeight < 64;
+		const placeBelow = fullViewportSelection || aboveHeight < desiredHeight && (belowHeight >= desiredHeight || belowHeight > aboveHeight);
+		const menuTop = fullViewportSelection ? Math.max(8, viewport.height - Math.min(desiredHeight, viewport.height - 16) - 8) : placeBelow ? Math.min(selBottom, viewport.height - 56) : selTop;
+		const availableHeight = Math.max(48, fullViewportSelection ? viewport.height - menuTop - 16 : placeBelow ? belowHeight : aboveHeight);
+		const width = Math.min(translation === null ? 220 : 320, Math.max(0, viewport.width - 16));
+		const menuLeft = Math.min(Math.max(left, width / 2 + 8), viewport.width - width / 2 - 8);
+		const flyoutWidth = Math.min(180, Math.max(0, viewport.width - 16));
+		const rightSpace = viewport.width - (menuLeft + width / 2) - 8;
+		const leftSpace = menuLeft - width / 2 - 8;
+		const flyoutSide = rightSpace >= flyoutWidth + 4 || leftSpace < flyoutWidth + 4 && rightSpace >= leftSpace ? "right" : "left";
+		const flyoutLeft = Math.max(8, Math.min(viewport.width - flyoutWidth - 8, flyoutSide === "right" ? menuLeft + width / 2 + 4 : menuLeft - width / 2 - flyoutWidth - 4));
+		const flyoutOverlaps = flyoutLeft < menuLeft + width / 2 && flyoutLeft + flyoutWidth > menuLeft - width / 2;
+		(0, react.useLayoutEffect)(() => {
+			if (!submenu || flyoutRef.current === null || rewriteRef.current === null) return;
+			const row = rewriteRef.current.getBoundingClientRect();
+			let maxHeight = viewport.height - 16;
+			let top = row.top;
+			if (flyoutOverlaps) {
+				const below = viewport.height - row.bottom - 12;
+				const above = row.top - 12;
+				const placeBelow = below >= above;
+				maxHeight = Math.max(0, placeBelow ? below : above);
+				const height = Math.min(flyoutRef.current.scrollHeight + 2, maxHeight);
+				top = placeBelow ? row.bottom + 4 : row.top - height - 4;
+			}
+			const height = Math.min(flyoutRef.current.scrollHeight + 2, maxHeight);
+			setFlyoutPosition({
+				top: Math.max(8, Math.min(top, viewport.height - height - 8)),
+				maxHeight
+			});
+			if (enterFlyout.current) {
+				enterFlyout.current = false;
+				flyoutRef.current.querySelector("[data-clue-selection-action]:not(:disabled)")?.focus({ preventScroll: true });
+			}
+		}, [
+			submenu,
+			viewport.height,
+			viewport.width,
+			menuLeft,
+			menuTop,
+			placeBelow,
+			flyoutOverlaps,
+			settings
+		]);
+		const rewriteIds = settings.rewriteOrder.filter((id) => !settings.disabled[id]);
+		const actionButton = (id, label) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+			role: "menuitem",
+			variant: "ghost",
+			className: selection_actions_module_css_default.item,
+			busy: busy === id,
+			disabled: busy !== null,
+			"data-clue-selection-action": id,
+			onPointerEnter: () => {
+				if (id === "translate" || id.startsWith("insert")) {
+					grace.cancel();
+					closeSubmenu();
+				}
+			},
+			onFocus: () => {
+				if (id === "translate" || id.startsWith("insert")) closeSubmenu();
+			},
+			onClick: () => {
+				run(id);
+			},
+			children: label
+		}, id);
+		const canRewrite = !props.comment && props.writable !== false && workspaceId !== void 0 && resource !== void 0 && rewriteIds.length > 0;
+		const mainActions = settings.menuOrder.filter((id) => !settings.disabled[id] && (id !== "rewrite" || canRewrite));
+		if (!settings.enabled || mainActions.length === 0 && settings.disabled.insertMain && settings.disabled.insertSide) return null;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			ref: attachRef,
+			className: selection_actions_module_css_default.surface,
+			"data-selection-submenu": submenu,
+			onKeyDown,
+			onMouseDown: (event) => {
+				event.stopPropagation();
+				if (event.target === menuRef.current || event.target === flyoutRef.current) event.preventDefault();
+			},
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(MenuSurface, {
+				compact: true,
+				ref: menuRef,
+				className: [
+					selection_actions_module_css_default.menu,
+					placeBelow ? selection_actions_module_css_default.menuBelow : "",
+					translation !== null ? selection_actions_module_css_default.translationView : ""
+				].join(" "),
+				"aria-label": clueSelectionLabel("menu"),
+				"data-clue-selection-menu": true,
+				style: {
+					left: menuLeft,
+					top: menuTop,
+					width,
+					maxHeight: availableHeight
+				},
+				onScroll: closeSubmenu,
+				children: [
+					translation !== null ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+						className: selection_actions_module_css_default.translation,
+						"data-selection-translation": true,
+						tabIndex: 0,
+						children: translation
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+						className: selection_actions_module_css_default.insertGroup,
+						"data-selection-translation-footer": true,
+						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+							variant: "ghost",
+							className: selection_actions_module_css_default.item,
+							role: "menuitem",
+							onClick: () => {
+								setTranslation(null);
+							},
+							children: t("selectionBack")
+						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+							variant: "ghost",
+							className: selection_actions_module_css_default.item,
+							role: "menuitem",
+							onClick: () => {
+								navigator.clipboard.writeText(translation).catch((error) => {
+									setFailure({
+										message: String(error),
+										action: "translate"
+									});
+								});
+							},
+							children: t("copy")
+						})]
+					})] }) : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [mainActions.map((id) => id === "rewrite" ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(ActionButton, {
+						ref: rewriteRef,
+						role: "menuitem",
+						variant: "ghost",
+						className: selection_actions_module_css_default.item + " " + selection_actions_module_css_default.rewrite,
+						disabled: busy !== null,
+						"data-clue-selection-action": "rewrite",
+						"aria-haspopup": "menu",
+						"aria-expanded": submenu,
+						"aria-controls": submenu ? flyoutId : void 0,
+						onPointerEnter: (event) => {
+							if (event.pointerType !== "touch" && busy === null) openSubmenu(false);
+						},
+						onPointerLeave: (event) => {
+							if (event.pointerType !== "touch") grace.arm();
+						},
+						onKeyDown: (event) => {
+							if (event.key === "ArrowRight") {
+								event.preventDefault();
+								event.stopPropagation();
+								openSubmenu(true);
+							}
+						},
+						onClick: () => {
+							openSubmenu(true);
+						},
+						children: [
+							t("clueSelectionRewrite"),
+							" ",
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								className: selection_actions_module_css_default.chevron,
+								"aria-hidden": "true",
+								children: flyoutSide === "left" ? "‹" : "›"
+							})
+						]
+					}, id) : actionButton(id, t("clueSelectionTranslate"))), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+						className: selection_actions_module_css_default.insertGroup,
+						children: [!settings.disabled.insertMain && actionButton("insertMain", t("selectionInsertMain")), !settings.disabled.insertSide && actionButton("insertSide", t("selectionInsertSide"))]
+					})] }),
+					busy === "translate" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, {
+						label: t("clueSelectionTranslate"),
+						centered: true
+					}),
+					failure !== null && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+						className: selection_actions_module_css_default.error,
+						role: "alert",
+						"data-clue-selection-error": true,
+						children: [failure.message, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+							variant: "ghost",
+							size: "sm",
+							role: "menuitem",
+							disabled: busy !== null,
+							onClick: () => {
+								run(failure.action);
+							},
+							children: t("retry")
+						})]
+					})
+				]
+			}), submenu && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(MenuSurface, {
+				compact: true,
+				ref: flyoutRef,
+				id: flyoutId,
+				className: selection_actions_module_css_default.flyout,
+				"aria-label": t("clueSelectionRewrite"),
+				"data-selection-submenu-panel": true,
+				"data-selection-submenu-side": flyoutSide,
+				style: {
+					left: flyoutLeft,
+					top: flyoutPosition.top,
+					width: flyoutWidth,
+					maxHeight: flyoutPosition.maxHeight
+				},
+				onPointerEnter: grace.cancel,
+				onPointerLeave: (event) => {
+					if (event.pointerType !== "touch") grace.arm();
+				},
+				children: [flyoutOverlaps && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+					variant: "ghost",
+					className: selection_actions_module_css_default.item,
+					role: "menuitem",
+					onClick: closeSubmenu,
+					children: t("selectionBack")
+				}), rewriteIds.map((id) => actionButton(id, settings.customActions.find((action) => action.id === id)?.name ?? clueSelectionActionLabel(id)))]
+			})]
+		});
+	}
+	// src/client/sidechat/selection-payload.ts
+	/**
+	* Pure payload builders for the "add selection to conversation" popup in the
+	* text viewers (markdown preview + the catch-all code viewer). Everything
+	* here is string math — no React, no ctx — so the unit tests cover it
+	* directly.
+	*
+	* Insert shape (agreed with the product owner):
+	* - The compact chip label is `相对路径:起止行`; the complete selection is
+	*   carried in a fenced payload expanded only when the message is sent.
+	* - Selection length never silently turns the payload into a path-only hint.
+	* - The path is relative to the session cwd (the same projection the
+	*   explorer's @ button uses); an unknown cwd falls back to the absolute
+	*   path.
+	* - Line numbers: single-line selections write `path:12`, multi-line write
+	*   `path:12-15`. The markdown preview cannot map rendered DOM back to
+	*   source lines directly, so it reverse-searches the selected text in the
+	*   source and only reports lines on an unambiguous hit (see
+	*   {@link linesOfSelection}).
+	*
+	* The two halves travel separately (see {@link PendingReference}).
+	*/
 	/**
 	* The fence info line: `rel[:start[-end]]` — lines are omitted entirely
 	* when unknown (the preview reverse-search missed).
@@ -50132,16 +52637,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return `${file} L${lines.start}`;
 	}
 	/**
-	* The composer payload for one selection: the chip label and the model text.
-	* Over the limit the content is dropped and both halves are the plain path
-	* line (an empty fenced block would just occupy the draft).
+	* The composer payload keeps a compact chip label and complete model text.
+	* No file appearance is attached: a fenced selection is not an openable path.
 	*/
 	function buildSelectionInsert(path, cwd, lines, selected) {
 		const header = headerOf(path, cwd, lines);
-		if (selected.length > 500) return {
-			label: header,
-			text: header
-		};
 		return {
 			label: header,
 			text: `\`\`\`${header}\n${selected}\n\`\`\``
@@ -50172,8 +52672,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			end: lineAt(source, at + Math.max(text.length - 1, 0))
 		};
 	}
-	//#endregion
-	//#region src/client/selection-quote.ts
+	// src/client/sidechat/selection-quote.ts
 	/** The input-trigger source name the quote chips route by. */
 	const QUOTE_SOURCE = "betterSidebarQuote";
 	/** localStorage key for the quote record store (FIFO, see module doc). */
@@ -50314,20 +52813,27 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			registeredDisposer = triggers.registerSource(createQuoteSource(ctx));
 			sourceReady = true;
 			borrowed = false;
-			console.info("[dsh-better-sidebar] quote chips ready");
+			console.debug("[dsh-better-sidebar] quote chips ready");
 			return true;
 		} catch (error) {
 			if (error instanceof Error && /already registered|duplicate/i.test(error.message)) {
 				sourceReady = true;
 				if (!borrowed) {
 					borrowed = true;
-					console.info("[dsh-better-sidebar] quote chips ready (source already registered by the other bundle instance)");
+					console.debug("[dsh-better-sidebar] quote chips ready (source already registered by the other bundle instance)");
 				}
 				return true;
 			}
 			console.warn("[dsh-better-sidebar] quote source registration failed:", error);
 			return false;
 		}
+	}
+	/** The legacy 500-unit bound for a STORED quote payload (never the live
+	*  popup payload): past it the record and the fallback keep the header line. */
+	const QUOTE_TEXT_LIMIT = 500;
+	/** The reduced payload a quote record/fallback stores for one selection. */
+	function reducedSelectionText(sel) {
+		return sel.text.length > QUOTE_TEXT_LIMIT ? headerOf(sel.path, sel.cwd, sel.lines) : buildSelectionInsert(sel.path, sel.cwd, sel.lines, sel.text).text;
 	}
 	/**
 	* Register the selection as a quote record and insert its chip into the
@@ -50349,9 +52855,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 		}
 		loadStore();
+		readStoreIntoMemory();
 		const n = nextN++;
 		const clipboardText = headerOf(sel.path, sel.cwd, sel.lines);
-		const insert = buildSelectionInsert(sel.path, sel.cwd, sel.lines, sel.text);
+		const insertText = reducedSelectionText(sel);
 		const record = {
 			id: quoteId(n),
 			sessionId,
@@ -50361,7 +52868,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			...sel.lines === void 0 ? {} : { lines: sel.lines },
 			label: t("quoteChip", { where: whereOf(sel.path, sel.lines) }),
 			clipboardText,
-			text: insert.text
+			text: insertText
 		};
 		const reference = {
 			source: QUOTE_SOURCE,
@@ -50369,7 +52876,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			label: record.label,
 			appearance: "file",
 			clipboardText,
-			text: insert.text
+			text: insertText
 		};
 		records.set(record.id, record);
 		if (!saveStore()) {
@@ -50384,8 +52891,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return landed;
 	}
-	//#endregion
-	//#region src/client/mermaid-blocks.ts
+	// src/client/editor/mermaid-blocks.ts
 	/** CommonMark opening fence: 0-3 spaces indent + a run of 3+ backticks or tildes. */
 	const OPEN_FENCE_RE = /^ {0,3}(`{3,}|~{3,})/;
 	/** A closing-fence line: 0-3 spaces indent + 3+ backticks/tildes + trailing
@@ -50464,8 +52970,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		flushMarkdown();
 		return blocks;
 	}
-	//#endregion
-	//#region src/client/markdown-html.ts
+	// src/client/editor/markdown-html.ts
 	/**
 	* Raw-HTML block detection for the markdown preview. The shared `MarkdownText`
 	* renders raw HTML as literal text (a chat-security stance), so a GitHub-style
@@ -50804,8 +53309,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			referenceDefinitions: collectReferenceDefinitions(segments)
 		};
 	}
-	//#endregion
-	//#region node_modules/.pnpm/dompurify@3.4.14/node_modules/dompurify/dist/purify.es.mjs
+	// node_modules/.pnpm/dompurify@3.4.14/node_modules/dompurify/dist/purify.es.mjs
 	/*! @license DOMPurify 3.4.14 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.14/LICENSE */
 	function _arrayLikeToArray(r, a) {
 		(null == a || a > r.length) && (a = r.length);
@@ -53182,8 +55686,75 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		return DOMPurify;
 	}
 	var purify = createDOMPurify();
-	//#endregion
-	//#region src/client/chunk-loader.ts
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/editor/preview.module.css.mjs
+	const css = ".kmOeRq_mediaPreview{flex-direction:column;flex:1;justify-content:center;align-items:center;gap:10px;min-height:0;padding:12px;display:flex}.kmOeRq_mediaPreviewVideo{object-fit:contain;background:var(--dsw-alias-bg-base);border-radius:6px;flex:1;width:100%;min-height:0}.kmOeRq_mediaPreviewAudio{width:100%;margin:auto 0}.kmOeRq_mermaidWrap{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);content-visibility:auto;contain-intrinsic-size:auto 240px;contain:layout paint style;border-radius:6px;margin:6px 0;overflow:hidden}.kmOeRq_mermaidHeader{border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;display:flex}.kmOeRq_mermaidInfo{font:var(--dsw-font-xxxs-strong-11);color:var(--dsw-alias-label-tertiary)}.kmOeRq_mermaidCopy{height:20px;min-height:20px;font:var(--dsw-font-xxxs-11);border-radius:4px;padding:0 6px}.kmOeRq_mermaidBody{cursor:zoom-in;justify-content:center;padding:10px;display:flex;overflow:auto}.kmOeRq_mermaidBody svg{max-width:100%;height:auto}.kmOeRq_mermaidPending{flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px 24px;display:flex}.kmOeRq_mermaidPendingBar{background:var(--dsw-alias-bg-layer-2);border-radius:5px;width:min(320px,70%);height:10px;animation:1.4s ease-in-out infinite kmOeRq_mermaidPendingPulse;display:block}.kmOeRq_mermaidPendingBar:nth-child(2){width:min(240px,55%);animation-delay:.15s}.kmOeRq_mermaidPendingBar:nth-child(3){width:min(160px,40%);animation-delay:.3s}@keyframes kmOeRq_mermaidPendingPulse{0%,to{opacity:.45}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.kmOeRq_mermaidPendingBar{animation:none}}.kmOeRq_mermaidError{border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxxs-11);padding:6px 10px}.kmOeRq_mermaidErrorDetail{color:var(--dsw-alias-label-tertiary);white-space:pre-wrap;word-break:break-word;margin-top:2px;display:block}.kmOeRq_mermaidCode{font:var(--dsw-font-xxxs-11);margin:0;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}.kmOeRq_mermaidMarkdown .md-code-block[data-mermaid-processed]{display:contents}.kmOeRq_mermaidModal{z-index:1000;background:var(--dsw-alias-bg-mask-1);backdrop-filter:blur(2px);flex-direction:column;justify-content:center;align-items:center;display:flex;position:fixed;inset:0;-webkit-app-region:initial!important}.kmOeRq_mermaidModalToolbar{z-index:10;gap:8px;display:flex;position:absolute;right:16px}.kmOeRq_mermaidModalButton{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);width:36px;height:36px;color:var(--dsw-alias-label-primary);font:var(--dsw-font-xs-strong-13);border-radius:8px}.kmOeRq_mermaidModalStage{box-sizing:border-box;background:var(--dsw-alias-bg-layer-1);border-radius:12px;justify-content:center;align-items:center;width:90vw;height:80vh;padding:16px;display:flex;position:relative;overflow:hidden}.kmOeRq_mermaidViewport{cursor:grab;justify-content:center;align-items:center;width:100%;height:100%;display:flex;position:relative;overflow:hidden}.kmOeRq_mermaidViewport:active{cursor:grabbing}.kmOeRq_mermaidModalStage svg{transform-origin:50%;user-select:none;-webkit-user-drag:none;max-width:none;max-height:none}.kmOeRq_mermaidModalHint{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);pointer-events:none;position:absolute;bottom:16px;left:50%;transform:translate(-50%)}.kmOeRq_editorPdf{background:var(--dsw-alias-bg-base);flex-direction:column;flex:1;min-height:0;display:flex}.kmOeRq_editorPdfToolbar{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;justify-content:flex-end;padding:6px 8px;display:flex}.kmOeRq_editorPdfStage{flex:1;min-height:0;display:flex;position:relative}.kmOeRq_editorPdfFrame{background:var(--dsw-alias-bg-base);border:none;flex:1;width:100%;min-height:0}.kmOeRq_editorPdfFrameBlocked{pointer-events:none}.kmOeRq_editorPdfDragShield{z-index:4;pointer-events:none;background:0 0;position:absolute;inset:0}.kmOeRq_editorPdfDragShieldActive{pointer-events:auto}body[data-dsh-tab-dragging] .kmOeRq_editorPdfFrame{pointer-events:none!important}body[data-dsh-tab-dragging] .kmOeRq_editorPdfDragShield{pointer-events:auto!important}.kmOeRq_editorHtmlBlock{margin:8px 0}.kmOeRq_editorHtmlBlock img,.kmOeRq_editorHtmlBlock video{max-width:100%}.kmOeRq_editorHtmlBlock details{margin:4px 0;padding:4px 0}.kmOeRq_editorHtmlBlock summary{cursor:pointer}.kmOeRq_tocBar{z-index:7;pointer-events:none;justify-content:flex-end;height:0;display:flex;position:sticky;top:0}.kmOeRq_tocButton{pointer-events:auto;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);width:26px;height:26px;color:var(--dsw-alias-label-secondary);cursor:pointer;border-radius:6px;justify-content:center;align-items:center;margin:4px 2px 0 0;padding:0;display:inline-flex}.kmOeRq_tocButton:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.kmOeRq_tocPanel{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);width:min(300px,82%);max-height:60vh;box-shadow:var(--dsw-shadow-lv2);pointer-events:auto;border-radius:8px;flex-direction:column;padding:4px;display:flex;position:absolute;top:32px;right:2px;overflow-y:auto}.kmOeRq_tocItem{min-width:0;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxs-12);text-align:left;cursor:pointer;background:0 0;border:none;border-radius:6px;align-items:baseline;gap:8px;padding:4px 8px;display:flex}.kmOeRq_tocItem:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.kmOeRq_tocItem[data-level=\"2\"]{padding-left:18px}.kmOeRq_tocItem[data-level=\"3\"]{padding-left:28px}.kmOeRq_tocItem[data-level=\"4\"]{padding-left:38px}.kmOeRq_tocItem[data-level=\"5\"]{padding-left:48px}.kmOeRq_tocItem[data-level=\"6\"]{padding-left:58px}.kmOeRq_tocItemText{text-overflow:ellipsis;white-space:nowrap;flex:auto;min-width:0;overflow:hidden}@keyframes kmOeRq_dsh-toc-flash{0%,60%{background:var(--dsw-alias-interactive-bg-hover)}to{background:0 0}}.kmOeRq_tocFlash{border-radius:4px;animation:1.2s ease-out kmOeRq_dsh-toc-flash}.kmOeRq_largeFile{flex-direction:column;flex:1;min-height:0;display:flex}.kmOeRq_largeFileNotice{font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-state-warn-tertiary);flex:none;align-items:baseline;gap:8px;padding:4px 8px;display:flex}.kmOeRq_largeFileNoticeAction{font:inherit;color:inherit;cursor:pointer;background:0 0;border:1px solid;border-radius:4px;margin-left:auto;padding:0 6px}.kmOeRq_largeFileNoticeAction:disabled{opacity:.5;cursor:default}.kmOeRq_largeFileBody{flex:1;min-height:0;overflow:auto}.kmOeRq_largeFileRecords{padding:4px 0}.kmOeRq_largeFileList{margin:0;padding:0;list-style:none}.kmOeRq_largeFileRecord{gap:8px;padding:2px 8px;display:flex}.kmOeRq_largeFileRecordExpanded{background:var(--dsw-alias-bg-layer-1)}.kmOeRq_largeFileRecordInvalid{color:var(--dsw-alias-state-error-primary)}.kmOeRq_largeFileRecordNo{text-align:right;min-width:4ch;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary);user-select:none;flex:none}.kmOeRq_largeFileRecordBody{flex:1;min-width:0}.kmOeRq_largeFileRecordSummary{text-align:left;width:100%;font:var(--ds-font-family-code);color:var(--dsw-alias-label-primary);white-space:pre;text-overflow:ellipsis;cursor:pointer;background:0 0;border:0;padding:0;font-size:12px;display:block;overflow:hidden}.kmOeRq_largeFileRecordSummary:disabled{cursor:default}.kmOeRq_largeFileRecordRaw{font:var(--ds-font-family-code);white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;margin:2px 0 0;font-size:12px}.kmOeRq_largeFileRecordTree{font:var(--ds-font-family-code);margin-top:2px;font-size:12px}.kmOeRq_largeFileLines{font:var(--ds-font-family-code);white-space:pre;padding:4px 0;font-size:12px}.kmOeRq_largeFileLine{gap:8px;padding:0 8px;display:flex}.kmOeRq_largeFileLineNo{text-align:right;min-width:5ch;color:var(--dsw-alias-label-tertiary);user-select:none;flex:none}.kmOeRq_largeFileLineText{color:var(--dsw-alias-label-primary);flex:none}.kmOeRq_largeFilePager{border-top:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);flex:none;align-items:center;gap:4px;padding:2px 8px;display:flex}.kmOeRq_largeFilePageLabel{text-align:center;min-width:0;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-secondary);white-space:nowrap;text-overflow:ellipsis;flex:1;overflow:hidden}";
+	const tagId = "dsh-better-sidebar/preview.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId;
+		tag.textContent = css;
+		document.head.appendChild(tag);
+	}
+	var preview_module_css_default = {
+		"mermaidCopy": ["kmOeRq_mermaidCopy"].join(" "),
+		"mediaPreviewAudio": ["kmOeRq_mediaPreviewAudio"].join(" "),
+		"largeFileRecordSummary": ["kmOeRq_largeFileRecordSummary"].join(" "),
+		"mediaPreview": ["kmOeRq_mediaPreview"].join(" "),
+		"mermaidPendingBar": ["kmOeRq_mermaidPendingBar"].join(" "),
+		"tocBar": ["kmOeRq_tocBar"].join(" "),
+		"tocButton": ["kmOeRq_tocButton"].join(" "),
+		"tocFlash": ["kmOeRq_tocFlash"].join(" "),
+		"mermaidModalToolbar": ["kmOeRq_mermaidModalToolbar"].join(" "),
+		"mermaidInfo": ["kmOeRq_mermaidInfo"].join(" "),
+		"mermaidErrorDetail": ["kmOeRq_mermaidErrorDetail"].join(" "),
+		"mermaidPending": ["kmOeRq_mermaidPending"].join(" "),
+		"mermaidHeader": ["kmOeRq_mermaidHeader"].join(" "),
+		"mermaidModalStage": ["kmOeRq_mermaidModalStage"].join(" "),
+		"mediaPreviewVideo": ["kmOeRq_mediaPreviewVideo"].join(" "),
+		"mermaidError": ["kmOeRq_mermaidError"].join(" "),
+		"editorPdfDragShieldActive": ["kmOeRq_editorPdfDragShieldActive"].join(" "),
+		"largeFile": ["kmOeRq_largeFile"].join(" "),
+		"largeFileNotice": ["kmOeRq_largeFileNotice"].join(" "),
+		"mermaidMarkdown": ["kmOeRq_mermaidMarkdown"].join(" "),
+		"largeFileNoticeAction": ["kmOeRq_largeFileNoticeAction"].join(" "),
+		"largeFileRecordNo": ["kmOeRq_largeFileRecordNo"].join(" "),
+		"largeFileRecordTree": ["kmOeRq_largeFileRecordTree"].join(" "),
+		"largeFileLineNo": ["kmOeRq_largeFileLineNo"].join(" "),
+		"tocItem": ["kmOeRq_tocItem"].join(" "),
+		"largeFileLine": ["kmOeRq_largeFileLine"].join(" "),
+		"editorPdfStage": ["kmOeRq_editorPdfStage"].join(" "),
+		"mermaidBody": ["kmOeRq_mermaidBody"].join(" "),
+		"largeFilePager": ["kmOeRq_largeFilePager"].join(" "),
+		"editorPdfFrame": ["kmOeRq_editorPdfFrame"].join(" "),
+		"largeFileRecordExpanded": ["kmOeRq_largeFileRecordExpanded"].join(" "),
+		"largeFileRecordBody": ["kmOeRq_largeFileRecordBody"].join(" "),
+		"tocItemText": ["kmOeRq_tocItemText"].join(" "),
+		"largeFileRecords": ["kmOeRq_largeFileRecords"].join(" "),
+		"largeFilePageLabel": ["kmOeRq_largeFilePageLabel"].join(" "),
+		"mermaidCode": ["kmOeRq_mermaidCode"].join(" "),
+		"mermaidWrap": ["kmOeRq_mermaidWrap"].join(" "),
+		"largeFileLineText": ["kmOeRq_largeFileLineText"].join(" "),
+		"mermaidModalHint": ["kmOeRq_mermaidModalHint"].join(" "),
+		"editorPdf": ["kmOeRq_editorPdf"].join(" "),
+		"largeFileList": ["kmOeRq_largeFileList"].join(" "),
+		"mermaidPendingPulse": ["kmOeRq_mermaidPendingPulse"].join(" "),
+		"editorPdfDragShield": ["kmOeRq_editorPdfDragShield"].join(" "),
+		"largeFileRecord": ["kmOeRq_largeFileRecord"].join(" "),
+		"mermaidModal": ["kmOeRq_mermaidModal"].join(" "),
+		"mermaidViewport": ["kmOeRq_mermaidViewport"].join(" "),
+		"largeFileBody": ["kmOeRq_largeFileBody"].join(" "),
+		"largeFileRecordInvalid": ["kmOeRq_largeFileRecordInvalid"].join(" "),
+		"dsh-toc-flash": ["kmOeRq_dsh-toc-flash"].join(" "),
+		"editorPdfFrameBlocked": ["kmOeRq_editorPdfFrameBlocked"].join(" "),
+		"largeFileRecordRaw": ["kmOeRq_largeFileRecordRaw"].join(" "),
+		"largeFileLines": ["kmOeRq_largeFileLines"].join(" "),
+		"editorHtmlBlock": ["kmOeRq_editorHtmlBlock"].join(" "),
+		"tocPanel": ["kmOeRq_tocPanel"].join(" "),
+		"editorPdfToolbar": ["kmOeRq_editorPdfToolbar"].join(" "),
+		"mermaidModalButton": ["kmOeRq_mermaidModalButton"].join(" ")
+	};
+	// src/client/shell/chunk-loader.ts
 	/**
 	* Lazy chunk loader for the client bundle. The heavy preview libraries
 	* (CodeMirror's editor stack, mermaid — several MB) live in separate
@@ -53253,8 +55824,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		"react-dom",
 		"react-dom/client",
 		"cordis",
-		"@deepseek-ai/dsh-client-ui-slots",
-		"@deepseek-ai/dsh-client-ui-primitives"
+		"@deepseek-ai/dsh-client-ui-slots/client",
+		"@deepseek-ai/dsh-client-ui-primitives/client"
 	];
 	/** Chunk script endpoint served by the plugin host half (src/bundle-route.ts). */
 	const CHUNK_URL = (name) => hostRouteUrl(`sidebar/bundle/${name}.js`).href;
@@ -53370,8 +55941,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		});
 		return task;
 	}
-	//#endregion
-	//#region src/client/lazy-chunk.tsx
+	// src/client/shell/lazy-chunk.tsx
 	/**
 	* Lazy chunk view wrapper: mounts a component that lives in a lazy chunk,
 	* showing a loading placeholder while the chunk script loads and an error +
@@ -53419,15 +55989,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			pick,
 			attempt
 		]);
-		if (state.status === "loading") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			className: sidebar_module_css_default.editorPlaceholder,
-			children: t("loading")
-		});
+		if (state.status === "loading") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, { className: editor_module_css_default.editorPlaceholder });
 		if (state.status === "error") return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-			className: sidebar_module_css_default.editorError,
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: state.message }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-				type: "button",
-				className: sidebar_module_css_default.terminalRetry,
+			className: editor_module_css_default.editorError,
+			role: "alert",
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: state.message }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
 				onClick: () => {
 					setAttempt((current) => current + 1);
 				},
@@ -53453,12 +56019,10 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			props
 		});
 	}
-	//#endregion
-	//#region src/client/mermaid-lazy.tsx
+	// src/client/editor/MermaidLazy.tsx
 	/** Shared with the legacy no-HTML preview path in TextEditor (re-exported). */
 	const LazyMermaidMarkdown = lazyChunkComponent("mermaid", (mod) => mod.MermaidMarkdown);
-	//#endregion
-	//#region src/client/MarkdownHtml.tsx
+	// src/client/editor/MarkdownHtml.tsx
 	/**
 	* The markdown preview's raw-HTML renderer. `markdown-html.ts` lifts HTML
 	* runs out of the markdown stream; this module renders them as sanitized DOM
@@ -53472,9 +56036,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* open-tag attributes) goes through DOMPurify with an explicit denylist on
 	* top of its defaults (no script/style/iframe/forms), anchors are forced to
 	* open in a new tab with noopener, and local media goes through the
-	* session-scoped `/sidebar/file` media route — markdown-syntax image
-	* destinations are rewritten via `markdown-images.ts` and `src` attributes
-	* through `resolveLocalMediaDest` (the same trust fence).
+	* session-scoped `/sidebar/file` media route — `src` attributes via
+	* `resolveLocalMediaDest` (the same trust fence). Markdown-syntax images are
+	* resolved by the owning surface's `pathImages` vocabulary
+	* (`markdown-images.ts`); that is what keeps them same-origin in the desktop
+	* shell.
 	*/
 	/** Tag-like text in a rendered text node — the inline pass gate. */
 	const TAGLIKE_TEXT_RE = /<\/?[a-zA-Z][a-zA-Z0-9-]*[\s/>]/;
@@ -53524,10 +56090,29 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			element.setAttribute("src", resolveLocalMediaDest(src, media.scope, media.path, media.baseUrl));
 		}
 	}
+	/**
+	* Rewrite authored `file:` media URLs before DOMPurify sees them. The
+	* sanitizer's URI allowlist drops a raw `file:` scheme (it is not a browser
+	* subresource the GUI can load), so a raw-HTML `<img src="file:///…">` would
+	* lose its src entirely. The file URL is a local path in another spelling:
+	* map it through the same media route as a relative src first, then sanitize
+	* the resulting http URL. Sources without a file URL are returned untouched.
+	*/
+	function rewriteFileUrlMedia(source, media) {
+		if (!/file:/i.test(source)) return source;
+		const template = document.createElement("template");
+		template.innerHTML = source;
+		for (const element of template.content.querySelectorAll("img, video, audio, source")) for (const attribute of ["src", "poster"]) {
+			const value = element.getAttribute(attribute);
+			if (value === null || !/^file:/i.test(value.trim())) continue;
+			element.setAttribute(attribute, resolveLocalMediaDest(value, media.scope, media.path, media.baseUrl));
+		}
+		return template.innerHTML;
+	}
 	/** Sanitize one balanced HTML span into markup for dangerouslySetInnerHTML. */
 	function sanitizeHtmlBlock(source, media) {
 		const holder = document.createElement("div");
-		holder.innerHTML = purify.sanitize(source, {
+		holder.innerHTML = purify.sanitize(rewriteFileUrlMedia(source, media), {
 			FORBID_TAGS: PURIFY_FORBID_TAGS,
 			FORBID_ATTR: PURIFY_FORBID_ATTR
 		});
@@ -53543,7 +56128,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	*/
 	function sanitizeInlineHtml(text, media) {
 		const holder = document.createElement("span");
-		holder.innerHTML = purify.sanitize(text, {
+		holder.innerHTML = purify.sanitize(rewriteFileUrlMedia(text, media), {
 			FORBID_TAGS: PURIFY_FORBID_TAGS,
 			FORBID_ATTR: PURIFY_FORBID_ATTR
 		});
@@ -53651,6 +56236,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* skips its own output, so mutation feedback settles after one extra pass.
 	*/
 	function MarkdownSegment({ text, hasMermaid, media, codeLabels }) {
+		const pathImages = media.pathImages;
 		const containerRef = (0, react.useRef)(null);
 		(0, react.useLayoutEffect)(() => {
 			const container = containerRef.current;
@@ -53697,14 +56283,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			ref: containerRef,
 			children: hasMermaid ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LazyMermaidMarkdown, {
 				text,
-				codeLabels
-			}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownText, { ...markdownTextProps(text, codeLabels) })
+				codeLabels,
+				pathImages
+			}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.MarkdownText, { ...markdownTextProps(text, codeLabels, pathImages) })
 		});
 	}
 	/** A sanitized, balanced HTML span rendered as its own block. */
 	function HtmlLeaf({ html }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			className: sidebar_module_css_default.editorHtmlBlock,
+			className: preview_module_css_default.editorHtmlBlock,
 			"data-dsh-html-segment": true,
 			dangerouslySetInnerHTML: { __html: html }
 		});
@@ -53722,7 +56309,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const prepared = (0, react.useMemo)(() => info.segments.map((segment) => {
 			if (segment.kind === "markdown") {
 				const defs = info.referenceDefinitions;
-				const text = rewriteLocalMarkdownLinks(rewriteLocalImageUrls(defs === "" ? segment.text : `${segment.text}\n\n${defs}`, media.scope, media.path, media.baseUrl), media.path, media.scope.cwd);
+				const text = rewriteLocalMarkdownLinks(defs === "" ? segment.text : `${segment.text}\n\n${defs}`, media.path, media.scope.cwd);
 				return {
 					kind: "markdown",
 					text,
@@ -53824,34 +56411,6 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: nodes });
 	}
-	//#endregion
-	//#region src/editor-limits.ts
-	/**
-	* The one size constant both halves need, kept dependency-free on purpose.
-	*
-	* This replaces the retired `readLimit` deployment knob (`config.ts`). The old
-	* cap answered "how many bytes may the host hand the client" by truncating the
-	* document — which produced an editor that could neither be trusted nor saved
-	* (issue #732: saving a partial document destroys the tail). Transfer size is
-	* no longer a thing this plugin limits at all: upload, download, the HTML
-	* preview route and the archive route all stream, so a 10 GB file is simply a
-	* 10 GB file.
-	*
-	* What is still bounded is what an EDITOR can hold. CodeMirror keeps the whole
-	* document in the browser, so a file above this size gets a read-only paged
-	* preview (see `paged-text.tsx` / `jsonl-preview.tsx`) instead of an edit
-	* buffer. VS Code draws the same line at a different number — its
-	* `getLargeFileConfirmationLimit()` is 50 MB on the web build — and the shape
-	* of the answer (threshold → degraded read-only view) is deliberately the same.
-	*
-	* Imported by BOTH halves, so this module must stay free of node builtins and
-	* of anything that reaches them.
-	*/
-	/**
-	* Text files at or below this size load whole and are editable; anything above
-	* gets the read-only paged preview.
-	*/
-	const MAX_EDITABLE_BYTES = 5242880;
 	/**
 	* Format a byte count for the "this file is too large to edit" notice. Kept
 	* here beside the constant so the host and the client round identically.
@@ -53876,8 +56435,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		}
 		return `${value >= 10 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
 	}
-	//#endregion
-	//#region src/client/jsonl.ts
+	// src/client/editor/jsonl.ts
 	/**
 	* JSONL (newline-delimited JSON) parsing for the preview.
 	*
@@ -53967,8 +56525,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (typeof value === "object") return "{…}";
 		return JSON.stringify(value) ?? String(value);
 	}
-	//#endregion
-	//#region src/client/text-pages.ts
+	// src/client/editor/text-pages.ts
 	/**
 	* Byte-offset paging over one text file, shared by every over-limit preview
 	* (the generic read-only text reader and the JSONL record list).
@@ -54215,6 +56772,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* @param props.scope - the session scope.
 	* @param props.path - the file being previewed.
 	* @param props.size - the file's size in bytes (from the read that refused it).
+	* @param props.reason - why the file stayed out of the edit buffer: the byte
+	*   limit (`size`, also the fallback when absent) or the long-line probe
+	*   (`line`, #1165). The notice names the actual limit.
 	* @param props.visible - whether the tab is on screen; a parked tab stops reading.
 	* @param props.revision - bumped by the host's refresh to restart from page one.
 	* @param props.maxRows - row ceiling (defaults to {@link MAX_PREVIEW_ROWS}).
@@ -54230,14 +56790,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const [expanded, setExpanded] = (0, react.useState)(/* @__PURE__ */ new Set());
 		const labels = (0, react.useMemo)(() => jsonLabels(), []);
 		/**
-		* Whether this file is over the EDITABLE threshold — a different question
-		* from "is this view paged".
+		* Whether this file is over an EDITABLE limit — the byte threshold, or the
+		* long-line probe (#1165) — a different question from "is this view paged".
 		*
 		* A small `.jsonl` opens straight into this record list as its PREVIEW, and
 		* announcing "the file is too large, paged preview only" over a 2 KB file
-		* would be a lie. The threshold decides, not the component.
+		* would be a lie. The host's reason (or the byte threshold, for a caller
+		* that carries none) decides, not the component.
 		*/
-		const tooLarge = size > MAX_EDITABLE_BYTES;
+		const overLimit = props.reason === "line" || size > 5242880;
 		const rows = (0, react.useMemo)(() => pager.pages.map(splitLines), [pager.pages]);
 		const totalRows = (0, react.useMemo)(() => rows.reduce((sum, page) => sum + page.length, 0), [rows]);
 		/** Pull the next page unless there is nothing left to pull. */
@@ -54274,18 +56835,18 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		*  than one window has arrived (a single-page file needs no commentary). */
 		const showFooter = !pager.atEnd || pager.pages.length > 1;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-			className: sidebar_module_css_default.largeFile,
+			className: preview_module_css_default.largeFile,
 			children: [
-				tooLarge && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: sidebar_module_css_default.largeFileNotice,
+				overLimit && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					className: preview_module_css_default.largeFileNotice,
 					children: [
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: t("previewOnlyNotice", {
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: props.reason === "line" ? t("previewLongLineNotice", { size: formatByteSize(size) }) : t("previewOnlyNotice", {
 							size: formatByteSize(size),
 							limit: "5 MB"
 						}) }),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: sidebar_module_css_default.largeFileNoticeAction,
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+							size: "sm",
+							className: preview_module_css_default.largeFileNoticeAction,
 							disabled: pager.atEnd || pager.atCap || pager.loadingAll,
 							title: pager.atCap ? t("previewRowLimit", { rows: maxRows }) : void 0,
 							onClick: pager.loadAll,
@@ -54294,33 +56855,30 @@ globalThis.__dshChunks__["editor"] = (require) => {
 								total: formatByteSize(size)
 							}) : t("loadAll")
 						}),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
-							className: sidebar_module_css_default.largeFileDownload,
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DownloadLink, {
 							href: downloadUrl(scope, path),
-							download: true,
 							children: t("downloadToView")
 						})
 					]
 				}),
 				pager.atCap && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-					className: sidebar_module_css_default.editorBanner,
+					className: editor_module_css_default.editorBanner,
+					role: "status",
 					children: t("previewRowLimit", { rows: maxRows })
 				}),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: clsx(sidebar_module_css_default.largeFileBody, records && sidebar_module_css_default.largeFileRecords),
+					className: clsx(preview_module_css_default.largeFileBody, records && preview_module_css_default.largeFileRecords),
 					ref: bodyRef,
 					onScroll,
 					children: [
-						pager.error !== null && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-							className: sidebar_module_css_default.editorError,
+						pager.error !== null && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Notice, {
+							kind: "error",
+							role: "alert",
 							children: pager.error
 						}),
-						pager.error === null && pager.loading && pager.pages.length === 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-							className: sidebar_module_css_default.editorPlaceholder,
-							children: t("loading")
-						}),
+						pager.error === null && pager.loading && pager.pages.length === 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, { label: t("loading") }),
 						pager.error === null && pager.pages.length > 0 && records && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("ol", {
-							className: sidebar_module_css_default.largeFileList,
+							className: preview_module_css_default.largeFileList,
 							start: firstNumber,
 							children: rows.flatMap((lines, pageIndex) => {
 								const start = pager.lineStarts[pageIndex] ?? 1;
@@ -54337,33 +56895,33 @@ globalThis.__dshChunks__["editor"] = (require) => {
 							})
 						}),
 						pager.error === null && pager.pages.length > 0 && !records && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-							className: sidebar_module_css_default.largeFileLines,
+							className: preview_module_css_default.largeFileLines,
 							children: rows.flatMap((lines, pageIndex) => {
 								const start = pager.lineStarts[pageIndex] ?? 1;
 								return lines.map((line, rowIndex) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-									className: sidebar_module_css_default.largeFileLine,
+									className: preview_module_css_default.largeFileLine,
 									children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-										className: sidebar_module_css_default.largeFileLineNo,
+										className: preview_module_css_default.largeFileLineNo,
 										"aria-hidden": "true",
 										children: start + rowIndex
 									}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-										className: sidebar_module_css_default.largeFileLineText,
+										className: preview_module_css_default.largeFileLineText,
 										children: line === "" ? "\xA0" : line
 									})]
 								}, `${pageIndex}:${rowIndex}`));
 							})
 						}),
-						pager.error === null && pager.atEnd && totalRows === 0 && !pager.loading && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-							className: sidebar_module_css_default.editorPlaceholder,
-							children: t("largeFileEmpty")
+						pager.error === null && pager.atEnd && totalRows === 0 && !pager.loading && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmptyState, {
+							tone: "well",
+							title: t("largeFileEmpty")
 						})
 					]
 				}),
 				showFooter && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: sidebar_module_css_default.largeFilePager,
+					className: preview_module_css_default.largeFilePager,
 					children: [
 						/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
-							className: sidebar_module_css_default.largeFilePageLabel,
+							className: preview_module_css_default.largeFilePageLabel,
 							children: [
 								records ? t("jsonlRecordRange", {
 									from: firstNumber,
@@ -54377,16 +56935,14 @@ globalThis.__dshChunks__["editor"] = (require) => {
 							]
 						}),
 						pager.loading && !pager.loadingAll && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-							className: sidebar_module_css_default.largeFilePageLabel,
+							className: preview_module_css_default.largeFilePageLabel,
 							children: t("loading")
 						}),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: sidebar_module_css_default.iconButton,
-							"aria-label": t("refresh"),
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+							label: t("refresh"),
+							icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconRefreshOutlineRegular, { size: 14 }),
 							title: t("refresh"),
-							onClick: pager.reload,
-							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconRefreshOutlineRegular, { size: 14 })
+							onClick: pager.reload
 						})
 					]
 				})
@@ -54407,18 +56963,18 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (!record.ok) {
 			if (record.error === "") return null;
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("li", {
-				className: clsx(sidebar_module_css_default.largeFileRecord, sidebar_module_css_default.largeFileRecordInvalid),
+				className: clsx(preview_module_css_default.largeFileRecord, preview_module_css_default.largeFileRecordInvalid),
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-					className: sidebar_module_css_default.largeFileRecordNo,
+					className: preview_module_css_default.largeFileRecordNo,
 					"aria-hidden": "true",
 					children: number
 				}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: sidebar_module_css_default.largeFileRecordBody,
+					className: preview_module_css_default.largeFileRecordBody,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-						className: sidebar_module_css_default.largeFileRecordSummary,
+						className: preview_module_css_default.largeFileRecordSummary,
 						children: t("jsonlInvalidRecord")
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("pre", {
-						className: sidebar_module_css_default.largeFileRecordRaw,
+						className: preview_module_css_default.largeFileRecordRaw,
 						children: line
 					})]
 				})]
@@ -54427,16 +56983,16 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const value = record.value;
 		const tree = isTreeRecord(value);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("li", {
-			className: clsx(sidebar_module_css_default.largeFileRecord, expanded && sidebar_module_css_default.largeFileRecordExpanded),
+			className: clsx(preview_module_css_default.largeFileRecord, expanded && preview_module_css_default.largeFileRecordExpanded),
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-				className: sidebar_module_css_default.largeFileRecordNo,
+				className: preview_module_css_default.largeFileRecordNo,
 				"aria-hidden": "true",
 				children: number
 			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: sidebar_module_css_default.largeFileRecordBody,
+				className: preview_module_css_default.largeFileRecordBody,
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
 					type: "button",
-					className: sidebar_module_css_default.largeFileRecordSummary,
+					className: preview_module_css_default.largeFileRecordSummary,
 					"aria-expanded": tree ? expanded : void 0,
 					disabled: !tree,
 					onClick: () => {
@@ -54444,8 +57000,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 					},
 					children: summarizeRecord(value)
 				}), tree && expanded && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-					className: sidebar_module_css_default.largeFileRecordTree,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.JsonTree, {
+					className: preview_module_css_default.largeFileRecordTree,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.JsonTree, {
 						data: value,
 						label: `#${number}`,
 						labels,
@@ -54456,8 +57012,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			})]
 		});
 	});
-	//#endregion
-	//#region src/client/address-base.ts
+	// src/client/shell/address-base.ts
 	function addressBaseOf(ctx, sessionId) {
 		if (sessionId === void 0) return void 0;
 		try {
@@ -54487,18 +57042,37 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	* `\\wsl.localhost\<distro>\...` workspace failed that way. Keep exactly the
 	* two leading separators and fold only the rest.
 	*
+	* A POSIX root in front of a drive letter is not a root either: `/D:/repo/a.ts`
+	* is how Git Bash and WSL tools spell a Windows absolute path, and a reply
+	* that quotes such output carries it into a chat link. Folding produced
+	* `\D:\repo\a.ts`, whose drive letter no longer starts the path, so the host
+	* resolved it against its own current drive (`C:\D:\repo\...`, ENOENT) and
+	* every link written that way opened "file not found".
+	*
 	* @param base - the workspace root whose separator style decides the answer.
 	* @param path - an address path (relative to `base`) or an absolute path.
 	* @returns the resolved path in `base`'s separator style.
 	*/
 	function resolveAddressPath(base, path) {
-		const resolved = resolveSidebarPath(base, path);
-		if (base === void 0 || !base.includes("\\")) return resolved;
+		const windows = base !== void 0 && base.includes("\\");
+		const resolved = resolveSidebarPath(base, windows ? stripSlashedDrive(path) : path);
+		if (!windows) return resolved;
 		const folded = resolved.replace(/[/\\]+/g, "\\");
 		return /^[\\/]{2}/.test(resolved) ? `\\\\${folded.replace(/^\\+/, "")}` : folded;
 	}
-	//#endregion
-	//#region src/client/resource-address.ts
+	/**
+	* Drop the root separators a drive path carries in front of its letter: /D:/x,
+	* //D:/x, \D:\x and \\D:\x all name the volume D:. A drive letter names a
+	* volume only at the START of a path, and a two-separator run would otherwise
+	* read as a UNC root, so the strip must happen BEFORE the path is resolved and
+	* before the UNC check. A UNC root carries no drive letter and never matches.
+	* @param path - A path that may start with root separators before a drive.
+	* @returns The path with that separator run removed, or path itself.
+	*/
+	function stripSlashedDrive(path) {
+		return path.replace(/^[\\/]+([A-Za-z]:[\\/])/, "$1");
+	}
+	// src/client/shell/resource-address.ts
 	/**
 	* The DSH resource-address grammar for files (`dsh-resource://file/…`).
 	*
@@ -54575,8 +57149,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		if (root !== "" && normalized.startsWith(`${root}/`)) return sessionFileAddress(sessionId, normalized.slice(root.length + 1));
 		return sessionFileAddress(sessionId, normalized);
 	}
-	//#endregion
-	//#region src/client/sidebar-file.ts
+	// src/client/explorer/sidebar-file.ts
 	/** The kind this plugin's own file editor registers its tab type under. */
 	const EDITOR_KIND = "editor";
 	/**
@@ -54678,8 +57251,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			...options.line === void 0 ? {} : { line: options.line }
 		});
 	}
-	//#endregion
-	//#region src/client/path-line.ts
+	// src/client/explorer/path-line.ts
 	/**
 	* A trailing line spec: `:<line>`, `:<line>-<end>` or `:<line>:<column>`.
 	*
@@ -54715,8 +57287,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			column: match[3] === void 0 ? void 0 : Number(match[3])
 		};
 	}
-	//#endregion
-	//#region src/client/use-markdown-surface.ts
+	// src/client/editor/use-markdown-surface.ts
 	/**
 	* React glue for ONE plugin-drawn markdown surface (the container that holds
 	* the rendered markdown). It returns three things the caller wires up:
@@ -54849,27 +57420,33 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function signatureOf(entries) {
 		return entries.map((entry) => `${entry.level}:${entry.text}`).join("\n");
 	}
-	function MdToc() {
+	function MdToc({ scopeSelector } = {}) {
 		const barRef = (0, react.useRef)(null);
 		const [entries, setEntries] = (0, react.useState)([]);
 		const [open, setOpen] = (0, react.useState)(false);
 		const signatureRef = (0, react.useRef)("");
+		const elementsRef = (0, react.useRef)([]);
 		(0, react.useLayoutEffect)(() => {
 			const container = barRef.current?.parentElement ?? null;
 			if (container === null) return;
 			const scan = () => {
 				const found = [];
-				for (const el of container.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+				const scopes = scopeSelector === void 0 ? [container] : [...container.querySelectorAll(scopeSelector)];
+				for (const el of scopes.flatMap((scope) => [...scope.querySelectorAll("h1, h2, h3, h4, h5, h6, [role=\"heading\"][aria-level]")])) {
+					if (el.closest("[data-md-toc-exclude], [hidden]") !== null) continue;
 					const text = (el.textContent ?? "").trim();
 					if (text === "") continue;
+					const level = Number(el.getAttribute("aria-level") ?? el.tagName.charAt(1));
+					if (!Number.isInteger(level) || level < 1) continue;
 					found.push({
-						level: Number(el.tagName.charAt(1)),
+						level,
 						text,
 						el
 					});
 				}
 				const signature = signatureOf(found);
-				if (signature === signatureRef.current) return;
+				if (signature === signatureRef.current && found.length === elementsRef.current.length && found.every((entry, index) => entry.el === elementsRef.current[index])) return;
+				elementsRef.current = found.map((entry) => entry.el);
 				signatureRef.current = signature;
 				setEntries(found);
 			};
@@ -54879,12 +57456,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			});
 			observer.observe(container, {
 				childList: true,
-				subtree: true
+				subtree: true,
+				characterData: true,
+				attributes: true,
+				attributeFilter: ["hidden"]
 			});
 			return () => {
 				observer.disconnect();
 			};
-		}, []);
+		}, [scopeSelector]);
 		(0, react.useLayoutEffect)(() => {
 			if (!open) return;
 			const onKey = (event) => {
@@ -54911,7 +57491,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				block: "start"
 			});
 			const el = entry.el;
-			const flash = sidebar_module_css_default.tocFlash;
+			const flash = preview_module_css_default.tocFlash;
 			if (flash !== void 0) {
 				el.classList.add(flash);
 				window.setTimeout(() => {
@@ -54922,43 +57502,449 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		};
 		const showOutline = entries.length >= 3;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-			className: sidebar_module_css_default.tocBar,
+			className: preview_module_css_default.tocBar,
 			ref: barRef,
 			children: [open && showOutline && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-				className: sidebar_module_css_default.tocPanel,
+				className: preview_module_css_default.tocPanel,
 				"data-dsh-md-toc-panel": true,
-				children: entries.map((entry, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
+				children: entries.map((entry, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
 					type: "button",
-					className: sidebar_module_css_default.tocItem,
+					className: preview_module_css_default.tocItem,
 					"data-level": entry.level,
 					title: entry.text,
 					onClick: () => {
 						jump(entry);
 					},
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-						className: sidebar_module_css_default.tocItemLevel,
-						children: entry.level
-					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-						className: sidebar_module_css_default.tocItemText,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+						className: preview_module_css_default.tocItemText,
 						children: entry.text
-					})]
+					})
 				}, index))
-			}), showOutline && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-				type: "button",
-				className: sidebar_module_css_default.tocButton,
+			}), showOutline && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+				className: preview_module_css_default.tocButton,
+				label: t("toc"),
+				icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconListPenOutlineRegular, { size: 14 }),
 				"data-dsh-md-toc": "",
-				"aria-label": t("toc"),
 				title: t("toc"),
 				"aria-expanded": open,
 				onClick: () => {
 					setOpen(!open);
-				},
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconListPenOutlineRegular, {})
+				}
 			})]
 		});
 	}
-	//#endregion
-	//#region src/client/TextEditor.tsx
+	// src/client/editor/html-preview.ts
+	/**
+	* Shared vocabulary of the sidebar's HTML preview surfaces (the editor's
+	* html viewer and the changes tab's op render preview): the sandbox tokens
+	* both preview iframes load with.
+	*/
+	/**
+	* The sandbox tokens of an HTML preview iframe. NO allow-same-origin (the
+	* preview must stay in an opaque origin — with the route's own origin it
+	* could read session data) and NO allow-top-navigation (a previewed page
+	* must not hijack the GUI). The editor viewer can disable the sandbox
+	* per-feature in the side card settings (warned); the changes tab's op
+	* render preview always stays sandboxed.
+	*/
+	const HTML_IFRAME_SANDBOX = "allow-scripts allow-popups allow-downloads allow-modals";
+	// src/client/editor/html-preview-inline.ts
+	/**
+	* Desktop-shell HTML preview inlining.
+	*
+	* The shell only injects its `x-dsh-desktop-renderer` header for a subframe
+	* whose origin is literally `dsh-app://app`; a sandboxed HTML preview frame is
+	* an opaque origin, so both the document navigation and every resource it
+	* requests from `dsh-app:` are rejected by the shell before they reach the
+	* plugin's routes (#1143). The sanctioned shape (the host's own document
+	* preview uses it) is a self-contained document in a sandboxed `blob:` frame:
+	* the trusted top frame fetches the HTML and its local resources through the
+	* plugin routes, rewrites them to `data:` URLs / inline style and script
+	* blocks, and the frame then needs no `dsh-app:` request at all.
+	*
+	* This module is pure on purpose (no fetch, no React): the caller supplies
+	* `fetchResource`, so the resolution and rewriting rules are unit-testable and
+	* the component owns transport, aborting and object-URL lifetime.
+	*
+	* Only resources inside the previewed file's own folder are inlined: the top
+	* frame fetches with the GUI's own credentials and the bytes end up readable
+	* by the page's scripts, so it must never fetch more than the page could load
+	* as a plain folder of files (see {@link insidePreviewFolder}). External
+	* http(s) URLs, `data:`, `blob:` and `file:` are left exactly as authored; an
+	* out-of-folder or failed local fetch also leaves the authored reference (the
+	* page still renders, the one resource may not). The returned document is
+	* always UTF-8 and keeps the route's `object-src 'none'` defense as a meta
+	* CSP; the iframe sandbox attribute remains the primary boundary (no
+	* `allow-same-origin` is ever added).
+	*/
+	/** Same protocol, credentials, host and port — `URL.origin` is `null` for
+	*  custom schemes such as `dsh-app:`, so it cannot be used here. */
+	function sameOrigin(a, b) {
+		return a.protocol === b.protocol && a.username === b.username && a.password === b.password && a.hostname === b.hostname && a.port === b.port;
+	}
+	/**
+	* Resolve a same-origin resource reference. Returns undefined for empty /
+	* fragment destinations, external origins, and every non-http(s)/non-custom
+	* protocol this preview cannot inline.
+	*/
+	function inlineableUrl(reference, baseUrl) {
+		const trimmed = reference.trim();
+		if (trimmed === "" || trimmed.startsWith("#")) return void 0;
+		let url;
+		let base;
+		try {
+			base = new URL(baseUrl);
+			url = new URL(trimmed, base);
+		} catch {
+			return;
+		}
+		if (url.protocol === "data:" || url.protocol === "blob:" || url.protocol === "file:" || url.protocol === "javascript:") return;
+		if (!sameOrigin(url, base)) return void 0;
+		return url;
+	}
+	/**
+	* Whether a resolved resource URL lies inside the previewed file's own folder:
+	* same origin, the document is a `/sidebar/html/<session>/...` route, and the
+	* resource path is the document's folder prefix followed only by plain name
+	* segments. Each segment is checked DECODED, because the route decodes it
+	* before joining the path: an empty, `.` or `..` segment, or one hiding a `/`
+	* or `\` (`%2F`, `%5C`, or a raw backslash, which a non-special scheme keeps
+	* in the path), is refused. Everything else — a walk out of the folder,
+	* another session's route, `/sidebar/file` or any other same-origin endpoint —
+	* is never fetched. The folder comes from `documentUrl`, never from an
+	* authored `<base>`, so a page cannot widen it.
+	* @param resourceUrl - The absolute resource URL about to be fetched.
+	* @param documentUrl - The previewed file's absolute route URL.
+	* @returns true only for a file at or below the document's folder.
+	*/
+	function insidePreviewFolder(resourceUrl, documentUrl) {
+		let resource;
+		let page;
+		try {
+			resource = new URL(resourceUrl);
+			page = new URL(documentUrl);
+		} catch {
+			return false;
+		}
+		if (!sameOrigin(resource, page)) return false;
+		if (!page.pathname.startsWith("/sidebar/html/")) return false;
+		const folder = page.pathname.slice(0, page.pathname.lastIndexOf("/") + 1);
+		if (folder.indexOf("/", 14) <= 14) return false;
+		if (!resource.pathname.startsWith(folder)) return false;
+		const rest = resource.pathname.slice(folder.length);
+		if (rest === "") return false;
+		return rest.split("/").every((segment) => {
+			let name;
+			try {
+				name = decodeURIComponent(segment);
+			} catch {
+				return false;
+			}
+			return name !== "" && name !== "." && name !== ".." && !name.includes("/") && !name.includes("\\");
+		});
+	}
+	/** Base64 in bounded chunks so a multi-megabyte asset cannot overflow the
+	*  argument stack through `String.fromCharCode(...bytes)`. */
+	function bytesToBase64(bytes) {
+		let binary = "";
+		const chunk = 32768;
+		for (let offset = 0; offset < bytes.length; offset += chunk) binary += String.fromCharCode(...bytes.subarray(offset, offset + chunk));
+		return btoa(binary);
+	}
+	/** The displayable `data:` URL for one fetched resource. */
+	function dataUrlOf(resource) {
+		return `data:${resource.mediaType === "" ? "application/octet-stream" : resource.mediaType};base64,${bytesToBase64(resource.bytes)}`;
+	}
+	/** Decode a text resource (HTML is fetched separately by the caller). */
+	function decodeText(bytes) {
+		return new TextDecoder("utf-8").decode(bytes);
+	}
+	/**
+	* Per-document resource cache: the same image/CSS URL used twice is fetched
+	* once, and every failure is memoized as "not inlined" instead of retried.
+	*/
+	var ResourceCache = class {
+		fetchResource;
+		entries = /* @__PURE__ */ new Map();
+		constructor(fetchResource) {
+			this.fetchResource = fetchResource;
+		}
+		get(url) {
+			let entry = this.entries.get(url);
+			if (entry === void 0) {
+				entry = this.fetchResource(url).catch(() => void 0);
+				this.entries.set(url, entry);
+			}
+			return entry;
+		}
+	};
+	/** `url(...)` in CSS, with or without quotes. */
+	const CSS_URL_RE = /url\(\s*(?:(["'])(.*?)\1|([^'")\s]+))\s*\)/gi;
+	/** `@import "x";` / `@import url(x) screen;`. */
+	const CSS_IMPORT_RE = /@import\s+(?:url\(\s*)?(?:(["'])(.*?)\1|([^'")\s;]+))\s*\)?\s*([^;]*);/gi;
+	/** The referenced URL of one `url(...)` match. */
+	function cssUrlOf(match) {
+		return match[2] ?? match[3];
+	}
+	/**
+	* Rewrite one stylesheet's `@import` and `url(...)` references to inlined
+	* content. Imported stylesheets are recursively expanded; a cycle yields an
+	* empty expansion. Failures leave the authored reference untouched.
+	* @param css - The stylesheet source.
+	* @param cssUrl - The stylesheet's own URL (base for relative references).
+	* @param cache - Per-document resource cache.
+	* @param seen - Stylesheet URLs already on the current import chain.
+	* @returns The rewritten CSS.
+	*/
+	async function inlineCss(css, cssUrl, cache, seen = /* @__PURE__ */ new Set()) {
+		if (seen.has(cssUrl)) return "";
+		const chain = new Set(seen);
+		chain.add(cssUrl);
+		const importReplacements = /* @__PURE__ */ new Map();
+		for (const match of [...css.matchAll(CSS_IMPORT_RE)]) {
+			const reference = cssUrlOf(match);
+			if (reference === void 0) continue;
+			const url = inlineableUrl(reference, cssUrl);
+			if (url === void 0) continue;
+			const resource = await cache.get(url.href);
+			if (resource === void 0) continue;
+			const nested = await inlineCss(decodeText(resource.bytes), url.href, cache, chain);
+			const media = (match[4] ?? "").trim();
+			importReplacements.set(match[0], media === "" ? nested : `@media ${media} {\n${nested}\n}`);
+		}
+		const withImports = css.replace(CSS_IMPORT_RE, (match) => importReplacements.get(match) ?? match);
+		const urlReplacements = /* @__PURE__ */ new Map();
+		const references = /* @__PURE__ */ new Set();
+		for (const match of withImports.matchAll(CSS_URL_RE)) {
+			const reference = cssUrlOf(match);
+			if (reference === void 0 || reference.startsWith("#")) continue;
+			references.add(reference);
+		}
+		await Promise.all([...references].map(async (reference) => {
+			const url = inlineableUrl(reference, cssUrl);
+			if (url === void 0) return;
+			const resource = await cache.get(url.href);
+			if (resource === void 0) return;
+			urlReplacements.set(reference, `url("${dataUrlOf(resource)}")`);
+		}));
+		return withImports.replace(CSS_URL_RE, (match, _quote, quoted, bare) => {
+			const reference = quoted ?? bare;
+			if (reference === void 0) return match;
+			return urlReplacements.get(reference) ?? match;
+		});
+	}
+	/** Inline one attribute that holds a single resource URL. */
+	async function inlineAttribute(element, attribute, baseUrl, cache) {
+		const reference = element.getAttribute(attribute);
+		if (reference === null) return;
+		const url = inlineableUrl(reference, baseUrl);
+		if (url === void 0) return;
+		const resource = await cache.get(url.href);
+		if (resource === void 0) return;
+		element.setAttribute(attribute, dataUrlOf(resource));
+	}
+	/** Rewrite a `srcset` attribute. A value already carrying an inline/data URL
+	*  is left alone: splitting it on commas would mangle the payload. */
+	async function inlineSrcset(value, baseUrl, cache) {
+		if (/\b(?:data|blob):/i.test(value)) return value;
+		const candidates = value.split(",").map((candidate) => candidate.trim()).filter((candidate) => candidate !== "");
+		const rewritten = [];
+		for (const candidate of candidates) {
+			const match = /^(\S+)(\s+.*)?$/.exec(candidate);
+			if (match === null) {
+				rewritten.push(candidate);
+				continue;
+			}
+			const url = inlineableUrl(match[1] ?? "", baseUrl);
+			if (url === void 0) {
+				rewritten.push(candidate);
+				continue;
+			}
+			const resource = await cache.get(url.href);
+			rewritten.push(resource === void 0 ? candidate : `${dataUrlOf(resource)}${match[2] ?? ""}`);
+		}
+		return rewritten.join(", ");
+	}
+	/** Inline one stylesheet `<link>` as a `<style>` element. */
+	async function inlineStylesheet(link, baseUrl, cache) {
+		const reference = link.getAttribute("href");
+		if (reference === null) return;
+		const url = inlineableUrl(reference, baseUrl);
+		if (url === void 0) return;
+		const resource = await cache.get(url.href);
+		if (resource === void 0) return;
+		const style = link.ownerDocument.createElement("style");
+		const media = link.getAttribute("media");
+		if (media !== null && media !== "") style.setAttribute("media", media);
+		style.textContent = await inlineCss(decodeText(resource.bytes), url.href, cache);
+		link.replaceWith(style);
+	}
+	/** Inline one external script as its own text. */
+	async function inlineScript(script, baseUrl, cache) {
+		const reference = script.getAttribute("src");
+		if (reference === null) return;
+		const url = inlineableUrl(reference, baseUrl);
+		if (url === void 0) return;
+		const resource = await cache.get(url.href);
+		if (resource === void 0) return;
+		script.removeAttribute("src");
+		script.removeAttribute("integrity");
+		script.removeAttribute("crossorigin");
+		script.removeAttribute("async");
+		script.removeAttribute("defer");
+		script.textContent = decodeText(resource.bytes).replace(/<\/script/gi, "<\\/script");
+	}
+	/** Whether a `link` element is a stylesheet. */
+	function isStylesheet(link) {
+		return (link.getAttribute("rel") ?? "").toLowerCase().split(/\s+/).includes("stylesheet") && link.hasAttribute("href");
+	}
+	/**
+	* Build the self-contained document for one HTML file.
+	* @param html - The authored HTML text.
+	* @param documentUrl - The file's absolute route URL (the base for relatives).
+	* @param fetchResource - Resource fetcher (injected; may fail); only called
+	*  for URLs inside the document's own folder.
+	* @returns The rewritten, UTF-8, self-contained HTML.
+	*/
+	async function inlineHtmlDocument(html, documentUrl, fetchResource) {
+		const doc = new DOMParser().parseFromString(html, "text/html");
+		const baseElement = doc.querySelector("base[href]");
+		let baseUrl = documentUrl;
+		const authoredBase = baseElement?.getAttribute("href");
+		if (authoredBase !== void 0 && authoredBase !== null && authoredBase !== "") try {
+			baseUrl = new URL(authoredBase, documentUrl).href;
+		} catch {}
+		baseElement?.removeAttribute("href");
+		const cache = new ResourceCache((url) => insidePreviewFolder(url, documentUrl) ? fetchResource(url) : Promise.resolve(void 0));
+		const tasks = [];
+		for (const link of [...doc.querySelectorAll("link")]) if (isStylesheet(link)) tasks.push(inlineStylesheet(link, baseUrl, cache));
+		for (const script of [...doc.querySelectorAll("script[src]")]) tasks.push(inlineScript(script, baseUrl, cache));
+		for (const image of [...doc.querySelectorAll("img[src]")]) tasks.push(inlineAttribute(image, "src", baseUrl, cache));
+		for (const image of [...doc.querySelectorAll("img[srcset]")]) tasks.push(inlineSrcset(image.getAttribute("srcset") ?? "", baseUrl, cache).then((value) => image.setAttribute("srcset", value)));
+		for (const source of [...doc.querySelectorAll("source[src]")]) tasks.push(inlineAttribute(source, "src", baseUrl, cache));
+		for (const source of [...doc.querySelectorAll("source[srcset]")]) tasks.push(inlineSrcset(source.getAttribute("srcset") ?? "", baseUrl, cache).then((value) => source.setAttribute("srcset", value)));
+		for (const video of [...doc.querySelectorAll("video[src]")]) tasks.push(inlineAttribute(video, "src", baseUrl, cache));
+		for (const video of [...doc.querySelectorAll("video[poster]")]) tasks.push(inlineAttribute(video, "poster", baseUrl, cache));
+		for (const audio of [...doc.querySelectorAll("audio[src]")]) tasks.push(inlineAttribute(audio, "src", baseUrl, cache));
+		for (const track of [...doc.querySelectorAll("track[src]")]) tasks.push(inlineAttribute(track, "src", baseUrl, cache));
+		for (const input of [...doc.querySelectorAll("input[type=\"image\"][src]")]) tasks.push(inlineAttribute(input, "src", baseUrl, cache));
+		for (const image of [...doc.querySelectorAll("image")]) for (const attribute of ["href", "xlink:href"]) if (image.hasAttribute(attribute)) tasks.push(inlineAttribute(image, attribute, baseUrl, cache));
+		const styleElements = [...doc.querySelectorAll("style")];
+		const styledElements = [...doc.querySelectorAll("[style]")];
+		for (const style of styleElements) {
+			const source = style.textContent ?? "";
+			tasks.push(inlineCss(source, baseUrl, cache).then((css) => {
+				style.textContent = css;
+			}));
+		}
+		for (const element of styledElements) {
+			const source = element.getAttribute("style") ?? "";
+			tasks.push(inlineCss(source, baseUrl, cache).then((css) => element.setAttribute("style", css)));
+		}
+		await Promise.all(tasks);
+		for (const meta of [...doc.querySelectorAll("meta[charset], meta[http-equiv]")]) {
+			if (meta.hasAttribute("charset")) {
+				meta.remove();
+				continue;
+			}
+			if ((meta.getAttribute("http-equiv") ?? "").toLowerCase() === "content-type") meta.setAttribute("content", "text/html; charset=utf-8");
+		}
+		const head = doc.head ?? doc.documentElement;
+		const charset = doc.createElement("meta");
+		charset.setAttribute("charset", "utf-8");
+		head.prepend(charset);
+		const csp = doc.createElement("meta");
+		csp.setAttribute("http-equiv", "Content-Security-Policy");
+		csp.setAttribute("content", "object-src 'none'");
+		head.prepend(csp);
+		return `<!DOCTYPE html>\n${doc.documentElement.outerHTML}`;
+	}
+	// src/client/editor/HtmlPreviewFrame.tsx
+	/**
+	* The HTML preview iframe shared by the editor's html viewer and the changes
+	* tab. In a normal web deployment it is the historical route-src frame. In the
+	* desktop shell with the sandbox ON it must be self-contained: the shell
+	* rejects every `dsh-app:` request from an opaque-origin subframe (#1143),
+	* so the trusted top frame fetches the document and its local resources,
+	* rewrites them through `html-preview-inline.ts`, and frames the result as a
+	* sandboxed `blob:` document. The sandbox attribute never gains
+	* `allow-same-origin`.
+	*/
+	/** Fetch one same-origin resource for the inliner. */
+	async function fetchInlineResource(url, signal) {
+		const response = await fetch(url, {
+			credentials: "same-origin",
+			cache: "no-cache",
+			signal
+		});
+		if (!response.ok) return void 0;
+		const mediaType = (response.headers.get("content-type") ?? "").split(";")[0]?.trim() || "application/octet-stream";
+		return {
+			bytes: new Uint8Array(await response.arrayBuffer()),
+			mediaType
+		};
+	}
+	/**
+	* Render the HTML preview. Browser / unsandboxed desktop: route-src iframe,
+	* exactly as before. Sandboxed desktop: fetch the saved document and its local
+	* assets from the top frame, then frame an inlined blob. A fetch failure falls
+	* back to route-src rather than inventing a new error surface.
+	*/
+	function HtmlPreviewFrame(props) {
+		const { src, title, className, sandboxed } = props;
+		const baseUrl = props.baseUrl ?? hostHttpBase();
+		const inline = sandboxed && isDesktopShell(baseUrl);
+		const [blobUrl, setBlobUrl] = (0, react.useState)(void 0);
+		const [failed, setFailed] = (0, react.useState)(false);
+		(0, react.useEffect)(() => {
+			if (!inline || src === "") {
+				setBlobUrl(void 0);
+				setFailed(false);
+				return;
+			}
+			const controller = new AbortController();
+			let cancelled = false;
+			let objectUrl;
+			setBlobUrl(void 0);
+			setFailed(false);
+			(async () => {
+				try {
+					const documentUrl = new URL(src, baseUrl).href;
+					const response = await fetch(documentUrl, {
+						credentials: "same-origin",
+						cache: "no-cache",
+						signal: controller.signal
+					});
+					if (!response.ok) throw new Error(`html preview fetch failed: ${response.status}`);
+					const inlined = await inlineHtmlDocument(await response.text(), documentUrl, (url) => fetchInlineResource(url, controller.signal));
+					if (cancelled || controller.signal.aborted) return;
+					objectUrl = URL.createObjectURL(new Blob([inlined], { type: "text/html;charset=utf-8" }));
+					setBlobUrl(objectUrl);
+				} catch {
+					if (cancelled || controller.signal.aborted) return;
+					setFailed(true);
+				}
+			})();
+			return () => {
+				cancelled = true;
+				controller.abort();
+				if (objectUrl !== void 0) URL.revokeObjectURL(objectUrl);
+			};
+		}, [
+			inline,
+			src,
+			baseUrl
+		]);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("iframe", {
+			className,
+			src: inline ? failed ? src : blobUrl : src,
+			sandbox: sandboxed ? HTML_IFRAME_SANDBOX : void 0,
+			referrerPolicy: "no-referrer",
+			allow: "",
+			title
+		});
+	}
+	// src/client/editor/TextEditor.tsx
 	/**
 	* The code/markdown file viewer: a CodeMirror 6 editor with line wrapping,
 	* syntax highlighting (extension-keyed language), a dirty dot and Ctrl/Cmd+S
@@ -55035,16 +58021,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 	function editScrollOf(scope, path) {
 		return editScrollMemory.get(previewScrollKey(scope, path)) ?? 0;
 	}
-	/** Whether two spellings are the SAME document — byte-equal, or equal once
-	*  line endings are normalized CRLF/CR → LF. Line endings are not content:
-	*  CodeMirror keeps every document with `\n` endings whatever the file used,
-	*  so the live document of a freshly opened CRLF file differs from the bytes
-	*  it was loaded from by line endings alone. */
-	function sameDocument(a, b) {
-		return a === b || a.replace(/\r\n?/g, "\n") === b.replace(/\r\n?/g, "\n");
-	}
 	function TextEditor(props) {
 		const { ctx, scope, path, viewerId, content, size, largeFile, line } = props;
+		const visible = props.visible !== false;
 		const [mode, setMode] = (0, react.useState)("preview");
 		/** The editor's current text (null while clean); preview renders this. */
 		const [draft, setDraft] = (0, react.useState)(null);
@@ -55061,13 +58040,15 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		/** The mtime the draft is based on (`null` = the file did not exist yet).
 		*  Seeded from the load, re-based whenever a fresh load reports a new mtime
 		*  (a reload may return the SAME text — see the effect below), refreshed by
-		*  every successful save, and reset by the file-switch effect. */
+		*  every successful save, reset by the file-switch effect, and moved back to
+		*  a restored draft's own base (see restoreDraftBackup). */
 		const mtimeRef = (0, react.useRef)(props.mtimeMs ?? null);
 		/** The bytes the save baseline belongs to: the last loaded document,
 		*  advanced by every successful save (an edit-mode save never reloads, so
 		*  `props.content` alone can lag behind disk). The conflict banner's reload
 		*  compares the disk read against THIS — never the live draft, which is
-		*  expected to differ because it holds the unsaved edit. */
+		*  expected to differ because it holds the unsaved edit. `null` = not known:
+		*  a restored draft based on an older revision, whose bytes are not kept. */
 		const savedTextRef = (0, react.useRef)(content ?? null);
 		/** The theme compartment of the current view (reconfigured on scheme flip). */
 		const themeCompRef = (0, react.useRef)(null);
@@ -55077,9 +58058,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		/** The uncommitted-change gutter compartment (issue #212; reconfigured on a
 		*  setting flip instead of rebuilding the view). */
 		const gitCompRef = (0, react.useRef)(null);
-		/** The effective UI language (DSH locale id + better-locale override id).
+		/** The effective UI language (DSH locale id + loaded dictionary count).
 		*  Read during render and subscribed below: the tab-cell memo only
-		*  compares the DSH locale revision, so a better-locale override switch
+		*  compares the DSH locale revision, so a lazily loaded dictionary
 		*  would otherwise never reach this component. */
 		const [localeSig, setLocaleSig] = (0, react.useState)(() => localeSignature());
 		/** The app's resolved color scheme; the editor re-themes in place on flips. */
@@ -55138,7 +58119,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		]);
 		const gitKinds = useEditorGitGutter({
 			enabled: gitGutterEnabled,
-			visible: props.visible !== false,
+			visible,
 			scope,
 			path,
 			content,
@@ -55174,13 +58155,41 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		* listeners (outside mousedown, Escape, hidden tab/window, surface
 		* leaving the viewport) — see selection-popup.ts.
 		*/
+		const resolverRef = (0, react.useRef)(props.resolveSelectionTarget);
+		resolverRef.current = props.resolveSelectionTarget;
+		const [selectionActionTarget, setSelectionActionTarget] = (0, react.useState)();
+		const selectionActionBridge = useClueSelectionActionContext();
+		const selectionSettings = useSelectionMenuSettings();
 		const selectionPopup = useSelectionPopup({
 			onCommit: (insert) => {
+				const handler = selectionActionTarget?.onInsert ?? selectionActionBridge?.onInsert;
+				if (handler !== void 0) {
+					handler({
+						selection: insert.selection.text,
+						insert: insert.text,
+						reference: insert,
+						...selectionActionTarget === void 0 ? { sessionId: scope.sessionId } : {
+							workspaceId: selectionActionTarget.workspaceId,
+							sessionId: selectionActionTarget.sessionId || scope.sessionId,
+							resource: selectionActionTarget.resource
+						}
+					});
+					return;
+				}
 				if (insertQuoteChip(ctx, scope.sessionId, insert.selection)) return;
 				insertReferenceOrText(ctx, scope.sessionId, insert);
 			},
 			getSurface: () => markdown && mode === "preview" ? mdRef.current : hostRef.current
 		});
+		const selectionActionInsert = (input) => {
+			const handler = selectionActionTarget?.onInsert ?? selectionActionBridge?.onInsert;
+			if (handler !== void 0) return handler(input);
+			if (input.target === "side") return false;
+			return insertReferenceOrText(ctx, scope.sessionId, input.reference ?? {
+				label: input.selection.slice(0, 80),
+				text: input.insert
+			});
+		};
 		(0, react.useEffect)(() => subscribeColorScheme(() => {
 			setDark(isDarkScheme());
 		}), []);
@@ -55189,14 +58198,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				setLocaleSig(localeSignature());
 			};
 			sync();
-			const locale = ctx.locale;
-			const betterLocale = typeof ctx.get === "function" ? ctx.get("betterLocale") : void 0;
-			const offLocale = locale?.subscribe?.(sync);
-			const offOverride = betterLocale?.subscribe?.(sync);
-			return () => {
-				offLocale?.();
-				offOverride?.();
-			};
+			return ctx.locale?.subscribe?.(sync);
 		}, [ctx]);
 		(0, react.useEffect)(() => {
 			setMode("preview");
@@ -55221,6 +58223,14 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		* quit can drop the tab without a prompt, so the draft is kept in storage.
 		* Declining drops it; accepting makes it the live draft, which the normal
 		* dirty path then owns.
+		*
+		* The draft was typed against the file as it was when the backup was written,
+		* not against the bytes just loaded. Accepting therefore also restores that
+		* base mtime, so a file that moved while the tab was gone is refused
+		* (fs-conflict) instead of overwritten. The baseline text goes with it: the
+		* banner's reload would otherwise find the disk equal to this load and resolve
+		* the conflict in place, as if only the mtime had moved. An entry without a
+		* base keeps the mtime of this load.
 		*/
 		const restoreDraftBackup = () => {
 			if (content === void 0) return null;
@@ -55229,6 +58239,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			if (!(typeof window.confirm === "function" ? window.confirm(t("draftRestoreConfirm")) : false)) {
 				clearDraftBackup(scope.sessionId, path);
 				return null;
+			}
+			const base = draftBackupBaseMtime(scope.sessionId, path);
+			if (base !== void 0 && base !== mtimeRef.current) {
+				mtimeRef.current = base;
+				savedTextRef.current = null;
 			}
 			return backup;
 		};
@@ -55244,6 +58259,63 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			const gitComp = new CmGitGutterCompartment();
 			gitCompRef.current = gitComp;
 			const restored = restoreDraftBackup();
+			let draggingSelection = false;
+			const showCodeMirrorSelectionPopup = (cmView) => {
+				if (!cmView.hasFocus) {
+					if (selectionPopup.popupRef.current?.contains(document.activeElement)) return;
+					selectionPopup.hide();
+					return;
+				}
+				const sel = cmView.state.selection.main;
+				if (sel.empty) {
+					selectionPopup.hide();
+					return;
+				}
+				const text = cmView.state.sliceDoc(sel.from, sel.to);
+				if (text.trim() === "") {
+					selectionPopup.hide();
+					return;
+				}
+				const fromRect = cmView.coordsAtPos(sel.from);
+				const toRect = cmView.coordsAtPos(sel.to);
+				const startRect = fromRect ?? toRect;
+				const endRect = toRect ?? fromRect;
+				if (startRect === null || endRect === null) {
+					selectionPopup.hide();
+					return;
+				}
+				const scrollerRect = cmView.scrollDOM.getBoundingClientRect();
+				const rawTop = Math.min(startRect.top, endRect.top) - window.scrollY;
+				const rawBottom = Math.max(startRect.bottom, endRect.bottom) - window.scrollY;
+				const hasScrollerBox = scrollerRect.height > 0;
+				const selTop = hasScrollerBox ? Math.max(rawTop, scrollerRect.top) : rawTop;
+				const selBottom = hasScrollerBox ? Math.min(rawBottom, scrollerRect.bottom) : rawBottom;
+				const headRect = cmView.coordsAtPos(sel.head) ?? endRect;
+				const doc = cmView.state.doc;
+				const lines = {
+					start: doc.lineAt(sel.from).number,
+					end: doc.lineAt(sel.to).number
+				};
+				setSelectionActionTarget(resolverRef.current?.());
+				selectionPopup.show(selectionInsertOf(path, scope.cwd, lines, text), headRect.left - window.scrollX + (headRect.right - headRect.left) / 2, selTop, text, Math.max(selTop, selBottom));
+			};
+			const selectionPopupEnabled = viewerId === "code" || viewerId === "markdown" || viewerId === "jsonl";
+			const onWindowPointerUp = () => {
+				window.removeEventListener("mouseup", onWindowPointerUp);
+				window.removeEventListener("pointercancel", onWindowPointerUp);
+				if (!draggingSelection) return;
+				draggingSelection = false;
+				const cmView = viewRef.current;
+				if (cmView !== null && selectionPopupEnabled) showCodeMirrorSelectionPopup(cmView);
+			};
+			const onHostPointerDown = (event) => {
+				if (event.button !== 0) return;
+				draggingSelection = true;
+				selectionPopup.hide();
+				window.addEventListener("mouseup", onWindowPointerUp);
+				window.addEventListener("pointercancel", onWindowPointerUp);
+			};
+			if (selectionPopupEnabled) host.addEventListener("mousedown", onHostPointerDown);
 			const view = new EditorView({
 				state: EditorState.create({
 					doc: restored ?? content,
@@ -55279,44 +58351,24 @@ globalThis.__dshChunks__["editor"] = (require) => {
 							...defaultKeymap,
 							...historyKeymap
 						]),
-						...viewerId === "code" || viewerId === "markdown" || viewerId === "jsonl" ? [EditorView.updateListener.of((update) => {
+						...selectionPopupEnabled ? [EditorView.updateListener.of((update) => {
 							if (update.geometryChanged || update.viewportChanged) {
 								selectionPopup.hide();
 								return;
 							}
-							if (!update.view.hasFocus) {
+							if (draggingSelection) {
 								selectionPopup.hide();
 								return;
 							}
 							if (!(update.selectionSet || update.docChanged || update.focusChanged)) return;
-							const sel = update.state.selection.main;
-							if (sel.empty) {
-								selectionPopup.hide();
-								return;
-							}
-							const text = update.state.sliceDoc(sel.from, sel.to);
-							if (text.trim() === "") {
-								selectionPopup.hide();
-								return;
-							}
-							const rect = update.view.coordsAtPos(sel.head);
-							if (rect === null) {
-								selectionPopup.hide();
-								return;
-							}
-							const doc = update.state.doc;
-							const lines = {
-								start: doc.lineAt(sel.from).number,
-								end: doc.lineAt(sel.to).number
-							};
-							selectionPopup.show(selectionInsertOf(path, scope.cwd, lines, text), rect.left - window.scrollX + (rect.right - rect.left) / 2, rect.top - window.scrollY);
+							showCodeMirrorSelectionPopup(update.view);
 						})] : []
 					]
 				}),
 				parent: host
 			});
 			viewRef.current = view;
-			const releaseDraft = registerDraftSource(scope.sessionId, path, () => viewRef.current?.state.doc.toString() ?? null);
+			const releaseDraft = registerDraftSource(scope.sessionId, path, () => viewRef.current?.state.doc.toString() ?? null, () => mtimeRef.current);
 			if (restored !== null) {
 				setDirty(true);
 				setDraft(restored);
@@ -55330,6 +58382,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			};
 			scroller.addEventListener("scroll", onScroll, { passive: true });
 			return () => {
+				if (selectionPopupEnabled) {
+					host.removeEventListener("mousedown", onHostPointerDown);
+					window.removeEventListener("mouseup", onWindowPointerUp);
+					window.removeEventListener("pointercancel", onWindowPointerUp);
+				}
 				scroller.removeEventListener("scroll", onScroll);
 				flushDraftBackups();
 				releaseDraft();
@@ -55374,6 +58431,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			mode
 		]);
 		(0, react.useEffect)(() => {
+			if (!visible) return;
 			const host = hostRef.current;
 			const view = viewRef.current;
 			if (host === null || view === null) return;
@@ -55415,7 +58473,11 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				document.removeEventListener("visibilitychange", onVisibility);
 				window.removeEventListener("resize", measure);
 			};
-		}, [content, path]);
+		}, [
+			content,
+			path,
+			visible
+		]);
 		/** The landing line already honoured, as `${path}#${line}`. The host keeps a
 		*  visited tab body mounted (`keepMounted`) and re-delivers its navigation on
 		*  every store notification, so without this a reader would be yanked back to
@@ -55530,21 +58592,31 @@ globalThis.__dshChunks__["editor"] = (require) => {
 		const save = () => {
 			const view = viewRef.current;
 			if (view === null || savingRef.current) return;
-			const text = view.state.doc.toString();
+			const sentDoc = view.state.doc;
+			const text = sentDoc.toString();
 			savingRef.current = true;
 			setSaveState("saving");
 			api.fsWrite(scope, path, text, mtimeRef.current ?? null).then((result) => {
 				savingRef.current = false;
+				if (viewRef.current !== view) return;
 				if (typeof result.mtimeMs === "number") mtimeRef.current = result.mtimeMs;
 				savedTextRef.current = text;
-				setDraft(null);
-				setDirty(false);
 				setConflict(false);
-				setSaveState("saved");
-				clearDraftBackup(scope.sessionId, path);
+				const liveDoc = view.state.doc;
+				const live = liveDoc === sentDoc ? text : liveDoc.toString();
+				if (live !== text) {
+					setDraft(live);
+					setSaveState("idle");
+				} else {
+					setDraft(null);
+					setDirty(false);
+					setSaveState("saved");
+					clearDraftBackup(scope.sessionId, path);
+				}
 				setGitRevision((value) => value + 1);
 			}).catch((error) => {
 				savingRef.current = false;
+				if (viewRef.current !== view) return;
 				if (error instanceof SidebarApiError && error.code === "fs-conflict") {
 					setConflict(true);
 					setSaveState("idle");
@@ -55552,6 +58624,21 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				}
 				setSaveState("failed");
 			});
+		};
+		/**
+		* Reveal the find panel. Shared by the viewer's own toolbar button and the
+		* `search` command the host header calls (issue #1214): the panel lives in
+		* the CodeMirror surface, so a preview flips to edit first — the editor
+		* instance is already mounted (hidden) there, which is what makes the panel
+		* reachable in the same click. A later click in edit re-issues the same
+		* `setMode`, which React bails out of.
+		*/
+		const search = () => {
+			if (mode === "preview" && (markdown || html || jsonl)) setMode("edit");
+			const view = viewRef.current;
+			if (view === null) return;
+			view.focus();
+			openSearchPanel(view);
 		};
 		/**
 		* The conflict banner's "Reload from disk". A reload whose bytes equal the
@@ -55597,38 +58684,34 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				restoringRef.current = false;
 			});
 		}, [mode, previewMdText]);
-		/** The preview source with local image destinations rewritten to absolute
-		*  media URLs (see {@link rewriteLocalImageUrls}) and the local link
-		*  destinations prepared for the host delegate (see
-		*  {@link rewriteLocalMarkdownLinks}; the split renderer runs the same two
-		*  passes per markdown run, and both are idempotent). */
-		const previewText = markdown ? rewriteLocalMarkdownLinks(rewriteLocalImageUrls(previewMdText, scope, path, hostTransportBase()), path, scope.cwd) : previewMdText;
-		/** md/mermaid block split for the preview (mermaid fences lift out). Split
-		*  only in preview mode: edit-mode keystrokes must not re-scan the source. */
-		const mdBlocks = (0, react.useMemo)(() => markdown && mode === "preview" ? splitMermaidBlocks(previewMdText) : [], [
-			markdown,
-			mode,
-			previewMdText
-		]);
+		/** The preview source with the local link destinations prepared for the
+		*  host delegate (see {@link rewriteLocalMarkdownLinks}; the split renderer
+		*  runs the same pass per markdown run, and it is idempotent). Local IMAGE
+		*  destinations stay as authored: the owner's `pathImages` vocabulary
+		*  resolves them at render time, which is the only shape that also works
+		*  from the desktop shell's `dsh-app://` page (see markdown-images.ts). */
+		const previewText = markdown ? rewriteLocalMarkdownLinks(previewMdText, path, scope.cwd) : previewMdText;
 		/** Raw-HTML analysis (block runs lifted out + inline gate). Non-null for
 		*  every markdown preview, so the render below always takes the split
-		*  renderer — its markdown runs rewrite local image destinations internally
-		*  (see MarkdownHtml.tsx). The legacy single-pass branches (fed the
-		*  pre-rewritten `previewText`) are dead in the current wiring. */
+		*  renderer. */
 		const htmlInfo = (0, react.useMemo)(() => markdown && mode === "preview" ? analyzeMarkdownHtml(previewMdText) : null, [
 			markdown,
 			mode,
 			previewMdText
 		]);
-		const hasMermaid = (0, react.useMemo)(() => htmlInfo !== null ? htmlInfo.segments.some((segment) => segment.kind === "markdown" && splitMermaidBlocks(segment.text).some((block) => block.kind === "mermaid")) : mdBlocks.some((block) => block.kind === "mermaid"), [htmlInfo, mdBlocks]);
+		const hasMermaid = (0, react.useMemo)(() => htmlInfo !== null && htmlInfo.segments.some((segment) => segment.kind === "markdown" && splitMermaidBlocks(segment.text).some((block) => block.kind === "mermaid")), [htmlInfo]);
 		/** The media context for the split renderer (local-src rewriting inside
-		*  sanitized HTML). Memoized on primitives: MarkdownDocument sanitizes per
-		*  `media` identity, so a fresh object per render would re-sanitize every
-		*  keystroke. */
+		*  sanitized HTML, plus the owner's `pathImages` vocabulary for markdown
+		*  runs). The PAGE base is load-bearing: in the desktop shell the transport
+		*  origin is a different site and its media request would be rejected by the
+		*  Connection fence (see markdown-images.ts). Memoized on primitives:
+		*  MarkdownDocument sanitizes per `media` identity, so a fresh object per
+		*  render would re-sanitize every keystroke. */
 		const htmlMedia = (0, react.useMemo)(() => ({
 			scope,
 			path,
-			baseUrl: hostTransportBase()
+			baseUrl: hostHttpBase(),
+			pathImages: createMarkdownPathImages(scope, path, hostHttpBase())
 		}), [
 			scope.sessionId,
 			scope.cwd,
@@ -55667,7 +58750,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			}
 			const rect = sel.getRangeAt(0).getBoundingClientRect();
 			const lines = linesOfSelection(mdText, text);
-			selectionPopup.show(selectionInsertOf(path, scope.cwd, lines ?? void 0, text), rect.left + rect.width / 2, rect.top);
+			setSelectionActionTarget(resolverRef.current?.());
+			selectionPopup.show(selectionInsertOf(path, scope.cwd, lines ?? void 0, text), rect.left + rect.width / 2, rect.top, text, rect.bottom);
 		};
 		const editable = content !== void 0;
 		/**
@@ -55704,7 +58788,8 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			if (!hostToolbar) return;
 			props.onToolbarControls?.({
 				setMode,
-				save
+				save,
+				search
 			});
 			return () => {
 				props.onToolbarControls?.(null);
@@ -55714,84 +58799,77 @@ globalThis.__dshChunks__["editor"] = (require) => {
 			scope,
 			path,
 			size: largeFile.size,
-			visible: props.visible !== false,
+			reason: largeFile.reason,
+			visible,
 			revision: props.mtimeMs ?? 0
 		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			!hostToolbar && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: sidebar_module_css_default.editorHeader,
+				className: editor_module_css_default.editorHeader,
 				children: [
-					toggleable && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-						className: sidebar_module_css_default.editorModeToggle,
-						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: clsx(sidebar_module_css_default.editorModeButton, mode === "preview" && sidebar_module_css_default.editorModeActive),
-							onClick: () => {
-								setMode("preview");
-							},
-							children: t("preview")
-						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: clsx(sidebar_module_css_default.editorModeButton, mode === "edit" && sidebar_module_css_default.editorModeActive),
-							onClick: () => {
-								setMode("edit");
-							},
-							children: t("edit")
-						})]
+					toggleable && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Tabs, {
+						className: editor_module_css_default.editorModeToggle,
+						value: mode,
+						ariaLabel: `${t("preview")} / ${t("edit")}`,
+						options: [{
+							value: "preview",
+							label: t("preview")
+						}, {
+							value: "edit",
+							label: t("edit")
+						}],
+						onChange: (next) => {
+							setMode(next);
+						}
 					}),
 					dirty && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-						className: sidebar_module_css_default.dirtyDot,
+						className: editor_module_css_default.dirtyDot,
+						role: "img",
+						"aria-label": t("unsaved"),
 						title: t("unsaved")
 					}),
-					editable && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: sidebar_module_css_default.iconButton,
-						"aria-label": t("searchFind"),
+					editable && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+						size: "sm",
+						label: t("searchFind"),
 						title: `${t("searchFind")} (Ctrl/Cmd+F)`,
-						onClick: () => {
-							if (mode === "preview" && (markdown || html || jsonl)) setMode("edit");
-							const view = viewRef.current;
-							if (view === null) return;
-							view.focus();
-							openSearchPanel(view);
-						},
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconSearchOutlineRegular, { size: 16 })
+						icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconSearchOutlineRegular, { size: 16 }),
+						onClick: search
 					}),
-					editable && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: sidebar_module_css_default.iconButton,
-						"aria-label": t("save"),
+					editable && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+						size: "sm",
+						label: t("save"),
 						title: `${t("save")} (Ctrl/Cmd+S)`,
-						onClick: save,
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconCheckOutlineRegular, {})
+						icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconCheckOutlineRegular, {}),
+						onClick: save
 					}),
 					saveLabel !== "" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-						className: clsx(sidebar_module_css_default.editorStatus, saveState === "failed" && sidebar_module_css_default.editorStatusError),
+						className: clsx(editor_module_css_default.editorStatus, saveState === "failed" && editor_module_css_default.editorStatusError),
 						children: saveLabel
 					})
 				]
 			}),
 			editable && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [conflict && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: sidebar_module_css_default.editorBanner,
-				children: [t("saveConflict"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-					type: "button",
-					className: sidebar_module_css_default.editorBannerAction,
+				className: editor_module_css_default.editorBanner,
+				children: [t("saveConflict"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+					variant: "link",
+					size: "sm",
+					className: editor_module_css_default.editorBannerAction,
 					onClick: reloadAfterConflict,
 					children: t("saveConflictReload")
 				})]
 			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-				className: clsx(sidebar_module_css_default.editorCm, showingPreview && sidebar_module_css_default.editorCmHidden),
+				className: clsx(editor_module_css_default.editorCm, showingPreview && editor_module_css_default.editorCmHidden),
 				ref: hostRef
 			})] }),
 			jsonl && mode === "preview" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LargeFileView, {
 				scope,
 				path,
 				size: size ?? content?.length ?? 0,
-				visible: props.visible !== false,
+				visible,
 				revision: props.mtimeMs ?? 0
 			}),
 			markdown && mode === "preview" && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: sidebar_module_css_default.editorMd,
+				className: editor_module_css_default.editorMd,
 				ref: previewRef,
 				onMouseUp: handlePreviewMouseUp,
 				onScroll: (event) => {
@@ -55821,7 +58899,7 @@ globalThis.__dshChunks__["editor"] = (require) => {
 					}
 					selectionPopup.hide();
 				},
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MdToc, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownDelegateProvider, {
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MdToc, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.MarkdownDelegateProvider, {
 					openFile: openSurfaceFile,
 					children: htmlInfo !== null ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MarkdownDocument, {
 						info: htmlInfo,
@@ -55829,8 +58907,9 @@ globalThis.__dshChunks__["editor"] = (require) => {
 						codeLabels
 					}) : hasMermaid ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LazyMermaidMarkdown, {
 						text: previewText,
-						codeLabels
-					}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownText, { ...markdownTextProps(previewText, codeLabels) })
+						codeLabels,
+						pathImages: htmlMedia.pathImages
+					}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.MarkdownText, { ...markdownTextProps(previewText, codeLabels, htmlMedia.pathImages) })
 				})]
 			}),
 			html && mode === "preview" && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(SandboxStatusBar, {
@@ -55843,31 +58922,46 @@ globalThis.__dshChunks__["editor"] = (require) => {
 				onRestore: () => {
 					setLocalUnlock(false);
 				}
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("iframe", {
-				className: sidebar_module_css_default.editorHtml,
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(HtmlPreviewFrame, {
+				className: editor_module_css_default.editorHtml,
 				src: htmlUrl(scope, path),
-				sandbox: htmlNoSandbox ? void 0 : "allow-scripts allow-popups allow-downloads allow-modals",
-				referrerPolicy: "no-referrer",
-				allow: "",
-				title: path
+				title: path,
+				sandboxed: !htmlNoSandbox
 			})] }),
-			selectionPopup.popup !== null && (0, react_dom.createPortal)(/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-				type: "button",
-				ref: selectionPopup.buttonRef,
-				className: sidebar_module_css_default.selectionPopup,
-				style: {
-					left: selectionPopup.popup.left,
-					top: selectionPopup.popup.top
+			selectionSettings.enabled && selectionPopup.popup !== null && (0, react_dom.createPortal)(selectionActionTarget !== void 0 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectionActionMenu, {
+				workspaceId: selectionActionTarget.workspaceId,
+				sessionId: selectionActionTarget.sessionId === "" ? scope.sessionId : selectionActionTarget.sessionId,
+				resource: selectionActionTarget.resource,
+				writable: !dirty && !readOnly && editable && selectionActionTarget.writable !== false,
+				selection: selectionPopup.popup.selection,
+				insert: selectionPopup.popup.insert.text,
+				reference: selectionPopup.popup.insert,
+				...selectionActionTarget.comment === void 0 ? {} : { comment: selectionActionTarget.comment },
+				left: selectionPopup.popup.left,
+				top: selectionPopup.popup.top,
+				bottom: selectionPopup.popup.bottom,
+				onInsert: selectionActionInsert,
+				onClose: () => {
+					selectionPopup.hide();
 				},
-				onMouseDown: (event) => {
-					event.preventDefault();
+				containerRef: selectionPopup.popupRef
+			}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectionActionMenu, {
+				sessionId: scope.sessionId,
+				selection: selectionPopup.popup.selection,
+				insert: selectionPopup.popup.insert.text,
+				reference: selectionPopup.popup.insert,
+				writable: false,
+				left: selectionPopup.popup.left,
+				top: selectionPopup.popup.top,
+				bottom: selectionPopup.popup.bottom,
+				onInsert: selectionActionInsert,
+				onClose: () => {
+					selectionPopup.hide();
 				},
-				onClick: selectionPopup.commit,
-				children: t("addToConversation")
+				containerRef: selectionPopup.popupRef
 			}), document.body)
 		] });
 	}
-	//#endregion
 	exports.TextEditor = TextEditor;
 	return module.exports;
 };

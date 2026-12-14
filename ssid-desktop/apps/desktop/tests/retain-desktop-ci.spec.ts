@@ -1,3 +1,7 @@
+import { publishDesktopRelease, type DesktopPublishOperations, type DesktopRemoteObject } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish.ts'
+import { rollbackDesktopChannel } from '../scripts/desktop-rollback.ts'
+import { prepareDesktopRollout } from '@deepseek-ai/dsh-desktop-publisher/desktop-rollout.ts'
+import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtemp, mkdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -5,7 +9,7 @@ import { join } from 'node:path'
 import { unzipSync } from 'fflate'
 import { afterEach, expect, it } from 'vitest'
 import { desktopReleasesRoot, retainDesktopCi, resolveDesktopRetentionRunner } from '../scripts/retain-desktop-ci.ts'
-import { verifyRetainedDesktopRelease } from '../scripts/desktop-release-store.ts'
+import { verifyRetainedDesktopRelease } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
 import { verifyDesktopArchive } from '../scripts/archive-desktop-ci.ts'
 import { prepareDesktopPublication } from '../scripts/publish-desktop-ci.ts'
 
@@ -25,9 +29,9 @@ async function retainedFixture(target: 'win-x64' | 'mac-x64' | 'mac-arm64', qual
   await writeFile(join(config, 'presets/test.env'), `DSH_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_RELEASE_ID=${'a'.repeat(32)}\n`)
   const names = debug ? (target === 'win-x64' ? [`deepseek-harness-1.0.0-win-x64-${qualification}.exe`]
     : [`deepseek-harness-1.0.0-${target}-${qualification}.dmg`, `deepseek-harness-1.0.0-${target}-${qualification}.zip`]) : target === 'win-x64'
-    ? ['deepseek-harness-1.0.0-win-x64.exe', 'deepseek-harness-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'nightly.yml']
-    : [`deepseek-harness-1.0.0-${target}.dmg`, `deepseek-harness-1.0.0-${target}.zip`, `deepseek-harness-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'nightly-mac.yml']
-  await Promise.all(names.map(name => writeFile(join(artifacts, name), 'fixture')))
+    ? ['deepseek-harness-1.0.0-win-x64.exe', 'deepseek-harness-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'stable.yml']
+    : [`deepseek-harness-1.0.0-${target}.dmg`, `deepseek-harness-1.0.0-${target}.zip`, `deepseek-harness-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'stable-mac.yml']
+  await Promise.all(names.map(name => writeFile(join(artifacts, name), `fixture ${name}`)))
   const env = {
     DSH_DESKTOP_RELEASES_DIR: '', DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: 'test', DSH_DESKTOP_TARGET_PLATFORM: target === 'win-x64' ? 'win32' : 'darwin',
     DSH_DESKTOP_TARGET_ARCH: target === 'mac-arm64' ? 'arm64' : 'x64', PACKAGE_SOURCE_REF: 'master', PACKAGE_SOURCE_SHA: 'b'.repeat(40), PACKAGE_VERSION: '1.0.0',
@@ -110,8 +114,8 @@ it.each([
   if (debug) {
     expect(summary).toContain('不能发布到 test 或 production')
     expect(summary).not.toContain('Publish separately')
-    await expect(prepareDesktopPublication({ ...env, DESKTOP_PUBLISH_ROUTE: JSON.stringify({
-      runId: '123', attempt: '2', commit: env.GITHUB_SHA, runnerName: env.RUNNER_NAME, target, preset: 'test', sourceRef: 'master', channel: 'nightly',
+    await expect(prepareDesktopPublication({ ...env, DESKTOP_PUBLISH_STABLE: 'true', DESKTOP_PUBLISH_ROUTE: JSON.stringify({
+      runId: '123', attempt: '2', commit: env.GITHUB_SHA, runnerName: env.RUNNER_NAME, target, preset: 'test', sourceRef: 'master', channel: 'stable',
     }) })).rejects.toThrow('重跑当前发布任务无效')
     await expect(summary).toMatchFileSnapshot(`./expected/retained-${qualification}.md`)
   } else expect(summary).toContain('Publish separately with package_run_id=123 and package_run_attempt=2')
@@ -123,4 +127,148 @@ it('rejects missing or ambiguous archival routing before packaging starts', () =
   expect(() => resolveDesktopRetentionRunner({ ...env, DESKTOP_PUBLISH_RUNNERS: JSON.stringify({
     dedicated: { label: 'dsh-shared', target: 'mac-arm64' }, other: { label: 'dsh-shared', target: 'mac-arm64' },
   }) })).toThrow('unique artifact routing label')
+})
+
+it.runIf(process.platform === 'darwin' || process.platform === 'win32').each([
+  ['mac-arm64', 'notarized'], ['mac-x64', 'notarized'], ['mac-arm64', 'unnotarized'], ['mac-x64', 'unnotarized'],
+] as const)('splits %s %s installers without changing retained publication inputs', async (target, qualification) => {
+  const { root, directory, archiveEnv, names, env } = await retainedFixture(target, qualification)
+  const original = await verifyRetainedDesktopRelease(desktopReleasesRoot(env), '123', '2')
+  const base = `macos-${target.slice(4)}-${qualification === 'notarized' ? 'signed' : 'unnotarized-debug'}-1.0.0-123-2`
+  for (const attempt of ['3', '4']) {
+    const output = join(root, `archive-output-${attempt}`)
+    execFileSync(process.execPath, ['--import', 'tsx', archiveScript, '--split-macos'], {
+      env: { ...process.env, ...archiveEnv, GITHUB_RUN_ATTEMPT: attempt,
+        DESKTOP_ARCHIVE_NAME: `${base}.zip`, GITHUB_OUTPUT: output, RUNNER_TEMP: root },
+    })
+    const outputs = Object.fromEntries((await readFile(output, 'utf8')).trim().split('\n').map((line) => {
+      const separator = line.indexOf('=')
+      return [line.slice(0, separator), line.slice(separator + 1)]
+    }))
+    expect(outputs['dmg-name']).toBe(`${base}.dmg`)
+    expect(outputs['update-name']).toBe(`${base}-update.zip`)
+    expect(outputs['metadata-name']).toBe(`${base}-metadata.zip`)
+    for (const [kind, extension] of [['dmg', '.dmg'], ['update', '.zip']]) {
+      const name = names.find(file => file.endsWith(extension!))!
+      expect(await readFile(outputs[`${kind}-path`]!)).toEqual(await readFile(join(directory, name)))
+    }
+    const metadata = unzipSync(await readFile(outputs['metadata-path']!))
+    expect(Object.keys(metadata)).toEqual(['manifest.json', ...names.filter(name => !/\.(?:dmg|zip)$/u.test(name))])
+    for (const [name, bytes] of Object.entries(metadata)) expect(Buffer.from(bytes)).toEqual(await readFile(join(directory, name)))
+    expect(await verifyRetainedDesktopRelease(desktopReleasesRoot(env), '123', '2')).toEqual(original)
+  }
+})
+
+it.each(['wrong-runner', 'corrupted-installer', 'windows'] as const)('emits no split upload paths for %s', async (failure) => {
+  const { root, directory, names, archiveEnv } = await retainedFixture(failure === 'windows' ? 'win-x64' : 'mac-arm64', failure === 'windows' ? 'signed' : 'notarized')
+  if (failure === 'corrupted-installer') await writeFile(join(directory, names[0]!), 'corrupted')
+  const output = join(root, 'archive-output')
+  const result = spawnSync(process.execPath, ['--import', 'tsx', archiveScript, '--split-macos'], { encoding: 'utf8',
+    env: { ...process.env, ...archiveEnv, RUNNER_NAME: failure === 'wrong-runner' ? 'other' : archiveEnv.RUNNER_NAME,
+      DESKTOP_ARCHIVE_NAME: 'fixture.zip', GITHUB_OUTPUT: output, RUNNER_TEMP: root } })
+  expect(result.error).toBeUndefined()
+  expect(result.signal).toBeNull()
+  expect(result.status).toBe(1)
+  expect(result.stderr).toContain(failure === 'wrong-runner' ? 'wrong original machine'
+    : failure === 'windows' ? 'one DMG and one update ZIP' : 'changed file')
+  await expect(readFile(output)).rejects.toMatchObject({ code: 'ENOENT' })
+})
+
+it('rejects unsupported archive arguments without emitting upload paths', async () => {
+  const { root, archiveEnv } = await retainedFixture('mac-arm64', 'notarized')
+  const output = join(root, 'archive-output')
+  const result = spawnSync(process.execPath, ['--import', 'tsx', archiveScript, '--unknown'], { encoding: 'utf8',
+    env: { ...process.env, ...archiveEnv, DESKTOP_ARCHIVE_NAME: 'fixture.zip', GITHUB_OUTPUT: output, RUNNER_TEMP: root } })
+  expect(result.error).toBeUndefined()
+  expect(result.signal).toBeNull()
+  expect(result.status).toBe(1)
+  expect(result.stderr).toContain('desktop archival: usage: archive-desktop-ci.ts [--split-macos]')
+  await expect(readFile(output)).rejects.toMatchObject({ code: 'ENOENT' })
+})
+
+it('retains and plans only the verified nightly AppImage for the selected clean commit', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'linux-retain-'))
+  roots.push(root)
+  const target = 'linux-x64'
+  const artifacts = join(root, '.desktop-build', 'targets', target, 'artifacts')
+  const config = join(root, 'config')
+  const origin = 'https://updates.example.com'
+  const id = 'a'.repeat(32)
+  const commit = 'b'.repeat(40)
+  const filename = 'deepseek-harness-1.0.0-linux-x86_64.AppImage'
+  const env = {
+    DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: 'test', DSH_DESKTOP_UPDATE_CHANNEL: 'nightly',
+    DSH_DESKTOP_TARGET_PLATFORM: 'linux', DSH_DESKTOP_TARGET_ARCH: 'x64', PACKAGE_SOURCE_REF: 'master',
+    PACKAGE_SOURCE_SHA: commit, PACKAGE_VERSION: '1.0.0', GITHUB_RUN_ID: '1', GITHUB_RUN_ATTEMPT: '1',
+    GITHUB_REPOSITORY: 'owner/repo', GITHUB_SHA: 'c'.repeat(40), RUNNER_NAME: 'linux',
+    DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ linux: { label: 'dsh-linux', target } }),
+  }
+  await mkdir(artifacts, { recursive: true })
+  await mkdir(join(config, 'presets'), { recursive: true })
+  await mkdir(join(config, 'publishing'))
+  await writeFile(join(config, 'publishing/test.json'), JSON.stringify({ origin, bucket: 'test-123', credentialsFile: join(root, 'absent') }))
+  await writeFile(join(config, 'presets/test.env'), `DSH_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_ORIGIN=${origin}\nDOWNLOAD_TEST_RELEASE_ID=${id}\n`)
+  await writeFile(join(root, 'package.json'), '{"version":"1.0.0"}')
+  const record = { schemaVersion: 1, target, environment: 'test', channel: 'nightly', version: '1.0.0',
+    publicUrl: `${origin}/dsh-desk/${id}/feeds/linux-x64/`, commit, dirty: false }
+  const payload = Buffer.from('AppImage fixture')
+  const entry = { url: filename, size: payload.length, sha512: createHash('sha512').update(payload).digest('base64') }
+  const yaml = (file = entry) => JSON.stringify({ version: record.version, files: [file], packages: { x64: { path: 'stale.7z' } } })
+  await writeFile(join(artifacts, filename), payload)
+  await writeFile(join(artifacts, 'deepseek-harness-0.9.0-linux-x86_64.AppImage'), payload)
+  await writeFile(join(artifacts, 'stable-linux.yml'), yaml())
+  const completionPath = join(artifacts, 'linux-x64-release.json')
+  await writeFile(completionPath, JSON.stringify(record))
+  await expect(retainDesktopCi(env, root)).rejects.toThrow('nightly-linux.yml')
+  for (const invalid of [{ size: payload.length + 1 }, { sha512: 'incorrect' }, { url: '../other.AppImage' }]) {
+    await writeFile(join(artifacts, 'nightly-linux.yml'), yaml({ ...entry, ...invalid }))
+    await expect(retainDesktopCi(env, root)).rejects.toThrow()
+  }
+  await writeFile(join(artifacts, 'nightly-linux.yml'), yaml())
+  await expect(retainDesktopCi({ ...env, PACKAGE_SOURCE_SHA: env.GITHUB_SHA }, root)).rejects.toThrow('identity')
+  await expect(readFile(join(root, 'releases/1/1/manifest.json'))).rejects.toMatchObject({ code: 'ENOENT' })
+  await writeFile(completionPath, JSON.stringify({ ...record, dirty: true }))
+  await expect(retainDesktopCi(env, root)).rejects.toThrow('completion record')
+  await writeFile(completionPath, JSON.stringify(record))
+  const directory = await retainDesktopCi(env, root)
+  const manifest = await verifyRetainedDesktopRelease(desktopReleasesRoot(env), '1', '1')
+  expect(manifest.files.map(file => file.name)).toEqual([filename, 'nightly-linux.yml', 'linux-x64-release.json'])
+  const inputs = { ...env, DESKTOP_PUBLISH_ROUTE: JSON.stringify(manifest.source), DESKTOP_PUBLISH_NIGHTLY: 'true' }
+  for (const mixed of [{ DESKTOP_UPLOAD_WEBSITE: 'true' }, { DESKTOP_PUBLISH_STABLE: 'true' }, { DESKTOP_PUBLISH_DEVELOP: 'true' }]) {
+    await expect(prepareDesktopPublication({ ...inputs, ...mixed })).rejects.toThrow('only the test nightly feed')
+    await expect(prepareDesktopPublication({ ...inputs, ...mixed }, undefined, { rollbackChannel: 'nightly' })).rejects.toThrow('only the test nightly feed')
+  }
+  const rollout = await prepareDesktopRollout(directory, manifest, { DOWNLOAD_TEST_COS_BUCKET: 'test-123',
+    DOWNLOAD_TEST_ORIGIN: origin, DOWNLOAD_TEST_RELEASE_ID: id }, 'nightly')
+  expect(rollout.expected).not.toContain('stale.7z')
+  const objects = new Map<string, DesktopRemoteObject>()
+  const writes: string[] = []
+  const operations: DesktopPublishOperations = {
+    transport: {
+      async read(key) { return objects.get(key) ?? null },
+      async put(file, digest) {
+        writes.push(file.key)
+        objects.set(file.key, { ...digest, ...(file.contents === undefined ? {} : { contents: file.contents }) })
+      },
+    },
+    async record() {},
+    async tag() { throw new Error('unexpected test release tag') },
+  }
+  for (const options of [{}, { rollbackChannel: 'nightly' as const }]) {
+    const { plan } = await prepareDesktopPublication(inputs, async () => {}, options)
+    expect(plan?.artifacts.map(file => file.key)).toEqual([`dsh-desk/${id}/bin/linux-x64/${filename}`, `dsh-desk/${id}/feeds/linux-x64/nightly-linux.yml`])
+    if (!plan) throw new Error('missing Linux nightly plan')
+    const keys = plan.artifacts.map(file => file.key)
+    if (options.rollbackChannel) {
+      const newer = 'version: 2.0.0'
+      objects.set(keys[1]!, { contents: newer, size: newer.length, sha512: createHash('sha512').update(newer).digest('base64') })
+      await rollbackDesktopChannel(plan, '2.0.0', true, operations)
+      expect(writes).toEqual([...keys, keys[1]])
+    } else {
+      await publishDesktopRelease(plan, operations)
+      expect(writes).toEqual(keys)
+    }
+    expect(plan.artifacts[1]?.contents).toBe(rollout.expected)
+    expect(plan?.artifacts[1]?.contents).toContain(`${origin}/dsh-desk/${id}/bin/linux-x64/${filename}`)
+  }
 })

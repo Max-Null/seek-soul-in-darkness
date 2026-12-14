@@ -12,7 +12,7 @@
  * Pure — no React, no DOM. `buildChangeTree` runs once per group per fold;
  * the renderer only walks the result.
  */
-import type { GitLineCounts, GitStatusEntry } from '../api.ts';
+import type { GitLineCounts, GitStatusEntry } from '../shell/api.ts';
 import { type GitFileStatus } from '../ui/index.ts';
 /** Which band's reading a tree carries: the index side or the worktree side.
  *  Named after `GitStatusEntry`'s own fields so `entry[side]` is the reading. */
@@ -35,7 +35,8 @@ export interface ChangeFile {
 /** One directory row: its children plus the number of changed files beneath. */
 export interface ChangeDir {
     kind: 'dir';
-    /** The display label: one segment, or the compressed chain ('src/client'). */
+    /** The sort label: one segment, or the compressed chain ('src/client').
+     *  The ROW renders `path`; this stays the ordering key. */
     name: string;
     /** The deepest directory this row stands for. */
     path: string;

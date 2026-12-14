@@ -38,7 +38,12 @@ SHA256**；桌宠那份更新时人工判断是否合并。注意版本号在这
 第三方侧边栏底座（上游 `omdsh-dev/DSH-better-sidebar`）的 vendor 固化
 （`file:./vendor/dsh-better-sidebar`）。
 
-**当前状态（2026-11-11）：基线 = npm `dsh-better-sidebar@0.30.1` 整包，与本目录逐字节相同
+**2026-12-14 基线更新 = npm `dsh-better-sidebar@0.35.1` 整包**（内核 0.3.0-rc.2 升级）：
+0.35.1 的 peer 声明已抬到 `^0.3.0-rc.1`（覆盖 0.3.0-rc.2），并且并发 rename 争用的重试修复
+已经随上游发布进入 npm 包（`RENAME_CONTENTION` 4 处 / `renameIntoPlace` 7 处），
+本目录不再承载本地定制；模板依赖仍走 npm 版本 pin `0.35.1`，本目录保留为回滚/比对基线。
+
+**历史状态（2026-11-11）：基线 = npm `dsh-better-sidebar@0.30.1` 整包，与本目录逐字节相同
 （503 文件），即本目录当前没有本地定制。** 随内核 `0.2.2-rc.1` 升级一并抬升：0.30.1 的 host 侧
 `inject` 已是 `["webServer","sessions","connection","tools"]`（`webRuntime` 已由上游换成
 `connection`），`peerDependencies` 声明的 `@huanlin/dsh-plugin-better-locale` 只是可选 peer，

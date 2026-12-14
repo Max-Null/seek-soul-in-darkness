@@ -21,7 +21,7 @@
  */
 
 import { evaluatePluginCompatibility, getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { satisfies } from 'semver'
+import { major, minor, satisfies } from 'semver'
 import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -211,24 +211,39 @@ async function main(): Promise<void> {
     // `@deepseek-ai/dsh*` 的 peer 放宽到覆盖当前内核。真正的障碍只是内核按 peer 声明做的门，
     // 而那道门会**静默跳过整个 bundle**；改动只落在随包插件集里，不碰上游包。
     // 加入白名单前必须核过该包的运行时内核引用 —— 放宽只解决声明，不解决 API 差异。
-    // 当前为空：`@changfenhuang/dsh-genui` 与 `dsh-dream-skin` 已在自身 manifest 里声明覆盖当前
-    // 内核的范围（前者逐条追加 `>=0.2.0-rc.1 <0.3.0-0`，后者把 `^0.1.0-rc.6` 改成 `<0.3.0-0` 上界）。
-    const PEER_RELAXED_BUNDLES: string[] = []
+    // 2026-12-14 内核 0.3.0-rc.2：这两个包最新版的 peer 仍停在 `<0.3.0-0` / 0.2.3-alpha，
+    // 未覆盖 0.3.0-rc.2；已核过它们的 imports / inject —— 引用的内核包与服务在 rc.2 都存在，
+    // dsh-dream-skin 的 peer 里还残留早已删除的 `dsh-client-runtime`，但产物只 import cordis。
+    const PEER_RELAXED_BUNDLES: string[] = ['@changfenhuang/dsh-genui', 'dsh-dream-skin']
+    const runtimeMajor = major(runtimeVersion)
+    const runtimeUpper = runtimeMajor === 0
+      ? `0.${String(minor(runtimeVersion) + 1)}.0-0`
+      : `${String(runtimeMajor + 1)}.0.0-0`
     for (const name of PEER_RELAXED_BUNDLES) {
       const manifestPath = join(modulesOut, name, 'package.json')
-      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { peerDependencies?: Record<string, string> }
-      const peers = manifest.peerDependencies
-      if (peers === undefined) continue
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+        peerDependencies?: Record<string, string>
+        engines?: { dsh?: string }
+      }
       let widened = 0
-      for (const [peer, range] of Object.entries(peers)) {
-        if (peer !== '@deepseek-ai/dsh' && !peer.startsWith('@deepseek-ai/dsh-')) continue
-        if (satisfies(runtimeVersion, range, { includePrerelease: true })) continue
-        peers[peer] = `${range} || >=${runtimeVersion} <0.3.0-0`
+      // `engines.dsh` 单独决定兼容性（存在时 peer 不参与判定），两个字段都要放宽。
+      if (manifest.engines !== undefined && typeof manifest.engines.dsh === 'string'
+        && !satisfies(runtimeVersion, manifest.engines.dsh, { includePrerelease: true })) {
+        manifest.engines.dsh = `${manifest.engines.dsh} || >=${runtimeVersion} <${runtimeUpper}`
         widened += 1
+      }
+      const peers = manifest.peerDependencies
+      if (peers !== undefined) {
+        for (const [peer, range] of Object.entries(peers)) {
+          if (peer !== '@deepseek-ai/dsh' && !peer.startsWith('@deepseek-ai/dsh-')) continue
+          if (satisfies(runtimeVersion, range, { includePrerelease: true })) continue
+          peers[peer] = `${range} || >=${runtimeVersion} <${runtimeUpper}`
+          widened += 1
+        }
       }
       if (widened > 0) {
         writeFileSync(manifestPath, `${JSON.stringify(manifest, undefined, 2)}\n`)
-        console.log(`ssid plugins: ${name} 的 ${String(widened)} 条内核 peer 放宽到覆盖 ${runtimeVersion}（上游未适配）`)
+        console.log(`ssid plugins: ${name} 的 ${String(widened)} 条内核声明放宽到覆盖 ${runtimeVersion}（上游未适配）`)
       }
     }
 

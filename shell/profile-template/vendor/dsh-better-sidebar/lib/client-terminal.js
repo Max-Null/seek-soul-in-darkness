@@ -3,12 +3,12 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 	var module = { exports: {} };
 	var exports = module.exports;
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	//#region \0rolldown/runtime.js
-	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
-	//#endregion
+	// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	let react = require("react");
+	let _deepseek_ai_dsh_client_ui_primitives_client = require("@deepseek-ai/dsh-client-ui-primitives/client");
 	let react_jsx_runtime = require("react/jsx-runtime");
-	//#region node_modules/.pnpm/@xterm+addon-fit@0.11.0/node_modules/@xterm/addon-fit/lib/addon-fit.js
+	// node_modules/.pnpm/@xterm+addon-fit@0.11.0/node_modules/@xterm/addon-fit/lib/addon-fit.js
 	var require_addon_fit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		(function(e, t) {
 			"object" == typeof exports && "object" == typeof module ? module.exports = t() : "function" == typeof define && define.amd ? define([], t) : "object" == typeof exports ? exports.FitAddon = t() : e.FitAddon = t();
@@ -43,8 +43,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 			})(), e;
 		})()));
 	}));
-	//#endregion
-	//#region node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/lib/xterm.js
+	// node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/lib/xterm.js
 	var require_xterm = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		(function(e, t) {
 			if ("object" == typeof exports && "object" == typeof module) module.exports = t();
@@ -12671,8 +12670,8 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 						return !(t.length > e.length) && 0 === d(e, t, 0, i);
 					}, t.commonPrefixLength = function(e, t) {
 						const i = Math.min(e.length, t.length);
-						let s;
-						for (s = 0; s < i; s++) if (e.charCodeAt(s) !== t.charCodeAt(s)) return s;
+						let s = 0;
+						for (; s < i; s++) if (e.charCodeAt(s) !== t.charCodeAt(s)) return s;
 						return i;
 					}, t.commonSuffixLength = function(e, t) {
 						const i = Math.min(e.length, t.length);
@@ -13041,52 +13040,124 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 			})(), s;
 		})()));
 	}));
-	//#endregion
-	//#region \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/css/xterm.css.mjs
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/css/xterm.css.mjs
 	var import_addon_fit = require_addon_fit();
 	var import_xterm = require_xterm();
-	const css$1 = "/**\n * Copyright (c) 2014 The xterm.js authors. All rights reserved.\n * Copyright (c) 2012-2013, Christopher Jeffrey (MIT License)\n * https://github.com/chjj/term.js\n * @license MIT\n *\n * Permission is hereby granted, free of charge, to any person obtaining a copy\n * of this software and associated documentation files (the \"Software\"), to deal\n * in the Software without restriction, including without limitation the rights\n * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n * copies of the Software, and to permit persons to whom the Software is\n * furnished to do so, subject to the following conditions:\n *\n * The above copyright notice and this permission notice shall be included in\n * all copies or substantial portions of the Software.\n *\n * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n * THE SOFTWARE.\n *\n * Originally forked from (with the author's permission):\n *   Fabrice Bellard's javascript vt100 for jslinux:\n *   http://bellard.org/jslinux/\n *   Copyright (c) 2011 Fabrice Bellard\n *   The original design remains. The terminal itself\n *   has been extended to include xterm CSI codes, among\n *   other features.\n */\n\n/**\n *  Default styles for xterm.js\n */\n\n.xterm {\n    cursor: text;\n    position: relative;\n    user-select: none;\n    -ms-user-select: none;\n    -webkit-user-select: none;\n}\n\n.xterm.focus,\n.xterm:focus {\n    outline: none;\n}\n\n.xterm .xterm-helpers {\n    position: absolute;\n    top: 0;\n    /**\n     * The z-index of the helpers must be higher than the canvases in order for\n     * IMEs to appear on top.\n     */\n    z-index: 5;\n}\n\n.xterm .xterm-helper-textarea {\n    padding: 0;\n    border: 0;\n    margin: 0;\n    /* Move textarea out of the screen to the far left, so that the cursor is not visible */\n    position: absolute;\n    opacity: 0;\n    left: -9999em;\n    top: 0;\n    width: 0;\n    height: 0;\n    z-index: -5;\n    /** Prevent wrapping so the IME appears against the textarea at the correct position */\n    white-space: nowrap;\n    overflow: hidden;\n    resize: none;\n}\n\n.xterm .composition-view {\n    /* TODO: Composition position got messed up somewhere */\n    background: #000;\n    color: #FFF;\n    display: none;\n    position: absolute;\n    white-space: nowrap;\n    z-index: 1;\n}\n\n.xterm .composition-view.active {\n    display: block;\n}\n\n.xterm .xterm-viewport {\n    /* On OS X this is required in order for the scroll bar to appear fully opaque */\n    background-color: #000;\n    overflow-y: scroll;\n    cursor: default;\n    position: absolute;\n    right: 0;\n    left: 0;\n    top: 0;\n    bottom: 0;\n}\n\n.xterm .xterm-screen {\n    position: relative;\n}\n\n.xterm .xterm-screen canvas {\n    position: absolute;\n    left: 0;\n    top: 0;\n}\n\n.xterm-char-measure-element {\n    display: inline-block;\n    visibility: hidden;\n    position: absolute;\n    top: 0;\n    left: -9999em;\n    line-height: normal;\n}\n\n.xterm.enable-mouse-events {\n    /* When mouse events are enabled (eg. tmux), revert to the standard pointer cursor */\n    cursor: default;\n}\n\n.xterm.xterm-cursor-pointer,\n.xterm .xterm-cursor-pointer {\n    cursor: pointer;\n}\n\n.xterm.column-select.focus {\n    /* Column selection mode */\n    cursor: crosshair;\n}\n\n.xterm .xterm-accessibility:not(.debug),\n.xterm .xterm-message {\n    position: absolute;\n    left: 0;\n    top: 0;\n    bottom: 0;\n    right: 0;\n    z-index: 10;\n    color: transparent;\n    pointer-events: none;\n}\n\n.xterm .xterm-accessibility-tree:not(.debug) *::selection {\n  color: transparent;\n}\n\n.xterm .xterm-accessibility-tree {\n  font-family: monospace;\n  user-select: text;\n  white-space: pre;\n}\n\n.xterm .xterm-accessibility-tree > div {\n  transform-origin: left;\n  width: fit-content;\n}\n\n.xterm .live-region {\n    position: absolute;\n    left: -9999px;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n}\n\n.xterm-dim {\n    /* Dim should not apply to background, so the opacity of the foreground color is applied\n     * explicitly in the generated class and reset to 1 here */\n    opacity: 1 !important;\n}\n\n.xterm-underline-1 { text-decoration: underline; }\n.xterm-underline-2 { text-decoration: double underline; }\n.xterm-underline-3 { text-decoration: wavy underline; }\n.xterm-underline-4 { text-decoration: dotted underline; }\n.xterm-underline-5 { text-decoration: dashed underline; }\n\n.xterm-overline {\n    text-decoration: overline;\n}\n\n.xterm-overline.xterm-underline-1 { text-decoration: overline underline; }\n.xterm-overline.xterm-underline-2 { text-decoration: overline double underline; }\n.xterm-overline.xterm-underline-3 { text-decoration: overline wavy underline; }\n.xterm-overline.xterm-underline-4 { text-decoration: overline dotted underline; }\n.xterm-overline.xterm-underline-5 { text-decoration: overline dashed underline; }\n\n.xterm-strikethrough {\n    text-decoration: line-through;\n}\n\n.xterm-screen .xterm-decoration-container .xterm-decoration {\n	z-index: 6;\n	position: absolute;\n}\n\n.xterm-screen .xterm-decoration-container .xterm-decoration.xterm-decoration-top-layer {\n	z-index: 7;\n}\n\n.xterm-decoration-overview-ruler {\n    z-index: 8;\n    position: absolute;\n    top: 0;\n    right: 0;\n    pointer-events: none;\n}\n\n.xterm-decoration-top {\n    z-index: 2;\n    position: relative;\n}\n\n\n\n/* Derived from vs/base/browser/ui/scrollbar/media/scrollbar.css */\n\n/* xterm.js customization: Override xterm's cursor style */\n.xterm .xterm-scrollable-element > .scrollbar {\n    cursor: default;\n}\n\n/* Arrows */\n.xterm .xterm-scrollable-element > .scrollbar > .scra {\n	cursor: pointer;\n	font-size: 11px !important;\n}\n\n.xterm .xterm-scrollable-element > .visible {\n	opacity: 1;\n\n	/* Background rule added for IE9 - to allow clicks on dom node */\n	background:rgba(0,0,0,0);\n\n	transition: opacity 100ms linear;\n	/* In front of peek view */\n	z-index: 11;\n}\n.xterm .xterm-scrollable-element > .invisible {\n	opacity: 0;\n	pointer-events: none;\n}\n.xterm .xterm-scrollable-element > .invisible.fade {\n	transition: opacity 800ms linear;\n}\n\n/* Scrollable Content Inset Shadow */\n.xterm .xterm-scrollable-element > .shadow {\n	position: absolute;\n	display: none;\n}\n.xterm .xterm-scrollable-element > .shadow.top {\n	display: block;\n	top: 0;\n	left: 3px;\n	height: 3px;\n	width: 100%;\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 0 6px 6px -6px inset;\n}\n.xterm .xterm-scrollable-element > .shadow.left {\n	display: block;\n	top: 3px;\n	left: 0;\n	height: 100%;\n	width: 3px;\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 6px 0 6px -6px inset;\n}\n.xterm .xterm-scrollable-element > .shadow.top-left-corner {\n	display: block;\n	top: 0;\n	left: 0;\n	height: 3px;\n	width: 3px;\n}\n.xterm .xterm-scrollable-element > .shadow.top.left {\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 6px 0 6px -6px inset;\n}\n";
-	const tagId$1 = "dsh-better-sidebar/xterm.css";
-	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$1) + "]") === null) {
+	const css$13 = "/**\n * Copyright (c) 2014 The xterm.js authors. All rights reserved.\n * Copyright (c) 2012-2013, Christopher Jeffrey (MIT License)\n * https://github.com/chjj/term.js\n * @license MIT\n *\n * Permission is hereby granted, free of charge, to any person obtaining a copy\n * of this software and associated documentation files (the \"Software\"), to deal\n * in the Software without restriction, including without limitation the rights\n * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n * copies of the Software, and to permit persons to whom the Software is\n * furnished to do so, subject to the following conditions:\n *\n * The above copyright notice and this permission notice shall be included in\n * all copies or substantial portions of the Software.\n *\n * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n * THE SOFTWARE.\n *\n * Originally forked from (with the author's permission):\n *   Fabrice Bellard's javascript vt100 for jslinux:\n *   http://bellard.org/jslinux/\n *   Copyright (c) 2011 Fabrice Bellard\n *   The original design remains. The terminal itself\n *   has been extended to include xterm CSI codes, among\n *   other features.\n */\n\n/**\n *  Default styles for xterm.js\n */\n\n.xterm {\n    cursor: text;\n    position: relative;\n    user-select: none;\n    -ms-user-select: none;\n    -webkit-user-select: none;\n}\n\n.xterm.focus,\n.xterm:focus {\n    outline: none;\n}\n\n.xterm .xterm-helpers {\n    position: absolute;\n    top: 0;\n    /**\n     * The z-index of the helpers must be higher than the canvases in order for\n     * IMEs to appear on top.\n     */\n    z-index: 5;\n}\n\n.xterm .xterm-helper-textarea {\n    padding: 0;\n    border: 0;\n    margin: 0;\n    /* Move textarea out of the screen to the far left, so that the cursor is not visible */\n    position: absolute;\n    opacity: 0;\n    left: -9999em;\n    top: 0;\n    width: 0;\n    height: 0;\n    z-index: -5;\n    /** Prevent wrapping so the IME appears against the textarea at the correct position */\n    white-space: nowrap;\n    overflow: hidden;\n    resize: none;\n}\n\n.xterm .composition-view {\n    /* TODO: Composition position got messed up somewhere */\n    background: #000;\n    color: #FFF;\n    display: none;\n    position: absolute;\n    white-space: nowrap;\n    z-index: 1;\n}\n\n.xterm .composition-view.active {\n    display: block;\n}\n\n.xterm .xterm-viewport {\n    /* On OS X this is required in order for the scroll bar to appear fully opaque */\n    background-color: #000;\n    overflow-y: scroll;\n    cursor: default;\n    position: absolute;\n    right: 0;\n    left: 0;\n    top: 0;\n    bottom: 0;\n}\n\n.xterm .xterm-screen {\n    position: relative;\n}\n\n.xterm .xterm-screen canvas {\n    position: absolute;\n    left: 0;\n    top: 0;\n}\n\n.xterm-char-measure-element {\n    display: inline-block;\n    visibility: hidden;\n    position: absolute;\n    top: 0;\n    left: -9999em;\n    line-height: normal;\n}\n\n.xterm.enable-mouse-events {\n    /* When mouse events are enabled (eg. tmux), revert to the standard pointer cursor */\n    cursor: default;\n}\n\n.xterm.xterm-cursor-pointer,\n.xterm .xterm-cursor-pointer {\n    cursor: pointer;\n}\n\n.xterm.column-select.focus {\n    /* Column selection mode */\n    cursor: crosshair;\n}\n\n.xterm .xterm-accessibility:not(.debug),\n.xterm .xterm-message {\n    position: absolute;\n    left: 0;\n    top: 0;\n    bottom: 0;\n    right: 0;\n    z-index: 10;\n    color: transparent;\n    pointer-events: none;\n}\n\n.xterm .xterm-accessibility-tree:not(.debug) *::selection {\n  color: transparent;\n}\n\n.xterm .xterm-accessibility-tree {\n  font-family: monospace;\n  user-select: text;\n  white-space: pre;\n}\n\n.xterm .xterm-accessibility-tree > div {\n  transform-origin: left;\n  width: fit-content;\n}\n\n.xterm .live-region {\n    position: absolute;\n    left: -9999px;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n}\n\n.xterm-dim {\n    /* Dim should not apply to background, so the opacity of the foreground color is applied\n     * explicitly in the generated class and reset to 1 here */\n    opacity: 1 !important;\n}\n\n.xterm-underline-1 { text-decoration: underline; }\n.xterm-underline-2 { text-decoration: double underline; }\n.xterm-underline-3 { text-decoration: wavy underline; }\n.xterm-underline-4 { text-decoration: dotted underline; }\n.xterm-underline-5 { text-decoration: dashed underline; }\n\n.xterm-overline {\n    text-decoration: overline;\n}\n\n.xterm-overline.xterm-underline-1 { text-decoration: overline underline; }\n.xterm-overline.xterm-underline-2 { text-decoration: overline double underline; }\n.xterm-overline.xterm-underline-3 { text-decoration: overline wavy underline; }\n.xterm-overline.xterm-underline-4 { text-decoration: overline dotted underline; }\n.xterm-overline.xterm-underline-5 { text-decoration: overline dashed underline; }\n\n.xterm-strikethrough {\n    text-decoration: line-through;\n}\n\n.xterm-screen .xterm-decoration-container .xterm-decoration {\n	z-index: 6;\n	position: absolute;\n}\n\n.xterm-screen .xterm-decoration-container .xterm-decoration.xterm-decoration-top-layer {\n	z-index: 7;\n}\n\n.xterm-decoration-overview-ruler {\n    z-index: 8;\n    position: absolute;\n    top: 0;\n    right: 0;\n    pointer-events: none;\n}\n\n.xterm-decoration-top {\n    z-index: 2;\n    position: relative;\n}\n\n\n\n/* Derived from vs/base/browser/ui/scrollbar/media/scrollbar.css */\n\n/* xterm.js customization: Override xterm's cursor style */\n.xterm .xterm-scrollable-element > .scrollbar {\n    cursor: default;\n}\n\n/* Arrows */\n.xterm .xterm-scrollable-element > .scrollbar > .scra {\n	cursor: pointer;\n	font-size: 11px !important;\n}\n\n.xterm .xterm-scrollable-element > .visible {\n	opacity: 1;\n\n	/* Background rule added for IE9 - to allow clicks on dom node */\n	background:rgba(0,0,0,0);\n\n	transition: opacity 100ms linear;\n	/* In front of peek view */\n	z-index: 11;\n}\n.xterm .xterm-scrollable-element > .invisible {\n	opacity: 0;\n	pointer-events: none;\n}\n.xterm .xterm-scrollable-element > .invisible.fade {\n	transition: opacity 800ms linear;\n}\n\n/* Scrollable Content Inset Shadow */\n.xterm .xterm-scrollable-element > .shadow {\n	position: absolute;\n	display: none;\n}\n.xterm .xterm-scrollable-element > .shadow.top {\n	display: block;\n	top: 0;\n	left: 3px;\n	height: 3px;\n	width: 100%;\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 0 6px 6px -6px inset;\n}\n.xterm .xterm-scrollable-element > .shadow.left {\n	display: block;\n	top: 3px;\n	left: 0;\n	height: 100%;\n	width: 3px;\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 6px 0 6px -6px inset;\n}\n.xterm .xterm-scrollable-element > .shadow.top-left-corner {\n	display: block;\n	top: 0;\n	left: 0;\n	height: 3px;\n	width: 3px;\n}\n.xterm .xterm-scrollable-element > .shadow.top.left {\n	box-shadow: var(--vscode-scrollbar-shadow, #000) 6px 0 6px -6px inset;\n}\n";
+	const tagId$13 = "dsh-better-sidebar/xterm.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$13) + "]") === null) {
 		const tag = document.createElement("style");
 		tag.dataset.plugin = "dsh-better-sidebar";
-		tag.dataset.pluginCss = tagId$1;
-		tag.textContent = css$1;
+		tag.dataset.pluginCss = tagId$13;
+		tag.textContent = css$13;
 		document.head.appendChild(tag);
 	}
-	//#endregion
-	//#region src/client/locales.ts
+	// src/client/locales/index.ts
 	/**
-	* Minimal zh/en/ja copy for the sidebar. The copy follows the DSH i18n system:
-	* the client apply attaches the locale service (`ctx.locale`, provided by
-	* `@deepseek-ai/dsh-client-locale`) through {@link attachLocale}, and
-	* `t()`/`isZh()` resolve the active locale from it — the Host-backed
-	* `locale.preference` wins over the raw browser language and switches live.
-	* Without an attached service (standalone/test compositions) the browser
-	* language is used, matching the previous behavior. The dictionaries are
-	* also registered into the DSH locale registry under {@link LOCALE_NS}.
+	* Sidebar copy, following the DSH i18n system: the client apply attaches the
+	* locale service (`ctx.locale`) through {@link attachLocale}, and
+	* `t()`/`isZh()` resolve the host's active locale from it. Without an
+	* attached service (standalone/test compositions) the browser language is
+	* used.
 	*
-	* ja (Japanese) is opt-in through `@huanlin/dsh-plugin-better-locale`: when
-	* that plugin is installed, the client apply also calls
-	* {@link attachBetterLocale} with the override store. `t()` then consults
-	* the store's active override id first; if it is `'ja'` (or any id whose
-	* dict has the requested key) the ja text wins, otherwise the existing
-	* zh/en chain runs unchanged. better-locale itself patches
-	* `LocaleRuntime.prototype.lookup` so DSH's own translate chain also
-	* returns ja where the `betterSidebar` namespace has a ja entry — that
-	* path covers external callers of `ctx.locale.bind('betterSidebar')`,
-	* while the override-aware `t()` here covers better-sidebar's own
-	* components (which bypass `ctx.locale` and call `t()` directly).
+	* zh and en ship in the core bundle. The other official host languages ride
+	* the lazy `locale` chunk: the client apply loads it only when the host is
+	* on one of them, registers the dictionaries into `ctx.locale` and hands
+	* them to {@link attachLocaleDicts}. Any key a language lacks falls back to
+	* English, exactly like the host's own chain.
 	*/
 	/** The zh dictionary (also registered into the DSH locale registry under {@link LOCALE_NS}). */
 	const zh = {
+		selectionSettings: "划选操作",
+		selectionEnabled: "启用划选浮层",
+		selectionSettingsDesc: "配置划选菜单、改写提示词与翻译。改写会更新原资源；插入只填写草稿。",
+		selectionAutoRun: "点击即执行改写",
+		selectionAutoRunDesc: "关闭后，改写指令和选区先填入新的侧边会话草稿，由你点击发送。",
+		selectionHumanize: "去 AI 味",
+		selectionCustom: "自定义操作",
+		selectionPrompt: "提示词",
+		selectionActionName: "操作名称",
+		selectionAddAction: "新增操作",
+		selectionLanguage: "翻译目标语言",
+		selectionUiLanguage: "跟随界面语言",
+		selectionModel: "翻译模型",
+		selectionFollowModel: "跟随主会话模型",
+		selectionInsertMain: "插入主会话",
+		selectionInsertSide: "插入到侧边",
+		selectionBack: "返回",
+		selectionReset: "恢复默认",
+		selectionOrderUp: "上移",
+		selectionOrderDown: "下移",
+		selectionUnavailable: "请先保存未提交的编辑；只读资源不能改写。",
+		selectionLanguageHint: "留空跟随界面，也可填写语言名称或代码。",
+		clueBrowserRevealUnavailable: "无法在文件树中定位此文件：工作区、会话或路径不可用或不受支持。",
+		clueBrowserRevealRootMismatch: "无法定位此文件：该会话的文件树当前位于其他工作目录或关联工作树。",
+		clueBrowserRevealQueued: "已为该工作区的会话请求定位；请切回该会话查看文件树。",
+		clueSelectionContinue: "续写",
+		clueSelectionTarget: "动作发送至",
+		clueSelectionTargetMain: "主会话",
+		clueSelectionTargetSide: "侧边会话",
+		clueSelectionMenu: "选区操作",
+		clueSelectionInsert: "插入选区",
+		clueSelectionExplain: "解释",
+		clueSelectionRewrite: "改写",
+		clueSelectionExpand: "扩写",
+		clueSelectionShorten: "缩短",
+		clueSelectionTranslate: "翻译",
+		clueSelectionFailed: "无法启动该操作。",
+		clueSelectionWriterHeld: "此会话正由另一个 DSH 实例使用。释放后可重试。",
+		cluePreviewImageUnavailable: "图片无法预览。",
+		cluePreviewBlockUnavailable: "此内容块无法在这里预览。",
+		cluePreviewStatus: "状态",
+		cluePrChecksSkipped: "已跳过",
+		cluePrChecksNeutral: "中性",
+		cluePrChecksCancelled: "已取消",
+		cluePrChecksNone: "无检查",
+		cluePrChecksPartial: "已显示 {shown} / {total} 项检查",
+		cluePrMergeBehind: "分支需要更新",
+		cluePrMergeBlocked: "合并受阻",
+		cluePrMergeWaiting: "等待检查或评审",
+		cluePrMergeReady: "可以合并",
+		clueAuthPermissionDocsCommentsRead: "读取文档评论",
+		clueAuthPermissionDocsCommentsWrite: "发表文档评论",
+		clueAuthPermissionTasksCommentsRead: "读取任务评论",
+		clueAuthPermissionTasksCommentsWrite: "发表任务评论和回复",
+		clueAuthPermissionPeopleRead: "解析人员显示姓名",
+		clueDiscussionHeading: "评论与审核",
+		clueDiscussionDocumentOnly: "仅文档级评论，不含行内评论。",
+		clueDiscussionEmpty: "暂无评论。",
+		clueDiscussionNotCaptured: "此快照未采集评论。",
+		clueDiscussionUnavailable: "评论暂不可用，请重试。",
+		clueDiscussionMore: "加载更多评论",
+		clueDiscussionReadMore: "继续阅读正文",
+		clueDiscussionCursorError: "来源返回了重复分页游标，请刷新后继续。",
+		clueCommentWrite: "发表评论",
+		clueCommentPost: "发表",
+		clueCommentReply: "回复",
+		clueCommentReplyTo: "回复给",
+		clueCommentQuoteReply: "引用回复",
+		clueCommentMoreReplies: "加载更多回复",
+		clueCommentResolved: "已解决",
+		clueReviewApproved: "已批准",
+		clueReviewChangesRequested: "请求修改",
+		clueReviewCommented: "已评论审核",
+		clueReviewDismissed: "审核已撤销",
+		clueReviewPending: "审核待提交",
+		clueBodyVersionChanged: "正文版本已变化，请刷新后再继续阅读。",
+		clueBodyContinuationUnsupported: "此正文无法安全拼接，请打开原始来源。",
+		clueDetailActions: "资源操作",
+		clueBrowserScopeUp: "上一级",
+		clueBrowserEnterFolder: "进入文件夹",
+		clueBrowserRevealTree: "在原生文件树中定位",
+		windowDock: "回到侧栏",
+		windowFloat: "转为浮窗",
+		windowFloatingHint: "此内容正在浮窗中打开。",
 		files: "文件",
 		guideDescFiles: "浏览工作区文件树，点开即预览或编辑",
 		guideDescGit: "Git 变更与本轮文件改动，双视角合一",
 		guideDescSubagent: "工作流图 · 团队任务板 · 后台任务，实时状态",
 		guideDescSidechat: "继承当前会话上下文的独立追问线程",
 		guideDescTerminal: "真实 shell 终端（xterm + pty），断线重连",
-		guideDescBrowser: "内嵌网页浏览器，可接管聊天里的外链",
 		changesSessionEmpty: "本会话还没有文件操作",
 		changesRead: "读取",
 		changesMdReading: "阅读",
@@ -13122,6 +13193,16 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		explorerExcludeAdd: "添加",
 		explorerExcludeRemove: "移除",
 		editorTreeToggle: "文件树面板",
+		editorFileNotFound: "文件不存在：{path}",
+		editorMarkdownPathHint: "Markdown 可能吞掉了 Windows 路径中的反斜杠。请改用正斜杠，或将路径放在代码块中。",
+		editorPathRepairSearching: "正在检查可能的 Windows 路径…",
+		editorPathRepairNone: "没有找到唯一匹配的路径。请核对路径后重试。",
+		editorPathRepairChoices: "找到多个可能的路径，请选择正确路径：",
+		editorPathRepairFailed: "检查修复路径失败：{message}",
+		editorCopyPath: "复制路径",
+		editorOpenInFileManager: "在资源管理器中打开",
+		editorCopyPathFailed: "复制路径失败",
+		editorRevealPathFailed: "无法在资源管理器中打开该路径",
 		editorPathPlaceholder: "输入文件路径（相对会话目录或绝对路径），Enter 打开",
 		editorSearchPlaceholder: "按文件名搜索…",
 		editorSearchNoResults: "无匹配文件",
@@ -13147,7 +13228,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		openWithSettingsSshDesc: "留空为本地工作区；填入 user@host 或 SSH 别名后，VSCode 系打开方式将改用 vscode-remote/ssh-remote 协议，资源管理器 / Zed / 非 VSCode 系自定义编辑器将从菜单隐藏",
 		openWithSettingsSshPlaceholder: "user@host 或 SSH 别名",
 		openWithSettingsCustomTitle: "自定义编辑器",
-		openWithSettingsCustomDesc: "名称 + URL 模板（{path} 占位符）+ 是否 VSCode 系；SSH 模式下仅 VSCode 系可打开远端",
 		openWithSettingsAdd: "添加",
 		openWithSettingsName: "名称",
 		openWithSettingsTemplate: "如 cursor://file/{path}",
@@ -13184,34 +13264,29 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		gitStatusRenamed: "已重命名",
 		gitStatusConflict: "有冲突",
 		changesClean: "工作区没有变更",
-		changesNewFile: "新文件",
 		changesStageFailed: "暂存失败：{message}",
 		changesOpGone: "该操作已不在会话记录中",
 		newTab: "新建标签页",
 		brokenSymlink: "失效的软链接",
 		close: "关闭",
+		windowMaximize: "最大化",
+		windowRestore: "还原",
+		windowBack: "返回",
+		windowSaving: "保存中…",
+		windowUnknownFormat: "无法预览此内容格式",
+		windowUnknownFormatHint: "未注册该格式的预览器，以下为只读原始数据。",
+		windowReadOnly: "只读",
 		closeOtherTabs: "关闭其他页签",
 		tabUnread: "有未查看的新页面",
 		closeLeftTabs: "关闭左侧页签",
 		closeRightTabs: "关闭右侧页签",
 		closeAllTabs: "关闭全部页签",
 		revealTabInFileManager: "在资源管理器中定位",
-		pinTerminal: "固定终端",
-		pinAgentTerminal: "固定 Agent 终端",
-		pinToWorkspace: "固定到工作区",
-		pinToGlobal: "固定到全局",
-		unpinTerminal: "取消固定",
 		collapseBottomPanel: "折叠底部面板",
 		expandBottomPanel: "展开底部面板",
 		terminalError: "终端连接失败",
 		terminalConnectFailed: "终端多次连接失败",
 		terminalRetry: "重试",
-		terminalWaitBanner: "Agent 正在等待 {needle}",
-		terminalSkipWait: "跳过等待",
-		terminalDepsFailed: "终端依赖 node-pty 加载失败",
-		terminalDepsHint: "在 DSH 所在环境的终端或 cmd 中执行以下命令修复，然后点重试（node-pty 与 DSH 核心保持同一版本）：",
-		terminalDepsProfile: "（检测到 profile：{profile}）",
-		terminalShellNotFound: "未找到配置的 Shell：{name}，请到 设置 → 侧边卡片 → 终端 检查 Shell 路径",
 		terminalUnavailable: "宿主未提供终端能力",
 		terminalGone: "该终端进程已不存在，可新建一个",
 		terminalNew: "新建终端",
@@ -13235,6 +13310,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		saveConflict: "文件已在磁盘上被其他来源修改。保存已中止，你的修改仍在编辑器中。",
 		saveConflictReload: "重新载入磁盘内容",
 		previewOnlyNotice: "文件过大（{size}），仅提供分页预览；{limit} 以内可编辑",
+		previewLongLineNotice: "文件含超长单行（{size}），仅提供分页预览",
 		largeFileEmpty: "（空文件）",
 		pagedLineRange: "第 {from}–{to} 行",
 		loadAll: "加载全部",
@@ -13269,6 +13345,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		error: "加载失败",
 		retry: "重试",
 		notRepo: "当前目录不是 git 仓库",
+		initRepo: "初始化 Git 仓库",
 		statusTruncated: "变更过多，仅显示前 2000 条",
 		stage: "暂存",
 		unstage: "取消暂存",
@@ -13294,7 +13371,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		suggestCommitError: "生成提交信息失败",
 		suggestCommitEmpty: "当前没有可提交的改动",
 		commitModelTitle: "提交信息生成模型",
-		commitModelDesc: "选择生成提交信息时使用的模型；默认跟随当前对话所用的模型。",
 		commitModelFollow: "跟随当前对话",
 		commitModelSearchPlaceholder: "搜索：输入 provider/model",
 		commitModelCurrent: "当前：{route}",
@@ -13314,6 +13390,10 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		changes: "Git",
 		changesGitLens: "Git",
 		graphAllBranches: "所有分支",
+		graphAuto: "自动",
+		graphBranchSearch: "筛选分支",
+		graphSelectedCount: "已选 {count} 项",
+		confirm: "确定",
 		graphBranchFilter: "分支筛选",
 		graphEmpty: "暂无提交",
 		graphLoadError: "加载提交历史失败",
@@ -13330,6 +13410,10 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		changesContentTab: "内容",
 		changesNoCommit: "未选择提交",
 		changesNoContent: "此视图暂无内容",
+		commitFiles: "{count} 个文件",
+		commitFilesMore: "另有 {count} 个文件",
+		commitFileDeleted: "该文件在此提交中被删除",
+		commitFileBinary: "二进制文件，无法以文本预览",
 		changesReadNoDiff: "读取没有差异",
 		changesClosePreview: "关闭预览",
 		changesResizePreview: "调整预览高度",
@@ -13363,7 +13447,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		timeYesterday: "昨天",
 		loadMore: "加载更多",
 		produced: "本次产出",
-		showInFolder: "在文件夹中显示",
 		disconnected: "终端连接断开，重连中…",
 		exited: "终端进程已退出",
 		noSession: "选择一个会话以使用侧边栏",
@@ -13399,8 +13482,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		uploadTooLarge: "文件过大，超出上传上限",
 		uploadCancelled: "上传已取消",
 		settingsNav: "侧边卡片",
-		settingsIntro: "管理侧边卡片的显示内容与默认行为",
-		settingsPopupDesc: "为「{feature}」配置相关选项",
 		settingsDone: "完成",
 		settingsOpenToolsTitle: "为模型注入侧边栏打开工具",
 		settingsOpenToolsDesc: "开启后，模型可通过 sidebar_open 工具在侧边栏主动打开文件、文件夹和 HTTP(S) 网页（默认关闭）",
@@ -13422,26 +13503,34 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		settingsTasksAutoFoldIdleDesc: "空闲成员达到 3 个或以上时自动折叠；默认开启",
 		settingsJobsAutoCollapseTitle: "自动收起后台任务抽屉",
 		settingsJobsAutoCollapseDesc: "代理总数达到 8 个或以上时自动收起后台任务抽屉；手动开关仍然可用；默认开启",
-		settingsToolsTitle: "为模型注入终端工具",
-		settingsToolsDesc: "开启后，模型可通过 terminal_create 等 8 个工具创建并操作侧边栏终端（默认关闭）",
-		settingsBottomTerminalTitle: "底部面板首次展开自动开终端",
-		settingsBottomTerminalDesc: "每次会话中第一次展开底部面板时，尝试在底部面板自动打开一个新终端标签（终端数量上限仍会限制；默认开启）",
-		settingsFontFamilyTitle: "终端字体",
-		settingsFontFamilyDesc: "自定义终端字体族（CSS font-family，如 \"JetBrains Mono\", monospace；留空跟随主题等宽字体）",
-		settingsFontFamilyPlaceholder: "\"JetBrains Mono\", monospace",
-		settingsFontSizeTitle: "终端字号",
-		settingsFontSizeDesc: "终端字号（9–32，默认 13）",
-		settingsShellTitle: "Shell 路径",
-		settingsShellDesc: "UI 与模型终端启动的 shell（绝对路径或可执行名）。留空按既有顺序解析：yaml 的 config.shell → $SHELL / 登录 shell / Windows 的 powershell.exe。对之后打开的终端生效",
-		settingsShellPlaceholder: "如 /bin/zsh（留空自动解析）",
-		settingsShellArgsTitle: "Shell 参数",
-		settingsShellArgsDesc: "显式 shell 启动参数，空格分隔；非空时完全替换默认参数（与 yaml 的 shellArgs 契约一致）",
-		settingsShellArgsPlaceholder: "如 -l（留空用默认参数）",
-		settingsTabsTitle: "侧边栏内容",
+		settingsHostTabsTitle: "由 DSH 或其他插件注册",
+		settingsHostTabsDesc: "这些页面由 DSH 或第三方插件提供，本插件无法在这里关闭",
+		settingsEditorFilesNote: "关闭后，文件页由 DSH 自带实现接管",
+		settingsStartPageTitle: "开始页",
+		settingsStartPageDesc: "设置开始页的卡片行数、显示内容与顺序；这里的开关只影响开始页入口",
+		settingsGuideRowsTitle: "最大行数",
+		settingsGuideRowsDesc: "宽屏每行两张、窄屏一张；超出行数的卡片收进「更多」。默认 6 行，最小 1 行",
+		settingsGuideTakeoverTitle: "接管开始页",
+		settingsGuideTakeoverDesc: "关闭后恢复 DSH 自带的开始页；其他插件功能不受影响",
+		settingsGuideAlignTitle: "垂直对齐",
+		settingsGuideAlignDesc: "卡片少于可视高度时的摆放位置；超出时始终从顶部滚动",
+		settingsGuideAlignCenter: "居中",
+		settingsGuideAlignTop: "靠上",
+		settingsGuideShow: "在开始页显示",
+		settingsGuideEnable: "启用",
+		settingsGuideReset: "恢复默认顺序",
+		guideMore: "更多",
+		guideOrder: "调整顺序",
+		guideBrowsePlugins: "浏览更多插件",
+		guideCreatePlugin: "创建你的插件",
+		guideCreatePrompt: "创建一个带右侧栏入口的 DSH 插件。",
+		guideEmpty: "没有可显示的页面",
+		guideShellEmpty: "没有可用的 Shell",
+		guideShellFailed: "Shell 加载失败：{error}",
 		settingsViewersTitle: "文件预览",
 		settingsMobileTitle: "手机",
 		settingsMobileNoAutoOpenTitle: "窄屏时不自动弹出",
-		settingsMobileNoAutoOpenDesc: "在手机 / 窄屏下，新的子代理或后台任务都不再自动切到任务页（页内仍可手动打开）",
+		settingsMobileNoAutoOpenDesc: "在手机 / 平板 / 窄屏下，新的子代理或后台任务都不再自动切到任务页（页内仍可手动打开）",
 		settingsMobileTreeTitle: "窄屏时任务页默认树状图",
 		settingsMobileTreeDesc: "手机 / 窄屏下任务页默认用经典树，而不是工作流图；页内切换仍可临时改成图",
 		settingsGeneralTitle: "常规",
@@ -13451,15 +13540,8 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		viewerCode: "代码",
 		viewerHtml: "HTML",
 		viewerJsonl: "JSONL",
-		browser: "浏览器",
-		browserPlaceholder: "输入网址，例如 example.com",
-		browserGo: "前往",
-		browserBack: "后退",
-		browserForward: "前进",
-		browserStart: "输入网址开始浏览（沙箱模式）",
-		browserBlockedScheme: "已阻止：仅支持 http/https 链接",
-		browserBlockedLoopback: "已阻止：不允许在浏览器中访问本机或内部地址",
-		browserInvalid: "无效的网址",
+		viewerMedia: "音视频",
+		mediaUnplayable: "无法播放这个文件（编码不受支持或文件已损坏）",
 		htmlNoSandboxWarning: "沙箱已关闭：此 HTML 与界面同源，可读取会话文件与内部接口（可在设置中恢复）",
 		sandboxStatusOn: "沙箱模式：已启用 · 页面无法访问界面数据与本地文件，登录态与第三方 Cookie 可能不可用",
 		sandboxUnlock: "临时解锁（不安全）",
@@ -13470,70 +13552,30 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		settingsHtmlSandboxDesc: "关闭后，预览的 HTML 将与界面同源运行，可读取会话文件、本地存储并调用内部接口。仅对完全可信的文件开启",
 		settingsEditorGitGutterTitle: "编辑器未提交变更提示",
 		settingsEditorGitGutterDesc: "在代码编辑器的行号槽用颜色标出未提交的变更，并在鼠标悬停时显示该行 blame（作者、时间与提交摘要）；关闭后编辑器不显示任何变更标记",
-		settingsBrowserSandboxTitle: "关闭浏览器沙箱（不安全）",
-		settingsBrowserSandboxDesc: "关闭后，访问的任何网站都将与界面同源运行，可读取会话数据并冒充你的登录状态。仅对完全可信的站点开启",
-		settingsBrowserLoopbackTitle: "允许访问的本机地址",
-		settingsBrowserLoopbackDesc: "逗号分隔的本地回环地址白名单（如 localhost:5174 或 127.0.0.1:8080），侧边栏浏览器可访问这些本地服务；默认留空则本机地址全部拦截。沙箱隔离仍然生效，页面无法读取界面数据",
-		settingsBrowserLoopbackPlaceholder: "例如 localhost:5174, 127.0.0.1:8080",
-		browserOpenExternal: "在浏览器中打开",
-		browserEmbedBlocked: "{host} 拒绝了嵌入请求",
-		browserEmbedBlockedDesc: "该站点通过 X-Frame-Options / frame-ancestors 禁止在其它页面中显示，无法在侧边栏内加载。可在浏览器中直接打开",
-		browserEmbedAnyway: "仍然加载",
 		subagent: "任务管理",
 		subagentMainAgent: "主代理",
 		subagentEmpty: "暂无子代理",
-		subagentEmptyDesc: "当前主代理派生的子代理将显示在这里",
 		subagentInactive: "空闲",
 		subagentModeOneShot: "一次性",
 		subagentModeContinuable: "可续接",
 		subagentCount: "{count} 个子代理",
 		subagentCountRunning: "{count} 个子代理 · {running} 运行中",
 		subagentThinking: "思考中…",
-		sideChat: "侧边对话(beta)",
+		sideChat: "侧边对话",
 		sideChatNew: "新建对话",
-		sideChatUntitled: "新对话",
+		sideChatActions: "侧边对话操作",
+		sideChatNeedsTurn: "先在主会话发一条消息，再开启侧边对话",
 		sideChatEmpty: "暂无侧边对话",
 		sideChatEmptyDesc: "每个侧边对话是标签栏里的独立 Tab，继承当前会话的上下文运行，不会进入主会话",
-		sideChatCreating: "正在创建侧边对话…",
-		sideChatRetry: "重试",
+		sideChatOfficialTitle: "需要官方侧边对话插件",
+		sideChatOfficialDesc: "侧边对话由官方插件提供：分叉、转录和输入框都由宿主渲染。安装并启用后即可使用。",
+		sideChatOfficialInstall: "安装并启用",
+		sideChatOfficialInstalling: "正在安装并启用…",
+		sideChatOfficialReady: "已安装并启用，刷新页面后即可使用",
+		sideChatOfficialRestart: "已安装并启用，重启 DSH 后生效",
+		sideChatOfficialFailed: "安装失败",
 		sideChatThreads: "切换线程 / 新建",
 		sideChatSave: "保存为新会话",
-		sideChatSaveTitle: "把该线程提升为顶层会话，出现在主会话列表中",
-		sideChatArchive: "归档这条侧边对话（在会话列表的「显示已归档」里可找回）",
-		sideChatArchiveRunning: "该线程正在运行，停止后才能归档",
-		sideChatArchiveBlocked: "侧边对话归档后无法找回（宿主会话列表在任何筛选下都不显示侧边对话），因此已禁用归档；如需保留，请先「保存为新会话」",
-		sideChatSaved: "已保存为新会话",
-		sideChatNoTurn: "至少完成一轮对话后才能保存",
-		sideChatPendingDrop: "最后一条未完成的追问不会包含在新会话中",
-		sideChatQueued: "排队中",
-		sideChatSending: "发送中…",
-		sideChatDequeue: "从队列移除",
-		sideChatRunError: "运行失败：{message}",
-		sideChatModel: "模型",
-		sideChatModelInherit: "继承主对话（宿主未提供模型目录）",
-		sideChatReasoning: "推理强度",
-		sideChatFirstPlaceholder: "输入第一个问题，已继承当前会话上下文…",
-		sideChatComposerPlaceholder: "追问…",
-		sideChatThinking: "正在深入…",
-		sideChatThink: "思考过程",
-		sideChatInjection: "已注入上下文",
-		sideChatAddImages: "添加图片",
-		sideChatRemoveImage: "移除 {name}",
-		sideChatImagesDisabled: "图片附件不可用",
-		sideChatImageFormat: "请选择 PNG、JPEG、WebP 或 GIF 图片",
-		sideChatImageLimit: "图片数量或大小超出限制",
-		sideChatImageReadError: "无法读取图片",
-		sideChatImageOwnerChanged: "发送时对话已切换",
-		sideChatSendUncertain: "连接已断开。消息可能已被接收。草稿已保留，请先查看对话再重试。",
-		sideChatImageLoading: "正在加载图片…",
-		sideChatImageUnavailable: "图片不可用",
-		sideChatImage: "图片",
-		sideChatSend: "发送",
-		sideChatCancelTitle: "中止当前回合（保留队列）",
-		sideChatError: "侧边对话出错：{message}",
-		sideChatTurnUsage: "输入 {input} tok · 输出 {output} tok",
-		sideChatDeliverables: "交付文件",
-		sideChatDeliverableOpen: "打开 {name}",
 		sideChatBlockCollapse: "收起",
 		sideChatBlockCollapseAria: "收起",
 		sideChatBlockExpand: "展开 {hidden} 行",
@@ -13549,12 +13591,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		codeBlockTitle: "代码块",
 		codeBlockWrap: "自动换行",
 		codeBlockUnwrap: "取消自动换行",
-		sideChatBlockWindow: "共 {total} 行 · 显示 {shown} 行",
-		sideChatConnDisconnected: "连接已断开，点击立即重连",
-		sideChatConnConnecting: "正在重连…",
-		sideChatConnRecovered: "连接已恢复",
-		sideChatConnReconnectAction: "立即重连",
-		sideChatConnRestartAction: "重新发起连接",
 		jobs: "后台任务",
 		jobsCount: "{count} 个后台任务",
 		jobsCountRunning: "{count} 个后台任务 · {running} 运行中",
@@ -13568,7 +13604,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		jobDurationHours: "{hours} 小时 {minutes} 分",
 		jobViewOutput: "查看输出",
 		jobNoOutput: "暂无输出",
-		jobNotReadYet: "等待模型读取该任务的输出（模型执行 job_output 后，输出会显示在这里）",
 		jobOutputTruncated: "输出过长，已截断显示",
 		jobOutputError: "输出读取失败",
 		jobKill: "终止",
@@ -13606,11 +13641,9 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		tasksNodeDuration: "耗时",
 		tasksNodeOpenMain: "在主窗口中打开",
 		tasksNodeMode: "模式",
-		tasksNodeModel: "模型",
 		tasksNodeTeamRole: "团队角色",
 		tasksStateRunning: "运行中",
 		tasksStateIdle: "待命",
-		tasksStateProvisioning: "部署中",
 		tasksStateDone: "已完成",
 		tasksStateError: "出错",
 		tasksKindSubagent: "子代理",
@@ -13652,14 +13685,12 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		jobCopyOutput: "复制输出",
 		jobCopied: "已复制",
 		jobFollowTail: "跟随最新",
-		jobDragHint: "拖动浮窗",
 		workflowRunning: "进行中",
 		workflowCompleted: "已完成",
 		workflowCancelled: "已取消",
 		workflowFailed: "失败",
 		workflowPhaseUnnamed: "未命名阶段",
 		workflowMembers: "{done}/{total} 成员",
-		jobsAutoCollapsed: "代理较多，已自动折叠",
 		contextDiagnostics: "上下文诊断",
 		contextDiagnosticsTarget: "当前会话",
 		contextDiagnosticsFailed: "无法打开「{label}」的上下文诊断",
@@ -13670,11 +13701,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		contextDiagnosticsDismiss: "关闭提示",
 		catalogLoadFailed: "{count} 个分支加载失败",
 		addPluginsTabCard: "添加 Tab 插件",
-		addPluginsTabCardDesc: "注册新的侧边栏页面",
 		addPluginsViewerCard: "添加预览插件",
-		addPluginsViewerCardDesc: "注册新的文件类型预览",
-		addPluginsTabDesc: "侧边栏页面（Tab）可以由插件扩展。插件通过 ctx.betterSidebar 服务注册；点击「安装」复制安装命令，粘贴到 DSH 所在环境的终端执行。",
-		addPluginsViewerDesc: "文件预览器可以由插件扩展。插件通过 ctx.betterSidebar 服务注册；点击「安装」复制安装命令，粘贴到 DSH 所在环境的终端执行。",
 		addPluginsBrowseMore: "在 GitHub 上浏览更多插件（topic: dsh-better-sidebar）",
 		addPluginsSearch: "搜索插件名称 / 描述…",
 		addPluginsNoMatch: "没有匹配的插件",
@@ -13694,7 +13721,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginSentinelDesc: "条件驱动的 agent 唤醒系统：文件/进程/端口/HTTP/命令/webhook 传感器，条件达成自动唤醒休眠会话；注册「哨兵」Tab 展示服务器全局监控表",
 		pluginServerDeckDesc: "服务器卡片仪表盘：每台服务器一张卡片，展示在线状态、OS、运行时长、CPU/内存/磁盘用量与延迟；点卡片进入 xterm.js 交互终端，支持 ~/.ssh/config 一键导入（自动跳过 Git 托管别名）；安装 better-sidebar 后注册原生「服务器」Tab，未安装时保留独立抽屉",
 		pluginSidebarQaDesc: "基于 better-sidebar 的划选提问tab分页: 对话划选 → 右侧面板提问 → 同工作区独立追问会话（❓追问·主题）：快速无思考模型压缩主对话上下文后与引文一起注入，不打断主对话；追问可嵌套、可继续、可归档",
-		pluginSidenoteDesc: "Codex 风格侧边聊天与划选注释：从当前会话 fork 出独立侧边会话（归档隐藏、多实例并存、/side 命令、刷新/重启后恢复、模型跟随主会话）；assistant 消息划选 → 编号角标 + 注解编辑器 →「N 条注释」chip 随消息发出，也可直接进入侧边聊天提问",
+		pluginSidenoteDesc: "带着主线背景在侧边追问，不用重讲一遍；划选聊天回复写批注，把有用的问答带回主对话。也可从 Better Sidebar 的 PDF、Word／PPT 原生预览中摘录文字，保留来源与页码。输入框、消息和工具卡延续熟悉的原生体验。",
 		pluginSshTunnelDesc: "better-sidebar「SSH 隧道」Tab：多机主机清单 + 按项目授权 + 密钥本地保管；模型工具 SSHManager（exec/SFTP/会话策略）；中央交互终端与双栏 SFTP",
 		pluginVideoPreviewDesc: "在 better-sidebar 编辑器内联预览视频文件（.mp4/.webm/.mov/.mkv/.avi 等），自带支持 HTTP Range（206）的 /video 宿主路由，无需整份下载即可播放，进度条可随意拖动",
 		pluginAudioDesc: "在 better-sidebar 编辑器内联预览音频文件（.mp3/.wav/.flac/.ogg/.m4a/.aac/.opus），自带波形播放器与实时频谱：可缩放波形、点击/拖动定位、A-B 循环、声道切换、实时频谱与全曲频谱图；媒体路由支持 HTTP Range，任意大小都能拖动进度",
@@ -13711,6 +13738,8 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginFileTraceDesc: "记录模型读取/写入/编辑的每一个文件，按文件分组查看内容与逐行 diff；含 Markdown 阅读模式与敏感内容脱敏，未装 better-sidebar 时为独立浮动窗",
 		pluginMnemeName: "dsh-mneme 记忆库",
 		pluginMnemeDesc: "跨会话记忆引擎：autoDream 后台巩固、会话总结与用户画像，SQLite + 可人工编辑的 Markdown 镜像，完全离线私有；安装 better-sidebar 后注册「记忆库」Tab（记忆/实体/状态/设置四视图），未安装时保留侧边栏独立面板",
+		pluginSessionSourcesName: "Session Sources 会话资料",
+		pluginSessionSourcesDesc: "从当前会话恢复图片、文件和明确的 HTTP/HTTPS 链接；按会话隔离，支持预览、下载、再次附加与来源查看，未安装 better-sidebar 时保留原生面板",
 		pluginEgoBrowserName: "ego-browser Agent 浏览器",
 		pluginBetterOverleafName: "dsh-better-overleaf Overleaf 标签页",
 		pluginDocsPanelName: "dsh-docs-panel 全局文档",
@@ -13732,17 +13761,673 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginAudioName: "音频预览插件",
 		pluginTurnOutlineName: "dsh-turn-outline 轮次轨迹",
 		pluginTurnOutlineDesc: "把会话按用户轮次折叠成「输入 + 工具步骤 + 输出」摘要，点击任意步骤一键跳回对话原位；零 LLM 调用、只读",
-		pluginDshMemoryDeltaName: "dsh-memory-delta 记忆"
+		pluginZoteroWorkspaceName: "dsh-zotero-workspace Zotero 文献工作台",
+		pluginZoteroWorkspaceDesc: "把 Zotero 文库搬进右侧栏：集合树 + 条目列表/详情、服务端检索，直接读渲染版 PDF 与解析后的 Markdown，一键把文献引用与文件路径带入当前对话；只读本地 API、不依赖 MCP",
+		pluginDshMemoryDeltaName: "dsh-memory-delta 记忆",
+		pluginPrInboxName: "dsh-pr-inbox PR 收件箱",
+		pluginPrInboxDesc: "按「我提的 / 待我审 / 我合并的」三桶看当前工作区的 GitHub PR；点开可读正文、评论摘要与改动文件清单，复用本机 gh 登录，只读",
+		pluginBioviewerName: "BioViewer 分子预览",
+		pluginBioviewerDesc: "为 better-sidebar 预览 PDB / mmCIF / MRC 密度图 / 小分子和 Chimera .cmm 标记（含 .gz），提供 BioViewer 工作区标签，以及 bio_open / bio_add 工具",
+		settingsGroupTabs: "标签页",
+		settingsGroupSources: "线索来源",
+		settingsGroupAppearance: "外观",
+		clueSettingsGroupsAria: "设置分组",
+		clueSourcesIntro: "选择要使用的来源。需要时，在这里安装依赖或连接账号。",
+		clueSourcesEnableAll: "全开来源",
+		clueSourcesDisableAll: "全关来源",
+		clueSourcesMentionAll: "全开 @",
+		clueSourcesMentionNone: "全关 @",
+		clueSourcesBatchScope: "批量操作只作用于当前已注册的来源；之后新增的来源默认开启。",
+		clueSourceToggleAria: "启用来源：{source}",
+		clueSourceMentionAria: "@ 候选：{source}",
+		clueSourceConfigureAria: "配置来源：{source}",
+		clueConfigure: "配置",
+		cluePacksName: "线索包",
+		cluePacksMentionAria: "@ 候选：线索包",
+		cluePacksDesc: "本地线索包的独立 @ 开关，不是远程来源。",
+		clueSourcesEmpty: "还没有注册任何线索来源。",
+		clueSourcesLoadFailed: "加载来源列表失败。",
+		clueSourcesUnavailable: "来源插件未加载；已保留原有偏好与引用。",
+		clueAddSource: "添加来源插件",
+		clueAddSourceDesc: "来源以 DSH 插件形式安装；安装插件与安装它需要的 CLI 是两件事。这里只提供来源插件的发现指引，不会自动安装。",
+		clueSourceCatalogGithubName: "GitHub Issue 与 PR",
+		clueSourceCatalogGithubDesc: "以线索形式阅读 Issue 与 Pull Request，透过共享的 gh CLI 读取。随 dsh-better-sidebar 作为内置来源提供：无需单独的来源插件，该命令会安装或更新核心插件；安装本插件不会安装 gh CLI。",
+		clueSourceCatalogGithubCategory: "GitHub",
+		clueSourceCatalogFeishuName: "飞书文档与任务",
+		clueSourceCatalogFeishuDesc: "以线索形式阅读飞书文档、知识库页面与任务，透过共享的 lark-cli 连接读取。随 dsh-better-sidebar 作为内置来源提供：无需单独的来源插件，该命令会安装或更新核心插件；安装本插件不会安装 lark-cli，也不会授权账号。",
+		clueSourceCatalogFeishuCategory: "飞书",
+		clueStateUnchecked: "未检测",
+		clueStateMissing: "缺少依赖",
+		clueStateIncompatible: "版本不兼容",
+		clueStateInstalling: "安装中",
+		clueStateNotConfigured: "未配置",
+		clueStateAuthorizing: "授权中",
+		clueStateAuthExpired: "授权过期",
+		clueStateNotAuthorized: "未授权",
+		clueStateRequestFailed: "请求失败",
+		clueStateReady: "就绪",
+		clueConfigTitle: "来源设置：{source}",
+		clueDependencyHeading: "命令行依赖",
+		clueDependencyActualPath: "实际路径",
+		clueDependencyVersion: "版本",
+		clueDependencyCompat: "兼容性",
+		clueDependencyRequirement: "最低 {minimum} · 推荐 {recommended}",
+		clueDependencyManualPath: "手动路径",
+		clueDependencyPathPlaceholder: "可执行文件的绝对路径",
+		clueDependencyPathInvalid: "请输入绝对路径",
+		clueDependencyClearPath: "清除手动路径",
+		clueDependencyRecheck: "重新检测",
+		clueDependencyApplyPath: "使用路径",
+		clueDependencyInstall: "一键安装",
+		clueDependencyNotInstalled: "未检测到",
+		clueDependencyPlanTitle: "安装计划：{name} {version}",
+		clueDependencyPlanTarget: "安装到 {path}",
+		clueDependencyPlanConfirm: "确认并安装",
+		clueDependencyPlanPlatform: "平台 / 架构",
+		clueDependencyPlanDistribution: "分发来源",
+		clueDistributionArchive: "官方压缩包",
+		clueDistributionNpm: "npm 包",
+		clueDistributionNone: "无",
+		clueDependencyPlanSystemInstall: "现有系统安装",
+		clueDependencyPlanSystemInstallNone: "未检测到",
+		clueDependencyPlanSystemInstallCompatible: "版本兼容",
+		clueDependencyPlanSystemInstallIncompatible: "版本不兼容",
+		clueDependencyPlanExpires: "计划有效期至 {time}",
+		clueConnectionQrAria: "授权二维码",
+		clueConnectionLastKnown: "最后已知：",
+		clueDependencyInstallCancel: "取消安装",
+		clueDependencyInstallUnavailable: "当前平台不支持自动安装。",
+		clueDependencyManualInstall: "手动安装",
+		clueDependencyInstallFailed: "安装失败",
+		clueDependencyInstallCancelled: "安装已取消",
+		clueStageQueued: "排队中",
+		clueStageDownloading: "下载中",
+		clueStageVerifying: "校验中",
+		clueStageExtracting: "解压中",
+		clueStageProbing: "检测中",
+		clueActionDownloadArchive: "下载官方安装包",
+		clueActionVerifySha256: "校验 SHA-256",
+		clueActionExtractArchive: "解压安装包",
+		clueActionInstallNpmLocal: "安装本地 npm 包",
+		clueActionProbeVersion: "探测版本",
+		clueActionReplaceManagedCopy: "替换受管副本",
+		clueConnectionHeading: "连接与授权",
+		clueConnectionConfiguration: "应用配置",
+		clueConnectionAuthorization: "授权",
+		clueConnectionAccount: "账号",
+		clueConnectionAuthorize: "开始授权",
+		clueConnectionReconnect: "重新授权",
+		clueConnectionGrantScope: "补充权限",
+		clueConnectionCancel: "取消授权",
+		clueConnectionCheck: "我已完成，检查状态",
+		clueConnectionUrl: "验证网址",
+		clueConnectionCode: "验证码",
+		clueConnectionQrPayload: "二维码内容",
+		clueConnectionExpires: "有效期至 {time}",
+		clueConnectionDenied: "授权被拒绝",
+		clueConnectionScope: "权限不足",
+		clueViewBrowse: "资料",
+		clueBrowserSelectionMode: "选择",
+		clueBrowserMoreRow: "更多操作：{title}",
+		clueViewPacks: "资料包",
+		clueSourceLabel: "资料来源",
+		clueLocalFilesName: "本地文件",
+		clueSettingsWindowTitle: "侧边栏设置",
+		clueBrowserPinsFailed: "置顶线索加载失败，可重试；下方浏览不受影响。",
+		cluePacksHint: "打开包管理 · @ 插入资料",
+		clueBrowserRefreshing: "更新中…",
+		clueBrowserResolveAction: "识别",
+		clueClearSearch: "清除搜索",
+		clueTabTitle: "线索收集(beta)",
+		guideDescClues: "本地文件、飞书与 GitHub 的上下文信息中心",
+		clueFeishuDocsName: "飞书文档",
+		clueFeishuTasksName: "飞书任务",
+		clueTabNoWorkspace: "当前会话还没有关联工作区。先打开一个工作区会话，再收集线索。",
+		clueTabHelpAria: "查看线索收集帮助",
+		clueTabSettingsAria: "打开线索来源设置",
+		clueTabUnavailable: "线索服务不可用。",
+		cluePacksHeading: "线索包",
+		cluePacksSearchPlaceholder: "搜索线索包",
+		cluePacksNew: "新建",
+		cluePacksCreate: "创建",
+		cluePacksNamePlaceholder: "线索包名称",
+		cluePacksUntitled: "未命名线索包",
+		cluePacksEmpty: "把相关文件、文档和议题收进一个包，下次一起引用。",
+		cluePacksNoMatch: "没有匹配的线索包，试试其他名称。",
+		cluePacksMembers: "{n} 个成员",
+		cluePacksInsertAria: "插入线索包：{name}",
+		cluePacksManageAria: "管理线索包：{name}",
+		clueInsertFailed: "插入失败，草稿已保留。",
+		clueInsertStale: "线索准备好前草稿已变化；草稿未改动。请重新输入 @ 插入。",
+		cluePinFailed: "置顶操作失败。",
+		clueSettingsSaveFailed: "保存设置失败。",
+		clueBrowserHeading: "来源浏览",
+		clueBrowserSearchPlaceholder: "关键词、资源链接或文件路径",
+		clueBrowserSearchAction: "搜索",
+		clueBrowserSearchNeeded: "搜索关键词，或粘贴链接直接添加资源。",
+		clueAuthPermissions: "授权权限",
+		clueAuthPermissionsHint: "仅选择需要的权限，可稍后增加。",
+		clueAuthPermissionDocsRead: "查看云盘与文档",
+		clueAuthPermissionDocsSearch: "搜索文档",
+		clueAuthPermissionDocsEdit: "编辑文档",
+		clueAuthPermissionWikiRead: "查看知识库",
+		clueAuthPermissionTasksRead: "查看任务",
+		clueAuthPermissionTasksEdit: "修改任务",
+		clueAuthPermissionsEmpty: "至少选择一项权限。",
+		cluePackDeleteConfirm: "删除线索包“{name}”？其中的线索会保留。",
+		clueScopeUseDefault: "使用默认范围",
+		clueScopeNoDefault: "当前工作区没有可识别的 GitHub 仓库，请选择仓库。",
+		clueBrowserScopeHeading: "浏览范围",
+		clueBrowserScopeNeeded: "尚未选择范围",
+		clueBrowserSearchScopeNeeded: "搜索前请选择具体文件夹或知识库",
+		clueBrowserSearchGlobalHint: "未选择范围：将在整个账号可见的文档中搜索。",
+		clueBrowserScopeEdit: "选择范围",
+		clueBrowserScopeApply: "保存范围",
+		clueBrowserScopeInvalid: "范围无效，请检查填写内容。",
+		clueBrowserScopeGithubRepo: "GitHub 仓库",
+		clueBrowserScopeGithubRepoPlaceholder: "owner/repo 或仓库 URL",
+		clueBrowserScopeGithubState: "状态",
+		clueBrowserStateOpen: "打开",
+		clueBrowserStateClosed: "已关闭",
+		clueBrowserStateAll: "全部",
+		clueBrowserScopeDocsDriveRoot: "我的云空间根目录",
+		clueBrowserScopeDocsFolder: "指定文件夹",
+		clueBrowserScopeDocsWiki: "知识库空间",
+		clueBrowserScopeDocsWikiAll: "全部知识库",
+		clueBrowserScopeTokenPlaceholder: "文件夹 token",
+		clueBrowserScopeSpacePlaceholder: "space id（my_library 表示个人库）",
+		clueBrowserScopeFilesPath: "子目录（留空为工作区根目录）",
+		clueBrowserScopeFilesPathPlaceholder: "例如 docs/",
+		clueBrowserScopeFilesRoot: "工作区根目录",
+		clueBrowserScopeTasksHint: "默认浏览我负责的任务，可按完成状态筛选。",
+		clueBrowserPinsHeading: "置顶",
+		clueBrowserPinnedBadge: "已置顶",
+		clueBrowserPin: "置顶",
+		clueBrowserUnpin: "取消置顶",
+		clueBrowserInsert: "插入资料",
+		clueBrowserEmpty: "当前范围还没有线索，可调整范围或粘贴资源链接。",
+		clueBrowserNoResults: "没有找到匹配项，试试其他关键词或调整范围。",
+		clueBrowserResolveHeading: "识别到的资源",
+		clueBrowserResolveHint: "选择插入资料或置顶，不会修改原资源。",
+		clueBrowserResolveEmpty: "没有识别到资源。粘贴完整的资源 URL 或路径。",
+		clueBrowserUnsupported: "该来源不支持浏览列表，请使用搜索或直接粘贴资源 URL。",
+		clueBrowserSearchUnsupported: "该来源不支持搜索，请浏览列表或直接粘贴资源 URL。",
+		clueBrowserLimited: "结果已被来源截断。",
+		clueBrowserAllDisabled: "还没有启用的来源，前往设置选择要使用的来源。",
+		clueBrowserOpenSettings: "打开设置",
+		clueBrowserSelectRow: "选择 {title}",
+		clueSelectionRemove: "取消选择：{title}",
+		clueBrowserUnpinRow: "取消置顶 {title}",
+		clueBrowserInsertRow: "插入 {title}",
+		clueBrowserSelected: "已选 {n} 项",
+		clueBrowserInsertSelected: "插入资料",
+		clueBrowserAddToPack: "加入线索包",
+		clueBrowserNoPacks: "还没有线索包",
+		clueDetailFailed: "无法读取该线索",
+		clueDetailOpenSource: "打开原始来源",
+		clueDetailReadOnly: "此资源为只读，可查看或插入引用，但不能编辑。",
+		clueDetailReadOnlyType: "此来源类型为只读，可查看或插入引用，但不能编辑。",
+		clueDetailReadOnlyArchived: "仓库已归档，GitHub 拒绝写入。",
+		clueDetailReadOnlyPermission: "你对这个资源只有只读权限。",
+		clueDetailReadOnlySize: "资源过大，可读取但不能保存编辑。",
+		clueResourceStateOpen: "进行中",
+		clueResourceStateClosed: "已关闭",
+		clueResourceStateMerged: "已合并",
+		clueResourceStateDraft: "草稿",
+		clueResourceStateActive: "未完成",
+		clueResourceStateCompleted: "已完成",
+		clueResourceAuthor: "发起人",
+		clueResourceAssignees: "负责人",
+		clueResourceDue: "截止",
+		cluePrChecks: "CI",
+		cluePrReview: "评审",
+		cluePrMerge: "合并",
+		cluePrChecksSuccess: "通过",
+		cluePrChecksFailure: "失败",
+		cluePrChecksPending: "运行中",
+		cluePrChecksExpected: "排队",
+		cluePrChecksError: "错误",
+		cluePrChecksCount: "{count} 项检查",
+		cluePrReviewApproved: "已批准",
+		cluePrReviewChanges: "要求修改",
+		cluePrReviewRequired: "待评审",
+		cluePrConflict: "冲突",
+		cluePrMergeUnknown: "未知",
+		clueResourceRepository: "仓库",
+		clueResourceComments: "评论",
+		clueResourceUnknownPerson: "未知",
+		clueResourceCached: "本地缓存",
+		clueResourceRefreshing: "正在刷新",
+		clueResourceEditLoading: "正在准备编辑",
+		clueResourceBody: "正文",
+		clueResourceDetails: "详细信息",
+		clueSelectionReview: "查看已选资料",
+		clueClearFilters: "清除筛选",
+		clueSettingsAdvanced: "高级设置",
+		clueSettingsModified: "已修改 {count} 项",
+		clueResourceFilter: "状态",
+		clueResourceFilterAll: "全部",
+		clueHelpTitle: "三步使用资料",
+		clueHelpClose: "关闭帮助",
+		clueHelpClueLabel: "资料线索",
+		clueHelpPackLabel: "线索包",
+		clueHelpPackBody: "多条一起用？勾选资料，加入线索包。",
+		clueHelpSelectLabel: "选资料",
+		clueHelpSelectBody: "选来源，点标题预览。",
+		clueHelpInsertLabel: "插入",
+		clueHelpInsertBody: "点引用按钮，或在聊天中 @。",
+		clueHelpReadLabel: "发送",
+		clueHelpReadBody: "模型需要时再读正文。",
+		clueHelpDone: "开始使用",
+		cluePackName: "线索包名称",
+		cluePackInsert: "插入包引用",
+		cluePackConflict: "该线索包已被其他窗口修改，请重新读取后再保存。",
+		cluePackUnsaved: "未保存的包名称",
+		cluePackMembers: "成员（{n}）",
+		cluePackNoMembers: "还没有成员。用“添加成员”把线索收进来。",
+		cluePackAddMembers: "添加成员",
+		cluePackBack: "返回",
+		cluePackAddSelected: "加入所选",
+		cluePackPickSource: "选择一个来源开始浏览。",
+		cluePackMemberUnresolved: "来源不可用",
+		cluePackRemoveMember: "移出线索包：{title}",
+		cluePackMemberRemoved: "已移除成员，原资源与旧引用未删除。",
+		cluePackMembersAdded: "已将所选线索加入 {name}。",
+		cluePackSaveFailed: "保存线索包失败。",
+		cluePackBindingHeading: "工作区绑定",
+		cluePackBindingHint: "在此工作区的新会话中自动提供引用，读取时获取最新内容。",
+		cluePackBindingUnbindHint: "解绑不会删除线索，也不会删除旧会话里的引用。",
+		cluePackBindingChoose: "选择工作区",
+		clueBindingFailed: "工作区绑定操作失败。",
+		clueBindingNotInWorkspace: "这条线索不在所选工作区：请先在该工作区添加它，再绑定。",
+		cluePackBind: "绑定",
+		cluePackUnbind: "解绑",
+		cluePackBound: "已绑定",
+		clueDetailMissing: "找不到这条线索。",
+		cluePackMissing: "找不到这个线索包。",
+		clueShareTitle: "分享线索包",
+		clueShareExport: "导出",
+		clueShareImport: "导入",
+		clueShareMode: "分享内容",
+		clueShareModeSnapshot: "含快照内容（可离线读取）",
+		clueShareModeReference: "仅引用（接收方需来源与授权）",
+		clueFeishuRevision: "版本",
+		clueFeishuContentTruncated: "为保持窗口响应，预览内容已截断。",
+		clueFeishuShowFullContent: "显示完整内容",
+		clueFeishuShowLess: "收起",
+		clueFeishuLimitedFragment: "这是长文档中的一个片段。",
+		clueFeishuEmptyContent: "此文档没有文本内容。",
+		clueFeishuInvalidDocument: "无法预览此文档数据。",
+		clueFeishuTitle: "标题",
+		clueFeishuDescription: "描述",
+		clueFeishuEmptyDescription: "没有描述。",
+		clueFeishuStart: "开始",
+		clueFeishuDue: "截止",
+		clueFeishuAllDay: "全天",
+		clueFeishuCompleted: "已完成",
+		clueFeishuSetTime: "设置时间",
+		clueFeishuTitleRequired: "需要任务标题。",
+		clueFeishuDocsTitleRequired: "需要文档标题。",
+		clueFeishuStartAfterDue: "开始时间不能晚于截止时间。",
+		clueFeishuAllDayMismatch: "开始与截止必须同为全天或同为具体时间。",
+		clueFeishuTaskGuid: "任务 GUID",
+		clueFeishuNoTime: "未设置",
+		clueFeishuOpen: "打开",
+		clueFeishuDocsEditScopeNote: "只有文本块可编辑（标题、段落、标题层级、列表、待办、引用与代码）；表格、标注、网格、图片及其他复杂块保持只读。Markdown 是只读投影，不能作为保存输入。",
+		clueFeishuBlocks: "文本块",
+		clueFeishuBlockReadOnly: "只读块",
+		clueFeishuNoBlocks: "此文档没有可编辑的文本块。",
+		clueFeishuSourceLink: "在飞书中打开",
+		clueFeishuResourceLink: "打开资源",
+		clueFeishuFetchedAt: "获取于",
+		clueFeishuFreshness: "新鲜度",
+		clueFeishuFreshnessLive: "实时",
+		clueFeishuFreshnessSnapshot: "快照",
+		clueFeishuFragmentBlocks: "这是长 XML 文档中由完整块组成的片段。",
+		clueFeishuFragmentBytes: "这是长文档的原始字节片段，标记可能被拆分。",
+		clueFeishuUpdatedAt: "更新于",
+		clueFeishuMarkdownReadOnly: "Markdown 是此文档的只读投影。",
+		clueFeishuInvalidTask: "无法预览此任务数据。",
+		clueFeishuInvalidTime: "此时间不是有效的时刻。",
+		clueFeishuGenericValidation: "此值无效。",
+		clueMentionsIncludeContentSuffix: "（包含内容）",
+		clueMentionsReferenceDescription: "{source} · {type}",
+		clueMentionsContentDescription: "发送时读取 {source} · {type} 的最新内容",
+		clueMentionsPackContentDescription: "发送时读取 {n} 个成员的最新内容",
+		clueMentionsContentFailure: "{what} 读取失败{detail}；未发送任何内容，草稿已保留。",
+		clueMentionsContentLimit: "包含内容为 {size} 个字符，超过 {max} 个字符上限；未发送任何内容，草稿已保留。",
+		clueMentionsRefMalformed: "内容引用格式错误；草稿已保留。",
+		clueMentionsRefUnknownKind: "内容引用类型未知；草稿已保留。",
+		clueMentionsRefUnserializableId: "内容引用的 id 无法序列化；草稿已保留。",
+		clueMentionsRefMissingWorkspace: "内容引用缺少工作区；草稿已保留。",
+		clueMentionsRefInvalidSession: "内容引用的会话无效；草稿已保留。",
+		clueMentionsRefEmptyWorkspace: "内容引用需要工作区 id。",
+		clueMentionsRefEmptySession: "内容引用的会话 id 不能为空。",
+		clueMentionsRefKindMismatch: "内容引用属于另一种引用类型，无法在这里序列化；草稿已保留。",
+		clueMentionsContentMissing: "{kind} {token} 已不在其工作区中；草稿已保留。",
+		clueMentionsPackMemberLimit: "线索包 {token} 有 {count} 个成员，超过 {max} 个成员的内容上限；草稿已保留。",
+		clueMentionsPackMemberMissing: "线索包 {token} 的成员 {memberId} 已不存在；草稿已保留。",
+		clueMentionsPackMemberNotTokenSafe: "线索包 {token} 含有无法表示为稳定令牌的成员 id；草稿已保留。",
+		clueMentionsPartialRead: "{token} 大于单次读取页（下一偏移：{next}）；包含它会截断内容，因此草稿已保留。",
+		clueMentionsContentSection: "包含当前内容",
+		cluePackInsertFailed: "该线索包无法插入；草稿保持不变。",
+		clueSharePacks: "选择线索包",
+		clueSharePreview: "预览所选内容",
+		clueShareInspect: "检查来源引用",
+		clueShareExportAction: "导出 .cluepack",
+		clueSharePackCount: "{n} 个线索包",
+		clueShareItems: "{n} 条线索",
+		clueShareSources: "{n} 个来源",
+		clueSharePortable: "可移植引用",
+		clueShareNotPortable: "仅本机可解析",
+		clueShareImportHint: "选择 .cluepack 文件后先预览，再确认导入。不会修改原资源、安装依赖或自动授权。",
+		clueShareChooseFile: "选择文件",
+		clueShareNoFile: "尚未选择文件。",
+		clueShareSnapshots: "快照 {n} 个",
+		clueShareUnresolved: "未解析 {n} 条",
+		clueShareMissingSources: "缺少来源：{sources}",
+		clueShareSnapshotRow: "导入快照",
+		clueShareImportAction: "导入 .cluepack",
+		clueShareDone: "完成",
+		clueSharePartial: "部分完成：{n} 个问题",
+		clueShareAcceptPartial: "接受已导入的部分",
+		clueShareReset: "重置",
+		clueShareCancelled: "已取消，已提交的内容保留。",
+		clueShareProgress: "进行中：{phase}（{done}/{total}）",
+		clueSharePhaseCollect: "收集",
+		clueSharePhaseRead: "读取",
+		clueSharePhaseContent: "内容",
+		clueSharePhaseArchive: "打包",
+		clueSharePhaseValidate: "校验",
+		clueSharePhaseClue: "线索",
+		clueSharePhaseSnapshot: "快照",
+		clueSharePhasePack: "线索包",
+		clueSharePhaseDone: "完成",
+		clueShareFailed: "分享操作失败。",
+		clueShareInvalidFile: "无法读取该文件。",
+		clueSharePreviewEmpty: "选择至少一个线索包。",
+		clueDetailConflict: "该线索已被其他来源修改，保存已中止；你的修改仍在窗口中。",
+		clueDetailReload: "重新读取",
+		clueTabWorkspaceAria: "切换浏览工作区",
+		clueDetailUnsaved: "有未保存的修改：先保存，或在底栏放弃修改。",
+		clueDetailDiscard: "放弃修改",
+		clueWindowSurfaceTitle: "窗口打开位置",
+		clueWindowSurfaceDesc: "详情、线索包、分享与来源配置的默认承载方式。",
+		clueWindowSurfaceSidebar: "侧栏标签页",
+		clueWindowSurfaceFloating: "浮动窗口",
+		clueAuthCopyLink: "复制授权链接",
+		timelineTitle: "时间线",
+		timelineTasksSection: "任务",
+		timelinePreviousTree: "上一项计划",
+		timelineNextTree: "下一项计划",
+		timelineTreeChoice: "选择计划",
+		timelineTreeActions: "计划操作",
+		timelinePlanDetails: "计划详情与讨论",
+		timelineImportTree: "导入任务树",
+		timelineExportTree: "导出任务树",
+		timelineDeleteTree: "删除任务树",
+		timelineDeleteTreeHint: "确定要删除「{title}」及其讨论吗？此操作无法撤销。",
+		timelineCheckpointHint: "选择 .timeline.json 文件以恢复或复制任务树。",
+		timelineChooseCheckpoint: "选择 .timeline.json 文件",
+		timelineTaskCount: "{count} 项任务",
+		timelineContinueCheckpoint: "导入后通知智能体继续执行",
+		timelineCopyCheckpoint: "创建新副本（即使当前会话已存在该计划）",
+		timelineIdleRequired: "会话运行中时无法导入或删除任务树。",
+		timelineTransferFailed: "导入或导出失败。",
+		timelineTreeNotifyUnknown: "任务树已更新，但未能立即通知智能体，将在下一轮生效。",
+		timelinePluginUnavailable: "官方时间线插件未启用",
+		timelinePluginUnavailableDesc: "请在「插件 → 更多 → 时间线」中启用官方时间线插件后使用此页面。",
+		timelineTreeUnavailable: "所选计划已不可用。",
+		timelineOpenActiveTree: "打开当前活动计划",
+		timelineEmptyTasks: "暂无任务计划",
+		timelinePlanHint: "智能体规划多步骤任务后，任务树和进度会实时显示在这里。",
+		timelineProgress: "总进度",
+		timelineLeafTasks: "项叶子任务",
+		timelineElapsed: "已用",
+		timelineRemaining: "预计剩余",
+		timelineUnknown: "未知",
+		timelineEstimateCalculated: "预计剩余时间",
+		timelineEstimateHint: "根据已用时间与当前加权完成进度按比例推算，仅供参考。",
+		timelineEstimateHelp: "预估说明",
+		timelineFoldDoneCount: "已完成 {count} 项",
+		timelineKindTask: "任务",
+		timelineModeParallel: "并行",
+		timelineModeSerial: "串行",
+		timelineCompletedWork: "已完成 {count} 项 · {percent}%",
+		timelineActiveWork: "进行中 {count} 项 · {percent}%",
+		timelinePendingWork: "待开始 {count} 项 · {percent}%",
+		timelineBlockedWork: "已阻塞 {count} 项 · {percent}%",
+		timelineStatusPending: "待开始",
+		timelineStatusActive: "进行中",
+		timelineStatusPaused: "已暂停",
+		timelineStatusBlocked: "已阻塞",
+		timelineStatusDone: "已完成",
+		timelineStatusRetired: "已弃用",
+		timelinePriority: "优先级",
+		timelinePriorityHint: "调整任务优先级（P0 最高），智能体将优先处理高优先级工作。",
+		timelinePriorityP0: "紧急",
+		timelinePriorityP1: "高",
+		timelinePriorityP2: "中",
+		timelinePriorityP3: "低",
+		timelineNoPriority: "无",
+		timelineInheritedPriority: "继承自上级",
+		timelineDurationWeight: "权重",
+		timelineWeightHint: "权重决定该任务在同级汇总进度中的占比。",
+		timelineExecutionMode: "执行方式",
+		timelineCompletedUnits: "完成度",
+		timelineUpdatedAt: "最近更新",
+		timelineCreatedAt: "创建时间",
+		timelineTaskDescription: "目标说明",
+		timelineLatestNote: "最新进展备注",
+		timelineTaskHistory: "改动历史",
+		timelineDetails: "详情",
+		timelineEmptyTaskHistory: "暂无改动记录。",
+		timelineDetailUnavailable: "该条目已从当前会话移除。",
+		timelinePlanTarget: "计划",
+		timelineTaskTarget: "任务",
+		timelineRollup: "汇总报告",
+		timelineLevel: "第 {level} 级",
+		timelineReportDuration: "时长",
+		timelineToolCalls: "次工具调用",
+		timelineToolCallsShort: "次调用",
+		timelineSavedPeriod: "报告周期",
+		timelineCoveredWork: "有效工作时长",
+		timelineReportProgress: "进展摘要",
+		timelineUncertainties: "待确认事项",
+		timelineUserActions: "需要你的操作",
+		timelineChildReports: "包含的下级报告",
+		timelineSelectReport: "请选择一份报告查看详情。",
+		timelineReportsDisabled: "定时报告已关闭，已保存的历史报告仍可查看。",
+		timelineReportError: "最近一次报告生成失败：{error}",
+		timelineReportHierarchy: "报告层级筛选",
+		timelineFilterAll: "全部",
+		timelineFilterUnresolved: "待回复",
+		timelineShowNoActivity: "显示无活动时段 ({count})",
+		timelineHideNoActivity: "隐藏无活动时段 ({count})",
+		timelineToday: "今天",
+		timelineYesterday: "昨天",
+		timelineUnderSecond: "<1s",
+		timelineNoActivityLabel: "无活动",
+		timelineParallelBranch: "第 {index} 路",
+		timelineTotalElapsed: "总耗时 {duration}",
+		timelineEstimatedFinishAt: "预计 {time} 完成",
+		timelineEstimateIdleHint: "按目前的速度与任务权重推算：已用时间 ×（1 − 进度）÷ 进度。智能体当前空闲或已暂停，仅供进度参考。",
+		timelineCollapseChildReports: "收起下级报告",
+		timelineRelatedReports: "相关时段报告",
+		timelineEstimatedEnd: "预计完成时间",
+		timelineEstimatedTotal: "预计总耗时",
+		timelineWindowTasks: "此时段推进的任务",
+		timelineFilterUnfinished: "未完成",
+		timelineFilterActive: "进行中",
+		timelineFilterBlocked: "阻塞/暂停",
+		timelineFilterEmpty: "当前筛选下暂无任务",
+		timelineWorkDuration: "工作 {duration}",
+		timelineSectionChronicle: "时间脉络",
+		timelineActiveWorkDuration: "活跃 {duration}",
+		timelineCalendarSpan: "日历跨度",
+		timelineSpotlightAction: "待操作",
+		timelineQuickComment: "快速讨论",
+		timelineStageWeightShare: "权重 {percent}%",
+		timelineChronicleAll: "全部脉络",
+		timelineChronicleReports: "周期报告",
+		timelineChronicleMilestones: "任务演进",
+		timelineChronicleDiscussions: "讨论",
+		timelineMilestoneBurst: "推进 {count} 项任务",
+		timelineHiatusGap: "休止 {duration}",
+		timelineChronicleEmpty: "当前筛选下暂无时间脉络记录。",
+		timelineEffectiveWindow: "活跃时段",
+		timelineCoverageWindow: "覆盖时段",
+		timelineInspectRollup: "查看下级汇总（{levels}）",
+		timelineExpandMoreTasks: "展开其余 {count} 项",
+		timelineCollapseMoreTasks: "收起",
+		timelineDiscussionHistory: "本会话全部讨论",
+		timelineDiscussionsCount: "{total} 条",
+		timelineDiscussionsCountOpen: "{total} 条 · {open} 待回复",
+		timelineAnnotations: "讨论与请求",
+		timelineEmptyAnnotations: "暂无讨论记录。",
+		timelineAnnotationUser: "用户",
+		timelineAnnotationAgent: "智能体",
+		timelineControlRequest: "控制请求",
+		timelineAddAnnotation: "添加讨论",
+		timelineAnnotationPlaceholder: "写下反馈、追问或调整要求，将同步保存并通知智能体…",
+		timelineSendAnnotation: "发送并保存",
+		timelineAnnotationSaved: "已保存并通知智能体。",
+		timelineAnnotationNotifyFailed: "已保存，等待智能体下轮处理。",
+		timelineAnnotationSaveFailed: "保存讨论失败，请重试。",
+		timelineAnnotationOpen: "待回复",
+		timelineAnnotationResolved: "已回复",
+		timelineAnnotationRequestPrompt: "请查看以上讨论并在时间线中回复。",
+		timelineDiscussionMessage: "讨论内容",
+		timelineDiscussionRef: "讨论编号",
+		timelineTaskControls: "任务控制",
+		timelineControlHint: "请求智能体在安全节点更新状态。",
+		timelineControlWaitingHint: "已发送请求，等待智能体确认…",
+		timelineControlUnconfirmedHint: "尚未收到确认，点击可重试通知。",
+		timelineControlApplied: "已生效",
+		timelineControlUnavailable: "对象已不可用",
+		timelineControlAnswered: "已答复",
+		timelineControlSuperseded: "已被新请求替代",
+		timelineControlWaiting: "等待确认",
+		timelineControlDeliveryUnknown: "已保存，投递状态未知",
+		timelinePausePlan: "暂停整棵计划",
+		timelineResumePlan: "继续整棵计划",
+		timelinePauseTask: "暂停任务",
+		timelineResumeTask: "继续任务",
+		timelinePausePending: "正在请求暂停…",
+		timelineResumePending: "正在请求继续…",
+		timelineRetryPause: "重试暂停",
+		timelineRetryResume: "重试继续",
+		timelineTaskCompleted: "已完成",
+		timelineSendingRequest: "正在发送请求…",
+		timelineControlFailed: "发送控制请求失败。",
+		timelinePriorityFailed: "保存优先级失败。",
+		timelinePauseRequest: "请暂停此工作并在任务树中确认。",
+		timelineResumeRequest: "请继续此工作并在任务树中确认。",
+		timelineControlReplyPrompt: "请应用此请求并在时间线中回复确认。",
+		settingsTimelineTitle: "时间线（官方插件增强）",
+		settingsTimelineTakeoverTitle: "使用增强版时间线页面",
+		settingsTimelineTakeoverDesc: "接管官方时间线标签页的界面，保留其数据与报告引擎；关闭可恢复官方原版页面。",
+		settingsTimelineFoldLevelTitle: "默认折叠等级",
+		settingsTimelineFoldLevelDesc: "控制已完成任务的默认自动折叠力度；最高等级会自动折叠已完成的主任务及其子任务。",
+		settingsTimelineFoldStage: "最高等级（完成的主任务默认折叠子任务）",
+		settingsTimelineFoldLeaf: "仅折叠已完成叶子任务",
+		settingsTimelineFoldNone: "不自动折叠（全部展开）",
+		timelineFoldLevelStageShort: "主任务折叠",
+		timelineFoldLevelLeafShort: "叶子折叠",
+		timelineFoldLevelNoneShort: "全部展开"
 	};
 	/** The en dictionary (key-set-equal to zh, enforced by the type annotation). */
 	const en = {
+		selectionSettings: "Selection actions",
+		selectionEnabled: "Enable selection popup",
+		selectionSettingsDesc: "Configure selection actions, rewrite prompts and translation. Rewrites update the source; insertions only fill drafts.",
+		selectionAutoRun: "Run rewrites immediately",
+		selectionAutoRunDesc: "When off, place the instruction and selection in a new side-chat draft for you to send.",
+		selectionHumanize: "Naturalize",
+		selectionCustom: "Custom action",
+		selectionPrompt: "Prompt",
+		selectionActionName: "Action name",
+		selectionAddAction: "Add action",
+		selectionLanguage: "Translation language",
+		selectionUiLanguage: "Follow UI language",
+		selectionModel: "Translation model",
+		selectionFollowModel: "Follow conversation model",
+		selectionInsertMain: "Insert into main",
+		selectionInsertSide: "Insert into side chat",
+		selectionBack: "Back",
+		selectionReset: "Reset to default",
+		selectionOrderUp: "Move up",
+		selectionOrderDown: "Move down",
+		selectionUnavailable: "Save pending edits first. Read-only resources cannot be rewritten.",
+		selectionLanguageHint: "Leave empty to follow the UI, or enter a language name or code.",
+		clueBrowserRevealUnavailable: "Cannot locate this file in the file tree. Its workspace, session or path is unavailable or unsupported.",
+		clueBrowserRevealRootMismatch: "Cannot locate this file because this session's file tree uses a different working directory or linked worktree.",
+		clueBrowserRevealQueued: "Reveal requested for the workspace session. Return to that session to view its file tree.",
+		clueSelectionContinue: "Continue writing",
+		clueSelectionTarget: "Send action to",
+		clueSelectionTargetMain: "Main conversation",
+		clueSelectionTargetSide: "Side conversation",
+		clueSelectionMenu: "Selection actions",
+		clueSelectionInsert: "Insert selection",
+		clueSelectionExplain: "Explain",
+		clueSelectionRewrite: "Rewrite",
+		clueSelectionExpand: "Expand",
+		clueSelectionShorten: "Shorten",
+		clueSelectionTranslate: "Translate",
+		clueSelectionFailed: "Could not start the action.",
+		clueSelectionWriterHeld: "Another DSH instance is using this conversation. Retry after it releases it.",
+		cluePreviewImageUnavailable: "This image cannot be previewed.",
+		cluePreviewBlockUnavailable: "This block cannot be previewed here.",
+		cluePreviewStatus: "Status",
+		cluePrChecksSkipped: "Skipped",
+		cluePrChecksNeutral: "Neutral",
+		cluePrChecksCancelled: "Cancelled",
+		cluePrChecksNone: "No checks",
+		cluePrChecksPartial: "Showing {shown} of {total} checks",
+		cluePrMergeBehind: "Branch needs updating",
+		cluePrMergeBlocked: "Merge blocked",
+		cluePrMergeWaiting: "Waiting for checks or review",
+		cluePrMergeReady: "Ready to merge",
+		clueAuthPermissionDocsCommentsRead: "Read document comments",
+		clueAuthPermissionDocsCommentsWrite: "Post document comments",
+		clueAuthPermissionTasksCommentsRead: "Read task comments",
+		clueAuthPermissionTasksCommentsWrite: "Post task comments and replies",
+		clueAuthPermissionPeopleRead: "Resolve people's display names",
+		clueDiscussionHeading: "Comments and reviews",
+		clueDiscussionDocumentOnly: "Whole-document comments; inline comments are not included.",
+		clueDiscussionEmpty: "No comments yet.",
+		clueDiscussionNotCaptured: "Comments were not captured in this snapshot.",
+		clueDiscussionUnavailable: "Comments are unavailable. Retry to load them.",
+		clueDiscussionMore: "Load more comments",
+		clueDiscussionReadMore: "Continue reading",
+		clueDiscussionCursorError: "The source repeated a page cursor. Refresh to continue.",
+		clueCommentWrite: "Write a comment",
+		clueCommentPost: "Post comment",
+		clueCommentReply: "Reply",
+		clueCommentReplyTo: "Reply to",
+		clueCommentQuoteReply: "Quoted reply",
+		clueCommentMoreReplies: "Load more replies",
+		clueCommentResolved: "Resolved",
+		clueReviewApproved: "Approved",
+		clueReviewChangesRequested: "Changes requested",
+		clueReviewCommented: "Reviewed with comments",
+		clueReviewDismissed: "Review dismissed",
+		clueReviewPending: "Review pending",
+		clueBodyVersionChanged: "The document changed while reading. Refresh before continuing.",
+		clueBodyContinuationUnsupported: "This body cannot be joined safely. Open the original source.",
+		clueDetailActions: "Resource actions",
+		clueBrowserScopeUp: "Up one level",
+		clueBrowserEnterFolder: "Open folder",
+		clueBrowserRevealTree: "Reveal in file tree",
+		windowDock: "Return to sidebar",
+		windowFloat: "Float window",
+		windowFloatingHint: "This content is open in a floating window.",
 		files: "Files",
 		guideDescFiles: "Browse the workspace tree; click a file to preview or edit",
 		guideDescGit: "Git changes and this session's file edits, in one tab",
 		guideDescSubagent: "Workflow graph, team task board, and background jobs, live",
 		guideDescSidechat: "An independent follow-up thread inheriting this session's context",
 		guideDescTerminal: "A real shell (xterm + pty) with reconnect",
-		guideDescBrowser: "An embedded browser that can take over chat links",
 		changesSessionEmpty: "No file operations in this session yet",
 		changesRead: "Read",
 		changesMdReading: "Reading",
@@ -13778,6 +14463,16 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		explorerExcludeAdd: "Add",
 		explorerExcludeRemove: "Remove",
 		editorTreeToggle: "File tree panel",
+		editorFileNotFound: "File not found: {path}",
+		editorMarkdownPathHint: "Markdown may have consumed a backslash in this Windows path. Try forward slashes or put the path in a code block.",
+		editorPathRepairSearching: "Checking possible Windows paths…",
+		editorPathRepairNone: "No unique matching path was found. Check the path and retry.",
+		editorPathRepairChoices: "Multiple possible paths were found. Choose the correct path:",
+		editorPathRepairFailed: "Could not check repaired paths: {message}",
+		editorCopyPath: "Copy path",
+		editorOpenInFileManager: "Open in file manager",
+		editorCopyPathFailed: "Could not copy the path",
+		editorRevealPathFailed: "Could not open this path in the file manager",
 		editorPathPlaceholder: "File path (relative to the session directory or absolute), Enter to open",
 		editorSearchPlaceholder: "Search files by name…",
 		editorSearchNoResults: "No matching files",
@@ -13803,7 +14498,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		openWithSettingsSshDesc: "Empty = local workspace; with a user@host or SSH alias, VSCode-family openers switch to the vscode-remote/ssh-remote protocol and the File Manager / Zed / non-VSCode-family custom editors are hidden from the menu",
 		openWithSettingsSshPlaceholder: "user@host or SSH alias",
 		openWithSettingsCustomTitle: "Custom editors",
-		openWithSettingsCustomDesc: "Name + URL template ({path} placeholder) + VSCode-family flag; in remote mode only VSCode-family editors can open a remote path",
 		openWithSettingsAdd: "Add",
 		openWithSettingsName: "Name",
 		openWithSettingsTemplate: "e.g. cursor://file/{path}",
@@ -13840,34 +14534,29 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		gitStatusRenamed: "Renamed",
 		gitStatusConflict: "Conflicted",
 		changesClean: "No changes in the working tree",
-		changesNewFile: "New file",
 		changesStageFailed: "Staging failed: {message}",
 		changesOpGone: "This operation is no longer in the session log",
 		newTab: "New tab",
 		brokenSymlink: "Broken symlink",
 		close: "Close",
+		windowMaximize: "Maximize",
+		windowRestore: "Restore",
+		windowBack: "Back",
+		windowSaving: "Saving…",
+		windowUnknownFormat: "This format cannot be previewed",
+		windowUnknownFormatHint: "No preview renderer is registered for this format; the raw data is shown read-only.",
+		windowReadOnly: "Read-only",
 		closeOtherTabs: "Close Other Tabs",
 		tabUnread: "There is a new page you have not viewed",
 		closeLeftTabs: "Close Tabs to the Left",
 		closeRightTabs: "Close Tabs to the Right",
 		closeAllTabs: "Close All Tabs",
 		revealTabInFileManager: "Reveal in File Manager",
-		pinTerminal: "Pin Terminal",
-		pinAgentTerminal: "Pin Agent Terminal",
-		pinToWorkspace: "Pin to Workspace",
-		pinToGlobal: "Pin Globally",
-		unpinTerminal: "Unpin",
 		collapseBottomPanel: "Collapse bottom panel",
 		expandBottomPanel: "Expand bottom panel",
 		terminalError: "Terminal connection failed",
 		terminalConnectFailed: "Terminal failed to connect repeatedly",
 		terminalRetry: "Retry",
-		terminalWaitBanner: "Agent is waiting for {needle}",
-		terminalSkipWait: "Skip wait",
-		terminalDepsFailed: "Terminal dependency node-pty failed to load",
-		terminalDepsHint: "Run the command below in a terminal or cmd on the DSH machine to repair it, then retry (node-pty stays in sync with the DSH core version):",
-		terminalDepsProfile: " (detected profile: {profile})",
-		terminalShellNotFound: "Configured shell not found: {name} — check the shell path under Settings → Side card → Terminal",
 		terminalUnavailable: "The host provides no terminal capability",
 		terminalGone: "That terminal no longer exists — start a new one",
 		terminalNew: "New terminal",
@@ -13891,6 +14580,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		saveConflict: "The file changed on disk since it was loaded. The save was stopped; your edits are still in the editor.",
 		saveConflictReload: "Reload from disk",
 		previewOnlyNotice: "File is too large ({size}) — paged preview only; editable up to {limit}",
+		previewLongLineNotice: "File has a very long line ({size}) — paged preview only",
 		largeFileEmpty: "(empty file)",
 		pagedLineRange: "Lines {from}–{to}",
 		loadAll: "Load all",
@@ -13925,6 +14615,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		error: "Failed to load",
 		retry: "Retry",
 		notRepo: "This directory is not a git repository",
+		initRepo: "Initialize Git repository",
 		statusTruncated: "Too many changes; showing the first 2,000 entries",
 		stage: "Stage",
 		unstage: "Unstage",
@@ -13950,7 +14641,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		suggestCommitError: "Failed to generate commit message",
 		suggestCommitEmpty: "No pending changes to summarize",
 		commitModelTitle: "Commit message model",
-		commitModelDesc: "Pick the model that drafts commit messages; by default it follows the model of the current conversation.",
 		commitModelFollow: "Follow the conversation",
 		commitModelSearchPlaceholder: "Search: type provider/model",
 		commitModelCurrent: "Current: {route}",
@@ -13970,6 +14660,10 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		changes: "Git",
 		changesGitLens: "Git",
 		graphAllBranches: "All branches",
+		graphAuto: "Auto",
+		graphBranchSearch: "Filter branches",
+		graphSelectedCount: "{count} selected",
+		confirm: "Confirm",
 		graphBranchFilter: "Branch filter",
 		graphEmpty: "No commits",
 		graphLoadError: "Failed to load commit history",
@@ -13986,6 +14680,10 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		changesContentTab: "Content",
 		changesNoCommit: "No commit selected",
 		changesNoContent: "Nothing to show here",
+		commitFiles: "{count} files",
+		commitFilesMore: "{count} more files",
+		commitFileDeleted: "This file was deleted in this commit",
+		commitFileBinary: "Binary file — no text preview",
 		changesReadNoDiff: "A read has no diff",
 		changesClosePreview: "Close preview",
 		changesResizePreview: "Resize preview",
@@ -14019,7 +14717,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		timeYesterday: "yesterday",
 		loadMore: "Load more",
 		produced: "Produced",
-		showInFolder: "Show in folder",
 		disconnected: "Terminal disconnected, reconnecting…",
 		exited: "Terminal process exited",
 		noSession: "Select a conversation to use the sidebar",
@@ -14055,8 +14752,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		uploadTooLarge: "File too large (over the upload limit)",
 		uploadCancelled: "Upload cancelled",
 		settingsNav: "Side card",
-		settingsIntro: "Manage what the side card shows and how it behaves",
-		settingsPopupDesc: "Configure related options for {feature}",
 		settingsDone: "Done",
 		settingsOpenToolsTitle: "Inject the sidebar-open tool for the model",
 		settingsOpenToolsDesc: "When enabled, the model can actively open files, folders, and HTTP(S) pages in the sidebar through the sidebar_open tool (off by default)",
@@ -14078,26 +14773,34 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		settingsTasksAutoFoldIdleDesc: "Automatically fold idle teammates once 3 or more are waiting for new instructions; on by default",
 		settingsJobsAutoCollapseTitle: "Auto-collapse the background jobs drawer",
 		settingsJobsAutoCollapseDesc: "Automatically collapse the background jobs drawer when there are 8 or more agents in total; the manual toggle still works; on by default",
-		settingsToolsTitle: "Inject terminal tools for the model",
-		settingsToolsDesc: "When enabled, the model can create and drive sidebar terminals through the 8 terminal_* tools (off by default)",
-		settingsBottomTerminalTitle: "Auto-open a terminal on the bottom panel's first expansion",
-		settingsBottomTerminalDesc: "When the bottom panel is expanded for the first time in a session, try to open a fresh terminal tab there (the terminal quota still applies; on by default)",
-		settingsFontFamilyTitle: "Terminal font family",
-		settingsFontFamilyDesc: "Custom terminal font family (a CSS font-family stack like \"JetBrains Mono\", monospace; leave empty to follow the theme's monospace font)",
-		settingsFontFamilyPlaceholder: "\"JetBrains Mono\", monospace",
-		settingsFontSizeTitle: "Terminal font size",
-		settingsShellTitle: "Shell path",
-		settingsShellDesc: "Shell spawned for UI and model terminals (absolute path or bare executable). Empty keeps the legacy order: yaml config.shell → $SHELL / login shell / Windows powershell.exe. Applies to terminals opened afterwards",
-		settingsShellPlaceholder: "e.g. /bin/zsh (empty = auto)",
-		settingsShellArgsTitle: "Shell arguments",
-		settingsShellArgsDesc: "Explicit shell arguments, space-separated; when non-empty they fully replace the defaults (same contract as the yaml shellArgs)",
-		settingsShellArgsPlaceholder: "e.g. -l (empty = defaults)",
-		settingsFontSizeDesc: "Terminal font size in px (9–32, default 13)",
-		settingsTabsTitle: "Sidebar content",
+		settingsHostTabsTitle: "Provided by DSH or another plugin",
+		settingsHostTabsDesc: "These pages come from DSH or another plugin; this plugin cannot turn them off here",
+		settingsEditorFilesNote: "When off, DSH's built-in Files page takes over",
+		settingsStartPageTitle: "Start page",
+		settingsStartPageDesc: "Choose the start page card rows, visibility, and order; these switches only affect start page entries",
+		settingsGuideRowsTitle: "Maximum rows",
+		settingsGuideRowsDesc: "Two cards per row on a wide pane, one on a narrow one; cards beyond the row budget go under More. 6 rows by default, at least 1",
+		settingsGuideTakeoverTitle: "Take over the start page",
+		settingsGuideTakeoverDesc: "When off, the DSH start page returns; other plugin features are unaffected",
+		settingsGuideAlignTitle: "Vertical alignment",
+		settingsGuideAlignDesc: "Where the cards sit when they are shorter than the pane; taller content always scrolls from the top",
+		settingsGuideAlignCenter: "Center",
+		settingsGuideAlignTop: "Top",
+		settingsGuideShow: "Show on the start page",
+		settingsGuideEnable: "Enable",
+		settingsGuideReset: "Reset order",
+		guideMore: "More",
+		guideOrder: "Reorder",
+		guideBrowsePlugins: "Browse more plugins",
+		guideCreatePlugin: "Create your plugin",
+		guideCreatePrompt: "Create a DSH plugin with a right sidebar entry.",
+		guideEmpty: "Nothing to show",
+		guideShellEmpty: "No shells available",
+		guideShellFailed: "Failed to load shells: {error}",
 		settingsViewersTitle: "File viewers",
 		settingsMobileTitle: "Mobile",
 		settingsMobileNoAutoOpenTitle: "Don't auto-open on narrow screens",
-		settingsMobileNoAutoOpenDesc: "On a phone / narrow viewport, a new subagent or background job no longer switches to the Tasks page by itself (you can still open it by hand)",
+		settingsMobileNoAutoOpenDesc: "On a phone / tablet / narrow viewport, a new subagent or background job no longer switches to the Tasks page by itself (you can still open it by hand)",
 		settingsMobileTreeTitle: "Default the Tasks page to the tree",
 		settingsMobileTreeDesc: "On a phone / narrow viewport the Tasks page opens as the classic tree instead of the workflow graph; the in-page toggle still switches it ad hoc",
 		settingsGeneralTitle: "General",
@@ -14107,15 +14810,8 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		viewerCode: "Code",
 		viewerHtml: "HTML",
 		viewerJsonl: "JSONL",
-		browser: "Browser",
-		browserPlaceholder: "Enter a URL, e.g. example.com",
-		browserGo: "Go",
-		browserBack: "Back",
-		browserForward: "Forward",
-		browserStart: "Enter a URL to start browsing (sandbox mode)",
-		browserBlockedScheme: "Blocked: only http/https URLs are allowed",
-		browserBlockedLoopback: "Blocked: local and internal addresses cannot be browsed here",
-		browserInvalid: "Invalid URL",
+		viewerMedia: "Media",
+		mediaUnplayable: "This file cannot be played (unsupported codec or damaged file)",
 		htmlNoSandboxWarning: "Sandbox off: this HTML runs with full GUI privileges (re-enable in settings)",
 		sandboxStatusOn: "Sandbox mode: on · pages cannot access the GUI's data or local files; logins and third-party cookies may not work",
 		sandboxUnlock: "Temporarily disable (unsafe)",
@@ -14126,70 +14822,30 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		settingsHtmlSandboxDesc: "With the sandbox off, previewed HTML runs with the same origin as the GUI: it can read session files, local storage and call internal APIs. Only enable for fully trusted files",
 		settingsEditorGitGutterTitle: "Editor uncommitted-change markers",
 		settingsEditorGitGutterDesc: "Tint the line-number gutter of the code editor for uncommitted changes and show that line's blame (author, time and commit summary) on hover; off hides every marker",
-		settingsBrowserSandboxTitle: "Disable browser sandbox (unsafe)",
-		settingsBrowserSandboxDesc: "With the sandbox off, any visited site runs with the same origin as the GUI: it can read session data and act as your logged-in session. Only enable for fully trusted sites",
-		settingsBrowserLoopbackTitle: "Allowed local addresses",
-		settingsBrowserLoopbackDesc: "Comma-separated allowlist of loopback addresses (e.g. localhost:5174 or 127.0.0.1:8080) the sidebar browser may visit; empty blocks all local addresses by default. The sandbox still applies — pages cannot read GUI data",
-		settingsBrowserLoopbackPlaceholder: "e.g. localhost:5174, 127.0.0.1:8080",
-		browserOpenExternal: "Open in browser",
-		browserEmbedBlocked: "{host} refused to be embedded",
-		browserEmbedBlockedDesc: "The site forbids being displayed inside other pages (X-Frame-Options / frame-ancestors), so it cannot load in the sidebar. Open it directly in your browser instead.",
-		browserEmbedAnyway: "Load anyway",
 		subagent: "Tasks",
 		subagentMainAgent: "Main agent",
 		subagentEmpty: "No subagents",
-		subagentEmptyDesc: "Subagents spawned under the main agent will appear here",
 		subagentInactive: "Inactive",
 		subagentModeOneShot: "One-shot",
 		subagentModeContinuable: "Continuable",
 		subagentCount: "{count} subagents",
 		subagentCountRunning: "{count} subagents · {running} running",
 		subagentThinking: "Thinking…",
-		sideChat: "Side Chat (beta)",
+		sideChat: "Side Chat",
 		sideChatNew: "New thread",
-		sideChatUntitled: "New thread",
+		sideChatActions: "Side conversation actions",
+		sideChatNeedsTurn: "Send a message in the main conversation first, then start a side conversation",
 		sideChatEmpty: "No side conversations",
 		sideChatEmptyDesc: "Every side conversation is its own tab in the tab strip — it inherits the current session's context and never enters the main conversation",
-		sideChatCreating: "Creating side conversation…",
-		sideChatRetry: "Retry",
+		sideChatOfficialTitle: "Official side chat plugin required",
+		sideChatOfficialDesc: "Side conversations come from the official plugin: the fork, transcript and composer are all the host's. Install and enable it to start using them.",
+		sideChatOfficialInstall: "Install and enable",
+		sideChatOfficialInstalling: "Installing and enabling…",
+		sideChatOfficialReady: "Installed and enabled — reload the page to use side conversations",
+		sideChatOfficialRestart: "Installed and enabled — restart DSH to activate it",
+		sideChatOfficialFailed: "Install failed",
 		sideChatThreads: "Switch thread / new",
 		sideChatSave: "Save as new session",
-		sideChatSaveTitle: "Promote this thread to a top-level session in the main session list",
-		sideChatArchive: "Archive this side conversation (find it again via “Show archived” in the session list)",
-		sideChatArchiveRunning: "This thread is running — stop it before archiving",
-		sideChatArchiveBlocked: "A side conversation can never be found again once archived (the host session list hides side conversations in every filter), so archiving is disabled — use “Save as new session” first to keep it",
-		sideChatSaved: "Saved as a new session",
-		sideChatNoTurn: "Save is available after the first completed turn",
-		sideChatPendingDrop: "The last unanswered follow-up will not be included in the saved session",
-		sideChatQueued: "Queued",
-		sideChatSending: "Sending…",
-		sideChatDequeue: "Remove from the queue",
-		sideChatRunError: "Run failed: {message}",
-		sideChatModel: "Model",
-		sideChatModelInherit: "Inherit the main conversation (no model catalog available)",
-		sideChatReasoning: "Reasoning effort",
-		sideChatFirstPlaceholder: "Ask the first question — context inherited…",
-		sideChatComposerPlaceholder: "Ask a follow-up…",
-		sideChatThinking: "Deep diving…",
-		sideChatThink: "Thinking",
-		sideChatInjection: "Context injected",
-		sideChatAddImages: "Add images",
-		sideChatRemoveImage: "Remove {name}",
-		sideChatImagesDisabled: "Image attachments are unavailable",
-		sideChatImageFormat: "Choose PNG, JPEG, WebP or GIF images",
-		sideChatImageLimit: "Image count or size limit exceeded",
-		sideChatImageReadError: "Could not read image",
-		sideChatImageOwnerChanged: "Conversation changed while sending",
-		sideChatSendUncertain: "Connection lost. The message may have been accepted. Your draft is kept; check the conversation before retrying.",
-		sideChatImageLoading: "Loading image…",
-		sideChatImageUnavailable: "Image unavailable",
-		sideChatImage: "Image",
-		sideChatSend: "Send",
-		sideChatCancelTitle: "Abort the running turn (queued work is kept)",
-		sideChatError: "Side Chat error: {message}",
-		sideChatTurnUsage: "Input {input} tok · Output {output} tok",
-		sideChatDeliverables: "Present files",
-		sideChatDeliverableOpen: "Open {name}",
 		sideChatBlockCollapse: "Collapse",
 		sideChatBlockCollapseAria: "Collapse",
 		sideChatBlockExpand: "Expand {hidden} lines",
@@ -14205,12 +14861,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		codeBlockTitle: "Code block",
 		codeBlockWrap: "Wrap lines",
 		codeBlockUnwrap: "Do not wrap lines",
-		sideChatBlockWindow: "{shown} of {total} lines",
-		sideChatConnDisconnected: "Disconnected, reconnect now",
-		sideChatConnConnecting: "Reconnecting…",
-		sideChatConnRecovered: "Connection restored",
-		sideChatConnReconnectAction: "Reconnect now",
-		sideChatConnRestartAction: "Restart connection",
 		jobs: "Background jobs",
 		jobsCount: "{count} background jobs",
 		jobsCountRunning: "{count} background jobs · {running} running",
@@ -14224,7 +14874,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		jobDurationHours: "{hours}h {minutes}m",
 		jobViewOutput: "View output",
 		jobNoOutput: "No output yet",
-		jobNotReadYet: "Waiting for the model to read this job; its output appears here once the model runs job_output",
 		jobOutputTruncated: "Output truncated",
 		jobOutputError: "Failed to read output",
 		jobKill: "Kill",
@@ -14262,11 +14911,9 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		tasksNodeDuration: "Duration",
 		tasksNodeOpenMain: "Open in the main window",
 		tasksNodeMode: "Mode",
-		tasksNodeModel: "Model",
 		tasksNodeTeamRole: "Team role",
 		tasksStateRunning: "Running",
 		tasksStateIdle: "Idle",
-		tasksStateProvisioning: "Provisioning",
 		tasksStateDone: "Done",
 		tasksStateError: "Error",
 		tasksKindSubagent: "Subagent",
@@ -14308,14 +14955,12 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		jobCopyOutput: "Copy output",
 		jobCopied: "Copied",
 		jobFollowTail: "Follow latest",
-		jobDragHint: "Drag to move",
 		workflowRunning: "Running",
 		workflowCompleted: "Completed",
 		workflowCancelled: "Cancelled",
 		workflowFailed: "Failed",
 		workflowPhaseUnnamed: "Unnamed phase",
 		workflowMembers: "{done}/{total} members",
-		jobsAutoCollapsed: "Auto-collapsed (many agents)",
 		contextDiagnostics: "Context diagnostics",
 		contextDiagnosticsTarget: "Current session",
 		contextDiagnosticsFailed: "Could not open Context diagnostics for \"{label}\"",
@@ -14326,11 +14971,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		contextDiagnosticsDismiss: "Dismiss",
 		catalogLoadFailed: "{count} branches failed to load",
 		addPluginsTabCard: "Add tab plugins",
-		addPluginsTabCardDesc: "Register a new sidebar page",
 		addPluginsViewerCard: "Add preview plugins",
-		addPluginsViewerCardDesc: "Register a file-type preview",
-		addPluginsTabDesc: "Sidebar pages (tabs) can be extended by plugins. Plugins register through the ctx.betterSidebar service; clicking Install copies the install command — paste it into a terminal where your DSH profile lives and run it.",
-		addPluginsViewerDesc: "File previewers can be extended by plugins. Plugins register through the ctx.betterSidebar service; clicking Install copies the install command — paste it into a terminal where your DSH profile lives and run it.",
 		addPluginsBrowseMore: "Browse more plugins on GitHub (topic: dsh-better-sidebar)",
 		addPluginsSearch: "Search by plugin name or description…",
 		addPluginsNoMatch: "No plugins match",
@@ -14348,7 +14989,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginServerDeckDesc: "Server card dashboard: one card per host showing online status, OS, uptime and CPU/mem/disk usage with latency; click a card to open an interactive xterm.js terminal; one-click ~/.ssh/config import (git-hosting aliases auto-skipped). Registers a native \"Servers\" tab when better-sidebar is installed and keeps its standalone drawer as a fallback",
 		pluginSentinelDesc: "Condition-driven agent wakeup: file/process/port/http/command/webhook sensors wake dormant sessions when conditions fire; registers a \"Sentinel\" tab with the server-wide watch table",
 		pluginSidebarQaDesc: "Select-and-ask: Select conversation text → ask in the right-side panel → a dedicated follow-up session (❓追问) in the same workspace; a fast no-thinking model compresses the main context and injects it with the quote, without interrupting the main conversation. Follow-ups nest, continue, and archive",
-		pluginSidenoteDesc: "Codex-style side chat + selection annotations: fork the current session into a persistent side panel (archived out of the session list, multi-instance, /side command, survives reload, model follows the main session); select assistant text → numbered badge + note editor → an \"N annotations\" chip that rides your next message, or ask straight into a side chat",
+		pluginSidenoteDesc: "Explore a side question with the main conversation’s context, without explaining it again. Annotate chat replies and bring useful question–answer pairs back to the main conversation. Collect excerpts with sources and page numbers from Better Sidebar’s native PDF, Word and PowerPoint previews. Keep the familiar native composer, messages and tool cards.",
 		pluginSshTunnelDesc: "SSH Tunnel tab: multi-host inventory + per-project grants + local secrets; SSHManager tool (exec/SFTP/session strategies); center interactive terminal and dual-pane SFTP",
 		pluginSuhuangScrollDesc: "Connect the local Suhuang Scroll Runtime to DSH settings and better-sidebar for model configuration, connection tests, and continuous grading controls; requires Suhuang Scroll Runtime and dsh-better-sidebar",
 		pluginVideoPreviewDesc: "Inline video preview (.mp4/.webm/.mov/.mkv/.avi etc.) for the better-sidebar editor, backed by a dedicated /video host route with HTTP Range (206) support — scrubbing works and playback starts before the whole file is fetched",
@@ -14367,6 +15008,8 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginFileTraceDesc: "Records every file the model reads, writes, or edits; grouped list with content and line diffs, Markdown reading mode and secret redaction; standalone floating window without better-sidebar",
 		pluginMnemeName: "dsh-mneme Memory Library",
 		pluginMnemeDesc: "Cross-session memory engine: autoDream background consolidation, session summarization and user profile; SQLite + human-editable Markdown mirrors, fully offline and private. Registers a \"Memory Library\" tab (memories/entities/status/settings views) when better-sidebar is present and keeps its standalone sidebar panel as a fallback",
+		pluginSessionSourcesName: "Session Sources",
+		pluginSessionSourcesDesc: "Recover images, files, and explicit HTTP/HTTPS links from the current conversation with per-session isolation, preview, download, re-attach, and source details; keeps a native panel fallback without better-sidebar",
 		pluginEgoBrowserName: "ego-browser Agent Browser",
 		pluginBetterOverleafName: "dsh-better-overleaf Overleaf Tab",
 		pluginDocsPanelName: "dsh-docs-panel Global Docs",
@@ -14388,25 +15031,603 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		pluginAudioName: "Audio Preview",
 		pluginTurnOutlineName: "dsh-turn-outline Turn Outline",
 		pluginTurnOutlineDesc: "Fold the session into user turns (input + tool steps + output) and click any step to jump back to its exact spot in the conversation — no LLM calls, read-only",
-		pluginDshMemoryDeltaName: "dsh-memory-delta Memory"
+		pluginZoteroWorkspaceName: "dsh-zotero-workspace Zotero Workspace",
+		pluginZoteroWorkspaceDesc: "Bring the Zotero library into the right sidebar: collection tree, item list/detail and server-side search, read the rendered PDF and parsed Markdown in place, and put the citation plus file paths into the current conversation; read-only local API, no MCP",
+		pluginDshMemoryDeltaName: "dsh-memory-delta Memory",
+		pluginPrInboxName: "dsh-pr-inbox PR Inbox",
+		pluginPrInboxDesc: "The current workspace's GitHub PRs in three buckets — authored by me / needs my review / merged by me — with in-panel body, comment summaries and changed files; read-only through your local gh login",
+		pluginBioviewerName: "BioViewer",
+		pluginBioviewerDesc: "Mol* file preview (PDB / mmCIF / MRC maps / small molecules and Chimera .cmm, including .gz) for the better-sidebar editor, plus a BioViewer workspace tab and bio_open / bio_add tools",
+		settingsGroupTabs: "Tabs",
+		settingsGroupSources: "Clue sources",
+		settingsGroupAppearance: "Appearance",
+		clueSettingsGroupsAria: "Settings groups",
+		clueSourcesIntro: "Choose the sources you use. Connect an account or install a dependency here when needed.",
+		clueSourcesEnableAll: "Enable all sources",
+		clueSourcesDisableAll: "Disable all sources",
+		clueSourcesMentionAll: "Enable all @",
+		clueSourcesMentionNone: "Disable all @",
+		clueSourcesBatchScope: "Batch actions apply to the currently registered sources only; sources added later stay enabled by default.",
+		clueSourceToggleAria: "Enable source: {source}",
+		clueSourceMentionAria: "@ candidates: {source}",
+		clueSourceConfigureAria: "Configure source: {source}",
+		clueConfigure: "Configure",
+		cluePacksName: "Clue packs",
+		cluePacksMentionAria: "@ candidates: clue packs",
+		cluePacksDesc: "An independent @ switch for the local clue-pack library; it is not a remote source.",
+		clueSourcesEmpty: "No clue sources are registered yet.",
+		clueSourcesLoadFailed: "Could not load the source list.",
+		clueSourcesUnavailable: "The source plugin is not loaded; its preferences and references were kept.",
+		clueAddSource: "Add source plugin",
+		clueAddSourceDesc: "Sources ship as DSH plugins; installing the plugin and installing the CLI it needs are separate steps. This entry only points you to source plugins — it does not install anything.",
+		clueSourceCatalogGithubName: "GitHub Issues & PRs",
+		clueSourceCatalogGithubDesc: "Issues and pull requests as clues, read through the shared gh CLI. Ships with dsh-better-sidebar as a built-in source: no separate source plugin is needed, and the command installs or updates the core plugin. Installing this plugin does not install the gh CLI.",
+		clueSourceCatalogGithubCategory: "GitHub",
+		clueSourceCatalogFeishuName: "Feishu Docs & Tasks",
+		clueSourceCatalogFeishuDesc: "Feishu documents, wiki pages and tasks as clues, read through the shared lark-cli connection. Ships with dsh-better-sidebar as a built-in source: no separate source plugin is needed, and the command installs or updates the core plugin. Installing this plugin does not install lark-cli or authorize an account.",
+		clueSourceCatalogFeishuCategory: "Feishu",
+		clueStateUnchecked: "Not checked",
+		clueStateMissing: "Missing dependency",
+		clueStateIncompatible: "Incompatible version",
+		clueStateInstalling: "Installing",
+		clueStateNotConfigured: "Not configured",
+		clueStateAuthorizing: "Authorizing",
+		clueStateAuthExpired: "Authorization expired",
+		clueStateNotAuthorized: "Not authorized",
+		clueStateRequestFailed: "Request failed",
+		clueStateReady: "Ready",
+		clueConfigTitle: "Source settings: {source}",
+		clueDependencyHeading: "CLI dependency",
+		clueDependencyActualPath: "Actual path",
+		clueDependencyVersion: "Version",
+		clueDependencyCompat: "Compatibility",
+		clueDependencyRequirement: "Minimum {minimum} · Recommended {recommended}",
+		clueDependencyManualPath: "Manual path",
+		clueDependencyPathPlaceholder: "Absolute path to the executable",
+		clueDependencyPathInvalid: "Enter an absolute path",
+		clueDependencyClearPath: "Clear manual path",
+		clueDependencyRecheck: "Recheck",
+		clueDependencyApplyPath: "Use path",
+		clueDependencyInstall: "One-click install",
+		clueDependencyNotInstalled: "Not detected",
+		clueDependencyPlanTitle: "Install plan: {name} {version}",
+		clueDependencyPlanTarget: "Install to {path}",
+		clueDependencyPlanConfirm: "Confirm and install",
+		clueDependencyPlanPlatform: "Platform / architecture",
+		clueDependencyPlanDistribution: "Distribution",
+		clueDistributionArchive: "Official archive",
+		clueDistributionNpm: "npm package",
+		clueDistributionNone: "none",
+		clueDependencyPlanSystemInstall: "Existing system install",
+		clueDependencyPlanSystemInstallNone: "None detected",
+		clueDependencyPlanSystemInstallCompatible: "compatible",
+		clueDependencyPlanSystemInstallIncompatible: "incompatible",
+		clueDependencyPlanExpires: "Plan expires {time}",
+		clueConnectionQrAria: "Authorization QR code",
+		clueConnectionLastKnown: "Last known:",
+		clueDependencyInstallCancel: "Cancel install",
+		clueDependencyInstallUnavailable: "Automatic install is not available on this platform.",
+		clueDependencyManualInstall: "Manual install",
+		clueDependencyInstallFailed: "Install failed",
+		clueDependencyInstallCancelled: "Install cancelled",
+		clueStageQueued: "Queued",
+		clueStageDownloading: "Downloading",
+		clueStageVerifying: "Verifying",
+		clueStageExtracting: "Extracting",
+		clueStageProbing: "Probing",
+		clueActionDownloadArchive: "Download the official archive",
+		clueActionVerifySha256: "Verify SHA-256",
+		clueActionExtractArchive: "Extract the archive",
+		clueActionInstallNpmLocal: "Install the local npm package",
+		clueActionProbeVersion: "Probe the version",
+		clueActionReplaceManagedCopy: "Replace the managed copy",
+		clueConnectionHeading: "Connection and authorization",
+		clueConnectionConfiguration: "Application configuration",
+		clueConnectionAuthorization: "Authorization",
+		clueConnectionAccount: "Account",
+		clueConnectionAuthorize: "Authorize",
+		clueConnectionReconnect: "Re-authorize",
+		clueConnectionGrantScope: "Grant access",
+		clueConnectionCancel: "Cancel authorization",
+		clueConnectionCheck: "I’m done — check status",
+		clueConnectionUrl: "Verification URL",
+		clueConnectionCode: "Verification code",
+		clueConnectionQrPayload: "QR payload",
+		clueConnectionExpires: "Expires {time}",
+		clueConnectionDenied: "Authorization denied",
+		clueConnectionScope: "Insufficient permissions",
+		clueViewBrowse: "Resources",
+		clueBrowserSelectionMode: "Select",
+		clueBrowserMoreRow: "More actions: {title}",
+		clueViewPacks: "Collections",
+		clueSourceLabel: "Source",
+		clueLocalFilesName: "Local files",
+		clueSettingsWindowTitle: "Sidebar settings",
+		clueBrowserPinsFailed: "Could not load pinned clues. Retry, or keep browsing below.",
+		cluePacksHint: "Open to organize · @ adds to your draft",
+		clueBrowserRefreshing: "Refreshing…",
+		clueBrowserResolveAction: "Resolve",
+		clueClearSearch: "Clear search",
+		clueTabTitle: "Clues (beta)",
+		guideDescClues: "A context hub for local files, Feishu and GitHub",
+		clueFeishuDocsName: "Feishu docs",
+		clueFeishuTasksName: "Feishu tasks",
+		clueTabNoWorkspace: "This session has no workspace yet. Open a workspace session, then collect clues.",
+		clueTabHelpAria: "Show clues help",
+		clueTabSettingsAria: "Open clue source settings",
+		clueTabUnavailable: "The clue service is unavailable.",
+		cluePacksHeading: "Clue packs",
+		cluePacksSearchPlaceholder: "Search clue packs",
+		cluePacksNew: "New",
+		cluePacksCreate: "Create",
+		cluePacksNamePlaceholder: "Pack name",
+		cluePacksUntitled: "Untitled pack",
+		cluePacksEmpty: "Collect related files, documents and issues into a pack to reference together.",
+		cluePacksNoMatch: "No matching packs. Try another name.",
+		cluePacksMembers: "{n} members",
+		cluePacksInsertAria: "Insert pack: {name}",
+		cluePacksManageAria: "Manage pack: {name}",
+		clueInsertFailed: "Insert failed; the draft was left unchanged.",
+		clueInsertStale: "The draft changed before the clue was ready; the draft was left unchanged. Type @ again to insert it.",
+		cluePinFailed: "The pin operation failed.",
+		clueSettingsSaveFailed: "Saving the settings failed.",
+		clueBrowserHeading: "Browse sources",
+		clueBrowserSearchPlaceholder: "Keyword, resource link or file path",
+		clueBrowserSearchAction: "Search",
+		clueBrowserSearchNeeded: "Search a keyword or paste a link to add a resource directly.",
+		clueAuthPermissions: "Authorization permissions",
+		clueAuthPermissionsHint: "Choose only the permissions you need. You can add more later.",
+		clueAuthPermissionDocsRead: "View drive files and documents",
+		clueAuthPermissionDocsSearch: "Search documents",
+		clueAuthPermissionDocsEdit: "Edit documents",
+		clueAuthPermissionWikiRead: "View wikis",
+		clueAuthPermissionTasksRead: "View tasks",
+		clueAuthPermissionTasksEdit: "Edit tasks",
+		clueAuthPermissionsEmpty: "Choose at least one permission.",
+		cluePackDeleteConfirm: "Delete “{name}”? Its clues will remain available.",
+		clueScopeUseDefault: "Use default range",
+		clueScopeNoDefault: "No GitHub repository was detected in this workspace. Choose a repository.",
+		clueBrowserScopeHeading: "Browse range",
+		clueBrowserScopeNeeded: "No range chosen yet",
+		clueBrowserSearchScopeNeeded: "Choose a specific folder or wiki space before searching.",
+		clueBrowserSearchGlobalHint: "No range chosen: searching all documents visible to this account.",
+		clueBrowserScopeEdit: "Choose range",
+		clueBrowserScopeApply: "Save range",
+		clueBrowserScopeInvalid: "Invalid range; check the value.",
+		clueBrowserScopeGithubRepo: "GitHub repository",
+		clueBrowserScopeGithubRepoPlaceholder: "owner/repo or repository URL",
+		clueBrowserScopeGithubState: "State",
+		clueBrowserStateOpen: "Open",
+		clueBrowserStateClosed: "Closed",
+		clueBrowserStateAll: "All",
+		clueBrowserScopeDocsDriveRoot: "My Drive root",
+		clueBrowserScopeDocsFolder: "A folder",
+		clueBrowserScopeDocsWiki: "A wiki space",
+		clueBrowserScopeDocsWikiAll: "All wiki spaces",
+		clueBrowserScopeTokenPlaceholder: "Folder token",
+		clueBrowserScopeSpacePlaceholder: "space id (my_library = personal library)",
+		clueBrowserScopeFilesPath: "Subdirectory (empty = workspace root)",
+		clueBrowserScopeFilesPathPlaceholder: "e.g. docs/",
+		clueBrowserScopeFilesRoot: "Workspace root",
+		clueBrowserScopeTasksHint: "Browse tasks assigned to me. Filter by completion.",
+		clueBrowserPinsHeading: "Pinned",
+		clueBrowserPinnedBadge: "Pinned",
+		clueBrowserPin: "Pin",
+		clueBrowserUnpin: "Unpin",
+		clueBrowserInsert: "Insert resources",
+		clueBrowserEmpty: "Nothing in this range yet. Adjust the range or paste a resource link.",
+		clueBrowserNoResults: "No matches. Try another keyword or adjust the range.",
+		clueBrowserResolveHeading: "Recognized resource",
+		clueBrowserResolveHint: "Insert a draft reference or pin it. The original resource stays unchanged.",
+		clueBrowserResolveEmpty: "Nothing recognized. Paste a full resource URL or path.",
+		clueBrowserUnsupported: "This source does not support browsing; search or paste a resource URL.",
+		clueBrowserSearchUnsupported: "This source does not support search; browse the list or paste a resource URL.",
+		clueBrowserLimited: "The source capped the result.",
+		clueBrowserAllDisabled: "No sources enabled. Choose the sources you want to use in settings.",
+		clueBrowserOpenSettings: "Open settings",
+		clueBrowserSelectRow: "Select {title}",
+		clueSelectionRemove: "Remove {title} from selection",
+		clueBrowserUnpinRow: "Unpin {title}",
+		clueBrowserInsertRow: "Insert {title}",
+		clueBrowserSelected: "{n} selected",
+		clueBrowserInsertSelected: "Insert resources",
+		clueBrowserAddToPack: "Add to pack",
+		clueBrowserNoPacks: "No clue packs yet",
+		clueDetailFailed: "Could not read this clue",
+		clueDetailOpenSource: "Open the original resource",
+		clueDetailReadOnly: "This resource is read-only; you can view or reference it but not edit it.",
+		clueDetailReadOnlyType: "This source type is read-only; you can view or reference it but not edit it.",
+		clueDetailReadOnlyArchived: "The repository is archived, so GitHub rejects writes.",
+		clueDetailReadOnlyPermission: "You have read-only permission for this resource.",
+		clueDetailReadOnlySize: "The resource is too large to save an edit; it stays readable.",
+		clueResourceStateOpen: "Open",
+		clueResourceStateClosed: "Closed",
+		clueResourceStateMerged: "Merged",
+		clueResourceStateDraft: "Draft",
+		clueResourceStateActive: "Incomplete",
+		clueResourceStateCompleted: "Completed",
+		clueResourceAuthor: "Author",
+		clueResourceAssignees: "Assignees",
+		clueResourceDue: "Due",
+		cluePrChecks: "CI",
+		cluePrReview: "Review",
+		cluePrMerge: "Merge",
+		cluePrChecksSuccess: "Passed",
+		cluePrChecksFailure: "Failing",
+		cluePrChecksPending: "Running",
+		cluePrChecksExpected: "Queued",
+		cluePrChecksError: "Error",
+		cluePrChecksCount: "{count} checks",
+		cluePrReviewApproved: "Approved",
+		cluePrReviewChanges: "Changes requested",
+		cluePrReviewRequired: "Review required",
+		cluePrConflict: "Conflicts",
+		cluePrMergeUnknown: "Unknown",
+		clueResourceRepository: "Repository",
+		clueResourceComments: "Comments",
+		clueResourceUnknownPerson: "Unknown",
+		clueResourceCached: "Local copy",
+		clueResourceRefreshing: "Refreshing",
+		clueResourceEditLoading: "Loading editor",
+		clueResourceBody: "Content",
+		clueResourceDetails: "Details",
+		clueSelectionReview: "Review selected resources",
+		clueClearFilters: "Clear filters",
+		clueSettingsAdvanced: "Advanced settings",
+		clueSettingsModified: "{count} modified",
+		clueResourceFilter: "Status",
+		clueResourceFilterAll: "All",
+		clueHelpTitle: "Use resources in three steps",
+		clueHelpClose: "Close help",
+		clueHelpClueLabel: "Resource clue",
+		clueHelpPackLabel: "Clue pack",
+		clueHelpPackBody: "Using several together? Select resources and add to a pack.",
+		clueHelpSelectLabel: "Choose",
+		clueHelpSelectBody: "Pick a source. Open a title to preview.",
+		clueHelpInsertLabel: "Insert",
+		clueHelpInsertBody: "Click the reference icon or type @ in chat.",
+		clueHelpReadLabel: "Send",
+		clueHelpReadBody: "The model reads content when needed.",
+		clueHelpDone: "Got it",
+		cluePackName: "Pack name",
+		cluePackInsert: "Insert pack reference",
+		cluePackConflict: "This pack changed elsewhere; reload before saving again.",
+		cluePackUnsaved: "Unsaved pack name",
+		cluePackMembers: "Members ({n})",
+		cluePackNoMembers: "No members yet. Use \"Add members\" to collect clues.",
+		cluePackAddMembers: "Add members",
+		cluePackBack: "Back",
+		cluePackAddSelected: "Add selected",
+		cluePackPickSource: "Pick a source to start browsing.",
+		cluePackMemberUnresolved: "Source unavailable",
+		cluePackRemoveMember: "Remove from pack: {title}",
+		cluePackMemberRemoved: "Member removed; the resource and existing references were not deleted.",
+		cluePackMembersAdded: "Selected clues were added to {name}.",
+		cluePackSaveFailed: "Saving the pack failed.",
+		cluePackBindingHeading: "Workspace binding",
+		cluePackBindingHint: "New sessions in this workspace receive these references automatically; content is read live.",
+		cluePackBindingUnbindHint: "Unbinding deletes neither the clues nor references in old sessions.",
+		cluePackBindingChoose: "Choose a workspace",
+		clueBindingFailed: "The workspace binding operation failed.",
+		clueBindingNotInWorkspace: "This clue is not in the selected workspace; add it there before binding.",
+		cluePackBind: "Bind",
+		cluePackUnbind: "Unbind",
+		cluePackBound: "Bound",
+		clueDetailMissing: "That clue no longer exists.",
+		cluePackMissing: "That clue pack no longer exists.",
+		clueShareTitle: "Share clue packs",
+		clueShareExport: "Export",
+		clueShareImport: "Import",
+		clueShareMode: "Share content",
+		clueShareModeSnapshot: "Include snapshot content (readable offline)",
+		clueShareModeReference: "References only (the receiver needs the source and authorization)",
+		clueFeishuRevision: "Revision",
+		clueFeishuContentTruncated: "Preview limited to keep the window responsive.",
+		clueFeishuShowFullContent: "Show full content",
+		clueFeishuShowLess: "Show less",
+		clueFeishuLimitedFragment: "This is one fragment of a longer document.",
+		clueFeishuEmptyContent: "This document has no text content.",
+		clueFeishuInvalidDocument: "This document payload could not be previewed.",
+		clueFeishuTitle: "Title",
+		clueFeishuDescription: "Description",
+		clueFeishuEmptyDescription: "No description.",
+		clueFeishuStart: "Start",
+		clueFeishuDue: "Due",
+		clueFeishuAllDay: "All day",
+		clueFeishuCompleted: "Completed",
+		clueFeishuSetTime: "Set time",
+		clueFeishuTitleRequired: "A task title is required.",
+		clueFeishuDocsTitleRequired: "A document title is required.",
+		clueFeishuStartAfterDue: "The start must not be later than the due time.",
+		clueFeishuAllDayMismatch: "The start and due times must both be all-day or both be timed.",
+		clueFeishuTaskGuid: "Task GUID",
+		clueFeishuNoTime: "Not set",
+		clueFeishuOpen: "Open",
+		clueFeishuDocsEditScopeNote: "Only text blocks are editable (title, paragraphs, headings, lists, todos, quotes and code); tables, callouts, grids, images and other complex blocks stay read-only. Markdown is a read-only projection and never a save input.",
+		clueFeishuBlocks: "Text blocks",
+		clueFeishuBlockReadOnly: "Read-only block",
+		clueFeishuNoBlocks: "This document has no editable text blocks.",
+		clueFeishuSourceLink: "Open in Feishu",
+		clueFeishuResourceLink: "Open resource",
+		clueFeishuFetchedAt: "Fetched",
+		clueFeishuFreshness: "Freshness",
+		clueFeishuFreshnessLive: "Live",
+		clueFeishuFreshnessSnapshot: "Snapshot",
+		clueFeishuFragmentBlocks: "This is a fragment made of whole blocks from a longer XML document.",
+		clueFeishuFragmentBytes: "This is a raw byte fragment of a longer document; markup may be split.",
+		clueFeishuUpdatedAt: "Updated",
+		clueFeishuMarkdownReadOnly: "Markdown is a read-only projection of this document.",
+		clueFeishuInvalidTask: "This task payload could not be previewed.",
+		clueFeishuInvalidTime: "This time is not a valid instant.",
+		clueFeishuGenericValidation: "This value is not valid.",
+		clueMentionsIncludeContentSuffix: " (include content)",
+		clueMentionsReferenceDescription: "{source} · {type}",
+		clueMentionsContentDescription: "At send: current content from {source} · {type}",
+		clueMentionsPackContentDescription: "At send: current content of {n} member(s)",
+		clueMentionsContentFailure: "{what} could not be read{detail}; no content was sent and the draft was kept",
+		clueMentionsContentLimit: "the included content is {size} characters, over the {max}-character limit; nothing was sent and the draft was kept",
+		clueMentionsRefMalformed: "the content reference is malformed; the draft was kept",
+		clueMentionsRefUnknownKind: "the content reference has an unknown kind; the draft was kept",
+		clueMentionsRefUnserializableId: "the content reference has an unserializable id; the draft was kept",
+		clueMentionsRefMissingWorkspace: "the content reference has no workspace; the draft was kept",
+		clueMentionsRefInvalidSession: "the content reference has an invalid session; the draft was kept",
+		clueMentionsRefEmptyWorkspace: "a content reference needs a workspace id",
+		clueMentionsRefEmptySession: "a content reference session id cannot be empty",
+		clueMentionsRefKindMismatch: "a content reference belongs to a different reference kind and cannot be serialized here; the draft was kept",
+		clueMentionsContentMissing: "{kind} {token} no longer exists in its workspace; the draft was kept",
+		clueMentionsPackMemberLimit: "pack {token} has {count} members, over the {max}-member content limit; the draft was kept",
+		clueMentionsPackMemberMissing: "pack {token} member {memberId} no longer exists; the draft was kept",
+		clueMentionsPackMemberNotTokenSafe: "pack {token} has a member id that cannot be represented as a stable token; the draft was kept",
+		clueMentionsPartialRead: "{token} is larger than one read page (next offset: {next}); including it would truncate the content, so the draft was kept",
+		clueMentionsContentSection: "Include current content",
+		cluePackInsertFailed: "That clue pack could not be inserted; the draft was left unchanged.",
+		clueSharePacks: "Choose packs",
+		clueSharePreview: "Preview selection",
+		clueShareInspect: "Check source references",
+		clueShareExportAction: "Export .cluepack",
+		clueSharePackCount: "{n} packs",
+		clueShareItems: "{n} clues",
+		clueShareSources: "{n} sources",
+		clueSharePortable: "portable reference",
+		clueShareNotPortable: "resolvable on this machine only",
+		clueShareImportHint: "Choose a .cluepack file, preview it, then confirm import. Originals stay unchanged; nothing is installed or authorized.",
+		clueShareChooseFile: "Choose file",
+		clueShareNoFile: "No file chosen yet.",
+		clueShareSnapshots: "{n} snapshots",
+		clueShareUnresolved: "{n} unresolved",
+		clueShareMissingSources: "Missing sources: {sources}",
+		clueShareSnapshotRow: "imported snapshot",
+		clueShareImportAction: "Import .cluepack",
+		clueShareDone: "Done",
+		clueSharePartial: "Partial: {n} issues",
+		clueShareAcceptPartial: "Accept the imported subset",
+		clueShareReset: "Reset",
+		clueShareCancelled: "Cancelled; committed items were kept.",
+		clueShareProgress: "Working: {phase} ({done}/{total})",
+		clueSharePhaseCollect: "Collecting",
+		clueSharePhaseRead: "Reading",
+		clueSharePhaseContent: "Content",
+		clueSharePhaseArchive: "Packing",
+		clueSharePhaseValidate: "Validating",
+		clueSharePhaseClue: "Clues",
+		clueSharePhaseSnapshot: "Snapshots",
+		clueSharePhasePack: "Packs",
+		clueSharePhaseDone: "Done",
+		clueShareFailed: "The share operation failed.",
+		clueShareInvalidFile: "That file could not be read.",
+		clueSharePreviewEmpty: "Choose at least one pack.",
+		clueDetailConflict: "This clue changed elsewhere; the save was refused and your edit is still in the window.",
+		clueDetailReload: "Re-read",
+		clueTabWorkspaceAria: "Switch browse workspace",
+		clueDetailUnsaved: "Unsaved edits: save first, or discard them from the footer.",
+		clueDetailDiscard: "Discard edits",
+		clueWindowSurfaceTitle: "Open clue windows in",
+		clueWindowSurfaceDesc: "Default presentation for details, packs, sharing and source configuration.",
+		clueWindowSurfaceSidebar: "Sidebar tab",
+		clueWindowSurfaceFloating: "Floating window",
+		clueAuthCopyLink: "Copy authorization link",
+		timelineTitle: "Timeline",
+		timelineTasksSection: "Tasks",
+		timelinePreviousTree: "Previous plan",
+		timelineNextTree: "Next plan",
+		timelineTreeChoice: "Select plan",
+		timelineTreeActions: "Plan actions",
+		timelinePlanDetails: "Plan details & discussions",
+		timelineImportTree: "Import task tree",
+		timelineExportTree: "Export task tree",
+		timelineDeleteTree: "Delete task tree",
+		timelineDeleteTreeHint: "Delete \"{title}\" and its discussions? This cannot be undone.",
+		timelineCheckpointHint: "Choose a .timeline.json file to restore or duplicate a task tree.",
+		timelineChooseCheckpoint: "Choose .timeline.json file",
+		timelineTaskCount: "{count} tasks",
+		timelineContinueCheckpoint: "Ask the agent to continue after import",
+		timelineCopyCheckpoint: "Create a new copy even if this plan already exists",
+		timelineIdleRequired: "Cannot import or delete while the session is running.",
+		timelineTransferFailed: "Transfer failed.",
+		timelineTreeNotifyUnknown: "Saved, but the agent could not be notified immediately; it will see it on the next turn.",
+		timelinePluginUnavailable: "Official Timeline plugin is not enabled",
+		timelinePluginUnavailableDesc: "Enable the official Timeline plugin under Plugins → More → Timeline to use this tab.",
+		timelineTreeUnavailable: "The selected plan is no longer available.",
+		timelineOpenActiveTree: "Open active plan",
+		timelineEmptyTasks: "No task plan yet",
+		timelinePlanHint: "When the agent plans multi-step work, the task tree and progress appear here live.",
+		timelineProgress: "Progress",
+		timelineLeafTasks: "leaf tasks",
+		timelineElapsed: "Elapsed",
+		timelineRemaining: "Remaining",
+		timelineUnknown: "Unknown",
+		timelineEstimateCalculated: "Estimated remaining time",
+		timelineEstimateHint: "Proportional estimate based on elapsed time and weighted progress.",
+		timelineEstimateHelp: "Estimate details",
+		timelineFoldDoneCount: "{count} completed",
+		timelineKindTask: "Task",
+		timelineModeParallel: "Parallel",
+		timelineModeSerial: "Serial",
+		timelineCompletedWork: "Completed {count} · {percent}%",
+		timelineActiveWork: "Active {count} · {percent}%",
+		timelinePendingWork: "Pending {count} · {percent}%",
+		timelineBlockedWork: "Blocked {count} · {percent}%",
+		timelineStatusPending: "Pending",
+		timelineStatusActive: "Active",
+		timelineStatusPaused: "Paused",
+		timelineStatusBlocked: "Blocked",
+		timelineStatusDone: "Done",
+		timelineStatusRetired: "Retired",
+		timelinePriority: "Priority",
+		timelinePriorityHint: "Set task priority (P0 is highest) to guide the agent next.",
+		timelinePriorityP0: "Urgent",
+		timelinePriorityP1: "High",
+		timelinePriorityP2: "Medium",
+		timelinePriorityP3: "Low",
+		timelineNoPriority: "None",
+		timelineInheritedPriority: "Inherited",
+		timelineDurationWeight: "Weight",
+		timelineWeightHint: "Weight determines this task share in sibling rollup progress.",
+		timelineExecutionMode: "Execution",
+		timelineCompletedUnits: "Completed units",
+		timelineUpdatedAt: "Updated",
+		timelineCreatedAt: "Created",
+		timelineTaskDescription: "Description",
+		timelineLatestNote: "Latest update",
+		timelineTaskHistory: "Revision history",
+		timelineDetails: "Details",
+		timelineEmptyTaskHistory: "No revisions yet.",
+		timelineDetailUnavailable: "This item is no longer in the session.",
+		timelinePlanTarget: "Plan",
+		timelineTaskTarget: "Task",
+		timelineRollup: "Summary report",
+		timelineLevel: "Level {level}",
+		timelineReportDuration: "Duration",
+		timelineToolCalls: "tool calls",
+		timelineToolCallsShort: "calls",
+		timelineSavedPeriod: "Cadence",
+		timelineCoveredWork: "Active work",
+		timelineReportProgress: "Progress",
+		timelineUncertainties: "Uncertainties",
+		timelineUserActions: "User actions",
+		timelineChildReports: "Included reports",
+		timelineSelectReport: "Select a report to view details.",
+		timelineReportsDisabled: "Scheduled reports are turned off. Saved reports remain viewable.",
+		timelineReportError: "Latest report failed: {error}",
+		timelineReportHierarchy: "Filter reports by level",
+		timelineFilterAll: "All",
+		timelineFilterUnresolved: "Unresolved",
+		timelineShowNoActivity: "Show idle periods ({count})",
+		timelineHideNoActivity: "Hide idle periods ({count})",
+		timelineToday: "Today",
+		timelineYesterday: "Yesterday",
+		timelineUnderSecond: "<1s",
+		timelineNoActivityLabel: "No activity",
+		timelineParallelBranch: "Lane {index}",
+		timelineTotalElapsed: "Total {duration}",
+		timelineEstimatedFinishAt: "ETA {time}",
+		timelineEstimateIdleHint: "Rough estimate from pace and task weights: elapsed × (1 − progress) ÷ progress. Agent is currently idle or paused.",
+		timelineCollapseChildReports: "Hide child reports",
+		timelineRelatedReports: "Related reports",
+		timelineEstimatedEnd: "Est. completion",
+		timelineEstimatedTotal: "Est. total duration",
+		timelineWindowTasks: "Tasks progressed in window",
+		timelineFilterUnfinished: "Open",
+		timelineFilterActive: "Active",
+		timelineFilterBlocked: "Blocked",
+		timelineFilterEmpty: "No tasks match this filter",
+		timelineWorkDuration: "Work {duration}",
+		timelineSectionChronicle: "Chronicle",
+		timelineActiveWorkDuration: "Active {duration}",
+		timelineCalendarSpan: "Calendar span",
+		timelineSpotlightAction: "Action needed",
+		timelineQuickComment: "Quick comment",
+		timelineStageWeightShare: "{percent}% weight",
+		timelineChronicleAll: "All",
+		timelineChronicleReports: "Reports",
+		timelineChronicleMilestones: "Milestones",
+		timelineChronicleDiscussions: "Discussions",
+		timelineMilestoneBurst: "{count} task updates",
+		timelineHiatusGap: "{duration} hiatus",
+		timelineChronicleEmpty: "No timeline events match this filter.",
+		timelineEffectiveWindow: "Active window",
+		timelineCoverageWindow: "Coverage window",
+		timelineInspectRollup: "Inspect child rollups ({levels})",
+		timelineExpandMoreTasks: "Show {count} more",
+		timelineCollapseMoreTasks: "Collapse",
+		timelineDiscussionHistory: "All session discussions",
+		timelineDiscussionsCount: "{total}",
+		timelineDiscussionsCountOpen: "{total} · {open} open",
+		timelineAnnotations: "Discussions",
+		timelineEmptyAnnotations: "No discussions yet.",
+		timelineAnnotationUser: "You",
+		timelineAnnotationAgent: "Agent",
+		timelineControlRequest: "Control request",
+		timelineAddAnnotation: "Discuss",
+		timelineAnnotationPlaceholder: "Write feedback, a question, or an adjustment to save and notify the agent…",
+		timelineSendAnnotation: "Save & notify",
+		timelineAnnotationSaved: "Saved and sent to agent.",
+		timelineAnnotationNotifyFailed: "Saved; agent will see it on the next turn.",
+		timelineAnnotationSaveFailed: "Failed to save discussion.",
+		timelineAnnotationOpen: "Open",
+		timelineAnnotationResolved: "Replied",
+		timelineAnnotationRequestPrompt: "Please review this discussion and reply in Timeline.",
+		timelineDiscussionMessage: "Message",
+		timelineDiscussionRef: "Discussion id",
+		timelineTaskControls: "Task controls",
+		timelineControlHint: "Ask the agent to update status at a safe point.",
+		timelineControlWaitingHint: "Request sent; waiting for confirmation…",
+		timelineControlUnconfirmedHint: "Not yet confirmed; click to retry.",
+		timelineControlApplied: "Applied",
+		timelineControlUnavailable: "Unavailable",
+		timelineControlAnswered: "Answered",
+		timelineControlSuperseded: "Superseded",
+		timelineControlWaiting: "Pending",
+		timelineControlDeliveryUnknown: "Saved; delivery unconfirmed",
+		timelinePausePlan: "Pause plan",
+		timelineResumePlan: "Resume plan",
+		timelinePauseTask: "Pause task",
+		timelineResumeTask: "Resume task",
+		timelinePausePending: "Requesting pause…",
+		timelineResumePending: "Requesting resume…",
+		timelineRetryPause: "Retry pause",
+		timelineRetryResume: "Retry resume",
+		timelineTaskCompleted: "Completed",
+		timelineSendingRequest: "Sending…",
+		timelineControlFailed: "Failed to send control request.",
+		timelinePriorityFailed: "Failed to save priority.",
+		timelinePauseRequest: "Please pause this work and confirm in the plan.",
+		timelineResumeRequest: "Please resume this work and confirm in the plan.",
+		timelineControlReplyPrompt: "Apply this request and confirm in Timeline.",
+		settingsTimelineTitle: "Timeline (Official Plugin Enhancement)",
+		settingsTimelineTakeoverTitle: "Use enhanced Timeline view",
+		settingsTimelineTakeoverDesc: "Replace the official Timeline tab body while keeping its data and report engine; turn off to restore the stock view.",
+		settingsTimelineFoldLevelTitle: "Default fold level",
+		settingsTimelineFoldLevelDesc: "Control how aggressively completed tasks fold by default; highest level collapses completed main tasks along with their subtasks.",
+		settingsTimelineFoldStage: "Highest (collapse completed main tasks)",
+		settingsTimelineFoldLeaf: "Completed leaf tasks only",
+		settingsTimelineFoldNone: "Off (expand all)",
+		timelineFoldLevelStageShort: "Fold stages",
+		timelineFoldLevelLeafShort: "Fold leaves",
+		timelineFoldLevelNoneShort: "Expand all"
 	};
+	/** Lazily loaded non-zh/en dictionaries, keyed by host locale id. */
+	let localeDicts = {};
 	/**
-	* The active locale id ('zh' | 'en'): the DSH locale service's snapshot when
-	* attached, else the browser language.
+	* The active locale id: the DSH locale service's snapshot when attached, else
+	* the browser language.
 	*/
 	function activeLocale() {
 		return (typeof navigator !== "undefined" ? navigator.language : "") ?? "en";
 	}
 	/** Translate a copy key; `{name}` placeholders interpolate from `params`. */
 	function t(key, params) {
-		let text = void 0;
-		if (text === void 0) text = (activeLocale().toLowerCase().startsWith("zh") ? zh : en)[key];
-		if (text === void 0) text = key;
+		let text = dictFor(activeLocale())[key] ?? en[key] ?? key;
 		if (params !== void 0) for (const [name, value] of Object.entries(params)) text = text.replaceAll(`{${name}}`, String(value));
 		return text;
 	}
-	//#endregion
-	//#region src/client/theme.ts
+	/** The dictionary of one locale id: exact id, then its base language, else en. */
+	function dictFor(locale) {
+		const id = locale.toLowerCase();
+		if (id.startsWith("zh")) return zh;
+		return localeDicts[id] ?? localeDicts[id.split("-")[0]] ?? en;
+	}
+	// src/client/shell/theme.ts
 	/**
 	* Live theme access for surfaces that cannot consume the token colors
 	* directly — xterm's palette and CodeMirror's theme extensions need concrete
@@ -14449,8 +15670,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 			observer.disconnect();
 		};
 	}
-	//#endregion
-	//#region src/client/terminal-client.ts
+	// src/client/terminal/terminal-client.ts
 	/**
 	* The host terminal service, when this deployment mounts it.
 	*
@@ -14526,9 +15746,777 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 			...run
 		};
 	}
-	//#endregion
-	//#region \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/terminal.module.css.mjs
-	const css = ".dMhp9G_root{box-sizing:border-box;height:100%;min-height:0;color:var(--dsw-alias-label-primary);flex-direction:column;flex:1;display:flex}.dMhp9G_screen{min-width:0;min-height:0;color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-code,monospace);background:0 0;flex:1;padding:8px;overflow:hidden}.dMhp9G_screen .dMhp9G_xterm{height:100%}.dMhp9G_screen .xterm .xterm-viewport{background:0 0}.dMhp9G_status{color:var(--dsw-alias-label-secondary,var(--dsw-alias-label-primary));background:var(--dsw-alias-bg-l2);flex-wrap:wrap;align-items:center;gap:8px;padding:5px 12px;display:flex}.dMhp9G_noticeBlock{flex-direction:column;flex:1;justify-content:center;align-items:center;gap:16px;min-height:0;padding:24px;display:flex;overflow:auto}.dMhp9G_notice{text-align:center;overflow-wrap:anywhere;max-width:32ch;color:var(--dsw-alias-label-primary);margin:0;line-height:1.6}.dMhp9G_error{overflow-wrap:anywhere;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-l2);margin:0;padding:10px 12px}.dMhp9G_action{border:.5px solid var(--dsw-alias-border-l4);cursor:pointer;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border-radius:6px;flex:none;padding:3px 10px}.dMhp9G_action:hover{background:var(--dsw-alias-bg-l2)}";
+	// src/client/terminal/terminal-clipboard.ts
+	/**
+	* Handle one xterm key event.
+	*
+	* @returns `false` when the key belongs to the clipboard and xterm must NOT
+	*  also process it; `true` to let xterm handle the key unchanged.
+	*/
+	function terminalClipboardKey(event, terminal, clipboard) {
+		if (event.type !== "keydown") return true;
+		if (!(event.ctrlKey || event.metaKey) || event.altKey) return true;
+		const key = event.key.toLowerCase();
+		if (key === "c") {
+			if (!terminal.hasSelection()) return true;
+			const text = terminal.getSelection();
+			if (text === "") return true;
+			if (clipboard === void 0) return true;
+			event.preventDefault();
+			clipboard.writeText(text).then(() => {
+				terminal.clearSelection();
+			}).catch(() => {});
+			return false;
+		}
+		if (key === "v") {
+			if (clipboard === void 0) return true;
+			event.preventDefault();
+			clipboard.readText().then((text) => {
+				if (text !== "") terminal.paste(text);
+			}).catch(() => {});
+			return false;
+		}
+		return true;
+	}
+	// node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+	function r(e) {
+		var t, f, n = "";
+		if ("string" == typeof e || "number" == typeof e) n += e;
+		else if ("object" == typeof e) if (Array.isArray(e)) {
+			var o = e.length;
+			for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+		} else for (f in e) e[f] && (n && (n += " "), n += f);
+		return n;
+	}
+	function clsx() {
+		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+		return n;
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/loading-indicator.module.css.mjs
+	const css$12 = ".uQQUoa_root{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);display:flex}.uQQUoa_inline{display:inline-flex}.uQQUoa_centered{box-sizing:border-box;text-align:center;flex-direction:column;flex:1;justify-content:center;align-self:stretch;min-height:96px;padding:24px}.uQQUoa_track{opacity:.18}.uQQUoa_glyph{color:var(--dsw-alias-brand-primary);flex:none;animation:1s linear infinite uQQUoa_loading-rotate;display:inline-flex}.uQQUoa_glyph>svg{display:block}.uQQUoa_label{overflow-wrap:anywhere;min-width:0}@keyframes uQQUoa_loading-rotate{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.uQQUoa_glyph{animation:none}}";
+	const tagId$12 = "dsh-better-sidebar/loading-indicator.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$12) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$12;
+		tag.textContent = css$12;
+		document.head.appendChild(tag);
+	}
+	var loading_indicator_module_css_default = {
+		"loading-rotate": ["uQQUoa_loading-rotate"].join(" "),
+		"track": ["uQQUoa_track"].join(" "),
+		"inline": ["uQQUoa_inline"].join(" "),
+		"glyph": ["uQQUoa_glyph"].join(" "),
+		"root": ["uQQUoa_root"].join(" "),
+		"centered": ["uQQUoa_centered"].join(" "),
+		"label": ["uQQUoa_label"].join(" ")
+	};
+	// src/client/ui/LoadingIndicator.tsx
+	function LoadingIndicator({ label, inline = false, centered = false, size = centered ? 24 : 14, className, role = "status" }) {
+		const text = label === void 0 ? t("loading") : label;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+			className: clsx(loading_indicator_module_css_default.root, inline && loading_indicator_module_css_default.inline, centered && loading_indicator_module_css_default.centered, className),
+			role,
+			"aria-live": role === "presentation" || role === "none" ? void 0 : "polite",
+			"aria-label": text === "" ? t("loading") : void 0,
+			"data-loading-indicator": true,
+			"data-kind": "loading",
+			"data-centered": centered || void 0,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: loading_indicator_module_css_default.glyph,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("svg", {
+					width: size,
+					height: size,
+					viewBox: "0 0 24 24",
+					fill: "none",
+					focusable: "false",
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("circle", {
+						className: loading_indicator_module_css_default.track,
+						cx: "12",
+						cy: "12",
+						r: "9",
+						stroke: "currentColor",
+						strokeWidth: "2"
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", {
+						d: "M12 3a9 9 0 0 1 9 9",
+						stroke: "currentColor",
+						strokeWidth: "2",
+						strokeLinecap: "round"
+					})]
+				})
+			}), text === "" || text === null ? null : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: loading_indicator_module_css_default.label,
+				children: text
+			})]
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/design.module.css.mjs
+	const css$11 = ":root{--ds-sidebar-accent:var(--dsw-alias-state-business-primary);--ds-sidebar-success-ink:color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-secondary));--ds-sidebar-success-fill:color-mix(in srgb, var(--dsw-alias-state-success-primary) 68%, var(--dsw-alias-label-secondary));--ds-sidebar-space-1:4px;--ds-sidebar-space-2:8px;--ds-sidebar-space-3:12px;--ds-sidebar-space-4:16px;--ds-sidebar-space-6:24px;--ds-sidebar-gutter:12px;--ds-sidebar-control-height:32px;--ds-sidebar-control-sm:26px;--ds-workbench-bar:28px;--ds-sidebar-icon-size:32px;--ds-sidebar-radius:6px;--ds-sidebar-window-radius:12px;--ds-sidebar-content-width:800px;--ds-sidebar-shadow-floating:var(--dsw-shadow-lv2);--ds-sidebar-shadow-popover:var(--dsw-shadow-lv3)}.TYsURq_surface{--ds-sidebar-accent:var(--dsw-alias-state-business-primary);--ds-sidebar-success-ink:color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-secondary));--ds-sidebar-success-fill:color-mix(in srgb, var(--dsw-alias-state-success-primary) 68%, var(--dsw-alias-label-secondary));--ds-sidebar-shadow-floating:var(--dsw-shadow-lv2);--ds-sidebar-shadow-popover:var(--dsw-shadow-lv3);--dsw-radius-sm:var(--ds-sidebar-radius);--dsw-radius-md:var(--ds-sidebar-radius);--dsw-radius-panel:var(--ds-sidebar-window-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);accent-color:var(--ds-sidebar-accent);font-size:13px;line-height:20px}";
+	const tagId$11 = "dsh-better-sidebar/design.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$11) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$11;
+		tag.textContent = css$11;
+		document.head.appendChild(tag);
+	}
+	var design_module_css_default = { "surface": ["TYsURq_surface"].join(" ") };
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/kit.module.css.mjs
+	const css$10 = ".U62vHa_button{appearance:none;box-sizing:border-box;justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);min-height:var(--ds-sidebar-control-height);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-secondary);font:inherit;white-space:nowrap;cursor:pointer;background:0 0;padding:4px 12px;font-size:13px;line-height:20px;display:inline-flex;position:relative}.U62vHa_buttonSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.U62vHa_buttonXs{gap:var(--ds-sidebar-space-1);min-height:22px;padding:1px 6px;font-size:11px;line-height:16px}.U62vHa_buttonLabel{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);display:inline-flex}.U62vHa_button:hover:not(:disabled):not([aria-disabled=true]){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_buttonPrimary{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground);border-color:#0000;}.U62vHa_buttonPrimary:hover:not(:disabled):not([aria-disabled=true]){background:var(--dsw-alias-button-primary-hover);color:var(--dsw-alias-label-primary-foreground)}.U62vHa_buttonGhost{border-color:#0000}.U62vHa_buttonLink{min-height:0;color:var(--dsw-alias-link);background:0 0;border:0;border-radius:2px;padding:0;text-decoration:none}.U62vHa_buttonLink:hover:not(:disabled):not([aria-disabled=true]){color:var(--dsw-alias-link);background:0 0;text-decoration:underline}.U62vHa_button:disabled,.U62vHa_button[aria-disabled=true]{opacity:.4;cursor:default}.U62vHa_button:focus-visible,.U62vHa_input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}.U62vHa_button[aria-busy=true]>.U62vHa_buttonLabel{opacity:0}.U62vHa_buttonSpinner{justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.U62vHa_input{appearance:none;box-sizing:border-box;min-width:0;max-width:100%;min-height:var(--ds-sidebar-control-height);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;padding:5px 8px;font-size:13px;line-height:20px}.U62vHa_input:disabled{opacity:.4;cursor:default}.U62vHa_input[aria-invalid=true]{border-color:var(--dsw-alias-state-error-primary)}@media (pointer:coarse){.U62vHa_button,.U62vHa_input{min-height:44px}}.U62vHa_iconButton{appearance:none;box-sizing:border-box;color:var(--dsw-alias-label-secondary);cursor:pointer;border-radius:var(--ds-sidebar-radius);background:0 0;border:none;flex:none;justify-content:center;align-items:center;padding:0;display:inline-flex}.U62vHa_iconButtonMd{width:var(--ds-sidebar-icon-size);height:var(--ds-sidebar-icon-size)}.U62vHa_iconButtonSm{width:var(--ds-sidebar-control-sm);height:var(--ds-sidebar-control-sm);border-radius:var(--ds-sidebar-radius)}.U62vHa_iconButtonXs{border-radius:4px;width:20px;height:20px}.U62vHa_iconButton:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_iconButton:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-1px}.U62vHa_iconButton:disabled{opacity:.4;cursor:default}.U62vHa_iconButtonActive{color:var(--dsw-alias-state-business-primary)}.U62vHa_iconButtonDanger{color:var(--dsw-alias-state-error-primary)}@media (pointer:coarse){.U62vHa_iconButton{width:44px;height:44px}}.U62vHa_chip{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);height:22px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-11);white-space:nowrap;cursor:pointer;background:0 0;align-items:center;gap:4px;padding:0 8px;display:inline-flex}.U62vHa_chip:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.U62vHa_chip:disabled{opacity:.4;cursor:default}.U62vHa_chipActive,.U62vHa_chipActive:hover{background:var(--dsw-alias-interactive-bg-hover-accent);border-color:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-label-primary)}.U62vHa_chipLabel{text-overflow:ellipsis;min-width:0;overflow:hidden}.U62vHa_chipCount{color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}.U62vHa_chipActive .U62vHa_chipCount{color:var(--dsw-alias-label-secondary)}.U62vHa_sectionHeader{box-sizing:border-box;border-bottom:1px solid var(--dsw-alias-border-l1);width:100%;height:28px;font:var(--dsw-font-xxs-strong-12);color:var(--dsw-alias-label-secondary);align-items:center;gap:6px;padding:0 12px;display:flex}.U62vHa_sectionLabel{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.U62vHa_sectionCount{font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);flex:none}.U62vHa_sectionAction{flex:none;align-items:center;margin-left:auto;display:inline-flex}.U62vHa_notice{box-sizing:border-box;font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-tertiary);white-space:pre-wrap}.U62vHa_noticeWell{padding:4px 12px 8px}.U62vHa_noticePage{text-align:center;padding:16px}.U62vHa_noticeInline{padding:0;font-size:12px;line-height:1.45}.U62vHa_noticeError{color:var(--dsw-alias-state-error-primary)}.U62vHa_noticeWarn{color:var(--dsw-alias-state-warn-primary)}.U62vHa_noticeHint{color:var(--dsw-alias-label-tertiary)}.U62vHa_confirmDialog.U62vHa_confirmDialog{border:1px solid var(--dsw-alias-border-l2);box-shadow:none;gap:var(--ds-sidebar-space-4);border-radius:var(--ds-sidebar-window-radius);background:var(--dsw-alias-bg-layer-1);max-height:100%;padding-bottom:0}.U62vHa_dialogSm.U62vHa_dialogSm{width:min(420px,100vw - 32px);max-width:100%}.U62vHa_dialogMd.U62vHa_dialogMd{width:min(560px,100vw - 32px);max-width:100%}.U62vHa_dialogLg.U62vHa_dialogLg{width:min(calc(var(--ds-sidebar-content-width) + var(--ds-sidebar-gutter) * 2), 100%);max-width:100%}.U62vHa_confirmContent{flex:auto;min-height:0;overflow-y:auto}.U62vHa_confirmContent>div:first-child{padding:var(--ds-sidebar-gutter)}.U62vHa_confirmContent>div:last-child{padding:0 var(--ds-sidebar-gutter);margin-top:0}.U62vHa_confirmDialog>:last-child{padding:var(--ds-sidebar-space-3) var(--ds-sidebar-gutter);border-top:1px solid var(--dsw-alias-border-l1);flex:none}.U62vHa_confirmAction{min-height:var(--ds-sidebar-control-height)}.U62vHa_confirmDanger{--dsw-alias-button-primary-fill:var(--dsw-alias-state-error-primary);--dsw-alias-label-primary-foreground:light-dark(var(--dsw-alias-label-primary),var(--dsw-alias-bg-base));--dsw-alias-button-primary-hover:color-mix(in srgb, var(--dsw-alias-state-error-primary) 88%, light-dark(var(--dsw-alias-bg-base),var(--dsw-alias-label-primary)))}.U62vHa_confirmDesc{font:var(--dsw-font-xxs-12);color:var(--dsw-alias-label-primary);margin:0;font-size:13px;line-height:20px}.U62vHa_dialogBody{gap:var(--ds-sidebar-space-3);flex-direction:column;min-width:0;display:flex}@media (pointer:coarse){.U62vHa_confirmAction{min-height:44px}.U62vHa_confirmContent>div:first-child>button{width:44px;height:44px}}.U62vHa_statusBadge{font:var(--dsw-font-xxxs-strong-11);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);border-radius:2px;flex:none;align-items:center;gap:4px;padding:0 4px;display:inline-flex}.U62vHa_statusBadgeLeading{flex:none;align-items:center;display:inline-flex}.U62vHa_statusBadgeSoft{border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);height:20px;padding:0 6px}.U62vHa_statusBadge[data-tone=modified],.U62vHa_statusBadge[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.U62vHa_statusBadge[data-tone=added],.U62vHa_statusBadge[data-tone=untracked],.U62vHa_statusBadge[data-tone=success]{color:var(--ds-sidebar-success-ink)}.U62vHa_statusBadge[data-tone=deleted],.U62vHa_statusBadge[data-tone=conflict],.U62vHa_statusBadge[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.U62vHa_statusBadge[data-tone=renamed],.U62vHa_statusBadge[data-tone=write],.U62vHa_statusBadge[data-tone=business]{color:var(--dsw-alias-state-business-primary)}.U62vHa_statusBadge[data-tone=read]{color:var(--dsw-alias-state-success-primary)}.U62vHa_statusBadge[data-tone=edit]{color:var(--dsw-alias-state-warn-primary)}.U62vHa_statusBadge[data-tone=neutral]{color:var(--dsw-alias-label-tertiary)}.U62vHa_statusBadgeSoft[data-tone=business]{border-color:color-mix(in srgb, var(--dsw-alias-state-business-primary) 30%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=success]{border-color:color-mix(in srgb, var(--ds-sidebar-success-ink) 28%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--ds-sidebar-success-fill) 9%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=warn]{border-color:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 32%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_statusBadgeSoft[data-tone=error]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 32%, var(--dsw-alias-border-l2));background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, var(--dsw-alias-bg-base))}.U62vHa_downloadLink{align-items:center;gap:var(--ds-sidebar-space-2);border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-strong-12);cursor:pointer;transition:background var(--ds-transition-duration-slow) var(--ds-ease-in-out), border-color var(--ds-transition-duration-slow) var(--ds-ease-in-out);border-radius:6px;padding:6px 14px;text-decoration:none;display:inline-flex}.U62vHa_downloadLink:hover{background:var(--dsw-alias-interactive-bg-hover)}.U62vHa_downloadLink:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-1px}.U62vHa_downloadLinkInline{color:inherit;font:inherit;background:0 0;border:0;border-radius:0;padding:0;text-decoration:underline}.U62vHa_downloadLinkInline:hover{background:0 0}.U62vHa_fileChip{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);min-width:0;max-width:100%;height:22px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-11);align-items:center;gap:6px;padding:0 8px;display:inline-flex}.U62vHa_fileChipIcon{flex:none;display:inline-flex}.U62vHa_fileChipName{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.U62vHa_fileChipSize{color:var(--dsw-alias-label-tertiary);flex:none}.U62vHa_fileChip[data-unavailable=true]{opacity:.4}";
+	const tagId$10 = "dsh-better-sidebar/kit.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$10) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$10;
+		tag.textContent = css$10;
+		document.head.appendChild(tag);
+	}
+	var kit_module_css_default = {
+		"downloadLinkInline": ["U62vHa_downloadLinkInline"].join(" "),
+		"confirmContent": ["U62vHa_confirmContent"].join(" "),
+		"fileChip": ["U62vHa_fileChip"].join(" "),
+		"fileChipSize": ["U62vHa_fileChipSize"].join(" "),
+		"buttonXs": ["U62vHa_buttonXs"].join(" "),
+		"iconButtonDanger": ["U62vHa_iconButtonDanger"].join(" "),
+		"sectionHeader": ["U62vHa_sectionHeader"].join(" "),
+		"dialogBody": ["U62vHa_dialogBody"].join(" "),
+		"statusBadgeSoft": ["U62vHa_statusBadgeSoft"].join(" "),
+		"confirmAction": ["U62vHa_confirmAction"].join(" "),
+		"confirmDialog": ["U62vHa_confirmDialog"].join(" "),
+		"fileChipIcon": ["U62vHa_fileChipIcon"].join(" "),
+		"buttonSpinner": ["U62vHa_buttonSpinner"].join(" "),
+		"confirmDesc": ["U62vHa_confirmDesc"].join(" "),
+		"noticeHint": ["U62vHa_noticeHint"].join(" "),
+		"buttonLink": ["U62vHa_buttonLink"].join(" "),
+		"buttonLabel": ["U62vHa_buttonLabel"].join(" "),
+		"buttonPrimary": ["U62vHa_buttonPrimary", "U62vHa_button"].join(" "),
+		"input": ["U62vHa_input"].join(" "),
+		"sectionLabel": ["U62vHa_sectionLabel"].join(" "),
+		"iconButtonXs": ["U62vHa_iconButtonXs"].join(" "),
+		"downloadLink": ["U62vHa_downloadLink"].join(" "),
+		"iconButtonActive": ["U62vHa_iconButtonActive"].join(" "),
+		"chipCount": ["U62vHa_chipCount"].join(" "),
+		"iconButton": ["U62vHa_iconButton"].join(" "),
+		"noticeWarn": ["U62vHa_noticeWarn"].join(" "),
+		"dialogSm": ["U62vHa_dialogSm"].join(" "),
+		"noticeInline": ["U62vHa_noticeInline"].join(" "),
+		"noticeError": ["U62vHa_noticeError"].join(" "),
+		"chipLabel": ["U62vHa_chipLabel"].join(" "),
+		"sectionCount": ["U62vHa_sectionCount"].join(" "),
+		"noticePage": ["U62vHa_noticePage"].join(" "),
+		"fileChipName": ["U62vHa_fileChipName"].join(" "),
+		"iconButtonMd": ["U62vHa_iconButtonMd"].join(" "),
+		"dialogLg": ["U62vHa_dialogLg"].join(" "),
+		"iconButtonSm": ["U62vHa_iconButtonSm"].join(" "),
+		"noticeWell": ["U62vHa_noticeWell"].join(" "),
+		"buttonSm": ["U62vHa_buttonSm"].join(" "),
+		"notice": ["U62vHa_notice"].join(" "),
+		"statusBadge": ["U62vHa_statusBadge"].join(" "),
+		"chipActive": ["U62vHa_chipActive"].join(" "),
+		"sectionAction": ["U62vHa_sectionAction"].join(" "),
+		"dialogMd": ["U62vHa_dialogMd"].join(" "),
+		"chip": ["U62vHa_chip"].join(" "),
+		"statusBadgeLeading": ["U62vHa_statusBadgeLeading"].join(" "),
+		"confirmDanger": ["U62vHa_confirmDanger"].join(" "),
+		"button": ["U62vHa_button"].join(" "),
+		"buttonGhost": ["U62vHa_buttonGhost"].join(" ")
+	};
+	// src/client/ui/kit.tsx
+	/**
+	* The plugin's GLOBAL UI atoms — the one place the files page, the changes
+	* page, the tasks page and every future page take their row chrome, badges,
+	* state lines and confirmations from.
+	*
+	* Why they exist: the repo carried 14 duplicated empty/error/hint classes
+	* across four stylesheets (two of them byte-identical), two copies of the
+	* Cancel/Confirm modal, five icon-button recipes (including a class-NAME
+	* collision: `.iconButton` was a 28px circle in one sheet and a 24px square
+	* in another) and five chip/toggle recipes. These components own those
+	* pictures ONCE, cut to the plugin's native scale (see
+	* `docs/plans/2026-09-27-files-changes-uiux.md` §1): 12px body, 11px meta,
+	* 28px controls/rows, 2/3/4/8px radii, one accent.
+	*
+	* Skin contract: every paint comes from `kit.module.css` and resolves to a
+	* `--dsw-*` / `--ds-*` token (`tests/theme.spec.ts` scans the sheet).
+	*/
+	/**
+	* A 32px (`md`), 26px (`sm`), or 20px (`xs`) square glyph button — the ONE
+	* icon button of the plugin. Callers that need a pressed state pass `active`;
+	* the danger tone only recolors the glyph/hover, never the geometry.
+	*/
+	const IconButton = (0, react.forwardRef)(function IconButton(props, ref) {
+		const { icon, label, title, onClick, size = "md", active, disabled, danger, className, ...nativeProps } = props;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+			...nativeProps,
+			ref,
+			type: "button",
+			"data-size": size,
+			className: clsx(kit_module_css_default.iconButton, size === "xs" ? kit_module_css_default.iconButtonXs : size === "sm" ? kit_module_css_default.iconButtonSm : kit_module_css_default.iconButtonMd, active === true && kit_module_css_default.iconButtonActive, danger === true && kit_module_css_default.iconButtonDanger, className),
+			"aria-label": label,
+			title: title ?? label,
+			disabled,
+			"aria-pressed": active ?? nativeProps["aria-pressed"],
+			onClick: (event) => {
+				onClick(event);
+			},
+			children: icon
+		});
+	});
+	/** A shared text action. Busy actions keep their label and width while waiting. */
+	const ActionButton = (0, react.forwardRef)(function ActionButton({ variant = "outline", busy, disabled, className, children, type = "button", size = "md", danger, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
+			...props,
+			ref,
+			type,
+			disabled: disabled || busy,
+			"aria-busy": busy || void 0,
+			"data-variant": variant,
+			"data-size": size,
+			className: clsx(kit_module_css_default.button, variant === "primary" && kit_module_css_default.buttonPrimary, variant === "ghost" && kit_module_css_default.buttonGhost, variant === "link" && kit_module_css_default.buttonLink, size === "xs" && kit_module_css_default.buttonXs, size === "sm" && kit_module_css_default.buttonSm, danger && kit_module_css_default.confirmDanger, className),
+			children: [busy && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: kit_module_css_default.buttonSpinner,
+				"aria-hidden": true,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingIndicator, {
+					inline: true,
+					size: 14,
+					label: "",
+					role: "presentation"
+				})
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: kit_module_css_default.buttonLabel,
+				children
+			})]
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/workbench-section.module.css.mjs
+	const css$9 = ".IuVBOG_root{box-sizing:border-box;flex-direction:column;width:100%;min-width:0;min-height:0;display:flex}.IuVBOG_root[data-open=true]{flex:auto}.IuVBOG_root[data-open=false]{flex:none}.IuVBOG_root[data-size=compact][data-open=true]{flex:0 auto;max-height:40%}.IuVBOG_header{box-sizing:border-box;min-height:var(--ds-workbench-bar,28px);height:var(--ds-workbench-bar,28px);border-top:1px solid var(--dsw-alias-border-l2);background:0 0;flex:none;align-items:center;display:flex}.IuVBOG_heading{min-width:0;font:inherit;flex:auto;margin:0}.IuVBOG_toggle{box-sizing:border-box;width:100%;min-width:0;min-height:var(--ds-workbench-bar,28px);color:var(--dsw-alias-label-secondary);text-align:left;cursor:pointer;background:0 0;border:0;border-radius:0;align-items:center;gap:6px;padding:0 8px;font-size:13px;font-weight:500;line-height:20px;display:flex}.IuVBOG_toggle:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.IuVBOG_toggle:active{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}.IuVBOG_toggle:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,var(--dsw-alias-label-primary));outline-offset:-2px}.IuVBOG_root[data-level=\"1\"]>.IuVBOG_header .IuVBOG_toggle{padding-inline-start:20px}.IuVBOG_chevron{width:12px;height:20px;color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;display:inline-flex}.IuVBOG_chevron svg{flex:none;display:block}.IuVBOG_icon{color:var(--dsw-alias-label-secondary);flex:none;justify-content:center;align-items:center;display:inline-flex}.IuVBOG_icon svg{flex:none;width:14px;height:14px;display:block}.IuVBOG_title{text-overflow:ellipsis;white-space:nowrap;flex:auto;min-width:0;overflow:hidden}.IuVBOG_count{color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums;flex:none;padding:0 2px;font-size:11px;line-height:16px}.IuVBOG_actions{flex:none;align-items:center;gap:2px;padding-inline-end:6px;display:flex}.IuVBOG_body{box-sizing:border-box;flex-direction:column;flex:auto;min-width:0;min-height:0;display:flex}.IuVBOG_body[hidden]{display:none}@media (hover:none),(pointer:coarse){.IuVBOG_header,.IuVBOG_toggle{min-height:44px}}@media (prefers-reduced-motion:reduce){.IuVBOG_toggle{transition:none}}";
+	const tagId$9 = "dsh-better-sidebar/workbench-section.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$9) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$9;
+		tag.textContent = css$9;
+		document.head.appendChild(tag);
+	}
+	["IuVBOG_chevron"].join(" "), ["IuVBOG_header"].join(" "), ["IuVBOG_toggle"].join(" "), ["IuVBOG_count"].join(" "), ["IuVBOG_actions"].join(" "), ["IuVBOG_body"].join(" "), ["IuVBOG_title"].join(" "), ["IuVBOG_root"].join(" "), ["IuVBOG_icon"].join(" "), ["IuVBOG_heading"].join(" ");
+	// src/client/ui/WorkbenchSection.tsx
+	/**
+	* One collapsible workbench section: the VSCode-style `>` bar.
+	*
+	* The header is a native button inside its heading, so Enter/Space activation,
+	* focus order and the pressed/expanded announcement come from the platform.
+	* `actions` sit BESIDE that button (never inside it): a toolbar control must
+	* stay clickable without collapsing or expanding the section.
+	*
+	* The body stays mounted while collapsed (`hidden`), which is what lets a
+	* caller's draft — a range form, a search box, an uncommitted selection — come
+	* back exactly as it was left. The owning page controls `open`; this component
+	* only requests the next value through `onOpenChange`.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/workbench-stack.module.css.mjs
+	const css$8 = ".f4yntq_stack{flex-direction:column;flex:1;min-width:0;min-height:0;display:flex;overflow-y:auto}.f4yntq_stackPane{flex:none;min-width:0;display:flex}.f4yntq_stackPane>*{width:100%;min-width:0}.f4yntq_stackPane[data-expanded=true]{flex:1 0 112px;min-height:112px}.f4yntq_sash{cursor:row-resize;touch-action:none;box-sizing:border-box;background:var(--dsw-alias-border-l2) content-box;outline:none;flex:0 0 7px;padding-block:3px;position:relative}.f4yntq_sash+.f4yntq_stackPane>div>div:first-child{border-top:0}.f4yntq_sash:hover,.f4yntq_sash:focus-visible,.f4yntq_sash:active{background-color:var(--ds-sidebar-accent)}@media (pointer:coarse){.f4yntq_stackPane[data-expanded=true]{flex-basis:156px;min-height:156px}.f4yntq_sash{flex-basis:14px;padding-block:6px 7px}}";
+	const tagId$8 = "dsh-better-sidebar/workbench-stack.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$8) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$8;
+		tag.textContent = css$8;
+		document.head.appendChild(tag);
+	}
+	["f4yntq_stackPane"].join(" "), ["f4yntq_sash"].join(" "), ["f4yntq_stack"].join(" ");
+	// src/client/ui/WorkbenchStack.tsx
+	/** A vertical workbench stack. A sash redistributes only the two nearest open sections. */
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/menu.module.css.mjs
+	const css$7 = ".fBzyka_menu.fBzyka_menu,.fBzyka_menu [role=menu]{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);box-shadow:none;backdrop-filter:none;font:var(--dsw-font-xxs-12);border-radius:8px;font-size:13px;line-height:20px}.fBzyka_menu [data-menu-material]{background:var(--dsw-alias-bg-layer-2);backdrop-filter:none}.fBzyka_menu [role=menuitem]{min-height:28px;font:inherit;border-radius:4px}.fBzyka_menu [role=separator]{border-width:1px}@media (pointer:coarse){.fBzyka_menu [role=menuitem]{min-height:44px}}";
+	const tagId$7 = "dsh-better-sidebar/menu.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$7) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$7;
+		tag.textContent = css$7;
+		document.head.appendChild(tag);
+	}
+	var menu_module_css_default = { "menu": ["fBzyka_menu"].join(" ") };
+	(0, react.forwardRef)(function MenuSurface({ className, role = "menu", ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.MenuSurface, {
+			...props,
+			ref,
+			role,
+			className: clsx(design_module_css_default.surface, menu_module_css_default.menu, className)
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/select-menu.module.css.mjs
+	const css$6 = ".tQaXqq_root{width:100%;min-width:0;max-width:100%;display:flex}.tQaXqq_trigger{justify-content:space-between;align-items:center;gap:var(--ds-sidebar-space-2);text-align:start;cursor:pointer;width:100%;display:inline-flex;}.tQaXqq_triggerSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.tQaXqq_trigger:hover,.tQaXqq_trigger[aria-expanded=true]{background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-label-tertiary)}.tQaXqq_trigger:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.tQaXqq_trigger:disabled{opacity:.4;cursor:default}.tQaXqq_trigger>svg{flex:none}.tQaXqq_label{text-overflow:ellipsis;white-space:nowrap;text-align:start;flex:1;min-width:0;overflow:hidden}.tQaXqq_list{overscroll-behavior:contain;max-width:calc(100vw - 24px);max-height:min(320px,100dvh - 24px);overflow-y:auto}.tQaXqq_optionCopy{flex-direction:column;gap:2px;min-width:0;display:flex}.tQaXqq_optionDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);white-space:normal;overflow-wrap:anywhere}@media (pointer:coarse){.tQaXqq_trigger{min-height:44px}}";
+	const tagId$6 = "dsh-better-sidebar/select-menu.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$6) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$6;
+		tag.textContent = css$6;
+		document.head.appendChild(tag);
+	}
+	["tQaXqq_list"].join(" "), ["tQaXqq_trigger", kit_module_css_default["input"]].join(" "), ["tQaXqq_optionCopy"].join(" "), ["tQaXqq_label"].join(" "), ["tQaXqq_optionDescription"].join(" "), ["tQaXqq_triggerSm"].join(" "), ["tQaXqq_root"].join(" ");
+	// src/client/ui/SelectMenu.tsx
+	/** Shared single and multiple choice control with host placement and keyboard behavior. */
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/controls.module.css.mjs
+	const css$5 = ".KSVoXa_inputSm{min-height:var(--ds-sidebar-control-sm);padding:2px 8px;font-size:12px}.KSVoXa_number{font-variant-numeric:tabular-nums}.KSVoXa_textarea{resize:vertical;width:100%;min-height:80px;line-height:20px;display:block}.KSVoXa_checkbox{vertical-align:middle;flex:none;justify-content:center;align-items:center;width:20px;height:20px;display:inline-flex;position:relative}.KSVoXa_checkboxInput{opacity:0;cursor:pointer;width:100%;height:100%;margin:0;position:absolute;inset:0}.KSVoXa_checkboxBox{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-base);width:16px;height:16px;color:var(--dsw-alias-label-primary-foreground);pointer-events:none;border-radius:4px;justify-content:center;align-items:center;display:inline-flex}.KSVoXa_checkboxBox svg{visibility:hidden}.KSVoXa_checkboxInput:checked+.KSVoXa_checkboxBox{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.KSVoXa_checkboxInput:checked+.KSVoXa_checkboxBox svg{visibility:visible}.KSVoXa_checkboxInput:indeterminate+.KSVoXa_checkboxBox{background:var(--dsw-alias-interactive-bg-active)}.KSVoXa_checkboxInput:indeterminate+.KSVoXa_checkboxBox:after{content:\"\";background:var(--dsw-alias-label-primary);width:8px;height:1px}.KSVoXa_checkboxInput:focus-visible+.KSVoXa_checkboxBox{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.KSVoXa_checkboxInput:disabled{cursor:default}.KSVoXa_checkboxInput:disabled+.KSVoXa_checkboxBox{opacity:.4}.KSVoXa_switch{cursor:pointer;background:0 0;border:0;flex:none;justify-content:center;align-items:center;width:36px;min-height:28px;padding:0;display:inline-flex}.KSVoXa_switchTrack{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-interactive-bg-active);border-radius:12px;align-items:center;width:32px;height:18px;padding:2px;display:flex}.KSVoXa_switchThumb{background:var(--dsw-alias-label-secondary);border-radius:50%;width:12px;height:12px;transition:transform .1s}.KSVoXa_switch[aria-checked=true] .KSVoXa_switchTrack{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.KSVoXa_switch[aria-checked=true] .KSVoXa_switchThumb{background:var(--dsw-alias-label-primary-foreground);transform:translate(14px)}.KSVoXa_switch:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:6px}.KSVoXa_switch:disabled{opacity:.4;cursor:default}.KSVoXa_tabs{border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;align-items:center;gap:4px;min-width:0;padding:4px;display:flex}.KSVoXa_tab{min-height:var(--ds-sidebar-control-sm);color:var(--dsw-alias-label-secondary);padding:2px 10px;}.KSVoXa_tab[aria-selected=true]{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary);font-weight:600}.KSVoXa_tabsSegmented{background:var(--dsw-alias-bg-module-platform);border:0;border-radius:8px;gap:2px;padding:3px}.KSVoXa_tabSegmented{min-width:0;min-height:28px;color:var(--dsw-alias-label-secondary);white-space:nowrap;text-overflow:ellipsis;background:0 0;border:0;border-radius:6px;flex:1 1 0;padding:2px 6px;font-size:13px;font-weight:500;line-height:20px;overflow:hidden}.KSVoXa_tabSegmented[aria-selected=true]{background:var(--dsw-alias-bg-layer-3);border:.5px solid var(--dsw-alias-border-l3);color:var(--dsw-alias-label-primary)}.KSVoXa_tabSegmented:disabled{opacity:.4}.KSVoXa_tabsUnderline{border-bottom:0;align-items:stretch;gap:24px;padding:0}.KSVoXa_tabUnderline{min-height:28px;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xs-13);background:0 0;border:0;border-radius:0;padding:0;font-weight:500;position:relative}.KSVoXa_tabUnderline:hover:not(:disabled):not([aria-disabled=true]){color:var(--dsw-alias-label-primary);background:0 0}.KSVoXa_tabUnderline:after{content:\"\";background:0 0;border-radius:2px;height:2px;position:absolute;bottom:-1px;left:0;right:0}.KSVoXa_tabUnderline[aria-selected=true]{color:var(--dsw-alias-state-business-primary);background:0 0;font-weight:500}.KSVoXa_tabUnderline[aria-selected=true]:after{background:var(--dsw-alias-state-business-primary)}.KSVoXa_tabUnderline:focus-visible{outline:2px solid var(--dsw-alias-interactive-bg-hover-accent);outline-offset:-2px}.KSVoXa_settingRow{border-bottom:1px solid var(--dsw-alias-border-l1);justify-content:space-between;align-items:center;gap:24px;min-width:0;padding:12px 0;display:flex}.KSVoXa_settingCopy{flex:1;min-width:0}.KSVoXa_settingLabel{color:var(--dsw-alias-label-primary);font:inherit}.KSVoXa_settingDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);overflow-wrap:anywhere;margin-top:4px}.KSVoXa_settingControl{flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0;max-width:60%;display:flex}@media (width<=480px){.KSVoXa_settingRow{flex-direction:column;align-items:flex-start;gap:8px}.KSVoXa_settingControl{justify-content:flex-start;width:100%;max-width:100%}}@media (pointer:coarse){.KSVoXa_checkbox,.KSVoXa_switch{min-width:44px;min-height:44px}.KSVoXa_tab,.KSVoXa_tabSegmented,.KSVoXa_tabUnderline{min-height:44px}}@media (prefers-reduced-motion:reduce){.KSVoXa_switchThumb{transition:none}}";
+	const tagId$5 = "dsh-better-sidebar/controls.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$5) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$5;
+		tag.textContent = css$5;
+		document.head.appendChild(tag);
+	}
+	var controls_module_css_default = {
+		"settingRow": ["KSVoXa_settingRow"].join(" "),
+		"tab": [
+			"KSVoXa_tab",
+			kit_module_css_default["button"],
+			kit_module_css_default["buttonGhost"]
+		].join(" "),
+		"tabSegmented": ["KSVoXa_tabSegmented"].join(" "),
+		"tabs": ["KSVoXa_tabs"].join(" "),
+		"tabsSegmented": ["KSVoXa_tabsSegmented"].join(" "),
+		"switchTrack": ["KSVoXa_switchTrack"].join(" "),
+		"settingDescription": ["KSVoXa_settingDescription"].join(" "),
+		"number": ["KSVoXa_number"].join(" "),
+		"switch": ["KSVoXa_switch"].join(" "),
+		"checkboxBox": ["KSVoXa_checkboxBox"].join(" "),
+		"tabUnderline": ["KSVoXa_tabUnderline"].join(" "),
+		"settingCopy": ["KSVoXa_settingCopy"].join(" "),
+		"checkboxInput": ["KSVoXa_checkboxInput"].join(" "),
+		"settingControl": ["KSVoXa_settingControl"].join(" "),
+		"textarea": ["KSVoXa_textarea"].join(" "),
+		"settingLabel": ["KSVoXa_settingLabel"].join(" "),
+		"inputSm": ["KSVoXa_inputSm"].join(" "),
+		"checkbox": ["KSVoXa_checkbox"].join(" "),
+		"switchThumb": ["KSVoXa_switchThumb"].join(" "),
+		"tabsUnderline": ["KSVoXa_tabsUnderline"].join(" ")
+	};
+	// src/client/ui/controls.tsx
+	const TextInput = (0, react.forwardRef)(function TextInput({ className, type = "text", size = "md", noDrag, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+			...props,
+			...noDrag === true ? { "data-window-no-drag": "" } : {},
+			ref,
+			type,
+			"data-size": size,
+			className: clsx(kit_module_css_default.input, size === "sm" && controls_module_css_default.inputSm, className)
+		});
+	});
+	(0, react.forwardRef)(function NumberInput({ className, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TextInput, {
+			...props,
+			ref,
+			type: "number",
+			className: clsx(controls_module_css_default.number, className)
+		});
+	});
+	(0, react.forwardRef)(function TextArea({ className, noDrag, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("textarea", {
+			...props,
+			...noDrag === true ? { "data-window-no-drag": "" } : {},
+			ref,
+			className: clsx(kit_module_css_default.input, controls_module_css_default.textarea, className)
+		});
+	});
+	(0, react.forwardRef)(function Checkbox({ className, ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+			className: controls_module_css_default.checkbox,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+				...props,
+				ref,
+				type: "checkbox",
+				className: clsx(controls_module_css_default.checkboxInput, className)
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: controls_module_css_default.checkboxBox,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("svg", {
+					viewBox: "0 0 16 16",
+					width: "14",
+					height: "14",
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", {
+						d: "m3 8 3 3 7-7",
+						fill: "none",
+						stroke: "currentColor",
+						strokeWidth: "1.5",
+						strokeLinecap: "round",
+						strokeLinejoin: "round"
+					})
+				})
+			})]
+		});
+	});
+	(0, react.forwardRef)(function ToggleSwitch({ checked, onChange, onClick, className, type = "button", ...props }, ref) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+			...props,
+			ref,
+			type,
+			role: "switch",
+			"aria-checked": checked,
+			className: clsx(controls_module_css_default.switch, className),
+			onClick: (event) => {
+				onClick?.(event);
+				if (!event.defaultPrevented) onChange(!checked);
+			},
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: controls_module_css_default.switchTrack,
+				"aria-hidden": "true",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: controls_module_css_default.switchThumb })
+			})
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/patterns.module.css.mjs
+	const css$4 = ".T-p4YG_factList{flex-direction:column;min-width:0;margin:0;padding:0;display:flex}.T-p4YG_factRow{align-items:baseline;gap:var(--ds-sidebar-space-1) var(--ds-sidebar-space-3);min-width:0;font:var(--dsw-font-xxs-12);flex-wrap:wrap;padding:3px 0;display:flex}.T-p4YG_factLabel{min-width:72px;color:var(--dsw-alias-label-tertiary);flex:none}.T-p4YG_factValue{overflow-wrap:anywhere;min-width:0;color:var(--dsw-alias-label-primary);flex:160px}.T-p4YG_factAction{flex:none}.T-p4YG_factRow[data-tone=error] .T-p4YG_factValue{color:var(--dsw-alias-state-error-primary)}.T-p4YG_factRow[data-tone=warn] .T-p4YG_factValue{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_factRow[data-tone=success] .T-p4YG_factValue{color:var(--dsw-alias-state-success-primary)}.T-p4YG_factRow[data-tone=business] .T-p4YG_factValue{color:var(--dsw-alias-state-business-primary)}.T-p4YG_mono{font-family:var(--dsw-font-mono,var(--ds-font-family-code));font-variant-numeric:tabular-nums}.T-p4YG_listRow{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;min-height:30px;padding:4px var(--ds-sidebar-space-2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);display:flex}.T-p4YG_listRow:hover{background:var(--dsw-alias-interactive-bg-hover)}.T-p4YG_listRow[data-selected=true]{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}.T-p4YG_listRow[data-dimmed=true]{color:var(--dsw-alias-label-tertiary)}.T-p4YG_listRow[data-disabled=true]{opacity:.4}.T-p4YG_listRow[data-disabled=true]:hover{background:0 0}.T-p4YG_listRowLeading{color:var(--dsw-alias-label-tertiary);flex:none;align-items:center;display:inline-flex}.T-p4YG_listRowMain{text-align:start;flex-direction:column;flex:auto;gap:1px;min-width:0;display:flex}.T-p4YG_listRowName{white-space:nowrap;text-overflow:ellipsis;min-width:0;font-size:13px;line-height:18px;overflow:hidden}.T-p4YG_listRowTitle{appearance:none;min-width:0;color:inherit;font:inherit;text-align:start;cursor:pointer;background:0 0;border:0;flex-direction:column;flex:auto;align-items:stretch;gap:1px;padding:0;display:flex}.T-p4YG_listRowTitle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;border-radius:var(--ds-sidebar-radius)}.T-p4YG_listRowSubtitle{min-width:0;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.T-p4YG_listRowMeta{align-items:center;gap:var(--ds-sidebar-space-2);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;flex:none;display:inline-flex}.T-p4YG_listRowActions{opacity:0;flex:none;align-items:center;gap:2px;display:inline-flex}.T-p4YG_listRowActions>button{color:var(--dsw-alias-label-tertiary)}.T-p4YG_listRow:hover .T-p4YG_listRowActions,.T-p4YG_listRow:focus-within .T-p4YG_listRowActions,.T-p4YG_listRow[data-selected=true] .T-p4YG_listRowActions{opacity:1}@media (pointer:coarse){.T-p4YG_listRow{min-height:44px}.T-p4YG_listRowActions{opacity:1}}.T-p4YG_empty{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12);text-align:center;flex-direction:column;display:flex}.T-p4YG_emptyPage{padding:var(--ds-sidebar-gutter)}.T-p4YG_emptyWell{padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3) var(--ds-sidebar-space-3)}.T-p4YG_emptyIcon{color:var(--dsw-alias-label-tertiary);display:inline-flex}.T-p4YG_emptyTitle{color:var(--dsw-alias-label-secondary)}.T-p4YG_emptyDescription{overflow-wrap:anywhere;max-width:34em}.T-p4YG_emptyActions{justify-content:center;align-items:center;gap:var(--ds-sidebar-space-2);margin-top:var(--ds-sidebar-space-1);flex-wrap:wrap;display:inline-flex}.T-p4YG_errorBlock{box-sizing:border-box;align-items:flex-start;gap:var(--ds-sidebar-space-2);min-width:0;padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxs-12);display:flex}.T-p4YG_errorBody{flex-direction:column;flex:auto;gap:2px;min-width:0;display:flex}.T-p4YG_errorMessage{overflow-wrap:anywhere}.T-p4YG_errorDetail{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_errorAction{flex:none}.T-p4YG_field{gap:var(--ds-sidebar-space-1);min-width:0;padding:var(--ds-sidebar-space-2) 0;flex-direction:column;display:flex}.T-p4YG_fieldLabel{color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxxs-strong-11)}.T-p4YG_fieldDescription{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_fieldError{color:var(--dsw-alias-state-error-primary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_fieldInline{align-items:center;gap:var(--ds-sidebar-space-3);flex-direction:row}.T-p4YG_fieldInline .T-p4YG_fieldControl{flex:auto;min-width:0}.T-p4YG_fieldControl{min-width:0}.T-p4YG_choiceGrid{gap:var(--ds-sidebar-space-1);border:0;flex-direction:column;min-width:0;margin:0;padding:0;display:flex}.T-p4YG_choice{box-sizing:border-box;align-items:flex-start;gap:var(--ds-sidebar-space-2);min-width:0;padding:var(--ds-sidebar-space-2);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);cursor:pointer;display:flex;position:relative}.T-p4YG_choice:hover{background:var(--dsw-alias-interactive-bg-hover)}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked){border-color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-interactive-bg-hover-accent)}.T-p4YG_choice:has(.T-p4YG_choiceInput:focus-visible){outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}.T-p4YG_choice:has(.T-p4YG_choiceInput:disabled){opacity:.5;cursor:default}.T-p4YG_choiceInput{opacity:0;width:100%;height:100%;cursor:inherit;margin:0;position:absolute;inset:0}.T-p4YG_choiceMark{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l3);width:14px;height:14px;color:var(--dsw-alias-label-primary-foreground);border-radius:50%;flex:none;justify-content:center;align-items:center;margin-top:3px;display:inline-flex}.T-p4YG_choice[data-type=checkbox] .T-p4YG_choiceMark{border-radius:3px}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked) .T-p4YG_choiceMark{border-color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-state-business-primary)}.T-p4YG_choiceMarkGlyph{visibility:hidden}.T-p4YG_choice:has(.T-p4YG_choiceInput:checked) .T-p4YG_choiceMarkGlyph{visibility:visible}.T-p4YG_choiceBody{flex-direction:column;flex:auto;gap:1px;min-width:0;display:flex}.T-p4YG_choiceTitle{overflow-wrap:anywhere;min-width:0}.T-p4YG_choiceMeta{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);overflow-wrap:anywhere}.T-p4YG_choiceIcon{color:var(--dsw-alias-label-tertiary);flex:none;display:inline-flex}@media (pointer:coarse){.T-p4YG_choice{min-height:44px}}.T-p4YG_statusLine{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-width:0;min-height:24px;padding:0 var(--ds-sidebar-space-3);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;display:flex}.T-p4YG_statusLine[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.T-p4YG_statusLine[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_statusLine[data-tone=success]{color:var(--dsw-alias-state-success-primary)}.T-p4YG_statusLine[data-tone=business]{color:var(--dsw-alias-state-business-primary)}.T-p4YG_statusLineIcon{flex:none;display:inline-flex}.T-p4YG_statusLineText{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.T-p4YG_statusLineMeta{flex:none}.T-p4YG_statusLineAction{flex:none;align-items:center;margin-left:auto;display:inline-flex}.T-p4YG_statusLinePlain{padding:0}.T-p4YG_actionFooter{box-sizing:border-box;align-items:center;gap:var(--ds-sidebar-space-2);min-height:var(--ds-sidebar-control-height);padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);border-top:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);display:flex}.T-p4YG_actionFooterBleed{margin:auto calc(-1 * var(--ds-sidebar-gutter)) calc(-1 * var(--ds-sidebar-gutter));padding:var(--ds-sidebar-space-3) var(--ds-sidebar-gutter);flex:none}.T-p4YG_actionFooterStart{text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;flex:1;min-width:0;overflow:hidden}.T-p4YG_actionFooterEnd{align-items:center;gap:var(--ds-sidebar-space-2);flex:none;margin-left:auto;display:inline-flex}@media (pointer:coarse){.T-p4YG_actionFooter{min-height:44px}}.T-p4YG_callout{box-sizing:border-box;gap:var(--ds-sidebar-space-1);min-width:0;padding:var(--ds-sidebar-space-2) var(--ds-sidebar-space-3);border:1px solid var(--dsw-alias-border-l2);border-radius:var(--ds-sidebar-radius);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xxs-12);flex-direction:column;display:flex}.T-p4YG_callout[data-tone=business]{border-color:color-mix(in srgb, var(--dsw-alias-state-business-primary) 26%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=warn]{border-color:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 30%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=error]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 5%, var(--dsw-alias-bg-base))}.T-p4YG_callout[data-tone=success]{border-color:color-mix(in srgb, var(--ds-sidebar-success-ink) 26%, var(--dsw-alias-border-l1));background:color-mix(in srgb, var(--ds-sidebar-success-fill) 5%, var(--dsw-alias-bg-base))}.T-p4YG_calloutLabel{font:var(--dsw-font-xxxs-strong-11);color:var(--dsw-alias-label-secondary)}.T-p4YG_callout[data-tone=business] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-business-primary)}.T-p4YG_callout[data-tone=warn] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-warn-primary)}.T-p4YG_callout[data-tone=error] .T-p4YG_calloutLabel{color:var(--dsw-alias-state-error-primary)}.T-p4YG_callout[data-tone=success] .T-p4YG_calloutLabel{color:var(--ds-sidebar-success-ink)}.T-p4YG_calloutBody{overflow-wrap:anywhere;min-width:0}.T-p4YG_disclosure{min-width:0}.T-p4YG_disclosureSummary{box-sizing:border-box;cursor:pointer;user-select:none;min-height:28px;color:var(--dsw-alias-label-secondary);font:var(--dsw-font-xxs-12);align-items:center;gap:6px;padding:2px 0;list-style:none;display:flex}.T-p4YG_disclosureSummary::-webkit-details-marker{display:none}.T-p4YG_disclosureSummary:hover{color:var(--dsw-alias-label-primary)}.T-p4YG_disclosureSummary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:var(--ds-sidebar-radius)}.T-p4YG_disclosureChevron{color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;transition:transform .14s;display:inline-flex}.T-p4YG_disclosure[open]>.T-p4YG_disclosureSummary>.T-p4YG_disclosureChevron{transform:rotate(90deg)}.T-p4YG_disclosureLabel{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.T-p4YG_disclosureMeta{color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxxs-11);font-variant-numeric:tabular-nums;flex:none;margin-inline-start:auto}.T-p4YG_disclosureBody{min-width:0;padding-top:var(--ds-sidebar-space-1)}@media (prefers-reduced-motion:reduce){.T-p4YG_disclosureChevron{transition:none}}@media (pointer:coarse){.T-p4YG_disclosureSummary{min-height:44px}}.T-p4YG_fallbackPane{min-height:0;padding:var(--ds-sidebar-space-4) var(--ds-sidebar-space-3);text-align:center;flex:1;justify-content:center;align-items:center;display:flex}";
+	const tagId$4 = "dsh-better-sidebar/patterns.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$4) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$4;
+		tag.textContent = css$4;
+		document.head.appendChild(tag);
+	}
+	var patterns_module_css_default = {
+		"choiceMeta": ["T-p4YG_choiceMeta"].join(" "),
+		"emptyPage": ["T-p4YG_emptyPage"].join(" "),
+		"calloutBody": ["T-p4YG_calloutBody"].join(" "),
+		"listRowLeading": ["T-p4YG_listRowLeading"].join(" "),
+		"emptyDescription": ["T-p4YG_emptyDescription"].join(" "),
+		"choiceIcon": ["T-p4YG_choiceIcon"].join(" "),
+		"choiceInput": ["T-p4YG_choiceInput"].join(" "),
+		"calloutLabel": ["T-p4YG_calloutLabel"].join(" "),
+		"fieldDescription": ["T-p4YG_fieldDescription"].join(" "),
+		"field": ["T-p4YG_field"].join(" "),
+		"fieldInline": ["T-p4YG_fieldInline"].join(" "),
+		"choiceBody": ["T-p4YG_choiceBody"].join(" "),
+		"emptyWell": ["T-p4YG_emptyWell"].join(" "),
+		"emptyIcon": ["T-p4YG_emptyIcon"].join(" "),
+		"factAction": ["T-p4YG_factAction"].join(" "),
+		"errorAction": ["T-p4YG_errorAction"].join(" "),
+		"disclosureSummary": ["T-p4YG_disclosureSummary"].join(" "),
+		"choiceMark": ["T-p4YG_choiceMark"].join(" "),
+		"statusLinePlain": ["T-p4YG_statusLinePlain"].join(" "),
+		"statusLineIcon": ["T-p4YG_statusLineIcon"].join(" "),
+		"listRowMeta": ["T-p4YG_listRowMeta"].join(" "),
+		"errorBody": ["T-p4YG_errorBody"].join(" "),
+		"factValue": ["T-p4YG_factValue"].join(" "),
+		"statusLineAction": ["T-p4YG_statusLineAction"].join(" "),
+		"errorMessage": ["T-p4YG_errorMessage"].join(" "),
+		"emptyActions": ["T-p4YG_emptyActions"].join(" "),
+		"fieldControl": ["T-p4YG_fieldControl"].join(" "),
+		"choiceTitle": ["T-p4YG_choiceTitle"].join(" "),
+		"disclosureMeta": ["T-p4YG_disclosureMeta"].join(" "),
+		"disclosureBody": ["T-p4YG_disclosureBody"].join(" "),
+		"disclosure": ["T-p4YG_disclosure"].join(" "),
+		"listRowMain": ["T-p4YG_listRowMain"].join(" "),
+		"empty": ["T-p4YG_empty"].join(" "),
+		"actionFooterStart": ["T-p4YG_actionFooterStart"].join(" "),
+		"statusLineMeta": ["T-p4YG_statusLineMeta"].join(" "),
+		"actionFooter": ["T-p4YG_actionFooter"].join(" "),
+		"factLabel": ["T-p4YG_factLabel"].join(" "),
+		"choice": ["T-p4YG_choice"].join(" "),
+		"listRowTitle": ["T-p4YG_listRowTitle"].join(" "),
+		"actionFooterBleed": ["T-p4YG_actionFooterBleed"].join(" "),
+		"disclosureChevron": ["T-p4YG_disclosureChevron"].join(" "),
+		"listRowName": ["T-p4YG_listRowName"].join(" "),
+		"fallbackPane": ["T-p4YG_fallbackPane"].join(" "),
+		"listRowActions": ["T-p4YG_listRowActions"].join(" "),
+		"listRowSubtitle": ["T-p4YG_listRowSubtitle"].join(" "),
+		"fieldLabel": ["T-p4YG_fieldLabel"].join(" "),
+		"listRow": ["T-p4YG_listRow"].join(" "),
+		"statusLineText": ["T-p4YG_statusLineText"].join(" "),
+		"callout": ["T-p4YG_callout"].join(" "),
+		"choiceMarkGlyph": ["T-p4YG_choiceMarkGlyph"].join(" "),
+		"errorDetail": ["T-p4YG_errorDetail"].join(" "),
+		"actionFooterEnd": ["T-p4YG_actionFooterEnd"].join(" "),
+		"factRow": ["T-p4YG_factRow"].join(" "),
+		"fieldError": ["T-p4YG_fieldError"].join(" "),
+		"errorBlock": ["T-p4YG_errorBlock"].join(" "),
+		"mono": ["T-p4YG_mono"].join(" "),
+		"emptyTitle": ["T-p4YG_emptyTitle"].join(" "),
+		"factList": ["T-p4YG_factList"].join(" "),
+		"statusLine": ["T-p4YG_statusLine"].join(" "),
+		"choiceGrid": ["T-p4YG_choiceGrid"].join(" "),
+		"disclosureLabel": ["T-p4YG_disclosureLabel"].join(" ")
+	};
+	// src/client/ui/patterns.tsx
+	/** The one empty state: glyph, one-line title, optional description, actions. */
+	function EmptyState({ icon, title, description, actions, tone = "well", className, ...dataProps }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			...dataProps,
+			className: clsx(patterns_module_css_default.empty, tone === "page" ? patterns_module_css_default.emptyPage : patterns_module_css_default.emptyWell, className),
+			children: [
+				icon !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyIcon,
+					children: icon
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyTitle,
+					children: title
+				}),
+				description !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyDescription,
+					children: description
+				}),
+				actions !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.emptyActions,
+					children: actions
+				})
+			]
+		});
+	}
+	/**
+	* The pane-filling "nothing to render here, here is the way out" shape: a
+	* centred {@link EmptyState} that fills the tab or window body.
+	*
+	* The binary and media fallbacks cut this same recipe by hand before (a flex
+	* column filling the pane, centred tertiary text, a download pill under it,
+	* 24/16 padding), so the layout lives here and the sentence stays the caller's.
+	*/
+	function FallbackPane({ icon, title, description, actions, role, className, ...dataProps }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			...dataProps,
+			...role === void 0 ? {} : { role },
+			className: clsx(patterns_module_css_default.fallbackPane, className),
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmptyState, {
+				tone: "page",
+				...icon === void 0 ? {} : { icon },
+				title,
+				...description === void 0 ? {} : { description },
+				...actions === void 0 ? {} : { actions }
+			})
+		});
+	}
+	/**
+	* Error + its retry, as ONE block.
+	*
+	* The retry belongs to the message: separated, a reader can miss which line it
+	* belongs to, and the four hand-written spellings this replaces had already
+	* drifted in exactly that way (two put the button above, two below).
+	*/
+	function ErrorBlock({ message, detail, retryLabel, onRetry, busy, className, ...dataProps }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			...dataProps,
+			className: clsx(patterns_module_css_default.errorBlock, className),
+			role: "alert",
+			"aria-busy": busy === true || void 0,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+				className: patterns_module_css_default.errorBody,
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.errorMessage,
+					children: message
+				}), detail !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.errorDetail,
+					children: detail
+				})]
+			}), onRetry !== void 0 && retryLabel !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				className: patterns_module_css_default.errorAction,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+					size: "sm",
+					"aria-disabled": busy === true || void 0,
+					onClick: (event) => {
+						if (busy !== true) onRetry(event);
+					},
+					children: retryLabel
+				})
+			})]
+		});
+	}
+	/** The one footer/status line: text, optional meta, one trailing action. */
+	function StatusLine({ text, tone, icon, meta, action, role, plain, className }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			className: clsx(patterns_module_css_default.statusLine, plain === true && patterns_module_css_default.statusLinePlain, className),
+			...tone === void 0 ? {} : { "data-tone": tone },
+			...role === void 0 ? {} : { role },
+			children: [
+				icon !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.statusLineIcon,
+					children: icon
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.statusLineText,
+					title: typeof text === "string" ? text : void 0,
+					children: text
+				}),
+				meta !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.statusLineMeta,
+					children: meta
+				}),
+				action !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: patterns_module_css_default.statusLineAction,
+					children: action
+				})
+			]
+		});
+	}
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/source-switcher.module.css.mjs
+	const css$3 = "._9ox-gG_root{width:100%;min-width:0;display:block;container-type:inline-size}._9ox-gG_wide{min-width:0;display:block}._9ox-gG_narrow{min-width:0;display:none}._9ox-gG_tabs{box-sizing:border-box;width:100%}._9ox-gG_tabs>[role=tab]{flex-basis:auto;font-size:12px}._9ox-gG_tabLabel{justify-content:center;align-items:center;gap:6px;min-width:0;max-width:100%;display:inline-flex}._9ox-gG_tabIcon{flex:none;align-items:center;display:inline-flex}._9ox-gG_tabIcon svg{display:block}._9ox-gG_tabText{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}._9ox-gG_select{border-color:var(--dsw-alias-border-l1);background:0 0;justify-content:flex-start;gap:4px;width:100%;min-height:26px;padding:2px 6px;font-size:12px;font-weight:500;line-height:16px;display:flex}._9ox-gG_select>svg:last-child{margin-inline-start:auto}@media (hover:none),(pointer:coarse){._9ox-gG_select{min-height:44px}}@container (width<=519px){._9ox-gG_wide{display:none}._9ox-gG_narrow{display:block}}";
+	const tagId$3 = "dsh-better-sidebar/source-switcher.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$3) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$3;
+		tag.textContent = css$3;
+		document.head.appendChild(tag);
+	}
+	["_9ox-gG_narrow"].join(" "), ["_9ox-gG_tabText"].join(" "), ["_9ox-gG_tabLabel"].join(" "), ["_9ox-gG_tabIcon"].join(" "), ["_9ox-gG_tabs"].join(" "), ["_9ox-gG_wide"].join(" "), ["_9ox-gG_root"].join(" "), ["_9ox-gG_select"].join(" ");
+	// src/client/ui/SourceSwitcher.tsx
+	/**
+	* The shared single-source switcher: a full-width segmented track when the
+	* surface is wide enough, and the same values as a select on narrow surfaces
+	* (the Linear/VSCode rule: never a row of clipped buttons).
+	*
+	* Both forms render from ONE item list; CSS container queries pick the visible
+	* one, so no measurement observer is involved. The hidden form is
+	* `display: none` and therefore out of the tab order.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/search-field.module.css.mjs
+	const css$2 = ".CwxplG_root{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-base);width:100%;min-width:0;min-height:32px;color:var(--dsw-alias-label-tertiary);border-radius:6px;align-items:center;gap:6px;padding:0 8px;display:flex}.CwxplG_root:focus-within{border-color:var(--dsw-alias-state-business-primary)}.CwxplG_icon{width:16px;height:16px;color:var(--dsw-alias-label-tertiary);flex:none;justify-content:center;align-items:center;display:inline-flex}.CwxplG_input{width:100%;min-width:0;color:var(--dsw-alias-label-primary);font:inherit;background:0 0;border:0;outline:none;flex:1;padding:0;font-size:13px;line-height:20px}.CwxplG_input::placeholder{color:var(--dsw-alias-label-tertiary)}.CwxplG_input:focus-visible{outline:none}.CwxplG_trailing{flex:none;align-items:center;gap:2px;display:inline-flex}@media (pointer:coarse){.CwxplG_root{min-height:44px}.CwxplG_input{min-height:42px}}";
+	const tagId$2 = "dsh-better-sidebar/search-field.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$2) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$2;
+		tag.textContent = css$2;
+		document.head.appendChild(tag);
+	}
+	var search_field_module_css_default = {
+		"icon": ["CwxplG_icon"].join(" "),
+		"input": ["CwxplG_input"].join(" "),
+		"root": ["CwxplG_root"].join(" "),
+		"trailing": ["CwxplG_trailing"].join(" ")
+	};
+	(0, react.forwardRef)(function SearchField({ icon, trailing, onClear, clearLabel, className, inputClassName, type = "text", ...input }, ref) {
+		const hasValue = typeof input.value === "string" ? input.value.length > 0 : typeof input.value === "number" ? true : Array.isArray(input.value) && input.value.length > 0;
+		const showClear = onClear !== void 0 && hasValue && input.disabled !== true;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			className: clsx(search_field_module_css_default.root, className),
+			role: "search",
+			children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+					className: search_field_module_css_default.icon,
+					"aria-hidden": "true",
+					children: icon ?? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconSearchOutlineRegular, { size: 14 })
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+					...input,
+					ref,
+					type,
+					className: clsx(search_field_module_css_default.input, inputClassName)
+				}),
+				(showClear || trailing !== void 0) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+					className: search_field_module_css_default.trailing,
+					children: [showClear && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+						size: "xs",
+						icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconCloseOutlineRegular, { size: 12 }),
+						label: clearLabel ?? "",
+						onClick: () => {
+							onClear();
+						}
+					}), trailing]
+				})
+			]
+		});
+	});
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/ui/sidebar-toolbar.module.css.mjs
+	const css$1 = ".eLWfhq_toolbar{box-sizing:border-box;flex:none;align-items:center;gap:4px;min-width:0;min-height:32px;padding:0 8px;display:flex}.eLWfhq_start{flex:1;align-items:center;gap:4px;min-width:0;display:flex}.eLWfhq_end{flex:none;align-items:center;gap:2px;display:flex}@media (pointer:coarse){.eLWfhq_toolbar{min-height:44px}}";
+	const tagId$1 = "dsh-better-sidebar/sidebar-toolbar.module.css";
+	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$1) + "]") === null) {
+		const tag = document.createElement("style");
+		tag.dataset.plugin = "dsh-better-sidebar";
+		tag.dataset.pluginCss = tagId$1;
+		tag.textContent = css$1;
+		document.head.appendChild(tag);
+	}
+	["eLWfhq_start"].join(" "), ["eLWfhq_end"].join(" "), ["eLWfhq_toolbar"].join(" ");
+	// src/client/ui/use-scroll-load.ts
+	/**
+	* `useScrollLoad`: fetch the next page when the end sentinel approaches.
+	*
+	* The hook is deliberately caller-driven: it never owns a cursor, a page
+	* store or an in-flight latch. It only answers "the reader is near the end
+	* and the owner says another page exists" by invoking `onLoad`; the owner's
+	* synchronous in-flight guard is the single authority on duplicate requests.
+	*
+	* Three independent paths keep a list filled:
+	* - an IntersectionObserver on the sentinel, rooted at the scroll box;
+	* - a scroll listener on that box as the fallback (and the only path where
+	*   IntersectionObserver is unavailable);
+	* - one short-list fill at effect time, skipped while the box has no layout
+	*   (a hidden native-tab body reports `clientHeight === 0`).
+	*
+	* The effect is torn down when `enabled`/`hasMore` goes false, `loading`
+	* changes, or the component unmounts. `version` is the owner's re-arm key: a
+	* new page (or a filter reset) bumps it so the observer is recreated and the
+	* sentinel is evaluated again.
+	*/
+	// src/client/ui/git-status.ts
+	/**
+	* The plugin's ONE git-status store.
+	*
+	* Before this module the git status was fetched by the changes tab alone
+	* (a 2 s poll inside `changes/GitLens.tsx`) while the file tree had no git
+	* data at all — so a VS Code-style "color the changed rows" feature would
+	* have added a SECOND poller of the same `git status --porcelain` call. The
+	* store keeps one snapshot per `sessionId + cwd + repoRoot + worktree`, one poller per
+	* key while at least one VISIBLE consumer is subscribed, and one path index
+	* built lazily per snapshot, so the tree (coloring) and the changes page
+	* (list) read the same answer.
+	*
+	* The path index is keyed case-insensitively with '/' separators: git reports
+	* repo-root-relative POSIX paths while the tree rows carry host paths (a
+	* Windows host mixes separators), and a color lookup must not depend on that
+	* difference. The cost is that two paths differing only in case share an
+	* entry — invisible in the tree, which lists one of them anyway.
+	*
+	* Coalescing: a `refresh()` that lands while a fetch is in flight is queued
+	* once and re-run when it settles — never dropped (the old `GitLens.refresh`
+	* returned early, so a click during the poll silently did nothing).
+	*
+	* Cadence: the fetch behind this store is `git status --untracked-files=all`
+	* plus two `--numstat` diffs, and on a repository holding a large UNIGNORED
+	* tree (a nested `node_modules`, a pnpm store) that is megabytes of output and
+	* a fifth of a second of CPU. It therefore runs on a SLOW baseline (30 s) and
+	* drops a tier whenever the last round trip came back slow — 2x, then 6x (the
+	* user's "60 s / 180 s"), and finally no automatic timer at all — so a
+	* pathological repository cannot keep a git process running forever. Every
+	* consumer keeps the event-driven refreshes (`refresh()`,
+	* `invalidateGitStatus`) at full speed, and any fast answer climbs back to the
+	* baseline, so the ladder is self-correcting rather than sticky.
+	*
+	* Two kinds of consumer exist, and the store separates them: one that WANTS
+	* the timer (`poll`, the default — the file tree's ink and the changes page)
+	* and one that only wants the answer (`poll: false` — the editor's gutter,
+	* which refreshes on mount and after a save). A non-polling consumer can never
+	* be the reason a timer runs, and it can never delay one either.
+	*
+	* Idle polls are silent: a fetch that returns the same status notifies nobody.
+	* Bumping the version on every tick re-rendered every consumer — the file
+	* tree's rows included — once per cadence for no reason, which is what the
+	* snapshot identity check above exists to prevent.
+	*
+	* Retention: remembering a key is not a lease on memory. The last consumer of
+	* a slot going away (unmount, a parked tab, a scope change) DROPS the slot —
+	* snapshot, index and listeners and all — so a long session that walks through
+	* files, worktrees and cwds cannot grow the map for the page's lifetime. Since
+	* v0.25 every visited native tab body stays mounted, so there is no host-side
+	* teardown that would have bounded this for us.
+	*
+	* Dropping is invisible to a consumer that still carries the slot object: its
+	* next render re-mints the key (`slotOf`) and `retain` re-registers that same
+	* object, so the next retain performs a FRESH fetch rather than serving a
+	* stale answer (and never mints a second slot for one key — two slots would
+	* mean two pollers). A slot with a fetch in flight is never dropped mid-flight
+	* (the answer has to land somewhere); it goes when that fetch settles. As a
+	* second bound the registry is capped at {@link SLOT_CAP} keys, because a
+	* consumer that mounts while invisible mints a slot it never retains and never
+	* releases — eviction only ever takes a slot with no retained consumer and no
+	* fetch in flight.
+	*/
+	// \0dsh-css:/home/runner/work/DSH-better-sidebar/DSH-better-sidebar/src/client/terminal/terminal.module.css.mjs
+	const css = ".ONwcAa_root{box-sizing:border-box;height:100%;min-height:0;color:var(--dsw-alias-label-primary);flex-direction:column;flex:1;display:flex}.ONwcAa_screen{min-width:0;min-height:0;color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-code,monospace);background:0 0;flex:1;padding:8px;overflow:hidden}.ONwcAa_screen .ONwcAa_xterm{height:100%}.ONwcAa_screen .xterm .xterm-viewport{background:0 0}.ONwcAa_status{color:var(--dsw-alias-label-secondary,var(--dsw-alias-label-primary));background:var(--dsw-alias-bg-layer-2);flex-wrap:wrap;align-items:center;gap:8px;padding:5px 12px;display:flex}";
 	const tagId = "dsh-better-sidebar/terminal.module.css";
 	if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
 		const tag = document.createElement("style");
@@ -14538,17 +16526,12 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		document.head.appendChild(tag);
 	}
 	var terminal_module_css_default = {
-		"noticeBlock": "dMhp9G_noticeBlock",
-		"root": "dMhp9G_root",
-		"error": "dMhp9G_error",
-		"action": "dMhp9G_action",
-		"status": "dMhp9G_status",
-		"xterm": "dMhp9G_xterm",
-		"screen": "dMhp9G_screen",
-		"notice": "dMhp9G_notice"
+		"status": ["ONwcAa_status"].join(" "),
+		"root": ["ONwcAa_root"].join(" "),
+		"xterm": ["ONwcAa_xterm"].join(" "),
+		"screen": ["ONwcAa_screen"].join(" ")
 	};
-	//#endregion
-	//#region src/client/TerminalView.tsx
+	// src/client/terminal/TerminalView.tsx
 	/**
 	* The bottom workbench's terminal: an xterm.js emulator driven by the HOST's
 	* session-scoped terminal service (`ctx.webTerminals`, see
@@ -14620,13 +16603,10 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		]);
 		if (service === void 0) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("section", {
 			className: terminal_module_css_default.root,
+			"data-sidebar-surface": "terminal",
 			"data-dsh-bottom-terminal": true,
 			"data-terminal-state": "unavailable",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-				className: terminal_module_css_default.notice,
-				role: "alert",
-				children: t("terminalUnavailable")
-			})
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ErrorBlock, { message: t("terminalUnavailable") })
 		});
 		if (model === void 0 || state === void 0) return null;
 		const missing = state.issue === "missingTerminal";
@@ -14634,34 +16614,39 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		const status = missing || ended ? void 0 : statusOf(state);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
 			className: terminal_module_css_default.root,
+			"data-sidebar-surface": "terminal",
 			"data-dsh-bottom-terminal": true,
 			"data-terminal-state": state.phase,
 			children: [
-				status !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: terminal_module_css_default.status,
+				status !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StatusLine, {
 					role: "status",
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: status }), reconnectable(state) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: terminal_module_css_default.action,
+					text: status,
+					action: reconnectable(state) ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+						size: "sm",
 						onClick: () => {
 							if (state.info === void 0) model.refresh();
 							else model.connect();
 						},
 						children: t("terminalRetry")
-					})]
+					}) : void 0
 				}),
-				(missing || ended) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: terminal_module_css_default.noticeBlock,
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-						className: missing ? terminal_module_css_default.notice : terminal_module_css_default.status,
-						role: missing ? "alert" : "status",
-						children: missing ? t("terminalGone") : t("exited")
-					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: terminal_module_css_default.action,
+				missing && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FallbackPane, {
+					role: "alert",
+					title: t("terminalGone"),
+					actions: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+						size: "sm",
 						onClick: newTerminal,
 						children: t("terminalNew")
-					})]
+					})
+				}),
+				!missing && ended && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StatusLine, {
+					role: "status",
+					text: t("exited"),
+					action: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+						size: "sm",
+						onClick: newTerminal,
+						children: t("terminalNew")
+					})
 				}),
 				state.info !== void 0 && !missing && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TerminalScreen, {
 					model,
@@ -14670,15 +16655,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 					scheme,
 					label: t("terminal")
 				}),
-				state.error !== void 0 && state.issue === void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
-					className: terminal_module_css_default.error,
-					role: "alert",
-					children: [
-						t("terminalError"),
-						": ",
-						state.error
-					]
-				})
+				state.error !== void 0 && state.issue === void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ErrorBlock, { message: `${t("terminalError")}: ${state.error}` })
 			]
 		});
 	}
@@ -14734,6 +16711,7 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 			xterm.loadAddon(addon);
 			xterm.open(node);
 			xterm.textarea?.setAttribute("aria-label", label);
+			xterm.attachCustomKeyEventHandler((event) => terminalClipboardKey(event, xterm, navigator.clipboard));
 			emulator.current = xterm;
 			fit.current = addon;
 			lastRevision.current = 0;
@@ -14822,7 +16800,6 @@ globalThis.__dshChunks__["terminal"] = (require) => {
 		xterm.resize(cols, rows);
 		model.resize(cols, rows);
 	}
-	//#endregion
 	exports.TerminalBottomView = TerminalBottomView;
 	return module.exports;
 };

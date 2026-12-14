@@ -1,30 +1,22 @@
 /** Retain completed CI packages for later manual publication. */
+import { validateDesktopUploadFiles } from './desktop-upload-plan.ts'
 import { appendFile, readFile } from 'node:fs/promises'
-import { dirname, isAbsolute, join, resolve } from 'node:path'
-import { desktopTargetBuildPaths, resolveDesktopBuildTarget } from './desktop-build-paths.mjs'
-import { desktopBuildRecordFilename, desktopUpdateMetadataFilename, resolveDesktopUpdateChannel } from './desktop-auto-update-environment.mjs'
+import { join, resolve } from 'node:path'
+import { desktopTargetPlatform, desktopTargetBuildPaths, resolveDesktopBuildTarget } from './desktop-build-paths.mjs'
+import { desktopReleasesRoot } from '@deepseek-ai/dsh-desktop-publisher/desktop-releases-root.ts'
+import { desktopBuildRecordFilename, desktopUpdateMetadataFilename, resolveDesktopUpdateChannel } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { loadDesktopPackageEnvironment } from './desktop-package-environment.mjs'
-import { retainDesktopRelease, type DesktopRetainedSource } from './desktop-release-store.ts'
+import { retainDesktopRelease, type DesktopRetainedSource } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
 import { validateDesktopBuildVersion } from './desktop-build-version.mjs'
-import { desktopPublishRunnersSchema } from './desktop-publish-targets.ts'
-import { desktopPublishQualificationError } from './desktop-publish-qualification.mjs'
+import { desktopPublishRunnersSchema } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-targets.ts'
+import { desktopPublishQualificationError } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-qualification.mjs'
+
+export { desktopReleasesRoot } from '@deepseek-ai/dsh-desktop-publisher/desktop-releases-root.ts'
 
 function required(env: NodeJS.ProcessEnv, name: string): string {
   const value = env[name]
   if (!value) throw new Error(`desktop retention: ${name} is required`)
   return value
-}
-
-/**
- * Resolve the persistent release root without assuming a particular user's home directory.
- * @param env Machine packaging configuration; an explicit releases directory overrides its sibling default.
- * @returns Absolute directory outside the disposable checkout.
- */
-export function desktopReleasesRoot(env: NodeJS.ProcessEnv): string {
-  const configured = required(env, 'DSH_PACKAGING_CONFIG_DIR')
-  const root = env.DSH_DESKTOP_RELEASES_DIR || join(dirname(configured), 'releases')
-  if (!isAbsolute(configured) || !isAbsolute(root)) throw new Error('desktop retention: machine directories must be absolute')
-  return root
 }
 
 /**
@@ -53,14 +45,17 @@ export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(
   const target = resolveDesktopBuildTarget(env)
   const runnerLabel = resolveDesktopRetentionRunner(env)
   const windows = target === 'win-x64'
-  const platform = windows ? 'win32' : 'darwin'
+  const linux = target === 'linux-x64'
+  const { platform } = desktopTargetPlatform(target)
   const settings = loadDesktopPackageEnvironment(platform, env, appRoot, { unsigned: true })
   const preset = settings.DSH_PACKAGING_PRESET
   if (preset !== 'test' && preset !== 'production') throw new Error('desktop retention: a machine preset is required')
   if (windows && !['signed', 'unsigned'].includes(env.PACKAGE_SIGNING ?? '')) throw new Error('desktop retention: invalid signing selection')
-  if (!windows && !['true', 'false'].includes(env.PACKAGE_SKIP_NOTARIZATION ?? '')) throw new Error('desktop retention: invalid notarization selection')
-  const qualification = windows ? (env.PACKAGE_SIGNING === 'signed' ? 'signed' : 'unsigned')
-    : (env.PACKAGE_SKIP_NOTARIZATION === 'true' ? 'unnotarized' : 'notarized')
+  if (!windows && !linux && !['true', 'false'].includes(env.PACKAGE_SKIP_NOTARIZATION ?? '')) throw new Error('desktop retention: invalid notarization selection')
+  let qualification: DesktopRetainedSource['qualification']
+  if (linux) qualification = 'appimage'
+  else if (windows) qualification = env.PACKAGE_SIGNING === 'signed' ? 'signed' : 'unsigned'
+  else qualification = env.PACKAGE_SKIP_NOTARIZATION === 'true' ? 'unnotarized' : 'notarized'
   const product: { version: string } = JSON.parse(await readFile(join(appRoot, 'package.json'), 'utf8'))
   const version = validateDesktopBuildVersion(required(env, 'PACKAGE_VERSION'), product.version)
   const source: DesktopRetainedSource = {
@@ -79,11 +74,26 @@ export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(
     ? join(paths.root, mode) : join(appRoot, '.desktop-build', 'targets', target, mode)
   const base = `deepseek-harness-${version}-${windows ? 'win-x64' : target}`
   const debugSuffix = qualification === 'unnotarized' ? '-unnotarized' : qualification === 'unsigned' ? '-unsigned' : ''
-  const names = windows ? [`${base}${debugSuffix}.exe`] : [`${base}${debugSuffix}.dmg`, `${base}${debugSuffix}.zip`]
-  if (qualification === 'signed' || qualification === 'notarized') {
-    names.push(`${base}.${windows ? 'exe' : 'zip'}.blockmap`, desktopBuildRecordFilename(target), desktopUpdateMetadataFilename(version, platform, source.channel))
+  let names: string[]
+  let verifyCopies: ((directory: string) => Promise<void>) | undefined
+  if (linux) {
+    const validate = async (directory: string) => {
+      const release = await validateDesktopUploadFiles(target, {
+        environment: settings, artifactsRoot: directory, packagedProductVersion: product.version,
+      })
+      if (release.version !== version || release.commit !== source.commit) throw new Error('desktop retention: completion record differs from package identity')
+      return release
+    }
+    const release = await validate(artifacts)
+    names = [...release.artifacts.map(file => file.filename), desktopBuildRecordFilename(target)]
+    verifyCopies = async (directory) => { await validate(directory) }
+  } else {
+    names = windows ? [`${base}${debugSuffix}.exe`] : [`${base}${debugSuffix}.dmg`, `${base}${debugSuffix}.zip`]
+    if (qualification === 'signed' || qualification === 'notarized') {
+      names.push(`${base}.${windows ? 'exe' : 'zip'}.blockmap`, desktopBuildRecordFilename(target), desktopUpdateMetadataFilename(version, platform, source.channel))
+    }
   }
-  const retained = await retainDesktopRelease(desktopReleasesRoot(env), source, names.map(name => join(artifacts, name)))
+  const retained = await retainDesktopRelease(desktopReleasesRoot(env), source, names.map(name => join(artifacts, name)), verifyCopies)
   if (env.GITHUB_OUTPUT) await appendFile(env.GITHUB_OUTPUT, `directory=${retained}\nrunner=${runnerLabel}\nrunner-name=${source.runnerName}\nattempt=${source.attempt}\n`)
   const nextStep = desktopPublishQualificationError(qualification)
     ?? `Publish separately with package_run_id=${env.GITHUB_RUN_ID} and package_run_attempt=${env.GITHUB_RUN_ATTEMPT}`

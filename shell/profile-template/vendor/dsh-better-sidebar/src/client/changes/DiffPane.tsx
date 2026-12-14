@@ -15,34 +15,41 @@
  * views the caller hosts (the graph commit's `details` card) sit ahead of
  * both. A read op has no `diff` tab — nothing changed. With one or zero tabs
  * the pane is byte-for-byte the strip-less preview of before.
+ *
+ * Closing the pane is ONE action, not a per-view one: while the strip is up,
+ * its right end carries the pane's close button, so the exit sits on the same
+ * row as the tabs and never moves or disappears with the active view. A
+ * strip-less preview keeps the button in the diff head (its only row).
  */
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
-import { IconCloseOutlineRegular, IconRefreshOutlineRegular, IconRightUpOutlineRegular, MarkdownDelegateProvider, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { Context } from '../../context-types.ts'
-import type { SessionScope } from '../api.ts'
-import { api, htmlUrl } from '../api.ts'
-import { hostTransportBase } from '../desktop-env.ts'
-import { t } from '../locales.ts'
-import { baseName } from '../paths.ts'
-import { resolveSidebarPath } from '../paths.ts'
-import { HTML_IFRAME_SANDBOX } from '../html-preview.ts'
-import type { SidebarDiffRef, SidebarTab } from '../state.ts'
+import { IconCloseOutlineRegular, IconFolderOpenOutlineRegular, IconRefreshOutlineRegular, IconRightUpOutlineRegular, IconShareOutlineRegular, MarkdownDelegateProvider, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { Context } from '../../shared/context-types.ts'
+import type { SessionScope } from '../shell/api.ts'
+import { api, htmlUrl } from '../shell/api.ts'
+import { hostHttpBase } from '../shell/desktop-env.ts'
+import { t } from '../locales/index.ts'
+import { baseName } from '../explorer/paths.ts'
+import { resolveSidebarPath } from '../explorer/paths.ts'
+import { HtmlPreviewFrame } from '../editor/HtmlPreviewFrame.tsx'
+import type { SidebarDiffRef, SidebarTab } from '../shell/state.ts'
 import { DiffRows, ReadRows } from '../diff/DiffRows.tsx'
-import { PdfView } from '../PdfView.tsx'
-import { BinaryDownload } from '../binary-download.tsx'
+import { PdfView } from '../editor/PdfView.tsx'
+import { BinaryDownload } from '../editor/BinaryDownload.tsx'
 import { DiffFiles } from '../diff/DiffFiles.tsx'
 import { langOfPath } from '../diff/highlight.ts'
-import { buildDiffSegments, diffLines, diffStats, parseUnifiedDiff, unifiedSegments, type DiffRow } from '../diff/rows.ts'
+import { buildDiffSegments, diffLines, diffStats, displayPath, parseUnifiedDiff, unifiedSegments, type DiffRow, type ParsedDiff } from '../diff/rows.ts'
 import { useGitDiffTarget } from '../diff/use-git-diff.ts'
+import type { CommitFileChange } from './CommitDetails.tsx'
 import { parseReadContent, parseReadLines, type FileOp } from './ops.ts'
-import { redactText } from '../redact.ts'
-import { rewriteLocalImageUrls } from '../markdown-images.ts'
-import { markdownTextProps } from '../markdown-labels.tsx'
-import { useMarkdownSurface } from '../use-markdown-surface.ts'
-import { splitMermaidBlocks } from '../mermaid-blocks.ts'
-import { LazyMermaidMarkdown } from '../mermaid-lazy.tsx'
-import { createFrameBatcher } from '../frame-batcher.ts'
-import { Chip, IconButton, Notice, StatusBadge } from '../ui/index.ts'
+import { redactText } from '../shell/redact.ts'
+import { createMarkdownPathImages } from '../editor/markdown-images.ts'
+import { markdownTextProps } from '../editor/markdown-labels.tsx'
+import { createOpenInApp } from '../explorer/open-in-app.ts'
+import { useMarkdownSurface } from '../editor/use-markdown-surface.ts'
+import { splitMermaidBlocks } from '../editor/mermaid-blocks.ts'
+import { LazyMermaidMarkdown } from '../editor/MermaidLazy.tsx'
+import { createFrameBatcher } from '../shell/frame-batcher.ts'
+import { Chip, IconButton, Notice, StatusBadge, Tabs } from '../ui/index.ts'
 import css from './changes.module.css'
 import diffCss from '../diff/diff.module.css'
 
@@ -96,13 +103,11 @@ function diffOf(op: FileOp, prior: string | undefined): readonly DiffRow[] {
 export function HtmlRenderPreview(props: { src: string; title: string }) {
   return (
     <div className={css.htmlPane}>
-      <iframe
+      <HtmlPreviewFrame
         className={css.htmlFrame}
         title={props.title}
         src={props.src}
-        sandbox={HTML_IFRAME_SANDBOX}
-        referrerPolicy="no-referrer"
-        allow=""
+        sandboxed
       />
     </div>
   )
@@ -125,54 +130,28 @@ export interface PaneTab {
  * the only tab stop, and Left/Right/Home/End move focus AND selection (the
  * standard automatic-activation model). Born as the bottom pane's strip
  * (details / diff). Rendered only when the caller hosts more than one view,
- * so a diff-only preview never grows a strip.
+ * so a diff-only preview never grows a strip. It is the flexible half of the
+ * pane's strip row: the row's own chrome (border, padding, the close button
+ * after it) belongs to the caller, not to the tablist.
  */
 export function PaneTabStrip(props: { tabs: readonly PaneTab[]; active: string; onSelect(id: string): void; className?: string; label?: string }) {
-  const buttons = useRef<(HTMLButtonElement | null)[]>([])
-  const move = (to: number): void => {
-    const count = props.tabs.length
-    if (count === 0) return
-    const index = ((to % count) + count) % count
-    props.onSelect(props.tabs[index]!.id)
-    buttons.current[index]?.focus()
-  }
-  return (
-    <div className={props.className === undefined ? css.paneTabs : `${css.paneTabs} ${props.className}`}
-      role="tablist" aria-label={props.label}>
-      {props.tabs.map((tab, index) => (
-        <button
-          key={tab.id}
-          ref={(node) => { buttons.current[index] = node }}
-          type="button"
-          role="tab"
-          className={css.paneTab}
-          data-active={tab.id === props.active ? 'true' : undefined}
-          aria-selected={tab.id === props.active}
-          tabIndex={tab.id === props.active ? 0 : -1}
-          onClick={() => { props.onSelect(tab.id) }}
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowRight') { event.preventDefault(); move(index + 1) }
-            else if (event.key === 'ArrowLeft') { event.preventDefault(); move(index - 1) }
-            else if (event.key === 'Home') { event.preventDefault(); move(0) }
-            else if (event.key === 'End') { event.preventDefault(); move(props.tabs.length - 1) }
-          }}
-        >{tab.label}</button>
-      ))}
-    </div>
-  )
+  return <Tabs value={props.active} options={props.tabs.map(tab => ({ value: tab.id, label: tab.label }))}
+    onChange={props.onSelect} ariaLabel={props.label ?? t('changesDiffTab')}
+    className={props.className === undefined ? css.paneTabs : `${css.paneTabs} ${props.className}`} />
 }
 
 /** The reading-mode body of one markdown op target: the shared MarkdownText
- *  pass (local image destinations already rewritten to the media route by
- *  the caller). Mermaid fences render through the same chunk-resident
- *  renderer the editor preview uses (one MarkdownText pass with the fences
- *  lifted out); the plain path stays byte-for-byte for documents without
- *  any.
+ *  pass. Mermaid fences render through the same chunk-resident renderer the
+ *  editor preview uses (one MarkdownText pass with the fences lifted out); the
+ *  plain path stays byte-for-byte for documents without any.
  *
  *  The body is also a markdown SURFACE: heading slugs, anchor jumps and `.md`
  *  link claiming, with relative targets resolved against the previewed file's
- *  own directory (see use-markdown-surface). */
-function MdReadingView(props: { text: string; ctx: Context; scope: SessionScope; path: string }) {
+ *  own directory (see use-markdown-surface). Local images resolve through the
+ *  owner's `pathImages` vocabulary, based on the PAGE base — the same shape the
+ *  editor preview uses (see markdown-images.ts): a transport-origin http URL
+ *  would be cross-site and rejected from the desktop shell's page. */
+function MdReadingView(props: { text: string; ctx: Context; scope: SessionScope; path: string; filePath: string }) {
   const codeLabels = {
     copyLabel: t('copy'),
     copiedLabel: t('copied'),
@@ -186,8 +165,9 @@ function MdReadingView(props: { text: string; ctx: Context; scope: SessionScope;
     cwd: props.scope.cwd,
     path: props.path,
   })
-  // The caller already rewrote local IMAGE destinations; this pass is the link
-  // half (and is idempotent, so the two can be composed in either order).
+  const pathImages = createMarkdownPathImages(props.scope, props.filePath, hostHttpBase())
+  // The caller's link pass (surface.rewrite) is idempotent and leaves image
+  // destinations to the vocabulary above.
   const text = surface.rewrite(props.text)
   const hasMermaid = splitMermaidBlocks(text).some((block) => block.kind === 'mermaid')
   return (
@@ -195,8 +175,8 @@ function MdReadingView(props: { text: string; ctx: Context; scope: SessionScope;
       <div className={css.mdBody}>
         <MarkdownDelegateProvider openFile={surface.openFile}>
           {hasMermaid
-            ? <LazyMermaidMarkdown text={text} codeLabels={codeLabels} />
-            : <MarkdownText {...markdownTextProps(text, codeLabels)} />}
+            ? <LazyMermaidMarkdown text={text} codeLabels={codeLabels} pathImages={pathImages} />
+            : <MarkdownText {...markdownTextProps(text, codeLabels, pathImages)} />}
         </MarkdownDelegateProvider>
       </div>
     </div>
@@ -221,6 +201,18 @@ export function diffTabOf(ref: SidebarDiffRef): SidebarTab {
   }
 }
 
+/** What a caller-hosted view receives from the pane (see {@link DiffPaneProps.bodies}). */
+export interface PaneBodyContext {
+  /** The git target's patch parse, or null while it loads / for op targets. */
+  parsed: ParsedDiff | null
+  /** The commit's changed files, in patch order ([] for non-commit targets). */
+  files: readonly CommitFileChange[]
+  /** Show one file of the previewed commit in the content tab. */
+  onOpenFile(path: string): void
+  /** The file the content tab currently shows ('' before one is chosen). */
+  selectedPath: string
+}
+
 export interface DiffPaneProps {
   target: ChangesPreview
   ctx: Context
@@ -236,8 +228,12 @@ export interface DiffPaneProps {
    *  id with nothing to show renders its empty state instead of vanishing).
    *  Omitted, the set is composed from what this target actually offers. */
   tabs?: readonly PaneTab[]
-  /** Bodies for ids the pane does not build itself (the caller's views). */
-  bodies?: Readonly<Record<string, ReactNode>>
+  /** Bodies for ids the pane does not build itself (the caller's views). A
+   *  body may be a function: the pane hands it what only the pane holds — the
+   *  git target's patch parse, the changed-file summary and the commit file
+   *  opener — so the details card can list a commit's files without loading
+   *  the patch a second time. */
+  bodies?: Readonly<Record<string, ReactNode | ((body: PaneBodyContext) => ReactNode)>>
   /** The active tab id; an id not listed lands on the built-in home. */
   activeTab?: string
   onSelectTab?(id: string): void
@@ -255,7 +251,29 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
   /** The git target when it is a WORKTREE file (the only git target with a
    *  content view, and the only one carrying a `path`). */
   const gitWorktree = gitRef !== null && gitRef.kind === 'worktree' ? gitRef : null
+  /** The git target when it is a COMMIT: the only one whose content view
+   *  reads a historical revision instead of the live worktree file. */
+  const gitCommit = gitRef !== null && gitRef.kind === 'commit' ? gitRef : null
   const { loading, error, diffText, untracked, refresh, resolveFold } = useGitDiffTarget(gitRef, scope)
+  /** The host's "open / reveal outside the GUI" capability. Probed once per
+   *  pane: a desktop-less deployment hides the two exits instead of offering
+   *  dead buttons. */
+  const openInApp = useMemo(() => createOpenInApp(ctx), [ctx])
+  const [appReady, setAppReady] = useState(() => openInApp.available() === true)
+  useEffect(() => {
+    const known = openInApp.available()
+    if (known !== null) {
+      setAppReady(known)
+      return
+    }
+    let cancelled = false
+    void openInApp.probe().then((ok) => {
+      if (!cancelled) setAppReady(ok)
+    }).catch(() => {
+      if (!cancelled) setAppReady(false)
+    })
+    return () => { cancelled = true }
+  }, [openInApp])
 
   // ── The pane's views, resolved BEFORE anything loads: which tabs exist and
   //    which one is on screen. Computed from raw target facts (`kind` and
@@ -280,7 +298,7 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
    *  ops have one whatever they did, and a git WORKTREE file has one too (the
    *  file itself, next to its patch). */
   const hasContentTab = target.kind === 'git'
-    ? target.ref.kind === 'worktree'
+    ? target.ref.kind === 'worktree' || target.ref.kind === 'commit'
     : opKind !== null && !opError && (opKind === 'read' || mdOp || htmlOp || pdfOp)
   const hasDiffTab = target.kind === 'git' || (opKind !== null && (opKind !== 'read' || opError))
   /** The host may PIN the tab set (the changes tab pins details/content/diff
@@ -423,11 +441,12 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
     () => (contentSrc === '' ? [] : contentSrc.split('\n').map((text, index) => ({ line: index + 1, text }))),
     [contentSrc],
   )
+  /** Reading mode receives the source as authored: local images resolve
+   *  through the surface's `pathImages` vocabulary in `MdReadingView` (the
+   *  source rewrite below cannot vouch for them from the desktop shell). */
   const contentText = useMemo(
-    () => (mdOp && !contentRaw && contentSrc !== ''
-      ? rewriteLocalImageUrls(contentSrc, scope, contentPath, hostTransportBase())
-      : ''),
-    [mdOp, contentRaw, contentSrc, scope, contentPath],
+    () => (mdOp && !contentRaw ? contentSrc : ''),
+    [mdOp, contentRaw, contentSrc],
   )
   const htmlRenderSrc = useMemo(
     () => (htmlOp && contentAbs !== '' ? htmlUrl(scope, contentAbs) : ''),
@@ -455,6 +474,95 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
     }
     return { added, deleted }
   }, [gitParsed])
+
+  /** The commit's changed files, straight off the shared parse: the details
+   *  card lists exactly what the patch shows, counts included. */
+  const commitFiles = useMemo<readonly CommitFileChange[]>(() => {
+    if (gitCommit === null || gitParsed === null) return []
+    return gitParsed.files.map((file) => {
+      const stats = diffStats(unifiedSegments(file))
+      return {
+        path: displayPath(file.newPath === '/dev/null' ? file.oldPath : file.newPath),
+        additions: stats.added,
+        deletions: stats.deleted,
+        binary: file.binary,
+        deleted: file.newPath === '/dev/null',
+      }
+    })
+  }, [gitCommit, gitParsed])
+
+  // ── The `content` tab of a COMMIT target: one file of that revision, whole.
+  //    The diff answers "what changed"; this answers "what is in it" — the
+  //    question the pane used to answer with an empty state. The selected file
+  //    defaults to the first one the patch can show as text; the details
+  //    card's file rows switch it. ──────────────────────────────────────────
+  const [commitPath, setCommitPath] = useState('')
+  const commitFile = useMemo(() => {
+    if (commitFiles.length === 0) return undefined
+    return commitFiles.find(file => file.path === commitPath)
+      ?? commitFiles.find(file => !file.binary && !file.deleted)
+      ?? commitFiles[0]
+  }, [commitFiles, commitPath])
+  const [commitContent, setCommitContent] = useState<
+    { status: 'idle' | 'loading' } | { status: 'text'; text: string } | { status: 'missing' } | { status: 'error'; error: string }
+  >({ status: 'idle' })
+  /** The scope the commit's blob reads must run in: the commit's OWN
+   *  repository. A container workspace (session cwd = the aggregate repo)
+   *  previews child-repo commits, and without `repoRoot` the read runs in the
+   *  container, where the commit does not exist — git fails, `git.show`
+   *  answers null, and every file of the commit read as deleted. */
+  const commitScope = useMemo<SessionScope>(() => ({
+    sessionId: scope.sessionId,
+    cwd: scope.cwd,
+    ...(gitCommit?.repoRoot !== undefined ? { repoRoot: gitCommit.repoRoot } : {}),
+  }), [scope.sessionId, scope.cwd, gitCommit?.repoRoot])
+  useEffect(() => {
+    // Nothing to read until the content view is the one on screen: opening a
+    // commit's patch must not also pull a file of that revision.
+    if (gitCommit === null || active !== 'content' || commitFile === undefined || commitFile.binary) {
+      setCommitContent({ status: 'idle' })
+      return
+    }
+    const controller = new AbortController()
+    setCommitContent({ status: 'loading' })
+    // A file the commit DELETED has no blob at that revision; its content
+    // lives in the parent, which is exactly what a deletion review reads.
+    const rev = commitFile.deleted ? `${gitCommit.hashFull}^` : gitCommit.hashFull
+    api.gitShow(commitScope, rev, commitFile.path, gitCommit.worktree, controller.signal)
+      .then((result) => {
+        if (controller.signal.aborted) return
+        setCommitContent(result.content === null ? { status: 'missing' } : { status: 'text', text: result.content })
+      })
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return
+        setCommitContent({ status: 'error', error: reason instanceof Error ? reason.message : String(reason) })
+      })
+    return () => { controller.abort() }
+  }, [gitCommit, commitFile, commitScope, active, refreshSeq])
+  const commitLines = useMemo(
+    () => (commitContent.status === 'text'
+      ? commitContent.text.split('\n').map((text, index) => ({ line: index + 1, text }))
+      : []),
+    [commitContent],
+  )
+  /** Show ONE file of the previewed commit in the content tab (the details
+   *  card's file rows call this). */
+  const openCommitFile = (path: string): void => {
+    setCommitPath(path)
+    onSelectTab?.('content')
+  }
+  /** The caller-hosted views, resolved against this pane's own material. */
+  const bodyOf = (id: string): ReactNode => {
+    const body = bodies?.[id]
+    return typeof body === 'function'
+      ? body({
+        parsed: gitParsed,
+        files: commitFiles,
+        onOpenFile: openCommitFile,
+        selectedPath: commitFile?.path ?? '',
+      })
+      : body
+  }
 
   // ── Resize: drag the top handle; commit on release (persisted by the
   //    shell). Arrow keys resize by a step for keyboard users. ────────────
@@ -491,6 +599,11 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
   const title = target.kind === 'op'
     ? target.path
     : target.ref.kind === 'worktree' ? target.ref.path : `${target.ref.hash} ${target.ref.subject}`
+  /** The head's own caption: on a commit's content tab it names the FILE being
+   *  read, not the commit (the hash badge already carries the commit). */
+  const paneTitle = active === 'content' && gitCommit !== null && commitFile !== undefined
+    ? commitFile.path
+    : title
   const stats = gitStats ?? (target.kind === 'op' && op !== null && op.kind !== 'read' && !op.isError ? opStats : null)
 
   const handle = (
@@ -507,7 +620,26 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
       }}
     />
   )
-  const strip = hasStrip ? <PaneTabStrip tabs={allTabs} active={active} onSelect={onSelectTab ?? (() => {})} /> : null
+  /** The pane's ONE close affordance. While the strip is up it rides the
+   *  strip row's right end (see `strip`), so closing the pane never depends on
+   *  which view is on screen; a strip-less preview keeps it in the diff head,
+   *  its only row. */
+  const closeButton = (
+    <IconButton
+      size="sm"
+      icon={<IconCloseOutlineRegular size={14} />}
+      label={t('changesClosePreview')}
+      onClick={onClose}
+    />
+  )
+  const strip = hasStrip
+    ? (
+      <div className={css.paneStrip}>
+        <PaneTabStrip tabs={allTabs} active={active} onSelect={onSelectTab ?? (() => {})} />
+        {closeButton}
+      </div>
+    )
+    : null
 
   // A caller-hosted view (the graph commit's card) takes over the head AND
   // the body: same frame, same handle, same height behaviour — only the
@@ -517,7 +649,7 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
       <div className={css.diffPane} style={{ height: paneHeight }}>
         {handle}
         {strip}
-        <div className={css.altBody}>{bodies?.[active] ?? <PaneEmpty text={t('changesNoContent')} />}</div>
+        <div className={css.altBody}>{bodyOf(active) ?? <PaneEmpty text={t('changesNoContent')} />}</div>
       </div>
     )
   }
@@ -543,8 +675,33 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
       : contentView === 'html'
         ? <HtmlRenderPreview src={htmlRenderSrc} title={title} />
         : contentView === 'md'
-          ? <MdReadingView text={contentText} ctx={ctx} scope={scope} path={contentPath} />
-          : gitWorktree !== null
+          ? <MdReadingView text={contentText} ctx={ctx} scope={scope} path={contentPath} filePath={contentAbs !== '' ? contentAbs : contentPath} />
+          : gitCommit !== null
+            ? (commitFile === undefined
+              ? <PaneEmpty text={t('changesNoContent')} />
+              : commitFile.binary
+                ? <div className={css.paneBody}><Notice kind="empty" tone="page">{t('commitFileBinary')}</Notice></div>
+                : commitContent.status === 'loading' || commitContent.status === 'idle'
+                  ? <div className={css.paneBody}><Notice kind="loading" tone="page">{t('loading')}</Notice></div>
+                  : commitContent.status === 'error'
+                    ? <div className={css.paneBody}><Notice kind="error">{t('diffLoadError')}: {commitContent.error}</Notice></div>
+                    : commitContent.status === 'missing'
+                      // A deleted file whose parent cannot be read keeps the
+                      // label alone; anything else is a real load failure.
+                      ? (
+                        <div className={css.paneBody}>
+                          {commitFile.deleted
+                            ? <Notice kind="hint" tone="inline">{t('commitFileDeleted')}</Notice>
+                            : <Notice kind="error">{t('diffLoadError')}: {commitFile.path}</Notice>}
+                        </div>
+                      )
+                      : (
+                        <div className={css.paneBody}>
+                          {commitFile.deleted && <Notice kind="hint" tone="inline">{t('commitFileDeleted')}</Notice>}
+                          <ReadRows lines={commitLines} lang={langOfPath(commitFile.path)} />
+                        </div>
+                      ))
+            : gitWorktree !== null
             ? (gitContent.status === 'loading' || gitContent.status === 'idle'
               ? <div className={css.paneBody}><Notice kind="loading" tone="page">{t('loading')}</Notice></div>
               : gitContent.status === 'error'
@@ -579,7 +736,7 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
         {target.kind === 'git' && target.ref.kind === 'commit' && (
           <StatusBadge tone="neutral">{target.ref.hash}</StatusBadge>
         )}
-        <span className={css.diffPath} title={title}>{title}</span>
+        <span className={css.diffPath} title={paneTitle}>{paneTitle}</span>
         {active === 'diff' && stats !== null && (stats.added > 0 || stats.deleted > 0) && (
           <span className={css.diffStats}>
             {stats.added > 0 && <span className={diffCss.statAdd}>+{String(stats.added)}</span>}
@@ -605,6 +762,22 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
               icon={<IconRightUpOutlineRegular size={14} />}
               label={t('changesOpenDiffTab')}
               onClick={onExpand}
+            />
+          </>
+        )}
+        {(gitWorktree !== null || target.kind === 'op') && contentAbs !== '' && appReady && (
+          <>
+            <IconButton
+              size="sm"
+              icon={<IconFolderOpenOutlineRegular size={14} />}
+              label={t('editorOpenInFileManager')}
+              onClick={() => { void openInApp.reveal(contentAbs) }}
+            />
+            <IconButton
+              size="sm"
+              icon={<IconShareOutlineRegular size={14} />}
+              label={t('openWithMenu')}
+              onClick={() => { void openInApp.open(contentAbs) }}
             />
           </>
         )}
@@ -634,12 +807,7 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
             onClick={() => { setContentRaw(value => !value) }}
           />
         )}
-        <IconButton
-          size="sm"
-          icon={<IconCloseOutlineRegular size={14} />}
-          label={t('changesClosePreview')}
-          onClick={onClose}
-        />
+        {hasStrip ? null : closeButton}
       </div>
       {active === 'content'
         ? (hasContentTab ? contentBody : <PaneEmpty text={t('changesNoContent')} />)
@@ -691,7 +859,7 @@ export function DiffPane({ target, ctx, scope, height, onHeightCommit, onClose, 
                       )}
                     </div>
                   ))
-        : (bodies?.[active] ?? <PaneEmpty text={t('changesNoContent')} />)}
+        : (bodyOf(active) ?? <PaneEmpty text={t('changesNoContent')} />)}
     </div>
   )
 }

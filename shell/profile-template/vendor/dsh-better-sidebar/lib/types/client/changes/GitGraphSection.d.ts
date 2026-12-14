@@ -8,8 +8,8 @@
  * selected; it owns its own bounded page (`git.graph`) and reports the
  * selected commit upward for the tab's bottom pane (`details` tab). */
 import { type MouseEvent } from 'react';
-import { api, type SessionScope } from '../api.ts';
-import type { SidebarDiffRef } from '../state.ts';
+import { api, type SessionScope } from '../shell/api.ts';
+import type { SidebarDiffRef } from '../shell/state.ts';
 type GraphPage = Awaited<ReturnType<typeof api.gitGraph>>;
 /** One commit row of the graph page. */
 export type GraphEntry = GraphPage['entries'][number];
@@ -24,6 +24,10 @@ export interface GraphDetailsSelection {
 export interface GitGraphSectionProps {
     scope: SessionScope;
     worktree?: string;
+    /** A full branch ref to filter by; absent shows every branch. */
+    branch?: string;
+    /** Reports the branch inventory upward for the header's picker. */
+    onBranches?: (branches: GraphPage['branches']) => void;
     visible: boolean;
     refreshTick?: number;
     onPreview: (ref: SidebarDiffRef) => void;
@@ -70,5 +74,5 @@ export declare function RefPill({ pill, slot }: {
     pill: RefPillModel;
     slot?: number;
 }): import("react").JSX.Element;
-export declare function GitGraphSection({ scope, worktree, visible, refreshTick, onPreview, selectedRef, onClearPreview, onDetailsChange, onContextMenu }: GitGraphSectionProps): import("react").JSX.Element;
+export declare function GitGraphSection({ scope, worktree, branch, visible, refreshTick, onPreview, selectedRef, onClearPreview, onDetailsChange, onContextMenu, onBranches }: GitGraphSectionProps): import("react").JSX.Element;
 export {};

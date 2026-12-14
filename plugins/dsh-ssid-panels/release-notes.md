@@ -1,48 +1,41 @@
-# v1.1.13
+# v1.1.14
 
-**发布日期**：2026-11-20
+**发布日期**：2026-12-14
 
 ## 内置升级
 
-- DSH 内核：`0.2.2-rc.3` → **`0.2.2-rc.5`**（跨 rc.4、rc.5 两个版本，共 13 个提交；其中一条 liveshare 测试改动以 patch-id 相同的 cherry-pick 重复落地，净贡献 0 行）
+- DSH 内核：`0.2.2-rc.5` → **`0.3.0-rc.2`**（跨 0.2.3 与 0.3.0 两个 minor，共 5068 个提交；0.2.3 线没有 RC，内容一并进入本版）
 
 ## 新增
 
-- **便签插件 `@chaiyahang/dsh-scratchpad` 0.3.3**：左栏「便签」面板，随手记、边写边存。
-
-  - 多条便签：置顶、标签筛选、搜索、删除二次确认（删错 7 天内可撤销）
-  - 待办聚合：所有便签里的 `- [ ]` 汇总到一个视图，勾选即写回原便签
-  - 版本历史：每条保留最近 10 版正文
-  - 附件与 Markdown 预览；「发到对话」会把图片/文件作为真实附件送进输入框
-  - Agent 工具：`scratchpad_list` / `search` / `read` / `create` / `append` / `update` / `delete`
-  - 唤起：左栏入口，或 `⌘⇧S`（新建 `⌘⇧N`、聚焦搜索 `⌘⇧F`）
-
-  便签数据写在 `~/.dsh/scratchpad`，**不在 `storages-ssid` 里** —— 需要备份便签时得单独加这条路径。
-
-## 修复
-
-- **遮罩与保活的缺省值与设置页分叉**：设置页（插件侧）与壳各读一份 `~/.ssid/notify.json`，文件不存在时各退自己的默认值。此前壳侧沿用自建壳的旧值，于是「设置页写着 A、遮罩实际显示 B」，要重新保存一次配置才对得上。
-
-  现在壳侧对齐插件侧：遮罩默认文案 `程序执行中，勿动`（此前 `正在专注，稍后回复`）、默认浓度 `0.12`（此前 `0.86`，更透、能看见底层）、默认保活开启（此前缺省视为关）。
+- **代码审阅页**、**时间线**、**会话状态面板**与**会话未读**标记。
+- **MCP / CLI 连接器与账号授权**，以及 **Web 远程连接**。
+- **DeepSeek 会话导入 + 聊天模式**、**语音输入 / 朗读**、**侧栏对话**与 **IM**。
 
 ## 调整
 
-- **内核行为变化（跟随上游 rc.4）**：DeepSeek 官方请求现在**无条件**发送内容安全审查（`safety_check {level: high}`）。被拒时以 `CONTENT_REFUSED` 失败，**且不重试** —— 某些提问会直接看到这个错误码，而不是自动重试。这是上游行为，不是回归。
+- **随包插件跟到最新**：`@changfenhuang/dsh-genui` 0.18.0、`ds-harness-remote` 0.6.11、`dsh-better-sidebar` 0.35.1、`dsh-context` 0.95.1、`dsh-dream-skin` 11.29.0、`dsh-meme` 0.2.0、`dsh-session-manager` 0.8.0、`dsh-wechat` 0.17.2、`@chaiyahang/dsh-scratchpad` 0.9.0、`@playwright/mcp` 0.0.87。
 
-- **`dsh-node-appearance` 跟到 0.11.0**。
+- **`@max-null` 插件适配 0.3.0**：`dsh-skill-mcp-center` 0.8.4、`dsh-memory` 0.23.1、`dsh-jubensha` 0.1.2；其余 10 个声明 React 的插件跟到 React 19 类型与 0.3.0 dev 依赖后重编译。
 
-- **`@max-null/dsh-allostasis` pin 跟到 0.6.3**。
+- **`dsh-guardian` 不再随包**（模板已摘除）。
 
-- **隔离测试入口迁入仓库**：`start-dev.ps1` / `start-pkg.ps1` / `stop-dev.ps1` / `stop-pkg.ps1` 从工作区级目录 `.ssid-iso-test/` 迁到 `seek-soul-in-darkness/iso-test/`（受版本控制），运行时数据仍留在原处。对使用者无影响，旧路径保留转发桩。
+- **设备目录默认挂载**（`device-hub` / `ui-device-info`）：已认证浏览器把设备展示信息上报到**本机 Host** 的内存目录；不向外部网络发送。
 
-- **`start-dev.ps1` 新增运行时记录版本校验**：内核换代后起 dev 壳，会自动把开发项目的版本记录刷新成当前内核版本（此前「关于」页会一直显示换代前的版本）。
+## 修复
+
+- **MCP 面板在 0.3.0 下能刷出状态**：`dsh-skill-mcp-center` 0.8.4 改用 `ctx.tools.getAll()`（`ToolsService.schemas()` 在 0.3.0 已删除，否则面板轮询会 TypeError）。
+
+- **记忆写入不再被 UI 监听器抛错连累**：`dsh-memory` 0.23.1 给 `memory/changed` 的 11 处发出加了 try/catch（0.3.0 的 `ctx.emit` 会把监听器错误聚成 `AggregateError` 抛出）。
+
+- **剧本杀 AI 玩家恢复上桌**：`dsh-jubensha` 0.1.2 从已删除的 `agentTeams.spawnTeammate` / `listMembers` 迁移到 `ctx.subagents.startActivation` / `listDescendants`。
 
 ## 更新说明
 
-- **老用户升级**：插件集与内核随安装包一并更新，不需要手动操作。
+- **会话兼容（按会话的单向门）**：会话格式仍是 v4；事件词汇表 64 → 66，新增 `workspace-root/change` 与 `action-cards/decision`；`SessionOrigin` 扩为 `'subagent' | 'side' | 'rewind'`（旧内核遇到 `side` / `rewind` 会在 header 校验阶段判 corrupt）。**升级后默认组合不写这些值；一旦产生，回退到 0.2.2-rc.5 就打不开那些会话。**
 
-- **没跟随的一处**：rc.5 把 `web_search` 的出厂默认从「钉死 DeepSeek Search API」改成「按模型路由计算」（DeepSeek 模型会话走免费的 Messages search）。思灵的模板仍显式指定 `searchProvider: deepseek-search-api`，所以**搜索行为与本版之前相同**。要吃到新默认是独立的设计决策，不在本版。
+- **profile 自动摘除两条退役 bundle**：`deepseek-chat-import`、`personalized-recommendations`（功能不丢，web-app 已自带挂载）。摘除会写回 profile manifest，**回退内核不会撤销**；升级前快照在 `.ssid-build/upgrade-anchors/2026-12-14-pre-0.3.0-rc.2/`。
 
-- **会话兼容**：会话格式仍是 v4，事件词汇表逐字节未变，`rc.3 ↔ rc.5` 逻辑上双向可读，本版不引入任何条件性单向门。
+- **回退锚点**：`ssid-releases/ssid-1.1.13-win-x64-unsigned.exe`。
 
 - **macOS 版**：本版只有 Windows x64 未签名包，mac 包走 GitHub Actions 另行构建。

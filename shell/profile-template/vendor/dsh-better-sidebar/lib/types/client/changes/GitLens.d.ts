@@ -1,7 +1,7 @@
-import type { Context } from '../../context-types.ts';
-import type { SessionScope } from '../api.ts';
+import type { Context } from '../../shared/context-types.ts';
+import type { SessionScope } from '../shell/api.ts';
 import { type GraphDetailsSelection } from './GitGraphSection.tsx';
-import type { SidebarDiffRef, SidebarStore } from '../state.ts';
+import type { SidebarDiffRef } from '../shell/state.ts';
 /**
  * How many scopes' commit drafts are remembered. The lens is a kept-mounted tab
  * body, so this record lives for the page: without a bound, a session that
@@ -24,9 +24,6 @@ export declare const COMMIT_DRAFT_CAP = 32;
 export declare function withCommitDraft(prev: Record<string, string>, key: string, text: string): Record<string, string>;
 export interface GitLensProps {
     scope: SessionScope;
-    /** @deprecated The sidebar store is no longer read here (the fence guard it
-     *  fed is gone); the prop stays for the caller's shape. */
-    store: SidebarStore;
     onOpenFile: (path: string) => void;
     /** Preview one change in the shared bottom pane (worktree or commit ref). */
     onPreview: (ref: SidebarDiffRef) => void;

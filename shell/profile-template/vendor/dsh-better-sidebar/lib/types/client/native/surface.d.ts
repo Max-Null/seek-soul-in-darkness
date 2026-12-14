@@ -20,9 +20,9 @@
  *   on screen;
  * - layout state is memory-only, so a queued open is not durable either.
  */
-import type { Context } from '../../context-types.ts';
+import type { Context } from '../../shared/context-types.ts';
 import type { NativePathTab, SidebarSurface } from '../service.ts';
-import type { NativeTabRecords } from './tab-adapter.tsx';
+import type { NativeTabRecords } from './TabAdapter.tsx';
 /**
  * The observation "which session's seat is on screen": DSH 0.1.7 publishes it
  * as `ISidebarRight.mounted` (`ObservableSnapshot<SessionId | undefined>`, set

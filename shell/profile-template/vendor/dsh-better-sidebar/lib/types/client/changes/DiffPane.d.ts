@@ -15,11 +15,18 @@
  * views the caller hosts (the graph commit's `details` card) sit ahead of
  * both. A read op has no `diff` tab — nothing changed. With one or zero tabs
  * the pane is byte-for-byte the strip-less preview of before.
+ *
+ * Closing the pane is ONE action, not a per-view one: while the strip is up,
+ * its right end carries the pane's close button, so the exit sits on the same
+ * row as the tabs and never moves or disappears with the active view. A
+ * strip-less preview keeps the button in the diff head (its only row).
  */
 import { type ReactNode } from 'react';
-import type { Context } from '../../context-types.ts';
-import type { SessionScope } from '../api.ts';
-import type { SidebarDiffRef, SidebarTab } from '../state.ts';
+import type { Context } from '../../shared/context-types.ts';
+import type { SessionScope } from '../shell/api.ts';
+import type { SidebarDiffRef, SidebarTab } from '../shell/state.ts';
+import { type ParsedDiff } from '../diff/rows.ts';
+import type { CommitFileChange } from './CommitDetails.tsx';
 import { type FileOp } from './ops.ts';
 /**
  * Clamp one pane height to the pane's own bounds: never below the content
@@ -55,7 +62,9 @@ export interface PaneTab {
  * the only tab stop, and Left/Right/Home/End move focus AND selection (the
  * standard automatic-activation model). Born as the bottom pane's strip
  * (details / diff). Rendered only when the caller hosts more than one view,
- * so a diff-only preview never grows a strip.
+ * so a diff-only preview never grows a strip. It is the flexible half of the
+ * pane's strip row: the row's own chrome (border, padding, the close button
+ * after it) belongs to the caller, not to the tablist.
  */
 export declare function PaneTabStrip(props: {
     tabs: readonly PaneTab[];
@@ -66,6 +75,17 @@ export declare function PaneTabStrip(props: {
 }): import("react").JSX.Element;
 /** The diff tab a git preview expands into (the shell owns placement). */
 export declare function diffTabOf(ref: SidebarDiffRef): SidebarTab;
+/** What a caller-hosted view receives from the pane (see {@link DiffPaneProps.bodies}). */
+export interface PaneBodyContext {
+    /** The git target's patch parse, or null while it loads / for op targets. */
+    parsed: ParsedDiff | null;
+    /** The commit's changed files, in patch order ([] for non-commit targets). */
+    files: readonly CommitFileChange[];
+    /** Show one file of the previewed commit in the content tab. */
+    onOpenFile(path: string): void;
+    /** The file the content tab currently shows ('' before one is chosen). */
+    selectedPath: string;
+}
 export interface DiffPaneProps {
     target: ChangesPreview;
     ctx: Context;
@@ -81,8 +101,12 @@ export interface DiffPaneProps {
      *  id with nothing to show renders its empty state instead of vanishing).
      *  Omitted, the set is composed from what this target actually offers. */
     tabs?: readonly PaneTab[];
-    /** Bodies for ids the pane does not build itself (the caller's views). */
-    bodies?: Readonly<Record<string, ReactNode>>;
+    /** Bodies for ids the pane does not build itself (the caller's views). A
+     *  body may be a function: the pane hands it what only the pane holds — the
+     *  git target's patch parse, the changed-file summary and the commit file
+     *  opener — so the details card can list a commit's files without loading
+     *  the patch a second time. */
+    bodies?: Readonly<Record<string, ReactNode | ((body: PaneBodyContext) => ReactNode)>>;
     /** The active tab id; an id not listed lands on the built-in home. */
     activeTab?: string;
     onSelectTab?(id: string): void;

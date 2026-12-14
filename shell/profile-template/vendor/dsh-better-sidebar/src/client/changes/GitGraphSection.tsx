@@ -9,15 +9,15 @@
  * selected commit upward for the tab's bottom pane (`details` tab). */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import {
-  Button, IconBranchOutlineRegular, IconCheckOutlineRegular, IconGlobeOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import { api, SidebarApiError, type SessionScope } from '../api.ts'
-import type { SidebarDiffRef } from '../state.ts'
-import { relativeTime, t } from '../locales.ts'
-import { Notice } from '../ui/index.ts'
-import { AnchoredPopover } from '../AnchoredPopover.tsx'
+  IconBranchOutlineRegular, IconCheckOutlineRegular, IconGlobeOutlineRegular,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { api, SidebarApiError, type SessionScope } from '../shell/api.ts'
+import type { SidebarDiffRef } from '../shell/state.ts'
+import { relativeTime, t } from '../locales/index.ts'
+import { ActionButton, Notice } from '../ui/index.ts'
+import { AnchoredPopover } from '../shell/AnchoredPopover.tsx'
 import { edgePath, layoutGraph } from './graph-layout.ts'
-import { createFrameBatcher } from '../frame-batcher.ts'
+import { createFrameBatcher } from '../shell/frame-batcher.ts'
 import { windowedRange } from './git-graph-windowing.ts'
 import css from './graph.module.css'
 
@@ -38,6 +38,10 @@ export interface GraphDetailsSelection {
 export interface GitGraphSectionProps {
   scope: SessionScope
   worktree?: string
+  /** A full branch ref to filter by; absent shows every branch. */
+  branch?: string
+  /** Reports the branch inventory upward for the header's picker. */
+  onBranches?: (branches: GraphPage['branches']) => void
   visible: boolean
   refreshTick?: number
   onPreview: (ref: SidebarDiffRef) => void
@@ -136,8 +140,7 @@ export function RefPill({ pill, slot }: { pill: RefPillModel; slot?: number }) {
   </span>
 }
 
-export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onPreview, selectedRef, onClearPreview, onDetailsChange, onContextMenu }: GitGraphSectionProps) {
-  const [branch, setBranch] = useState('')
+export function GitGraphSection({ scope, worktree, branch = '', visible, refreshTick = 0, onPreview, selectedRef, onClearPreview, onDetailsChange, onContextMenu, onBranches }: GitGraphSectionProps) {
   const [page, setPage] = useState<GraphPage | null>(null)
   const [branches, setBranches] = useState<GraphPage['branches']>([])
   const [linearFallback, setLinearFallback] = useState(false)
@@ -245,13 +248,18 @@ export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onP
       }
       if (controller.signal.aborted || gen !== generation.current) return
       if (!append) setLinearFallback(fallback)
-      const next = append && previous ? {
-        ...result,
-        entries: [...previous.entries, ...result.entries.filter(entry => !previous.entries.some(old => old.hashFull === entry.hashFull))],
-      } : result
+      let next = result
+      if (append && previous) {
+        const previousHashes = new Set(previous.entries.map(entry => entry.hashFull))
+        next = {
+          ...result,
+          entries: [...previous.entries, ...result.entries.filter(entry => !previousHashes.has(entry.hashFull))],
+        }
+      }
       pageRef.current = next
       setPage(next)
       setBranches(next.branches)
+      onBranches?.(next.branches)
       const selection = selectionRef.current
       if (!append && selection?.kind === 'commit'
         && selection.worktree === worktree
@@ -275,7 +283,6 @@ export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onP
     // Clear history on real target/filter changes, never show another repo's rows.
     pageRef.current = null
     setPage(null)
-    setBranch('')
     setBranches([])
     setLinearFallback(false)
   }, [scope.sessionId, scope.cwd, scope.repoRoot, worktree])
@@ -337,26 +344,10 @@ export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onP
     kind: 'commit', hash: entry.hash, hashFull: entry.hashFull, subject: entry.subject,
     worktree, repoRoot: scope.repoRoot ?? page?.root,
   })
-  const chooseBranch = (value: string): void => {
-    onClearPreview?.()
-    active.current?.abort()
-    generation.current += 1
-    cancelHover()
-    setBranch(value)
-    pageRef.current = null
-    setPage(null)
-  }
-
   return <section className={css.root} aria-label={t('gitGraph')} data-git-graph
     data-graph-count={page?.entries.length ?? 0}>
     <div className={css.toolbar}>
-      {linearFallback && <div role="status">{t('graphLinearFallback')}</div>}
-      {!linearFallback && <select className={css.select} aria-label={t('graphBranchFilter')}
-        value={branch} onChange={event => { chooseBranch(event.target.value) }}>
-        <option value="">{t('graphAllBranches')}</option>
-        {branches.map(item => <option key={item.ref} value={item.ref}>{item.name}</option>)}
-        {branch && !branches.some(item => item.ref === branch) && <option value={branch}>{branch}</option>}
-      </select>}
+      {linearFallback && <Notice kind="hint" tone="inline" role="status">{t('graphLinearFallback')}</Notice>}
     </div>
     <div className={css.scroll} aria-busy={loading} ref={scrollRef} data-graph-scroll
       onScroll={() => {
@@ -366,9 +357,9 @@ export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onP
       }}>
       {error !== null && <div className={css.notice} role="alert">
         <Notice kind="warn">{stale ? t('graphStale') : t('graphLoadError')}{!stale && `: ${error}`}</Notice>
-        <Button onClick={() => { if (stale || !failedAppend.current) setRetry(value => value + 1); else void request(true) }}>{t('retry')}</Button>
+        <ActionButton onClick={() => { if (stale || !failedAppend.current) setRetry(value => value + 1); else void request(true) }}>{t('retry')}</ActionButton>
       </div>}
-      {loading && <div className={css.notice} role="status">{t('loading')}</div>}
+      {loading && <Notice kind="loading" role="status">{t('loading')}</Notice>}
       {!loading && !error && page !== null && page.entries.length === 0 && <div className={css.notice}>{t(page.isRepo ? 'graphEmpty' : 'notRepo')}</div>}
       {range.top > 0 && <div aria-hidden="true" data-graph-spacer="top" style={{ height: range.top }} />}
       {page?.entries.slice(range.start, range.end).map((entry, offset) => {
@@ -398,7 +389,7 @@ export function GitGraphSection({ scope, worktree, visible, refreshTick = 0, onP
       })}
       {range.bottom > 0 && <div aria-hidden="true" data-graph-spacer="bottom" style={{ height: range.bottom }} />}
       {page?.hasMore && !stale && <div className={css.notice} ref={sentinelRef} data-graph-sentinel>
-        <Button disabled={loading} onClick={() => { void request(true) }}>{t('graphLoadMore')}</Button>
+        <ActionButton disabled={loading} onClick={() => { void request(true) }}>{t('graphLoadMore')}</ActionButton>
       </div>}
     </div>
     {/* The middle information rung: more than the one-line row (author, both

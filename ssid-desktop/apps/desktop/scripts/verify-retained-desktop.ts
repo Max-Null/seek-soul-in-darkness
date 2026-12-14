@@ -3,8 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { DesktopRetainedManifest } from './desktop-release-store.ts'
-import type { DesktopPublishConfig } from './desktop-publish-config.ts'
+import type { DesktopRetainedManifest } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
+import type { DesktopPublishConfig } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-config.ts'
 import { verifyMacOSDiskImage, verifyMacOSNotarizedApplication } from './verify-macos-signature.mjs'
 
 /**
@@ -18,6 +18,12 @@ export async function verifyRetainedDesktopSignatures(
   directory: string, manifest: DesktopRetainedManifest, config: DesktopPublishConfig,
 ): Promise<void> {
   const { source } = manifest
+  if (source.target === 'linux-x64') {
+    if (process.platform !== 'linux' || process.arch !== 'x64' || source.preset !== 'test' || source.channel !== 'nightly' || source.qualification !== 'appimage') {
+      throw new Error('desktop publish: test nightly AppImage requires Linux x64')
+    }
+    return
+  }
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/KEY|SECRET|TOKEN|PASSWORD/iu.test(key)))
   const run = (command: string, args: string[]) => execFileSync(command, args, { env, encoding: 'utf8', timeout: 120_000, maxBuffer: 16 * 1024 * 1024 })
   if (source.target === 'win-x64') {

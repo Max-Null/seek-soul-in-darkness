@@ -1,5 +1,5 @@
-import type { SessionScope } from '../api.ts';
-import type { SidebarDiffRef } from '../state.ts';
+import type { SessionScope } from '../shell/api.ts';
+import type { SidebarDiffRef } from '../shell/state.ts';
 import { type DiffFile, type DiffRow, type FoldSegment } from './rows.ts';
 /** The loaded state of one git diff target. */
 export interface GitDiffTarget {

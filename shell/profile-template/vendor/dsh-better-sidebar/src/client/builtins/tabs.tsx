@@ -18,55 +18,48 @@
  * can never become a second right-Sidebar terminal capsule beside the host's
  * own. See docs/plans/2026-10-05-bottom-terminal-tab.md.
  */
-import { IconCodeOutlineRegular, IconPanelLeftOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconCodeOutlineRegular, IconPanelLeftOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import {
   changesTabIcon, filesTabIcon, sidechatTabIcon, tasksTabIcon, terminalTabIcon,
 } from './tab-icons.tsx'
-import { t } from '../locales.ts'
-import { openSidebarFile } from '../sidebar-file.ts'
-import { EditorHost } from '../EditorHost.tsx'
-import { OpenWithSettings } from '../open-with-settings.tsx'
+import { t } from '../locales/index.ts'
+import { openSidebarFile } from '../explorer/sidebar-file.ts'
+import { EditorHost } from '../editor/EditorHost.tsx'
+import { OpenWithSettings } from '../explorer/OpenWithSettings.tsx'
 import { CommitModelSettings } from '../changes/CommitModelSettings.tsx'
 import { ChangesTab, opCountOf } from '../changes/ChangesTab.tsx'
-import { DiffTab } from '../DiffTab.tsx'
-import { SubagentView } from '../SubagentView.tsx'
-import { consumeSidechatSeed, SideChatView, sidechatThreadIdOf } from '../SideChatView.tsx'
-import { LazyTerminalBottom } from '../terminal-lazy.tsx'
-import { INSTANCE_FIELD, closeBottomTerminal, webTerminals } from '../terminal-client.ts'
-import { api } from '../api.ts'
-import type { Context } from '../../context-types.ts'
+import { DiffTab } from '../changes/DiffTab.tsx'
+import { SubagentView } from '../tasks/SubagentView.tsx'
+import { LazyTerminalBottom } from '../terminal/TerminalLazy.tsx'
+import { INSTANCE_FIELD, closeBottomTerminal, webTerminals } from '../terminal/terminal-client.ts'
+import { SIDECHAT_NATIVE_KIND } from '../native/tab-kinds.ts'
+import { SideChatHome } from '../sidechat/SideChatHome.tsx'
+import type { Context } from '../../shared/context-types.ts'
 import type { TabDescriptor } from '../service.ts'
 
-/** Host session surface (`ctx.get('uiWorkspace')`). Archive is optional. */
-interface ArchiveSessionFace {
-  archiveSession?: (sessionId: string, options: { stopActivity: boolean }) => Promise<void>
-}
-
 /**
- * Hide a closed Side Chat thread, then release its live agent.
+ * A fresh, collision-resistant id for a tab minted at open time.
  *
- * `stopActivity` settles a running turn before the session leaves the list.
- * The workspace service is optional: a missing service or a rejected archive
- * still disposes, and the close path itself never rejects. An unbound tab
- * never reaches here.
+ * `crypto.randomUUID` is restricted to secure contexts: a GUI served over
+ * plain `http://` on a LAN address exposes `crypto` but no `randomUUID`,
+ * and the unguarded calls used to take Side Chat and the bottom terminal down
+ * entirely (#1166). `getRandomValues` carries no such restriction, so the
+ * fallback keeps real entropy and only adds a base36 timestamp for
+ * readability — the ids only have to stay unique within one tab strip.
  */
-function releaseSidechat(ctx: Context, threadId: string): void {
-  const dispose = (): void => {
-    void api.sidechatDispose(threadId).catch(() => {})
+function freshId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
   }
-  void (async () => {
-    try {
-      const service = ctx.get('uiWorkspace') as unknown as ArchiveSessionFace | undefined
-      // Method call: an unbound `archiveSession` would lose the service as `this`.
-      if (service?.archiveSession !== undefined) {
-        await service.archiveSession(threadId, { stopActivity: true })
-      }
-    } catch {
-      // Archive is best-effort. Dispose still runs in finally.
-    } finally {
-      dispose()
-    }
-  })()
+  const random = new Uint32Array(2)
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(random)
+  } else {
+    // No Web Crypto at all: two draws still stagger ids minted together.
+    random[0] = Math.floor(Math.random() * 0x1_0000_0000)
+    random[1] = Math.floor(Math.random() * 0x1_0000_0000)
+  }
+  return `${Date.now().toString(36)}-${Array.from(random, part => part.toString(36)).join('-')}`
 }
 
 /** The 6 built-in tab descriptors (the host owns the right-Sidebar terminal and browser). */
@@ -129,7 +122,7 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
           <OpenWithSettings pluginSettings={pluginSettings} updatePluginSetting={updatePluginSetting} />
         ),
       },
-      component: ({ ctx, store, scope, tab, visible, expanded, revealed, onToggleDir, onReferenceFile }) => (
+      component: ({ ctx, store, scope, tab, visible, expanded, revealed, onToggleDir, onReferenceFile, onAddToConversation }) => (
         <EditorHost
           ctx={ctx}
           store={store}
@@ -140,6 +133,7 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
           revealed={revealed ?? []}
           onToggleDir={onToggleDir ?? (() => { /* no-op */ })}
           onReferenceFile={onReferenceFile ?? (() => { /* no-op */ })}
+          onAddToConversation={onAddToConversation}
         />
       ),
     },
@@ -154,7 +148,7 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
       title: () => t('changes'),
       description: () => t('guideDescGit'),
       icon: changesTabIcon,
-      order: 20,
+      order: 16,
       single: true,
       // Custom settings panel (not a declarative toggle row): the pinned
       // commit-message model is picked from the DISCOVERED catalog, so the
@@ -183,7 +177,7 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
       title: () => t('subagent'),
       description: () => t('guideDescSubagent'),
       icon: tasksTabIcon,
-      order: 30,
+      order: 18,
       single: true,
       // Declarative settings: auto-open, default view, task folding, and the
       // jobs drawer switches share the existing Tasks card's settings gear.
@@ -243,49 +237,21 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
     },
     {
       id: 'sidechat',
+      // Namespaced host kind: the host's plain `sidechat` kind belongs to the
+      // official side-conversation plugin when it is installed, and a second
+      // extension implementation of one kind is rejected by the host.
+      nativeKind: SIDECHAT_NATIVE_KIND,
       title: () => t('sideChat'),
       description: () => t('guideDescSidechat'),
       icon: sidechatTabIcon,
-      order: 35,
-      // Codex-style: EVERY side conversation is its own tab. A plain open
-      // mints a fresh tab flagged `autoCreate` (the view creates the EMPTY
-      // thread on mount); a thread switch from the header menu parks the
-      // target id for a deterministic `sidechat:<threadId>` reattach tab.
-      createTab: () => {
-        const threadId = consumeSidechatSeed()
-        if (threadId !== undefined) {
-          return {
-            tab: {
-              id: `sidechat:${threadId}`,
-              type: 'sidechat',
-              title: t('sideChat'),
-              meta: { threadId },
-            },
-          }
-        }
-        return {
-          tab: {
-            id: `sidechat:new-${crypto.randomUUID()}`,
-            type: 'sidechat',
-            title: t('sideChatUntitled'),
-            meta: { autoCreate: true },
-          },
-        }
-      },
-      // One tab per thread: an already-open thread focuses instead of
-      // duplicating; unbound fresh tabs never dedupe (each mints its own).
-      dedupeKey: (tab) => sidechatThreadIdOf(tab),
-      // A bound thread is archived on close, then its live agent is released.
-      // Saving a copy first is the header's existing "save as new session";
-      // that action (and the explicit archive control) is unchanged. An
-      // unbound fresh tab has no session, so close cleans nothing up.
-      onClose: (tab) => {
-        const threadId = sidechatThreadIdOf(tab)
-        if (threadId !== undefined) releaseSidechat(ctx, threadId)
-      },
-      component: ({ ctx, scope, tab, visible }) => (
-        <SideChatView ctx={ctx} scope={scope} tab={tab} visible={visible} />
-      ),
+      // The host's New terminal guide stays at 20; keep the other pages before it.
+      order: 15,
+      // ONE page per conversation, and that page belongs to the official
+      // plugin (each side conversation is its own official tab). This page is
+      // the plugin's hub: start one, list them, install the official plugin
+      // when it is missing. It keeps the host's one-page identity per session
+      // instead of minting an occurrence per thread.
+      component: ({ ctx, scope }) => <SideChatHome ctx={ctx} sessionId={scope.sessionId} />,
     },
     {
       // The bottom workbench's terminal (#774). NOT the host's right-Sidebar
@@ -299,7 +265,7 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
       title: () => t('terminal'),
       description: () => t('guideDescTerminal'),
       icon: terminalTabIcon,
-      // Below the four host-facing pages (10..35) and above the hidden diff
+      // Below the host-facing pages (10..18) and above the hidden diff
       // tab: the terminal is a secondary tool, but a visible menu row.
       order: 40,
       bottomOnly: true,
@@ -311,10 +277,10 @@ export function builtinTabs(ctx: Context): readonly TabDescriptor[] {
       // host binding by instance+run).
       createTab: () => ({
         tab: {
-          id: `terminal-bottom:${crypto.randomUUID()}`,
+          id: `terminal-bottom:${freshId()}`,
           type: 'terminal-bottom',
           title: t('terminal'),
-          meta: { [INSTANCE_FIELD]: crypto.randomUUID() },
+          meta: { [INSTANCE_FIELD]: freshId() },
         },
       }),
       // The service is probed, never injected (it is absent on deployments

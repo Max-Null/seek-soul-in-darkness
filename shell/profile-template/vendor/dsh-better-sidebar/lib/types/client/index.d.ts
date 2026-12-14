@@ -1,5 +1,5 @@
-import type { Context } from '../context-types.ts';
-import './layout.css';
+import type { Context } from '../shared/context-types.ts';
+import './shell/layout.css';
 /** Services required before mounting (provided by the client runtime; the
  *  locale service backs the sidebar's copy — see locales.ts). `modules`
  *  (rc.8+) is the client module system the chunk loader resolves its
@@ -7,13 +7,11 @@ import './layout.css';
  *  recovery lifecycle the side chat's disconnect banner reads — Cordis guards
  *  service access without inject.
  *
- *  `remote` / `remote.session` (0.1.7) are the Host Remote namespace the
- *  "open in app" adapter calls (`canOpenWorkspacePath` /
- *  `workspacePathApplications` / `openWorkspacePath`). BOTH entries are
- *  required: Cordis validates the nested property access
- *  (`ctx.get('remote').session`) against the inject list, and a missing
- *  entry throws `cannot get property "remote.session" without inject` —
- *  which, thrown from a render path, blanks the whole sidebar panel. */
+ *  `remote` (0.1.7) is the Host Remote transport the "open in app" adapter
+ *  reaches through; the adapter resolves the `remote.desktopFiles` namespace
+ *  service by its full name with an unchecked read, so this entry alone is
+ *  declared. Requiring the nested namespace here would gate the whole panel on
+ *  one optional capability existing. */
 export declare const inject: string[];
 /**
  * Error boundary over the sidebar tree (root scope): a render error in the

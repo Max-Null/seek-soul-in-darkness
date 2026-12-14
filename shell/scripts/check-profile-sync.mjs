@@ -135,6 +135,8 @@ for (const prof of profiles) {
       if (cmp === null) {
         if (isLinkedFromPluginSet(bDeps[n])) {
           gate.info(`预期形态（A′ 随包插件集）：「${n}」B=link:…${PLUGIN_SET_MARKER}/… ↔ A=${aDeps[n]} —— 两侧形态不同，不做方向比较`);
+        } else if (exemptOnlyInB[n]) {
+          gate.info(`豁免（manifest 已登记的本地运行时增量）：「${n}」声明不同：A=${aDeps[n]}  B=${bDeps[n]} —— ${exemptOnlyInB[n]}`);
         } else {
           gate.violation(bpPath, null, `「${n}」声明不同：A=${aDeps[n]}  B=${bDeps[n]}（非 semver 形态，无法判方向）`);
         }
