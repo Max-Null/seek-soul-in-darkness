@@ -1947,4 +1947,33 @@ Electron 因此给两者派生同一个 userData，单实例锁落在同一个 `
 
 三件随 **1.1.6** 交付（内核为 `0.2.0-rc.2`，与官方桌面版同版本）。
 
+---
+
+## 改动 34：profile 声明为随包 link、实体却是旧目录时的自愈（2026-12-15，1.1.14 升级后全站失败）
+
+**事故**：升级 1.1.14（内核 0.3.0-rc.2）后所有会话每一轮都报
+`session event "system/message" carries non-JSON-serializable data`。
+
+**根因**：`~/.dsh/profiles/ssid/node_modules/dsh-meme` 是更早按 `^0.1.62` 装下的真实目录 0.1.62
+（不是 junction）；后来 profile 的 dependencies 已是 `link:` 指向随包路径，而
+`seedSsidProfile()` 的「已存在一律不动（用户优先）」把它当成用户的 kept。随包 dsh-meme 0.2.0
+把 section 补上了 `order: 10200`（issue #78），旧 0.1.62 的 `system-prompt/assemble` 推入的
+`dsh-expression:companion` section 没有 `order`。0.3.0-rc.2 的 SystemPrompt 把 section 的
+`order` 写进 `system/message.source.sections`，`snapshotJsonValue` 拒绝 `undefined` ⇒
+**每轮第一份 system/message append 失败**，所有会话同一处失败。
+
+**修法**（`apps/desktop/src/ssid/profile-seed.ts`）：
+
+- 新增 `reconcileBundledLinks()`：seed 原有扫描后，对 dependencies 已是 `link:` 指向随包目标、
+  而 `node_modules/<pkg>` 不解析到该目标的条目，先把旧实体备份到 `<profile>/.dsh/stale-plugins/`，
+  再建 junction。
+- 用户自己的版本/路径声明不动（用户优先不变）；摘要新增 `relinked`，启动日志同步打印。
+- 回归测试 `ssid-profile-seed.spec.ts` 新增一例：旧 0.1.62 真目录 + 声明是随包 link → relinked、
+  备份保留、再跑幂等。单测 22 passed、`tsc -b apps/desktop/tsconfig.host.json` exit 0。
+- 两份副本（主轴/快照）逐文件 SHA256 一致。
+
+**本机处置**：旧实体备份到 `~/.dsh/profiles/ssid/.dsh/stale-plugin-backup/dsh-meme-0.1.62-20261215-072218`，
+`node_modules/dsh-meme` 改为指向 `resources/ssid-plugins/node_modules/dsh-meme`（0.2.0）的 junction；
+重启装版 1.1.14 后新会话「请只回复 OK」1 秒完成、日志里 `system/message` 的 33 个 section 全有数字
+`order`（companion = 10200）。**已发布的 1.1.14 安装包不含此自愈，需 1.1.15 才能连根**。
 

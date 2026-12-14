@@ -158,6 +158,37 @@ describe('seedSsidProfile', () => {
     expect(manifest.dsh.profile.bundles).toContain('user-own-bundle')
   })
 
+  it('声明已是随包 link、node_modules 却仍是旧实体时：备份旧实体并改回目录链接', () => {
+    // 2026-12-15 的 1.1.14 事故：profile 早期按 npm 版本号装过 dsh-meme 0.1.62（真实目录），
+    // 后来声明改成 link: 到随包插件集却没再安装；seed 以前把真实目录当「用户的」一律 kept，
+    // 随包 0.2.0 的修复永远到不了 -> 0.3.0 内核所有会话写 system/message 都失败。
+    makePluginSet(['dsh-meme'])
+    makeProfile()
+    const manifest = readManifest()
+    const target = join(pluginSetRoot, 'node_modules', 'dsh-meme')
+    manifest.dependencies['dsh-meme'] = `link:${target.replaceAll('\\', '/')}`
+    writeFileSync(join(profileDir, 'package.json'), `${JSON.stringify(manifest, undefined, 2)}\n`)
+    const occupied = join(profileDir, 'node_modules', 'dsh-meme')
+    mkdirSync(occupied, { recursive: true })
+    writeFileSync(join(occupied, 'package.json'), JSON.stringify({ name: 'dsh-meme', version: '0.1.62' }))
+
+    const summary = seedSsidProfile({ profileDir, pluginSetRoot })
+
+    expect(summary.relinked).toEqual(['dsh-meme'])
+    expect(summary.kept).toEqual([])
+    expect(lstatSync(occupied).isSymbolicLink()).toBe(true)
+    expect(realpathSync(occupied)).toBe(realpathSync(target))
+    // 旧实体没被删掉，留在 .dsh/stale-plugins/ 下可找回。
+    const backups = readdirSync(join(profileDir, '.dsh', 'stale-plugins'))
+    expect(backups).toHaveLength(1)
+    expect(JSON.parse(readFileSync(join(profileDir, '.dsh', 'stale-plugins', backups[0]!, 'package.json'), 'utf8')).version)
+      .toBe('0.1.62')
+    // 修复后幂等：第二次是普通 kept，不再 relink。
+    const second = seedSsidProfile({ profileDir, pluginSetRoot })
+    expect(second.relinked).toEqual([])
+    expect(second.kept).toEqual(['dsh-meme'])
+  })
+
   it('清单声明了却没随包：missing 报出来，且不为它建链接', () => {
     makePluginSet(['@max-null/dsh-memory'])
     writeFileSync(join(pluginSetRoot, SSID_PLUGIN_SET_MANIFEST), `${JSON.stringify({
@@ -184,7 +215,7 @@ describe('seedSsidProfile', () => {
     makeProfile()
     const before = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as Record<string, unknown>
     const summary = seedSsidProfile({ profileDir, pluginSetRoot })
-    expect(summary).toEqual({ linked: [], kept: [], missing: [], bundlesAdded: [] })
+    expect(summary).toEqual({ linked: [], kept: [], relinked: [], missing: [], bundlesAdded: [] })
     const after = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as Record<string, unknown>
     delete after['version']
     expect(after).toEqual(before)

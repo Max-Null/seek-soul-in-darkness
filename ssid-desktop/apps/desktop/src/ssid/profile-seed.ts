@@ -41,8 +41,8 @@
  * 所有写文件均为 UTF-8 无 BOM（工作区铁律）。
  */
 
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, symlinkSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, join, resolve } from 'node:path'
 
 /** 插件集自述文件名（随包提供，声明要接入的 bundle 与顺序）。 */
 export const SSID_PLUGIN_SET_MANIFEST = 'ssid-plugins.json'
@@ -89,6 +89,8 @@ export interface SsidProfileSeedSummary {
   readonly linked: readonly string[]
   /** 链接已存在、按「用户优先」原则未动的包名。 */
   readonly kept: readonly string[]
+  /** 声明已指向随包 link、实体却是旧拷贝：本次备份旧实体并改回目录链接的包名。 */
+  readonly relinked: readonly string[]
   /** 清单声明了、但插件集里找不到实体的包名 —— 非空即交付不完整。 */
   readonly missing: readonly string[]
   /** 本次追加进 `dsh.profile.bundles` 的包名。 */
@@ -204,12 +206,12 @@ export function seedSsidProfile(input: SsidProfileSeedInput): SsidProfileSeedSum
   const manifest = readPluginSetManifest(pluginSetRoot)
   if (manifest === undefined) {
     log(`plugin set: no usable ${SSID_PLUGIN_SET_MANIFEST} under ${pluginSetRoot}; profile left untouched`)
-    return { linked: [], kept: [], missing: [], bundlesAdded: [] }
+    return { linked: [], kept: [], relinked: [], missing: [], bundlesAdded: [] }
   }
 
   const present = new Set(listPluginPackages(pluginSetRoot))
   const linked: string[] = []
-  const kept: string[] = []
+  const existing: string[] = []
   // 链接范围是 packages（含传递依赖与 MCP CLI 这类非 bundle 的纯依赖）；
   // 只有 bundles 里的才进 `dsh.profile.bundles`。
   const linkTargets = manifest.packages ?? manifest.bundles
@@ -218,7 +220,7 @@ export function seedSsidProfile(input: SsidProfileSeedInput): SsidProfileSeedSum
     if (!present.has(packageName)) continue // 由 missing 统一报
     const link = targetPath(profileDir, packageName)
     if (existsSync(link) || isLinkEntry(link)) {
-      kept.push(packageName)
+      existing.push(packageName)
       continue
     }
     try {
@@ -237,11 +239,143 @@ export function seedSsidProfile(input: SsidProfileSeedInput): SsidProfileSeedSum
   const shippable = manifest.bundles.filter(name => present.has(name))
   const bundlesAdded = mergeProfileManifest(profileDir, shippable, pluginSetRoot, log)
   mergeProfilePatch(profileDir, pluginSetRoot, log)
+  const { kept, relinked } = reconcileBundledLinks(profileDir, pluginSetRoot, existing, log)
   log(
-    `plugin set: linked=${String(linked.length)} kept=${String(kept.length)}`
+    `plugin set: linked=${String(linked.length)} kept=${String(kept.length)} relinked=${String(relinked.length)}`
     + ` missing=${String(missing.length)} bundlesAdded=${String(bundlesAdded.length)}`,
   )
-  return { linked, kept, missing, bundlesAdded }
+  return { linked, kept, relinked, missing, bundlesAdded }
+}
+
+/**
+ * 声明已是随包 `link:`、实体却没指到插件集时，把实体改回目录链接。
+ *
+ * 事故形态（2026-12-15，1.1.14）：profile 早先按 npm 版本号装过某个插件（`node_modules` 里
+ * 是真实目录），后来声明改成 `link:<插件集>`，却没有再跑过一次安装。于是声明与实体分叉：
+ * 内核加载的仍是旧版 dsh-meme 0.1.62，随包 0.2.0 修好的 `order` 补丁永远到不了；
+ * 0.3.0-rc.2 的内核第一次写 `system/message` 就因 `order: undefined` 被 JSON 快照拒绝，
+ * **所有会话**每一轮都失败。
+ *
+ * 只在**声明本身**指向随包目标时纠正实体 —— 依赖项写的是用户自己的版本/路径时不动
+ * （用户层优先，见 `seedSsidProfile` 的既有约定）。旧实体先改名到 `.dsh/stale-plugins/`
+ * 备份，不删除；链接创建失败时把它放回原位。
+ * @param profileDir - profile 目录。
+ * @param pluginSetRoot - 随包插件集根目录。
+ * @param existing - 首次扫描时已存在实体的包名（顺序沿用 linkTargets）。
+ * @param log - 落日志钩子。
+ * @returns 未动的 `kept` 与本次修复的 `relinked`。
+ */
+function reconcileBundledLinks(
+  profileDir: string,
+  pluginSetRoot: string,
+  existing: readonly string[],
+  log: (text: string) => void,
+): { kept: string[]; relinked: string[] } {
+  const dependencies = readProfileDependencies(profileDir)
+  const kept: string[] = []
+  const relinked: string[] = []
+  for (const packageName of existing) {
+    const target = join(pluginSetModules(pluginSetRoot), ...packageName.split('/'))
+    const link = targetPath(profileDir, packageName)
+    if (dependencies !== undefined
+      && linksToBundled(dependencies[packageName], profileDir, target)
+      && !entryResolvesTo(link, target)) {
+      try {
+        const backup = moveEntryAside(profileDir, packageName, link)
+        try {
+          linkDirectory(link, target)
+        } catch (error) {
+          renameSync(backup, link)
+          throw error
+        }
+        relinked.push(packageName)
+        log(`plugin set: relinked ${packageName} — declared as bundled link, stale entity saved at ${backup}`)
+        continue
+      } catch (error) {
+        log(`plugin set: relink failed for ${packageName}: ${error instanceof Error ? error.message : String(error)}`)
+      }
+    }
+    kept.push(packageName)
+  }
+  return { kept, relinked }
+}
+
+/**
+ * 读 profile manifest 的 `dependencies` 记录（读不出来就当没有声明，不做纠正）。
+ * @param profileDir - profile 目录。
+ * @returns 依赖声明；`package.json` 缺失或不可解析时为 undefined。
+ */
+function readProfileDependencies(profileDir: string): Record<string, unknown> | undefined {
+  try {
+    const parsed = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as Record<string, unknown>
+    const dependencies = parsed['dependencies']
+    if (dependencies === null || typeof dependencies !== 'object' || Array.isArray(dependencies)) return {}
+    return dependencies as Record<string, unknown>
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * 依赖声明是否就是指到这个随包实体的 `link:`。相对路径按 profile 目录解析。
+ * @param spec - `dependencies[name]` 的原始值。
+ * @param profileDir - profile 目录（相对 link 的基准）。
+ * @param target - 随包实体目录。
+ * @returns 声明指向该目录时为 true。
+ */
+function linksToBundled(spec: unknown, profileDir: string, target: string): boolean {
+  if (typeof spec !== 'string' || !spec.startsWith('link:')) return false
+  const raw = spec.slice('link:'.length)
+  if (raw === '') return false
+  try {
+    return samePath(isAbsolute(raw) ? raw : resolve(profileDir, raw), target)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * `node_modules` 里的条目是否已是指向随包实体的目录链接。
+ * @param link - `node_modules/<pkg>`。
+ * @param target - 随包实体目录。
+ * @returns 是链接且真实路径与实体一致时为 true。
+ */
+function entryResolvesTo(link: string, target: string): boolean {
+  try {
+    if (!lstatSync(link).isSymbolicLink()) return false
+    return samePath(realpathSync(link), realpathSync(target))
+  } catch {
+    return false
+  }
+}
+
+/**
+ * 两个路径是否指向同一位置（Windows 不区分大小写）。
+ * @param left - 路径一。
+ * @param right - 路径二。
+ * @returns 归一化后相等时为 true。
+ */
+function samePath(left: string, right: string): boolean {
+  const a = resolve(left)
+  const b = resolve(right)
+  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b
+}
+
+/**
+ * 把即将被链接替换的旧实体改名到 profile 的 `.dsh/stale-plugins/` 下（不删除）。
+ * @param profileDir - profile 目录。
+ * @param packageName - 包名（`@scope/name` 压成 `@scope+name`）。
+ * @param link - 现有条目路径。
+ * @returns 备份后的路径。
+ */
+function moveEntryAside(profileDir: string, packageName: string, link: string): string {
+  const dir = join(profileDir, '.dsh', 'stale-plugins')
+  mkdirSync(dir, { recursive: true })
+  const stem = `${packageName.replaceAll('/', '+')}-${String(Date.now())}`
+  let backup = join(dir, stem)
+  for (let n = 1; isLinkEntry(backup); n += 1) backup = join(dir, `${stem}-${String(n)}`)
+  renameSync(link, backup)
+  return backup
 }
 
 /**
