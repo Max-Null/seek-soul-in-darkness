@@ -17,8 +17,10 @@ export interface CustomEditor {
     name: string;
     /** URL template with a `{path}` placeholder (e.g. `cursor://file/{path}`). */
     urlTemplate: string;
-    /** Whether the editor speaks the VSCode URL dialect — the only editors
-     *  with an SSH-remote form (`<scheme>://vscode-remote/ssh-remote+<host>/…`). */
+    /**
+     * Whether the editor speaks the VSCode URL dialect — the only editors
+     *  with an SSH-remote form (`<scheme>://vscode-remote/ssh-remote+<host>/…`).
+     */
     isVscodeFamily: boolean;
 }
 /** The per-user "open with" configuration (one key of the editor blob). */
@@ -27,8 +29,10 @@ export interface OpenWithConfig {
     sshHost: string;
     /** User-defined editors, appended after the built-ins. */
     customEditors: CustomEditor[];
-    /** Ids of open-with targets pinned to the menu's top level
-     *  ('explorer' | 'vscode' | 'cursor' | 'zed' | 'custom:<id>'). */
+    /**
+     * Ids of open-with targets pinned to the menu's top level
+     *  ('explorer' | 'vscode' | 'cursor' | 'zed' | 'custom:<id>').
+     */
     pinned: string[];
 }
 /** One menu-visible open target (built-in or custom, SSH-filtered). */

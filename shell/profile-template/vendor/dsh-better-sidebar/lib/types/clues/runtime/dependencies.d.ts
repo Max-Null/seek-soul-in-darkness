@@ -1,4 +1,4 @@
-import type { ClueDependencyDefinition, CliRunner, DependencyDistribution, DependencyInstallPlan, DependencyInstallTask, DependencyResolvedFrom, DependencyState, DependencyStatus, InstallTransport, ResolvedDependency } from './types.ts';
+import type { CliRunner, ClueDependencyDefinition, DependencyDistribution, DependencyInstallPlan, DependencyInstallTask, DependencyResolvedFrom, DependencyState, DependencyStatus, InstallTransport, ResolvedDependency } from './types.ts';
 /** Default probe-cache lifetime (explicit refresh bypasses it). */
 export declare const DEFAULT_PROBE_TTL_MS = 30000;
 /** Parse the first semantic version from `--version` output. */
@@ -30,33 +30,33 @@ export interface DependenciesRuntimeOptions {
 }
 /** The dependency runtime face consumed by `ClueRuntime` and source adapters. */
 export interface DependenciesRuntime {
-    register(definition: ClueDependencyDefinition): () => void;
-    getDefinition(dependencyId: string): ClueDependencyDefinition | undefined;
-    getDefinitions(): readonly ClueDependencyDefinition[];
-    inspect(dependencyId?: string, options?: {
+    register: (definition: ClueDependencyDefinition) => () => void;
+    getDefinition: (dependencyId: string) => ClueDependencyDefinition | undefined;
+    getDefinitions: () => readonly ClueDependencyDefinition[];
+    inspect: (dependencyId?: string, options?: {
         readonly refresh?: boolean;
         readonly signal?: AbortSignal;
-    }): Promise<readonly DependencyStatus[]>;
-    resolve(dependencyId: string, options?: {
+    }) => Promise<readonly DependencyStatus[]>;
+    resolve: (dependencyId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ResolvedDependency>;
-    plan(dependencyId: string, options?: {
+    }) => Promise<ResolvedDependency>;
+    plan: (dependencyId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallPlan>;
-    start(input: {
+    }) => Promise<DependencyInstallPlan>;
+    start: (input: {
         readonly dependencyId: string;
         readonly planId: string;
     }, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallTask>;
-    tasks(dependencyId?: string): readonly DependencyInstallTask[];
-    cancel(dependencyId: string, taskId?: string, options?: {
+    }) => Promise<DependencyInstallTask>;
+    tasks: (dependencyId?: string) => readonly DependencyInstallTask[];
+    cancel: (dependencyId: string, taskId?: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallTask>;
-    setManualPath(dependencyId: string, path: string): Promise<DependencyStatus>;
-    clearManualPath(dependencyId: string): Promise<DependencyStatus>;
-    invalidate(dependencyId?: string): void;
-    dispose(): void;
+    }) => Promise<DependencyInstallTask>;
+    setManualPath: (dependencyId: string, path: string) => Promise<DependencyStatus>;
+    clearManualPath: (dependencyId: string) => Promise<DependencyStatus>;
+    invalidate: (dependencyId?: string) => void;
+    dispose: () => void;
 }
 /**
  * PATH candidate paths for one command on the given target platform.
@@ -73,4 +73,4 @@ export declare function pathCommandCandidates(command: string, platform: NodeJS.
  * @param options - CLI runner, home/platform facts and test seams.
  */
 export declare function createDependenciesRuntime(options: DependenciesRuntimeOptions): DependenciesRuntime;
-export type { DependencyDistribution, DependencyState, DependencyResolvedFrom };
+export type { DependencyDistribution, DependencyResolvedFrom, DependencyState };

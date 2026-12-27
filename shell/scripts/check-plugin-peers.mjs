@@ -178,6 +178,26 @@ if (targets === null) {
         gate.violation(manifest, null, `package.json 解析失败：${cause.message}`);
         continue;
       }
+      // 内核判据（plugin-compatibility.ts）：`engines.dsh` 存在时单独决定兼容性，
+      // peerDependencies 不再参与。门与内核同源——不能只查 peer，把内核会放行的包判违规
+      //（2026-12-27：dsh-better-sidebar 0.36.0 的 engines.dsh 覆盖 0.4.0-rc.1，peer 仍 ^0.3.0-rc.1）。
+      const enginesDsh = pkg.engines !== null && typeof pkg.engines === 'object' && typeof pkg.engines.dsh === 'string'
+        ? pkg.engines.dsh
+        : null;
+      if (enginesDsh !== null) {
+        gate.inspect();
+        const target = targets.override ?? targets.kernelVersion;
+        const verdict = covers(target, enginesDsh);
+        if (verdict === false) {
+          gate.violation(
+            manifest, null,
+            `${pkg.name ?? path.basename(path.dirname(manifest))} 的 engines.dsh@${enginesDsh} 不覆盖内核目标版本 ${target}`,
+          );
+        } else if (verdict === null) {
+          gate.info(`判不了（跳过）：${pkg.name} 的 engines.dsh@${enginesDsh}`);
+        }
+        continue;
+      }
       const peers = pkg.peerDependencies ?? {};
       const dshPeers = Object.entries(peers).filter(([name]) => name.startsWith('@deepseek-ai/'));
       if (dshPeers.length === 0) continue;

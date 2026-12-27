@@ -1,3 +1,12 @@
+import type { ReactNode } from 'react'
+import type { ClueCandidate, CluePack, CluesPacksResult } from '../../../clues/types.ts'
+import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts'
+import type { BetterSidebarCluesClientFace } from '../registry.ts'
+import type { ClueDetailTarget } from './detail.tsx'
+import {
+  IconCheckOutlineRegular,
+  IconPlusOutlineRegular,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 /**
  * The one clue-collection window (S9).
  *
@@ -29,22 +38,13 @@
  *   caller's selection untouched.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import {
-  IconCheckOutlineRegular,
-  IconPlusOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ClueCandidate, CluePack, CluesPacksResult } from '../../../clues/types.ts'
-import type { BetterSidebarCluesClientFace } from '../registry.ts'
-import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts'
-import type { ClueDetailTarget } from './Detail.tsx'
-import { candidateKey } from '../tab/BrowserShared.tsx'
-import { cluesApi, peekClueRequest } from '../api.ts'
-import { clueErrorMessage } from '../copy.ts'
-import { CluePackArtwork } from '../Artwork.tsx'
-import { LoadingIndicator } from '../../ui/LoadingIndicator.tsx'
-import { ActionButton, ActionFooter, Disclosure, ErrorBlock, Field, SearchField, TextInput } from '../../ui/index.ts'
 import { t } from '../../locales/index.ts'
+import { ActionButton, ActionFooter, Disclosure, ErrorBlock, Field, SearchField, TextInput } from '../../ui/index.ts'
+import { LoadingIndicator } from '../../ui/loading-indicator.tsx'
+import { cluesApi, peekClueRequest } from '../api.ts'
+import { CluePackArtwork } from '../artwork.tsx'
+import { clueErrorMessage } from '../copy.ts'
+import { candidateKey } from '../tab/browser-shared.tsx'
 import css from './collect.module.css'
 
 /** Destination/name/pending draft kept across a close, keyed by window id. */
@@ -70,7 +70,14 @@ const drafts = new Map<string, CollectDraft>()
  */
 function takeDraft(id: string, targets: readonly ClueCandidate[]): CollectDraft {
   const stored = drafts.get(id)
-  if (stored === undefined) return { pending: targets, destination: '', query: '', newPackName: '' }
+  if (stored === undefined) {
+    return {
+      pending: targets,
+      destination: '',
+      query: '',
+      newPackName: '',
+    }
+  }
   drafts.delete(id)
   return stored
 }
@@ -78,9 +85,11 @@ function takeDraft(id: string, targets: readonly ClueCandidate[]): CollectDraft 
 function rememberDraft(id: string, draft: CollectDraft): void {
   drafts.delete(id)
   drafts.set(id, draft)
-  if (drafts.size <= DRAFT_CAP) return
+  if (drafts.size <= DRAFT_CAP)
+    return
   const oldest = drafts.keys().next().value
-  if (oldest !== undefined) drafts.delete(oldest)
+  if (oldest !== undefined)
+    drafts.delete(oldest)
 }
 
 /** Drop retained drafts (tests start from a clean browser). */
@@ -101,13 +110,13 @@ interface OpenClueCollectionWindowOptions {
   readonly workspaceId: string
   /** The snapshot this instance collects; never mutated by the caller. */
   readonly targets: readonly ClueCandidate[]
-  onNotice(message: string): void
+  onNotice: (message: string) => void
   /** The still-uncommitted targets, after every landed write. */
-  onPendingChange?(pending: readonly ClueCandidate[]): void
+  onPendingChange?: (pending: readonly ClueCandidate[]) => void
   /** At least one write landed, but the batch did not fully finish. */
-  onCommitted?(): void
+  onCommitted?: () => void
   /** The whole batch landed and the window is closing. */
-  onAdded?(): void
+  onAdded?: () => void
   /** The control that opened the window (initial placement only). */
   readonly anchor?: HTMLElement | null
 }
@@ -118,10 +127,10 @@ interface OpenClueCollectionForTargetOptions {
   readonly face: BetterSidebarCluesClientFace
   readonly workspaceId: string
   readonly target: ClueDetailTarget
-  onNotice(message: string): void
-  onPendingChange?(pending: readonly ClueCandidate[]): void
-  onCommitted?(): void
-  onAdded?(): void
+  onNotice: (message: string) => void
+  onPendingChange?: (pending: readonly ClueCandidate[]) => void
+  onCommitted?: () => void
+  onAdded?: () => void
   readonly anchor?: HTMLElement | null
 }
 
@@ -152,7 +161,8 @@ export function collectWindowId(workspaceId: string, targets: readonly ClueCandi
 export function openClueCollectionWindow(
   options: OpenClueCollectionWindowOptions,
 ): WindowHandle | undefined {
-  if (options.targets.length === 0) return undefined
+  if (options.targets.length === 0)
+    return undefined
   const guard: ClueCollectGuard = { busy: false }
   const handle = options.windows.open({
     id: collectWindowId(options.workspaceId, options.targets),
@@ -160,7 +170,9 @@ export function openClueCollectionWindow(
     title: t('clueBrowserAddToPack'),
     size: 'compact',
     bodyLayout: 'fill',
-    ...(options.anchor === undefined || options.anchor === null ? {} : { anchor: options.anchor }),
+    ...(options.anchor === undefined || options.anchor === null
+      ? {}
+      : { anchor: options.anchor }),
     content: <ClueCollectPage {...options} guard={guard} />,
     // A write in flight must retain its result and unfinished targets.
     onBeforeClose: () => !guard.busy,
@@ -188,11 +200,13 @@ export async function openClueCollectionForTarget(
           typeId: clue.typeId,
           locator: clue.locator,
           title: options.target.title,
-          info: options.target.info ?? clue.info, subtitle: options.target.subtitle ?? clue.subtitle,
+          info: options.target.info ?? clue.info,
+          subtitle: options.target.subtitle ?? clue.subtitle,
           clueId: clue.id,
         }
       }
-    } catch (failure) {
+    }
+    catch (failure) {
       options.onNotice(clueErrorMessage(failure, t('clueStateRequestFailed')))
       return undefined
     }
@@ -203,7 +217,8 @@ export async function openClueCollectionForTarget(
       typeId: options.target.typeId,
       locator: options.target.locator,
       title: options.target.title,
-      info: options.target.info, subtitle: options.target.subtitle,
+      info: options.target.info,
+      subtitle: options.target.subtitle,
     }
   }
   if (candidate === undefined) {
@@ -216,10 +231,18 @@ export async function openClueCollectionForTarget(
     workspaceId: options.workspaceId,
     targets: [candidate],
     onNotice: options.onNotice,
-    ...(options.onPendingChange === undefined ? {} : { onPendingChange: options.onPendingChange }),
-    ...(options.onCommitted === undefined ? {} : { onCommitted: options.onCommitted }),
-    ...(options.onAdded === undefined ? {} : { onAdded: options.onAdded }),
-    ...(options.anchor === undefined ? {} : { anchor: options.anchor }),
+    ...(options.onPendingChange === undefined
+      ? {}
+      : { onPendingChange: options.onPendingChange }),
+    ...(options.onCommitted === undefined
+      ? {}
+      : { onCommitted: options.onCommitted }),
+    ...(options.onAdded === undefined
+      ? {}
+      : { onAdded: options.onAdded }),
+    ...(options.anchor === undefined
+      ? {}
+      : { anchor: options.anchor }),
   })
 }
 
@@ -247,7 +270,9 @@ export function ClueCollectPage(
     : undefined)
   const [packs, setPacks] = useState<readonly CluePack[]>(() => initialPacks?.packs ?? [])
   const [packsPhase, setPacksPhase] = useState<'loading' | 'ready' | 'error'>(() =>
-    initialPacks === undefined ? 'loading' : 'ready')
+    initialPacks === undefined
+      ? 'loading'
+      : 'ready')
   const [packsError, setPacksError] = useState<string | null>(null)
   const [query, setQuery] = useState(initialDraft.query)
   const [destination, setDestination] = useState(initialDraft.destination)
@@ -258,11 +283,22 @@ export function ClueCollectPage(
   /** Set once the batch landed; a successful close must not cache a draft. */
   const settled = useRef(false)
   /** The latest values are cached only when this surface unmounts un-settled. */
-  const latestDraft = useRef<CollectDraft>({ pending, destination, query, newPackName })
-  latestDraft.current = { pending, destination, query, newPackName }
+  const latestDraft = useRef<CollectDraft>({
+    pending,
+    destination,
+    query,
+    newPackName,
+  })
+  latestDraft.current = {
+    pending,
+    destination,
+    query,
+    newPackName,
+  }
 
   useEffect(() => () => {
-    if (settled.current) return
+    if (settled.current)
+      return
     rememberDraft(windowId, latestDraft.current)
   }, [windowId])
 
@@ -277,11 +313,14 @@ export function ClueCollectPage(
     setPacksError(null)
     try {
       const result = await face.api.packsList(workspaceId)
-      if (request !== requestRef.current) return
+      if (request !== requestRef.current)
+        return
       setPacks(result.packs)
       setPacksPhase('ready')
-    } catch (failure) {
-      if (request !== requestRef.current) return
+    }
+    catch (failure) {
+      if (request !== requestRef.current)
+        return
       // A failed read is not an empty library: keep the target list and the
       // New path, and offer Retry in the same fieldset.
       setPacks([])
@@ -293,17 +332,21 @@ export function ClueCollectPage(
   useEffect(() => {
     // Remounting the same workspace's collection window reuses the activation
     // read; a mutation invalidated it, so a cold mount still reads.
-    if (initialPacks !== undefined) return
+    if (initialPacks !== undefined)
+      return
     void loadPacks()
   }, [loadPacks, initialPacks])
 
   const matchingPacks = useMemo(() => {
     const text = query.trim().toLowerCase()
-    return text === '' ? packs : packs.filter(pack => pack.name.toLowerCase().includes(text))
+    return text === ''
+      ? packs
+      : packs.filter(pack => pack.name.toLowerCase().includes(text))
   }, [packs, query])
 
   const submit = useCallback(async (): Promise<void> => {
-    if (guard.busy || pending.length === 0 || destination === '') return
+    if (guard.busy || pending.length === 0 || destination === '')
+      return
     guard.busy = true
     setBusy(true)
     setError(null)
@@ -318,11 +361,14 @@ export function ClueCollectPage(
             typeId: target.typeId,
             locator: target.locator,
             title: target.title,
-            info: target.info, subtitle: target.subtitle,
+            info: target.info,
+            subtitle: target.subtitle,
           })).clue.id)
         }
         const created = await face.api.packsCreate(workspaceId, {
-          name: newPackName.trim() === '' ? t('cluePacksUntitled') : newPackName.trim(),
+          name: newPackName.trim() === ''
+            ? t('cluePacksUntitled')
+            : newPackName.trim(),
           members,
         })
         changed = true
@@ -347,12 +393,15 @@ export function ClueCollectPage(
           typeId: target.typeId,
           locator: target.locator,
           title: target.title,
-            info: target.info, subtitle: target.subtitle,
+          info: target.info,
+          subtitle: target.subtitle,
         })).clue.id
         const result = await face.api.packsAddMember(workspaceId, {
           packId: destination,
           clueId,
-          ...(revision === undefined ? {} : { expectedRevision: revision }),
+          ...(revision === undefined
+            ? {}
+            : { expectedRevision: revision }),
         })
         revision = result.packRevision
         packName = result.pack.name
@@ -366,23 +415,39 @@ export function ClueCollectPage(
       await guard.handle?.close()
       onNotice(t('cluePackMembersAdded', { name: packName }))
       onAdded?.()
-    } catch (failure) {
+    }
+    catch (failure) {
       guard.busy = false
       setBusy(false)
       setError(clueErrorMessage(failure, t('cluePackSaveFailed')))
       onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
       // Keep the failed/later targets and any new-pack name; a successful
       // prefix must still refresh the shelf that now shows those members.
-      if (changed) onCommitted?.()
+      if (changed)
+        onCommitted?.()
     }
-  }, [commitPending, destination, face, guard, newPackName, onAdded, onCommitted, onNotice, pending, workspaceId])
+  }, [
+    commitPending,
+    destination,
+    face,
+    guard,
+    newPackName,
+    onAdded,
+    onCommitted,
+    onNotice,
+    pending,
+    workspaceId,
+  ])
 
   const cancel = useCallback((): void => {
-    if (guard.busy) return
+    if (guard.busy)
+      return
     void guard.handle?.close()
   }, [guard])
 
-  const submitLabel = destination === '__new' ? t('cluePacksCreate') : t('clueBrowserAddToPack')
+  const submitLabel = destination === '__new'
+    ? t('cluePacksCreate')
+    : t('clueBrowserAddToPack')
   const destinationName = destination === '__new'
     ? newPackName.trim() || t('cluePacksUntitled')
     : packs.find(pack => pack.id === destination)?.name
@@ -450,7 +515,9 @@ export function ClueCollectPage(
             ))}
             {packsPhase === 'ready' && matchingPacks.length === 0 && (
               <span className={css.hint}>
-                {query.trim() === '' ? t('clueBrowserNoPacks') : t('cluePacksNoMatch')}
+                {query.trim() === ''
+                  ? t('clueBrowserNoPacks')
+                  : t('cluePacksNoMatch')}
               </span>
             )}
             <label className={css.destinationRow}>
@@ -485,12 +552,14 @@ export function ClueCollectPage(
         <ActionFooter
           bleed
           start={<span data-clue-collection-destination>{destinationName ?? t('clueSharePacks')}</span>}
-          end={<>
-            <ActionButton size="sm" disabled={busy} onClick={cancel}>{t('cancel')}</ActionButton>
-            <ActionButton size="sm" type="submit" variant="primary" busy={busy} disabled={pending.length === 0 || destination === ''}>
-              {submitLabel}
-            </ActionButton>
-          </>}
+          end={(
+            <>
+              <ActionButton size="sm" disabled={busy} onClick={cancel}>{t('cancel')}</ActionButton>
+              <ActionButton size="sm" type="submit" variant="primary" busy={busy} disabled={pending.length === 0 || destination === ''}>
+                {submitLabel}
+              </ActionButton>
+            </>
+          )}
         />
       </form>
     </div>

@@ -1,13 +1,17 @@
 import type { ExcludeTest } from './exclude-patterns.ts';
-/** One search: the paths of the matching entries (root-relative,
+/**
+ * One search: the paths of the matching entries (root-relative,
  * '/'-separated for tree searches; a direct-path query yields the RESOLVED
- * absolute target) plus the truncation flag. */
+ * absolute target) plus the truncation flag.
+ */
 export interface FsSearchResult {
     matches: string[];
-    /** The subset of `matches` that are DIRECTORIES (same form as their match
+    /**
+     * The subset of `matches` that are DIRECTORIES (same form as their match
      *  row). The client navigates the tree for these instead of opening them:
      *  `fs.read` refuses a directory, so treating a hit as a file surfaces a
-     *  bare `"…" is a directory` error. */
+     *  bare `"…" is a directory` error.
+     */
     dirs: string[];
     truncated: boolean;
 }
@@ -17,9 +21,11 @@ export interface FsSearchOptions {
     maxMatches?: number;
     /** Total entries visited before the walk gives up (default 100_000). */
     maxVisited?: number;
-    /** Compiled exclude-pattern probe (the explorerExclude pref): matched
+    /**
+     * Compiled exclude-pattern probe (the explorerExclude pref): matched
      *  entries never match AND are never descended — the search surface stays
-     *  in lockstep with the tree listing. */
+     *  in lockstep with the tree listing.
+     */
     exclude?: ExcludeTest;
 }
 /**

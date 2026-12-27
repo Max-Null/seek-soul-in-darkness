@@ -1,6 +1,6 @@
-import type { JsonValue } from '../../types.ts';
-import type { ClueSourceRegistration } from '../../service.ts';
 import type { ClueRuntime } from '../../runtime/types.ts';
+import type { ClueSourceRegistration } from '../../service.ts';
+import type { JsonValue } from '../../types.ts';
 /** The explicit browsing ranges of the docs source. */
 export type DocsListScope = {
     readonly kind: 'drive';

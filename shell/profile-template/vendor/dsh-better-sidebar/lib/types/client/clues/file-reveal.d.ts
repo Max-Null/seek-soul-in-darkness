@@ -1,8 +1,8 @@
+import type { ClueCandidate, Locator } from '../../clues/types.ts';
 /** Explicit local-file → native files-tree navigation. No cwd/root inference or host reveal API. */
 import type { Context } from '../../shared/context-types.ts';
-import type { ClueCandidate, Locator } from '../../clues/types.ts';
-import { type SidebarStore } from '../shell/state.ts';
 import type { BetterSidebarService } from '../service.ts';
+import type { SidebarStore } from '../shell/state.ts';
 export type FileRevealResult = {
     readonly status: 'revealed' | 'queued';
     readonly sessionId: string;

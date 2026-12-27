@@ -14,8 +14,10 @@ export interface DecodedText {
  * editor's own save has to carry the guarantee itself.
  */
 export type TextEol = 'lf' | 'crlf';
-/** The on-disk format of a file: how its bytes are encoded and how its lines
- *  end. Both are re-detected from disk before every save. */
+/**
+ * The on-disk format of a file: how its bytes are encoded and how its lines
+ *  end. Both are re-detected from disk before every save.
+ */
 export interface FileFormat {
     encoding: TextEncoding;
     eol: TextEol;

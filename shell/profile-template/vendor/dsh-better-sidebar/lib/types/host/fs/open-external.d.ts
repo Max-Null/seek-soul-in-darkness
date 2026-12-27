@@ -59,9 +59,11 @@ export declare function isWslRuntime(): boolean;
  * the syntax characters keeps spaces and non-ASCII readable.
  */
 export declare function explorerSelectTarget(windowsPath: string): string;
-/** Reveal/select a path in the OS file manager. On plain Linux there is no
+/**
+ * Reveal/select a path in the OS file manager. On plain Linux there is no
  * common select protocol — the containing directory is opened instead.
- * Under WSL the desktop file manager is Windows Explorer. */
+ * Under WSL the desktop file manager is Windows Explorer.
+ */
 export declare function revealCommand(path: string, platform?: NodeJS.Platform, options?: WslCommandOptions): ExternalCommand;
 /**
  * The URL openers to try, best first — the Windows chain exists because the
@@ -74,13 +76,17 @@ export declare function revealCommand(path: string, platform?: NodeJS.Platform, 
  * chain is a Windows fix, so their behavior is unchanged.
  */
 export declare function urlCommands(url: string, platform?: NodeJS.Platform, options?: OpenerCommandOptions): ExternalCommand[];
-/** Convert the built-in VSCode-family local-file URL to its Remote-WSL form.
+/**
+ * Convert the built-in VSCode-family local-file URL to its Remote-WSL form.
  * A POSIX path produces `scheme://file//...`; keep one leading slash when it
  * moves behind the `wsl+<distro>` authority. Other custom schemes are left
- * alone and merely dispatched through the Windows protocol handler. */
+ * alone and merely dispatched through the Windows protocol handler.
+ */
 export declare function wslRemoteEditorUrl(url: string, distroName: string): string;
-/** Validate a URL-scheme open target: a parseable custom-scheme URL (never
- * http/https — those would only dump the URL into a browser tab). */
+/**
+ * Validate a URL-scheme open target: a parseable custom-scheme URL (never
+ * http/https — those would only dump the URL into a browser tab).
+ */
 export declare function validateExternalUrl(raw: string): string;
 /**
  * Launch one external open action detached from the host. Both actions fan out

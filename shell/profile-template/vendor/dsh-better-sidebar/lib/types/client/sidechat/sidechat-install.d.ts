@@ -13,21 +13,8 @@
  * Host marks `restart-required` needs an application restart.
  */
 import type { Context } from '../../shared/context-types.ts';
-/**
- * The official plugin release that matches this plugin's DSH baseline.
- *
- * DSH's alpha line publishes every client package at the HOST version, so the
- * official side-chat plugin version is the peer baseline (kept in step with
- * `engines.dsh` by tests/sidechat-install.spec.ts). The registry's `latest`
- * tag on this line is older than the Host, and a dist-tag spec is not
- * guaranteed to resolve through every mirror, so the exact version goes
- * first and the tags are only fallbacks.
- */
-export declare const OFFICIAL_SIDECHAT_VERSION = "0.3.0-rc.1";
 /** The outcome the hub renders. */
-export type OfficialSidechatEnsure = 
-/** Installed and enabled: the hub can offer side conversations now. */
-{
+export type OfficialSidechatEnsure = {
     readonly kind: 'ready';
 }
 /** Installed/enabled in the profile: a page reload loads the client entry. */
@@ -53,3 +40,34 @@ export type OfficialSidechatEnsure =
  * @returns what the caller should tell the user, and whether a reload is due.
  */
 export declare function ensureOfficialSidechat(ctx: Context): Promise<OfficialSidechatEnsure>;
+/** How the installed official side-chat bundle compares with the running Host release. */
+export type OfficialSidechatVersionCheck = {
+    readonly kind: 'unknown';
+} | {
+    readonly kind: 'matching';
+} | {
+    readonly kind: 'mismatch';
+    readonly installed: string;
+    readonly host: string;
+};
+/**
+ * Read the installed official side-chat bundle's version and compare it with
+ * the running Host release.
+ *
+ * `unknown` covers any read we cannot make (no plugin manager, no boot release,
+ * the bundle not installed, a failed listing) — never a reason to prompt.
+ * @param ctx - the client context.
+ * @returns a mismatch only when both exact versions are known and differ.
+ */
+export declare function officialSidechatVersionOf(ctx: Context): Promise<OfficialSidechatVersionCheck>;
+/**
+ * Reinstall the official side-chat plugin at the running Host release.
+ *
+ * A live (HMR) Host refuses `installBundle` for a package the profile already
+ * depends on (`already-installed`), so a wrong-version plugin is corrected by
+ * removing the installed copy first and then installing the Host release
+ * exactly like a fresh install (Host-version candidates with `expected`).
+ * @param ctx - the client context.
+ * @returns what the caller should tell the user, and whether a reload is due.
+ */
+export declare function reinstallOfficialSidechat(ctx: Context): Promise<OfficialSidechatEnsure>;

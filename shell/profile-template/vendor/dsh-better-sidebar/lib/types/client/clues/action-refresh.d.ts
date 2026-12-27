@@ -55,9 +55,9 @@ export interface ClueActionRefreshDeps<Resource> {
 /** One live watcher. */
 export interface ClueActionRefreshWatcher<Resource> {
     /** Follow one action; duplicate or over-capacity calls are no-ops. */
-    track(request: ClueActionRefreshRequest<Resource>, result: ClueActionRefreshResult): void;
+    track: (request: ClueActionRefreshRequest<Resource>, result: ClueActionRefreshResult) => void;
     /** Stop observing and make every late route result inert. */
-    dispose(): void;
+    dispose: () => void;
 }
 /**
  * Create one activation-scoped completion watcher.

@@ -1,39 +1,6 @@
-/**
- * The local read seam of the clue reference protocol (S5, post-tool revision).
- *
- * The former model-facing clue tools no longer exist: the host exposes one
- * fixed loopback HTTP read route instead (`./agent-read.ts`), and the prompt
- * tells the agent how to call it with `curl`. This module owns the business
- * half that route uses, and nothing else:
- *
- * - one reference must parse to exactly one token (`[[dsh-clue:<id>]]`,
- *   `[[dsh-cluepack:<id>]]` or `[[dsh-clue-snapshot:<id>]]`), reusing the
- *   shared parser in `context/tokens.ts`;
- * - a normal clue token is a LIVE read of the source's CURRENT content. A live
- *   failure is returned as the fixed clue category/message and NEVER falls
- *   back to a stored snapshot;
- * - `commentsCursor` / `parentId` on a clue token dispatch to the comments
- *   reader directly: they page the discussion without re-reading the body;
- * - a live read and a stored snapshot project their `discussion` field. A
- *   legacy snapshot that captured no discussion is explicitly
- *   `status:'not-captured'`, never an empty "no comments" page;
- * - a snapshot token reads exactly that local snapshot (fetch time, creation
- *   time and integrity are explicit), even when its source is gone;
- * - a pack token returns the pack's CURRENT member metadata only — never a
- *   member body — in bounded pages;
- * - the requested workspace must be a registered workspace id. That workspace
- *   is searched first, then the other registered workspaces are scanned
- *   forward with a hard bound, so a stable reference stays readable from
- *   another workspace. The scan is convenience, not an access model.
- *
- * Every failure projected across this seam is a fixed `ClueError` category and
- * a safe message. Unknown transport/store failures collapse to a generic
- * `failed`; raw stdout/stderr, credentials or environment values never enter
- * the value.
- */
-import { type ClueToken } from './context/tokens.ts';
-import { type ClueAsset, type ClueDiscussionPage, type JsonValue } from './types.ts';
+import type { ClueToken } from './context/tokens.ts';
 import type { CluesService } from './service.ts';
+import type { ClueAsset, ClueDiscussionPage, JsonValue } from './types.ts';
 /** Hard bound of workspaces one read may inspect (primary first). */
 export declare const MAX_AGENT_READ_WORKSPACES = 64;
 /** Maximum pack member rows returned by one read page. */
@@ -60,11 +27,11 @@ export interface ClueReaderWorkspace {
 }
 /** The host workspace-registry slice this reader consumes (structural). */
 export interface ClueReaderRegistry {
-    get?(id: string): {
+    get?: (id: string) => {
         readonly id?: unknown;
         readonly path?: unknown;
     } | undefined;
-    list?(): readonly {
+    list?: () => readonly {
         readonly id?: unknown;
         readonly path?: unknown;
     }[];

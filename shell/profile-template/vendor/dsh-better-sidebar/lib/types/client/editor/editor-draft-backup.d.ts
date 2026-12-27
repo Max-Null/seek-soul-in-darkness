@@ -58,11 +58,13 @@ export declare function registerDraftSource(sessionId: string, path: string, rea
  * @param path - the file the draft belongs to.
  */
 export declare function scheduleDraftBackup(sessionId: string, path: string): void;
-/** Whether two spellings are the SAME document — byte-equal, or equal once
+/**
+ * Whether two spellings are the SAME document — byte-equal, or equal once
  *  line endings are normalized CRLF/CR → LF. Line endings are not content:
  *  CodeMirror keeps every document with `\n` endings whatever the file used,
  *  so the live document of a freshly opened CRLF file differs from the bytes
- *  it was loaded from by line endings alone. */
+ *  it was loaded from by line endings alone.
+ */
 export declare function sameDocument(a: string, b: string): boolean;
 /**
  * The pending draft of one file, if its content differs from the bytes on

@@ -20,7 +20,7 @@ export declare const CHUNK_EXTERNALS: readonly string[];
  * {@link setChunkModuleSystem}.
  */
 export interface ChunkModuleSystem {
-    import(specifier: string): Promise<unknown>;
+    import: (specifier: string) => Promise<unknown>;
 }
 /**
  * Inject the client module system the chunk externals resolve through.

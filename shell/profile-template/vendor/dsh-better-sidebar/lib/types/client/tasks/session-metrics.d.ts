@@ -49,6 +49,8 @@ export declare function elapsedMs(timing: SidebarSubagentTiming | undefined, now
  * @param projections - `SessionListState.projectionsBySession`.
  */
 export declare function sessionMetrics(projections: Readonly<Record<string, SidebarProjectionSnapshot>> | undefined): Readonly<Record<string, SessionMetrics>>;
-/** Compact token count the way the main conversation prints usage
- *  (517 / 12.2K / 1.2M — the host's own formatter is not exported). */
+/**
+ * Compact token count the way the main conversation prints usage
+ *  (517 / 12.2K / 1.2M — the host's own formatter is not exported).
+ */
 export declare function formatTokens(n: number): string;

@@ -1,3 +1,16 @@
+import type {
+  ConnectionStatusProjection,
+  DependencyInstallActionId,
+  DependencyInstallPlan,
+  DependencyInstallTask,
+  DependencyState,
+  DependencyStatus,
+} from '../../../clues/runtime/types.ts'
+import type { CopyKey } from '../../locales/index.ts'
+import type { ClueRuntimeApi } from '../runtime-api.ts'
+import type { CluePermissionPreferences } from './permission-preferences.ts'
+import type { ClueSourceStatusKind } from './status.ts'
+import { writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
 /**
  * S8 source configuration page — the body of the S6 window opened from the
  * clue source table (`ctx.betterSidebar.windows` in production; the props here
@@ -30,29 +43,18 @@
  *   an extra field in.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { encode as encodeQr } from 'uqr'
-import { t, type CopyKey } from '../../locales/index.ts'
-import { clueRuntimeApi, type ClueRuntimeApi } from '../runtime-api.ts'
-import { LoadingIndicator } from '../../ui/LoadingIndicator.tsx'
+import { t } from '../../locales/index.ts'
 import { ActionButton, Checkbox, Disclosure, FactRow, Notice, TextInput } from '../../ui/index.ts'
+import { LoadingIndicator } from '../../ui/loading-indicator.tsx'
+import { clueRuntimeApi } from '../runtime-api.ts'
+import { CLUE_SOURCE_STATUS_COPY } from './copy.ts'
+import { subscribeInstallPolling } from './install-polling.ts'
 import {
   publishClueStatuses,
   publishClueTask,
   subscribeClueRuntime,
 } from './runtime-state.ts'
-import { subscribeInstallPolling } from './install-polling.ts'
-import type {
-  ConnectionStatusProjection,
-  DependencyInstallActionId,
-  DependencyInstallPlan,
-  DependencyInstallTask,
-  DependencyStatus,
-  DependencyState,
-} from '../../../clues/runtime/types.ts'
-import type { ClueSourceStatusKind } from './status.ts'
-import type { CluePermissionPreferences } from './permission-preferences.ts'
-import { CLUE_SOURCE_STATUS_COPY } from './copy.ts'
 import css from './settings.module.css'
 
 /** UI labels are human permissions; provider ids never appear as checkbox text. */
@@ -142,7 +144,8 @@ const MAX_AUTO_POLL_FAILURES = 3
 /** Resolve the interval for one authorizing attempt's suggested cadence. */
 function autoPollInterval(prompt: ConnectionStatusProjection['prompt']): number {
   const suggested = prompt?.pollAfterMs
-  if (suggested === undefined || !Number.isFinite(suggested)) return AUTO_POLL_DEFAULT_MS
+  if (suggested === undefined || !Number.isFinite(suggested))
+    return AUTO_POLL_DEFAULT_MS
   return Math.min(AUTO_POLL_MAX_MS, Math.max(AUTO_POLL_MIN_MS, suggested))
 }
 
@@ -169,10 +172,10 @@ function configurationCopy(state: ConnectionStatusProjection['configuration']): 
 
 /** The authorization button copy for each S2 action. */
 const CONNECTION_ACTION_COPY = {
-  connect: 'clueConnectionAuthorize',
-  reconnect: 'clueConnectionReconnect',
+  'connect': 'clueConnectionAuthorize',
+  'reconnect': 'clueConnectionReconnect',
   'grant-scope': 'clueConnectionGrantScope',
-  configure: 'clueConfigure',
+  'configure': 'clueConfigure',
 } as const
 
 /**
@@ -181,23 +184,25 @@ const CONNECTION_ACTION_COPY = {
  * compile error here instead of being silently rendered as "not configured".
  */
 const CONNECTION_AUTHORIZATION_COPY: Record<ConnectionStatusProjection['authorization'], CopyKey> = {
-  ready: 'clueStateReady',
-  expired: 'clueStateAuthExpired',
-  authorizing: 'clueStateAuthorizing',
-  denied: 'clueConnectionDenied',
+  'ready': 'clueStateReady',
+  'expired': 'clueStateAuthExpired',
+  'authorizing': 'clueStateAuthorizing',
+  'denied': 'clueConnectionDenied',
   'scope-insufficient': 'clueConnectionScope',
   'not-authorized': 'clueStateNotAuthorized',
-  unknown: 'clueStateUnchecked',
+  'unknown': 'clueStateUnchecked',
 }
 
 /** One user-readable failure line (sanitized message only). */
 function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error)
+  return error instanceof Error
+    ? error.message
+    : String(error)
 }
 
 /** Whether a path is absolute in either host dialect (client is node-free). */
 function isAbsoluteHostPath(path: string): boolean {
-  return path.startsWith('/') || /^[A-Za-z]:[\\/]/.test(path) || /^\\\\/.test(path)
+  return path.startsWith('/') || /^[A-Z]:[\\/]/i.test(path) || /^\\\\/.test(path)
 }
 
 /**
@@ -207,15 +212,21 @@ function isAbsoluteHostPath(path: string): boolean {
  * placeholder, never a fabricated missing install.
  */
 function missingDependencyValue(current: DependencyStatus | undefined): string {
-  if (current === undefined) return t('clueStateUnchecked')
-  return current.state === 'missing' ? t('clueDependencyNotInstalled') : '—'
+  if (current === undefined)
+    return t('clueStateUnchecked')
+  return current.state === 'missing'
+    ? t('clueDependencyNotInstalled')
+    : '—'
 }
 
 /** Replace one dependency in a list (identity preserved for untouched rows). */
 function replaceDependency(list: readonly DependencyStatus[], next: DependencyStatus): DependencyStatus[] {
   const at = list.findIndex(item => item.dependencyId === next.dependencyId)
-  if (at < 0) return [...list, next]
-  return list.map((item, index) => (index === at ? next : item))
+  if (at < 0)
+    return [...list, next]
+  return list.map((item, index) => (index === at
+    ? next
+    : item))
 }
 
 /** Replace one connection projection in a list. */
@@ -224,8 +235,11 @@ function replaceConnection(
   next: ConnectionStatusProjection,
 ): ConnectionStatusProjection[] {
   const at = list.findIndex(item => item.connectionId === next.connectionId)
-  if (at < 0) return [...list, next]
-  return list.map((item, index) => (index === at ? next : item))
+  if (at < 0)
+    return [...list, next]
+  return list.map((item, index) => (index === at
+    ? next
+    : item))
 }
 
 /**
@@ -243,7 +257,8 @@ function mergeDependencies(
   const merged = base.map(item => nextById.get(item.dependencyId) ?? item)
   const seen = new Set(base.map(item => item.dependencyId))
   for (const item of next) {
-    if (!seen.has(item.dependencyId)) merged.push(item)
+    if (!seen.has(item.dependencyId))
+      merged.push(item)
   }
   return merged
 }
@@ -295,14 +310,18 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   const [pathErrors, setPathErrors] = useState<Record<string, string>>({})
   /** Per-dependency ACTION failures (plan/start/cancel/clear). */
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({})
-  /** Per-dependency POLL failures — a separate channel so a recovered poll
-   *  clears only its own transient error, never a plan/start/cancel failure. */
+  /**
+   * Per-dependency POLL failures — a separate channel so a recovered poll
+   *  clears only its own transient error, never a plan/start/cancel failure.
+   */
   const [pollErrors, setPollErrors] = useState<Record<string, string>>({})
   const [connecting, setConnecting] = useState(false)
   /** Consecutive device-code auto-check failures (0 while the loop is healthy). */
   const [autoPollFailures, setAutoPollFailures] = useState(0)
   const [selectedPermissions, setSelectedPermissions] = useState<readonly string[]>(() =>
-    sourceId === 'builtin.feishu.tasks' ? ['tasks.read', 'tasks.comments.read'] : ['docs.read', 'docs.search', 'docs.comments.read'])
+    sourceId === 'builtin.feishu.tasks'
+      ? ['tasks.read', 'tasks.comments.read']
+      : ['docs.read', 'docs.search', 'docs.comments.read'])
   const [permissionPreferencesLoading, setPermissionPreferencesLoading] = useState(
     props.permissionPreferences !== undefined && connectionId !== undefined,
   )
@@ -372,13 +391,17 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
 
   /** Show a sanitized failure on one dependency row (never the page banner). */
   const failRow = useCallback((dependencyId: string, caught: unknown): void => {
-    setRowErrors(current => ({ ...current, [dependencyId]: messageOf(caught) }))
+    setRowErrors(current => ({
+      ...current,
+      [dependencyId]: messageOf(caught),
+    }))
   }, [])
 
   /** Clear one dependency row's action/poll failure. */
   const clearRowError = useCallback((dependencyId: string): void => {
-    setRowErrors(current => {
-      if (current[dependencyId] === undefined) return current
+    setRowErrors((current) => {
+      if (current[dependencyId] === undefined)
+        return current
       const next = { ...current }
       delete next[dependencyId]
       return next
@@ -392,8 +415,9 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
 
   /** Clear one dependency's manual-path failure. */
   const clearPathError = (dependencyId: string): void => {
-    setPathErrors(current => {
-      if (current[dependencyId] === undefined) return current
+    setPathErrors((current) => {
+      if (current[dependencyId] === undefined)
+        return current
       const next = { ...current }
       delete next[dependencyId]
       return next
@@ -402,8 +426,9 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
 
   /** Drop one dependency from `failedIds` (a later observation succeeded). */
   const clearFailedDependency = (dependencyId: string): void => {
-    setFailedIds(current => {
-      if (current[dependencyId] === undefined) return current
+    setFailedIds((current) => {
+      if (current[dependencyId] === undefined)
+        return current
       const next = { ...current }
       delete next[dependencyId]
       return next
@@ -412,8 +437,9 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
 
   /** Clear one dependency's transient POLL failure (never an action error). */
   const clearPollError = useCallback((dependencyId: string): void => {
-    setPollErrors(current => {
-      if (current[dependencyId] === undefined) return current
+    setPollErrors((current) => {
+      if (current[dependencyId] === undefined)
+        return current
       const next = { ...current }
       delete next[dependencyId]
       return next
@@ -426,12 +452,16 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
 
   /** Snapshot the freshness tokens of every dependency this page reads. */
   const snapshotGenerations = useCallback((dependencyIds: readonly string[]): Map<string, number> =>
-    new Map(dependencyIds.map(dependencyId => [dependencyId, dependencyGeneration(dependencyId)])), [dependencyGeneration])
+    new Map(dependencyIds.map(dependencyId => [
+      dependencyId,
+      dependencyGeneration(dependencyId),
+    ])), [dependencyGeneration])
 
   /** Whether no relevant observation arrived since the snapshot. */
   const generationsCurrent = useCallback((snapshot: ReadonlyMap<string, number>): boolean => {
     for (const [dependencyId, generation] of snapshot) {
-      if (dependencyGeneration(dependencyId) !== generation) return false
+      if (dependencyGeneration(dependencyId) !== generation)
+        return false
     }
     return true
   }, [dependencyGeneration])
@@ -480,11 +510,14 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       const nextDependencies = await Promise.all(ids.map(async (dependencyId): Promise<DependencyStatus | undefined> => {
         try {
           const list = await runtime.dependenciesInspect(
-            refreshProbes ? { dependencyId, refresh: true } : { dependencyId },
+            refreshProbes
+              ? { dependencyId, refresh: true }
+              : { dependencyId },
             controller.signal,
           )
           return list.find(item => item.dependencyId === dependencyId) ?? list[0]
-        } catch (caught) {
+        }
+        catch (caught) {
           failures[dependencyId] = messageOf(caught)
           return undefined
         }
@@ -497,12 +530,14 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
         try {
           const list = await runtime.connectionsStatus(connectionId, controller.signal, refreshProbes)
           nextConnection = list.find(item => item.connectionId === connectionId) ?? list[0]
-        } catch (caught) {
+        }
+        catch (caught) {
           connectionFailed = true
           connectionError = messageOf(caught)
         }
       }
-      if (!requestIsCurrent()) return
+      if (!requestIsCurrent())
+        return
       const superseded = new Set(ids.filter(dependencyId =>
         dependencyGeneration(dependencyId) !== (generation.get(dependencyId) ?? 0)))
       const freshDependencies = succeededDependencies.filter(item => !superseded.has(item.dependencyId))
@@ -510,12 +545,15 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       const freshFailures: Record<string, true> = {}
       let dependencyError: string | undefined
       for (const [dependencyId, message] of Object.entries(failures)) {
-        if (superseded.has(dependencyId)) continue
+        if (superseded.has(dependencyId))
+          continue
         freshFailures[dependencyId] = true
         dependencyError = message
       }
-      if (dependencyError !== undefined) setError(dependencyError)
-      if (!connectionSuperseded && connectionError !== undefined) setError(connectionError)
+      if (dependencyError !== undefined)
+        setError(dependencyError)
+      if (!connectionSuperseded && connectionError !== undefined)
+        setError(connectionError)
       // Merge, not replace: a failed probe has no DTO and must not erase the
       // last observed path/version. The row shows request-failed meanwhile.
       setDependencies(current => mergeDependencies(current, freshDependencies))
@@ -525,9 +563,12 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       setPollErrors({})
       if (!connectionSuperseded) {
         if (!connectionFailed) {
-          setConnections(nextConnection === undefined ? [] : [nextConnection])
+          setConnections(nextConnection === undefined
+            ? []
+            : [nextConnection])
           setConnectionReadFailed(false)
-        } else {
+        }
+        else {
           // Keep the last successful projection; the retryable failure is
           // reported explicitly instead of pretending "not configured".
           setConnectionReadFailed(true)
@@ -536,7 +577,9 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       publishClueStatuses(
         runtime,
         freshDependencies,
-        connectionSuperseded || connectionFailed || nextConnection === undefined ? [] : [nextConnection],
+        connectionSuperseded || connectionFailed || nextConnection === undefined
+          ? []
+          : [nextConnection],
       )
       // The publish above is itself a bus notification (this window's own
       // listener bumps the generation), so the task-adoption step captures a
@@ -554,26 +597,38 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
           && generationsCurrent(taskGeneration)
         try {
           const latest = await runtime.dependenciesStatus(undefined, controller.signal)
-          if (!taskIsCurrent()) return
+          if (!taskIsCurrent())
+            return
           const running = latest.filter(task => task.state === 'running' && ids.includes(task.dependencyId))
           if (running.length > 0) {
-            setTasks(current => {
+            setTasks((current) => {
               const next = { ...current }
               for (const task of running) next[task.dependencyId] = task
               return next
             })
             for (const task of running) publishClueTask(runtime, task)
           }
-        } catch (caught) {
-          if (taskIsCurrent()) setError(messageOf(caught))
+        }
+        catch (caught) {
+          if (taskIsCurrent())
+            setError(messageOf(caught))
         }
       }
-    } finally {
+    }
+    finally {
       // Request/mount liveness only: the generation was (correctly) bumped by
       // this read's own publish, so it must not keep the spinner on forever.
-      if (mounted.current && request === loadRequestRef.current) setRefreshing(false)
+      if (mounted.current && request === loadRequestRef.current)
+        setRefreshing(false)
     }
-  }, [runtime, ids, connectionId, snapshotGenerations, dependencyGeneration, generationsCurrent])
+  }, [
+    runtime,
+    ids,
+    connectionId,
+    snapshotGenerations,
+    dependencyGeneration,
+    generationsCurrent,
+  ])
 
   useEffect(() => {
     // Track (and clear) the mount status read: a write clicked before it
@@ -585,8 +640,10 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     })
     initialStatusReadRef.current = read
     void read.then(() => {
-      if (initialStatusReadRef.current === read) initialStatusReadRef.current = null
-      if (mounted.current) setInitialReadDone(true)
+      if (initialStatusReadRef.current === read)
+        initialStatusReadRef.current = null
+      if (mounted.current)
+        setInitialReadDone(true)
     })
   }, [loadAll])
 
@@ -605,7 +662,7 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     // The pre-install DTO is no longer the answer: hold every batch member
     // unchecked until its probe completes (S2 §6.3: only a passing probe may
     // be ready).
-    setProbingIds(current => {
+    setProbingIds((current) => {
       const next = { ...current }
       for (const dependencyId of batch) next[dependencyId] = true
       return next
@@ -613,39 +670,49 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     const pending = new Set(batch)
     try {
       for (let attempt = 0; attempt < MAX_RELOAD_ATTEMPTS && pending.size > 0; attempt += 1) {
-        if (!mounted.current) return
+        if (!mounted.current)
+          return
         const reading = [...pending]
         const generation = snapshotGenerations(reading)
         const results: DependencyStatus[] = []
         for (const dependencyId of reading) {
           try {
             const list = await runtime.dependenciesInspect({ dependencyId, refresh: true }, lifecycleAbortRef.current?.signal)
-            if (!mounted.current) return
+            if (!mounted.current)
+              return
             const next = list.find(item => item.dependencyId === dependencyId)
-            if (next !== undefined) results.push(next)
-          } catch (caught) {
-            if (!mounted.current) return
+            if (next !== undefined)
+              results.push(next)
+          }
+          catch (caught) {
+            if (!mounted.current)
+              return
             // The refresh failed: keep the last observed path/version, but do
             // not swallow the retryable reason — the row says request-failed
             // and carries the sanitized message until a later read succeeds.
             setFailedIds(current => ({ ...current, [dependencyId]: true }))
-            setPollErrors(current => ({ ...current, [dependencyId]: messageOf(caught) }))
+            setPollErrors(current => ({
+              ...current,
+              [dependencyId]: messageOf(caught),
+            }))
           }
         }
-        if (!mounted.current) return
+        if (!mounted.current)
+          return
         // A user action fenced the page while probing: its own write is the
         // fresher answer for this batch, so the re-read is dropped.
-        if (epoch !== writeEpochRef.current) return
+        if (epoch !== writeEpochRef.current)
+          return
         const superseded = new Set(reading.filter(dependencyId =>
           dependencyGeneration(dependencyId) !== (generation.get(dependencyId) ?? 0)))
         const applied = results.filter(item => !superseded.has(item.dependencyId))
         if (applied.length > 0 && mounted.current) {
-          setDependencies(current => {
+          setDependencies((current) => {
             let next = current ?? []
             for (const item of applied) next = replaceDependency(next, item)
             return next
           })
-          setFailedIds(current => {
+          setFailedIds((current) => {
             let changed = false
             const next = { ...current }
             for (const item of applied) {
@@ -667,10 +734,11 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
           for (const dependencyId of superseded) pending.add(dependencyId)
         }
       }
-    } finally {
+    }
+    finally {
       endMutation()
       if (mounted.current) {
-        setProbingIds(current => {
+        setProbingIds((current) => {
           let changed = false
           const next = { ...current }
           for (const dependencyId of batch) {
@@ -683,7 +751,14 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
         })
       }
     }
-  }, [runtime, beginMutation, endMutation, clearPollError, snapshotGenerations, dependencyGeneration])
+  }, [
+    runtime,
+    beginMutation,
+    endMutation,
+    clearPollError,
+    snapshotGenerations,
+    dependencyGeneration,
+  ])
 
   /**
    * Queue one dependency for a post-install re-read. Requests coalesce while
@@ -691,12 +766,14 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
    * cannot be invalidated by the first batch's mutation epoch.
    */
   const requestReload = useCallback((dependencyId: string): void => {
-    if (!mounted.current) return
+    if (!mounted.current)
+      return
     if (!reloadQueuedRef.current.has(dependencyId)) {
       reloadQueuedRef.current.add(dependencyId)
       reloadQueueRef.current.push(dependencyId)
     }
-    if (reloadRunningRef.current) return
+    if (reloadRunningRef.current)
+      return
     reloadRunningRef.current = true
     void (async () => {
       try {
@@ -705,12 +782,14 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
           for (const id of batch) reloadQueuedRef.current.delete(id)
           try {
             await reloadBatch(batch)
-          } catch {
+          }
+          catch {
             // One batch failing must not strand the rest of the queue; the
             // batch's own finally has released its fence and probing rows.
           }
         }
-      } finally {
+      }
+      finally {
         reloadRunningRef.current = false
       }
     })()
@@ -728,15 +807,17 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   // install-polling.ts): two open configuration windows that show the same
   // dependency share one status request per tick instead of one per window.
   useEffect(() => {
-    if (runningKey === '') return
-    return subscribeInstallPolling(runtime, observation => {
-      if (!mounted.current) return
+    if (runningKey === '')
+      return
+    return subscribeInstallPolling(runtime, (observation) => {
+      if (!mounted.current)
+        return
       if (observation.error !== undefined) {
         // The status route failed. Attribute the transient failure to every
         // progress row this window is showing; the shared poller gives up
         // after three consecutive failures (Recheck re-discovers the task).
         const running = Object.values(tasksRef.current).filter(item => item.state === 'running')
-        setPollErrors(current => {
+        setPollErrors((current) => {
           const next = { ...current }
           for (const task of running) next[task.dependencyId] = observation.error!
           return next
@@ -745,11 +826,12 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       }
       if (observation.gaveUp === true) {
         // Stop pretending progress is live; the row keeps the failure text.
-        setTasks(current => {
+        setTasks((current) => {
           let changed = false
           const next = { ...current }
           for (const [dependencyId, task] of Object.entries(next)) {
-            if (task.state !== 'running') continue
+            if (task.state !== 'running')
+              continue
             delete next[dependencyId]
             changed = true
           }
@@ -758,7 +840,7 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
         return
       }
       // A successful tick clears the transient poll failure it covered.
-      setPollErrors(current => {
+      setPollErrors((current) => {
         let changed = false
         const next = { ...current }
         for (const task of Object.values(tasksRef.current)) {
@@ -771,13 +853,15 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       })
       const latest = new Map(observation.tasks.map(item => [item.taskId, item]))
       for (const local of Object.values(tasksRef.current)) {
-        if (local.state !== 'running') continue
+        if (local.state !== 'running')
+          continue
         const next = latest.get(local.taskId)
         if (next === undefined) {
           // The runtime no longer reports this task: drop the progress row and
           // re-read the dependency; Recheck can re-adopt a task that returns.
-          setTasks(current => {
-            if (current[local.dependencyId]?.taskId !== local.taskId) return current
+          setTasks((current) => {
+            if (current[local.dependencyId]?.taskId !== local.taskId)
+              return current
             const copy = { ...current }
             delete copy[local.dependencyId]
             return copy
@@ -785,15 +869,19 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
           requestReload(local.dependencyId)
           continue
         }
-        setTasks(current => {
+        setTasks((current) => {
           const existing = current[local.dependencyId]
-          if (existing === undefined || existing.taskId !== next.taskId) return current
+          if (existing === undefined || existing.taskId !== next.taskId)
+            return current
           if (existing.state === next.state
             && existing.progress === next.progress
-            && existing.error === next.error) return current
+            && existing.error === next.error) {
+            return current
+          }
           return { ...current, [local.dependencyId]: next }
         })
-        if (next.state !== 'running') requestReload(local.dependencyId)
+        if (next.state !== 'running')
+          requestReload(local.dependencyId)
       }
     })
   }, [runtime, runningKey, requestReload])
@@ -801,8 +889,9 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   // Share observations with every other view of the same runtime and follow
   // theirs: the source table refreshes a badge and a second config window gets
   // the live task/prompt without a remount.
-  useEffect(() => subscribeClueRuntime(runtime, observation => {
-    if (!mounted.current) return
+  useEffect(() => subscribeClueRuntime(runtime, (observation) => {
+    if (!mounted.current)
+      return
     if (observation.kind === 'statuses') {
       const nextDependencies = observation.dependencies.filter(item => ids.includes(item.dependencyId))
       const nextConnection = connectionId === undefined
@@ -811,7 +900,8 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       // An observation of another source's dependency/connection is NOT a
       // fresher answer for anything this page shows: it must neither overwrite
       // this page nor cancel a read that is still in flight.
-      if (nextDependencies.length === 0 && nextConnection === undefined) return
+      if (nextDependencies.length === 0 && nextConnection === undefined)
+        return
       // A fresh observation supersedes an older read of the SAME ids only.
       for (const item of nextDependencies) {
         dependencyGenerationsRef.current.set(
@@ -819,10 +909,11 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
           dependencyGeneration(item.dependencyId) + 1,
         )
       }
-      if (nextConnection !== undefined) connectionGenerationRef.current += 1
+      if (nextConnection !== undefined)
+        connectionGenerationRef.current += 1
       if (nextDependencies.length > 0) {
         setDependencies(current => mergeDependencies(current, nextDependencies))
-        setFailedIds(current => {
+        setFailedIds((current) => {
           let changed = false
           const next = { ...current }
           for (const item of nextDependencies) {
@@ -841,14 +932,15 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       return
     }
     const relevant = observation.tasks.filter(item => ids.includes(item.dependencyId))
-    if (relevant.length === 0) return
+    if (relevant.length === 0)
+      return
     for (const task of relevant) {
       dependencyGenerationsRef.current.set(
         task.dependencyId,
         dependencyGeneration(task.dependencyId) + 1,
       )
     }
-    setTasks(current => {
+    setTasks((current) => {
       let changed = false
       const next = { ...current }
       for (const task of relevant) {
@@ -860,19 +952,29 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       }
       return changed ? next : current
     })
-  }), [runtime, ids, connectionId, dependencyGeneration])
+  }), [
+    runtime,
+    ids,
+    connectionId,
+    dependencyGeneration,
+  ])
 
   const plan = useCallback(async (dependencyId: string): Promise<void> => {
     setPlanningId(dependencyId)
     clearRowError(dependencyId)
     try {
       const next = await runtime.dependenciesPlan(dependencyId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setPlans(current => ({ ...current, [dependencyId]: next }))
-    } catch (caught) {
-      if (mounted.current) failRow(dependencyId, caught)
-    } finally {
-      if (mounted.current) setPlanningId(null)
+    }
+    catch (caught) {
+      if (mounted.current)
+        failRow(dependencyId, caught)
+    }
+    finally {
+      if (mounted.current)
+        setPlanningId(null)
     }
   }, [runtime, clearRowError, failRow])
 
@@ -882,7 +984,8 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   // untouched. A regular settings open omits `initialAction`, so no automatic
   // plan ever runs there, and the guard consumes the intent exactly once.
   useEffect(() => {
-    if (initialAction !== 'install' || !initialReadDone || autoPlanRef.current) return
+    if (initialAction !== 'install' || !initialReadDone || autoPlanRef.current)
+      return
     autoPlanRef.current = true
     const statuses = dependencies ?? []
     // Dependency id order is the page's declaration order, not the DTO arrival
@@ -890,11 +993,22 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     const target = ids
       .map(dependencyId => statuses.find(status => status.dependencyId === dependencyId))
       .find(status => status !== undefined && (status.state === 'missing' || status.state === 'incompatible'))
-    if (target === undefined) return
-    if (plans[target.dependencyId] !== undefined || planningId === target.dependencyId) return
-    if (installBusyRef.current.has(target.dependencyId)) return
+    if (target === undefined)
+      return
+    if (plans[target.dependencyId] !== undefined || planningId === target.dependencyId)
+      return
+    if (installBusyRef.current.has(target.dependencyId))
+      return
     void plan(target.dependencyId)
-  }, [initialAction, initialReadDone, dependencies, ids, plans, planningId, plan])
+  }, [
+    initialAction,
+    initialReadDone,
+    dependencies,
+    ids,
+    plans,
+    planningId,
+    plan,
+  ])
 
   /** Mark one install action in flight (synchronous ref + rendered state). */
   const setBusy = (dependencyId: string, kind: 'starting' | 'cancelling'): void => {
@@ -905,9 +1019,11 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   /** Clear one install action's in-flight state. */
   const clearBusy = (dependencyId: string): void => {
     installBusyRef.current.delete(dependencyId)
-    if (!mounted.current) return
-    setInstallBusy(current => {
-      if (current[dependencyId] === undefined) return current
+    if (!mounted.current)
+      return
+    setInstallBusy((current) => {
+      if (current[dependencyId] === undefined)
+        return current
       const next = { ...current }
       delete next[dependencyId]
       return next
@@ -918,30 +1034,35 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     const current = plans[dependencyId]
     // The ref, not the state: two clicks in one React batch both see the
     // pre-render closure, and S2 rejects a duplicate start after the fact.
-    if (current === undefined || installBusyRef.current.has(dependencyId)) return
+    if (current === undefined || installBusyRef.current.has(dependencyId))
+      return
     setBusy(dependencyId, 'starting')
     clearRowError(dependencyId)
     beginMutation()
     try {
       const next = await runtime.dependenciesStart(dependencyId, current.planId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setTasks(state => ({ ...state, [dependencyId]: next }))
       publishClueTask(runtime, next)
-      setPlans(state => {
+      setPlans((state) => {
         const copy = { ...state }
         delete copy[dependencyId]
         return copy
       })
-    } catch (caught) {
-      if (mounted.current) failRow(dependencyId, caught)
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        failRow(dependencyId, caught)
+    }
+    finally {
       clearBusy(dependencyId)
       endMutation()
     }
   }
 
   const cancelPlan = (dependencyId: string): void => {
-    setPlans(state => {
+    setPlans((state) => {
       const copy = { ...state }
       delete copy[dependencyId]
       return copy
@@ -949,38 +1070,47 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   }
 
   const cancelInstall = async (task: DependencyInstallTask): Promise<void> => {
-    if (installBusyRef.current.has(task.dependencyId)) return
+    if (installBusyRef.current.has(task.dependencyId))
+      return
     setBusy(task.dependencyId, 'cancelling')
     clearRowError(task.dependencyId)
     beginMutation()
     let settled = false
     try {
       const next = await runtime.dependenciesCancel(task.dependencyId, task.taskId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setTasks(current => ({ ...current, [task.dependencyId]: next }))
       publishClueTask(runtime, next)
       if (next.state !== 'running') {
         clearPollError(task.dependencyId)
         settled = true
       }
-    } catch (caught) {
-      if (mounted.current) failRow(task.dependencyId, caught)
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        failRow(task.dependencyId, caught)
+    }
+    finally {
       clearBusy(task.dependencyId)
       endMutation()
     }
     // The re-read runs AFTER this action's own fence closes: it takes its own
     // mutation fence, and the two must not invalidate each other.
-    if (settled && mounted.current) requestReload(task.dependencyId)
+    if (settled && mounted.current)
+      requestReload(task.dependencyId)
   }
 
   const applyPath = async (dependencyId: string): Promise<void> => {
     const raw = (pathDrafts[dependencyId] ?? '').trim()
     if (!isAbsoluteHostPath(raw)) {
-      setPathErrors(current => ({ ...current, [dependencyId]: t('clueDependencyPathInvalid') }))
+      setPathErrors(current => ({
+        ...current,
+        [dependencyId]: t('clueDependencyPathInvalid'),
+      }))
       return
     }
-    setPathErrors(current => {
+    setPathErrors((current) => {
       const copy = { ...current }
       delete copy[dependencyId]
       return copy
@@ -989,21 +1119,27 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     // dependencies: a click that lands before it settles waits for it instead
     // of cancelling it (a fresh write is still fenced against later reads).
     const initialRead = initialStatusReadRef.current
-    if (initialRead !== null) await initialRead
-    if (!mounted.current) return
+    if (initialRead !== null)
+      await initialRead
+    if (!mounted.current)
+      return
     beginMutation()
     try {
       const next = await runtime.dependenciesSetPath(dependencyId, raw, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setDependencies(current => replaceDependency(current ?? [], next))
       publishClueStatuses(runtime, [next])
       // A successful write is a fresh observation: the old probe failure no
       // longer describes this dependency.
       clearFailedDependency(dependencyId)
       clearPollError(dependencyId)
-    } catch (caught) {
-      if (mounted.current) failPath(dependencyId, messageOf(caught))
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        failPath(dependencyId, messageOf(caught))
+    }
+    finally {
       endMutation()
     }
   }
@@ -1011,19 +1147,25 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   const clearPath = async (dependencyId: string): Promise<void> => {
     clearPathError(dependencyId)
     const initialRead = initialStatusReadRef.current
-    if (initialRead !== null) await initialRead
-    if (!mounted.current) return
+    if (initialRead !== null)
+      await initialRead
+    if (!mounted.current)
+      return
     beginMutation()
     try {
       const next = await runtime.dependenciesClearPath(dependencyId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setDependencies(current => replaceDependency(current ?? [], next))
       publishClueStatuses(runtime, [next])
       clearFailedDependency(dependencyId)
       clearPollError(dependencyId)
-    } catch (caught) {
-      if (mounted.current) failPath(dependencyId, messageOf(caught))
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        failPath(dependencyId, messageOf(caught))
+    }
+    finally {
       endMutation()
     }
   }
@@ -1037,17 +1179,22 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   useEffect(() => {
     const preferences = props.permissionPreferences
     if (connectionId === undefined || preferences === undefined
-      || selectableCapabilitiesKey === undefined || permissionPreferencesRequestRef.current === connectionId) return
+      || selectableCapabilitiesKey === undefined || permissionPreferencesRequestRef.current === connectionId) {
+      return
+    }
     permissionPreferencesRequestRef.current = connectionId
     const selectable = new Set(selectableCapabilitiesKey.split('\u0000'))
     let current = true
     void preferences.load(connectionId).then((saved) => {
-      if (!current || saved === undefined) return
+      if (!current || saved === undefined)
+        return
       setSelectedPermissions(saved.filter(capability => selectable.has(capability)))
     }).catch(() => {
-      if (current) setPermissionPreferencesError(t('settingsSaveFailed'))
+      if (current)
+        setPermissionPreferencesError(t('settingsSaveFailed'))
     }).finally(() => {
-      if (current) setPermissionPreferencesLoading(false)
+      if (current)
+        setPermissionPreferencesLoading(false)
     })
     return () => { current = false }
   }, [connectionId, props.permissionPreferences, selectableCapabilitiesKey])
@@ -1058,12 +1205,15 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       : selectedPermissions.filter(value => value !== capability)
     setSelectedPermissions(next)
     setPermissionPreferencesError(null)
-    if (connectionId === undefined || props.permissionPreferences === undefined) return
+    if (connectionId === undefined || props.permissionPreferences === undefined)
+      return
     const request = ++permissionPreferencesWriteRef.current
     void props.permissionPreferences.save(connectionId, next).then(() => {
-      if (mounted.current && permissionPreferencesWriteRef.current === request) setPermissionPreferencesError(null)
+      if (mounted.current && permissionPreferencesWriteRef.current === request)
+        setPermissionPreferencesError(null)
     }).catch(() => {
-      if (mounted.current && permissionPreferencesWriteRef.current === request) setPermissionPreferencesError(t('settingsSaveFailed'))
+      if (mounted.current && permissionPreferencesWriteRef.current === request)
+        setPermissionPreferencesError(t('settingsSaveFailed'))
     })
   }
 
@@ -1072,27 +1222,33 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
   // malformed URI simply falls back to the text row, never a broken SVG.
   const qr = useMemo(() => {
     const uri = connection?.prompt?.qr?.uri
-    if (uri === undefined) return undefined
+    if (uri === undefined)
+      return undefined
     try {
       return encodeQr(uri, { ecc: 'M', border: 2 })
-    } catch {
+    }
+    catch {
       return undefined
     }
   }, [connection?.prompt?.qr?.uri])
   const qrPath = useMemo(() => {
-    if (qr === undefined) return ''
+    if (qr === undefined)
+      return ''
     const parts: string[] = []
     qr.data.forEach((row, y) => {
       row.forEach((dark, x) => {
-        if (dark) parts.push(`M${x} ${y}h1v1h-1z`)
+        if (dark)
+          parts.push(`M${x} ${y}h1v1h-1z`)
       })
     })
     return parts.join('')
   }, [qr])
 
   const connect = async (): Promise<void> => {
-    if (connectionId === undefined) return
-    const permissions = connection?.selectableCapabilities === undefined ? undefined
+    if (connectionId === undefined)
+      return
+    const permissions = connection?.selectableCapabilities === undefined
+      ? undefined
       : selectedPermissions.filter(capability => connection.selectableCapabilities!.includes(capability))
     if (permissions?.length === 0) { setConnectionActionError(t('clueAuthPermissionsEmpty')); return }
     setConnecting(true)
@@ -1102,58 +1258,79 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
     beginMutation()
     try {
       const next = await runtime.connectionsConnect(connectionId, lifecycleAbortRef.current?.signal, permissions)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setConnections(current => replaceConnection(current ?? [], next))
       setConnectionReadFailed(false)
       publishClueStatuses(runtime, [], [next])
-    } catch (caught) {
-      if (mounted.current) setConnectionActionError(messageOf(caught))
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        setConnectionActionError(messageOf(caught))
+    }
+    finally {
       endMutation()
-      if (mounted.current) setConnecting(false)
+      if (mounted.current)
+        setConnecting(false)
     }
   }
 
   const pollConnection = useCallback(async (): Promise<void> => {
-    if (connectionId === undefined) return
+    if (connectionId === undefined)
+      return
     setConnecting(true)
     setConnectionActionError(null)
     beginMutation()
     try {
       const next = await runtime.connectionsPoll(connectionId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setConnections(current => replaceConnection(current ?? [], next))
       setConnectionReadFailed(false)
       setAutoPollFailures(0)
       publishClueStatuses(runtime, [], [next])
-    } catch (caught) {
+    }
+    catch (caught) {
       if (mounted.current) {
         setConnectionActionError(messageOf(caught))
         setAutoPollFailures(current => current + 1)
       }
-    } finally {
-      endMutation()
-      if (mounted.current) setConnecting(false)
     }
-  }, [beginMutation, connectionId, endMutation, runtime])
+    finally {
+      endMutation()
+      if (mounted.current)
+        setConnecting(false)
+    }
+  }, [
+    beginMutation,
+    connectionId,
+    endMutation,
+    runtime,
+  ])
 
   const cancelConnection = async (): Promise<void> => {
-    if (connectionId === undefined) return
+    if (connectionId === undefined)
+      return
     setConnecting(true)
     setAutoPollFailures(0)
     setConnectionActionError(null)
     beginMutation()
     try {
       const next = await runtime.connectionsCancel(connectionId, lifecycleAbortRef.current?.signal)
-      if (!mounted.current) return
+      if (!mounted.current)
+        return
       setConnections(current => replaceConnection(current ?? [], next))
       setConnectionReadFailed(false)
       publishClueStatuses(runtime, [], [next])
-    } catch (caught) {
-      if (mounted.current) setConnectionActionError(messageOf(caught))
-    } finally {
+    }
+    catch (caught) {
+      if (mounted.current)
+        setConnectionActionError(messageOf(caught))
+    }
+    finally {
       endMutation()
-      if (mounted.current) setConnecting(false)
+      if (mounted.current)
+        setConnecting(false)
     }
   }
 
@@ -1173,27 +1350,35 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
    * "I'm done — check status" button stays as the fallback.
    */
   useEffect(() => {
-    if (connectionId === undefined || autoPollDelay === undefined || connecting) return
-    if (autoPollFailures >= MAX_AUTO_POLL_FAILURES) return
+    if (connectionId === undefined || autoPollDelay === undefined || connecting)
+      return
+    if (autoPollFailures >= MAX_AUTO_POLL_FAILURES)
+      return
     let timer: number | undefined
     let stopped = false
     const hidden = (): boolean => document.visibilityState === 'hidden'
     const clearTimer = (): void => {
-      if (timer === undefined) return
+      if (timer === undefined)
+        return
       window.clearTimeout(timer)
       timer = undefined
     }
     const schedule = (): void => {
-      if (stopped || hidden() || timer !== undefined) return
+      if (stopped || hidden() || timer !== undefined)
+        return
       timer = window.setTimeout(() => {
         timer = undefined
-        if (stopped || hidden()) return
+        if (stopped || hidden())
+          return
         void pollConnection()
       }, autoPollDelay)
     }
     // A background page must not spawn CLI polls; becoming visible again
     // re-arms instead of replaying the interval that was missed.
-    const onVisibility = (): void => { if (hidden()) clearTimer(); else schedule() }
+    const onVisibility = (): void => {
+      if (hidden())
+        clearTimer(); else schedule()
+    }
     schedule()
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
@@ -1201,466 +1386,549 @@ export function SourceConfigPage(props: SourceConfigPageProps) {
       clearTimer()
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [autoPollDelay, autoPollFailures, connectionId, connecting, pollConnection])
+  }, [
+    autoPollDelay,
+    autoPollFailures,
+    connectionId,
+    connecting,
+    pollConnection,
+  ])
 
   // Keep install recovery first; a usable CLI yields the first task to account access.
-  const dependenciesNeedAttention = ids.some(id => {
+  const dependenciesNeedAttention = ids.some((id) => {
     const dependency = dependencies?.find(item => item.dependencyId === id)
     return dependency?.state !== 'ready' || failedIds[id] === true
       || probingIds[id] === true || plans[id] !== undefined || tasks[id]?.state === 'running'
   })
-  const dependencySection = ids.length > 0 ? (
-    <section key="dependencies" className={css.configSection} aria-label={t('clueDependencyHeading')}>
-      <h3 className={css.configHeading}>{t('clueDependencyHeading')}</h3>
-      {ids.map(dependencyId => {
-        const current = (dependencies ?? []).find(item => item.dependencyId === dependencyId)
-        const currentPlan = plans[dependencyId]
-        const currentTask = tasks[dependencyId]
-        const installable = current?.installable === true
-        const busy = installBusy[dependencyId]
-        // A live install task is the freshest answer: the dependency DTO
-        // read before the install started may still say ready/missing
-        // until the post-install probe. Never show the pre-install badge
-        // while the task is running (S2 §6.3 / S8 §3).
-        const stateKind: ClueSourceStatusKind = currentTask?.state === 'running'
-          ? 'installing'
-          : probingIds[dependencyId] === true
-            ? 'unchecked'
-            : failedIds[dependencyId] === true
-              ? 'request-failed'
-              : current === undefined
+  const dependencySection = ids.length > 0
+    ? (
+        <section key="dependencies" className={css.configSection} aria-label={t('clueDependencyHeading')}>
+          <h3 className={css.configHeading}>{t('clueDependencyHeading')}</h3>
+          {ids.map((dependencyId) => {
+            const current = (dependencies ?? []).find(item => item.dependencyId === dependencyId)
+            const currentPlan = plans[dependencyId]
+            const currentTask = tasks[dependencyId]
+            const installable = current?.installable === true
+            const busy = installBusy[dependencyId]
+            // A live install task is the freshest answer: the dependency DTO
+            // read before the install started may still say ready/missing
+            // until the post-install probe. Never show the pre-install badge
+            // while the task is running (S2 §6.3 / S8 §3).
+            const stateKind: ClueSourceStatusKind = currentTask?.state === 'running'
+              ? 'installing'
+              : probingIds[dependencyId] === true
                 ? 'unchecked'
-                : DEPENDENCY_STATE_COPY[current.state]
-        return (
-          <div key={dependencyId} className={css.dependencyBlock} data-clue-dependency={dependencyId}>
-            <div className={css.dependencyHead}>
-              <span className={css.dependencyIdentity}>
-                <span className={css.dependencyName}>{current?.name ?? dependencyId}</span>
-                <span className={css.status} data-kind={stateKind}>
-                  {stateKind === 'installing' || probingIds[dependencyId] === true
-                    ? <LoadingIndicator inline label={t(CLUE_SOURCE_STATUS_COPY[stateKind])} />
-                    : t(CLUE_SOURCE_STATUS_COPY[stateKind])}
-                </span>
-              </span>
-              <div className={css.configActions}>
-                <Action
-                  label={t('clueDependencyInstall')}
-                  primary={stateKind === 'missing' || stateKind === 'incompatible'}
-                  // A live task (or an in-flight start/cancel) already owns
-                  // this dependency: a second install must not be startable
-                  // from a pre-install row while the first one runs.
-                  disabled={!installable
-                    || currentPlan !== undefined
-                    || planningId === dependencyId
-                    || currentTask?.state === 'running'
-                    || busy !== undefined}
-                  onClick={() => { void plan(dependencyId) }}
-                />
-                <Action
-                  label={t('clueDependencyRecheck')}
-                  disabled={refreshing}
-                  onClick={() => { void loadAll(true) }}
-                />
-                {currentTask !== undefined && currentTask.state === 'running' && (
-                  <Action
-                    label={t('clueDependencyInstallCancel')}
-                    disabled={busy !== undefined}
-                    onClick={() => { void cancelInstall(currentTask) }}
-                  />
+                : failedIds[dependencyId] === true
+                  ? 'request-failed'
+                  : current === undefined
+                    ? 'unchecked'
+                    : DEPENDENCY_STATE_COPY[current.state]
+            return (
+              <div key={dependencyId} className={css.dependencyBlock} data-clue-dependency={dependencyId}>
+                <div className={css.dependencyHead}>
+                  <span className={css.dependencyIdentity}>
+                    <span className={css.dependencyName}>{current?.name ?? dependencyId}</span>
+                    <span className={css.status} data-kind={stateKind}>
+                      {stateKind === 'installing' || probingIds[dependencyId] === true
+                        ? <LoadingIndicator inline label={t(CLUE_SOURCE_STATUS_COPY[stateKind])} />
+                        : t(CLUE_SOURCE_STATUS_COPY[stateKind])}
+                    </span>
+                  </span>
+                  <div className={css.configActions}>
+                    <Action
+                      label={t('clueDependencyInstall')}
+                      primary={stateKind === 'missing' || stateKind === 'incompatible'}
+                      // A live task (or an in-flight start/cancel) already owns
+                      // this dependency: a second install must not be startable
+                      // from a pre-install row while the first one runs.
+                      disabled={!installable
+                        || currentPlan !== undefined
+                        || planningId === dependencyId
+                        || currentTask?.state === 'running'
+                        || busy !== undefined}
+                      onClick={() => { void plan(dependencyId) }}
+                    />
+                    <Action
+                      label={t('clueDependencyRecheck')}
+                      disabled={refreshing}
+                      onClick={() => { void loadAll(true) }}
+                    />
+                    {currentTask !== undefined && currentTask.state === 'running' && (
+                      <Action
+                        label={t('clueDependencyInstallCancel')}
+                        disabled={busy !== undefined}
+                        onClick={() => { void cancelInstall(currentTask) }}
+                      />
+                    )}
+                  </div>
+                </div>
+                {current?.error !== undefined && (
+                  <p className={css.configError} data-clue-dependency-error={dependencyId}>
+                    {current.error.message}
+                  </p>
                 )}
-              </div>
-            </div>
-            {current?.error !== undefined && (
-              <p className={css.configError} data-clue-dependency-error={dependencyId}>
-                {current.error.message}
-              </p>
-            )}
 
-            {/* Diagnostics are secondary to the state + action above: the
+                {/* Diagnostics are secondary to the state + action above: the
                 executable path, parsed version, compatibility contract and
                 the manual override live behind one native disclosure. The
                 install task/plan pipeline is unaffected by this grouping. */}
-            <Disclosure
-              className={css.advanced}
-              bodyClassName={css.advancedBody}
-              data-clue-dependency-details={dependencyId}
-              summary={`${t('clueDependencyActualPath')} · ${t('clueDependencyVersion')}`}
-              meta={current?.manualPath !== undefined ? t('clueDependencyManualPath') : undefined}
-            >
-                <FactRow label={t('clueDependencyActualPath')} mono
-                  value={current?.executablePath ?? missingDependencyValue(current)} />
-                <FactRow label={t('clueDependencyVersion')} mono
-                  value={current?.version ?? missingDependencyValue(current)} />
-                {current !== undefined && (
-                  <FactRow label={t('clueDependencyCompat')} value={t('clueDependencyRequirement', {
-                    minimum: current.minimumVersion,
-                    recommended: current.recommendedVersion,
-                  })} />
-                )}
-                {current?.manualPath !== undefined && (
-                  <FactRow label={t('clueDependencyManualPath')} mono value={current.manualPath}
-                    action={<Action label={t('clueDependencyClearPath')} onClick={() => { void clearPath(dependencyId) }} />} />
-                )}
-                <div className={css.configInputRow}>
-                  <TextInput
-                    className={css.configInput}
-                    type="text"
-                    spellCheck={false}
-                    aria-label={t('clueDependencyManualPath')}
-                    placeholder={t('clueDependencyPathPlaceholder')}
-                    value={pathDrafts[dependencyId] ?? ''}
-                    onChange={event => {
-                      const value = event.currentTarget.value
-                      setPathDrafts(currentDrafts => ({ ...currentDrafts, [dependencyId]: value }))
-                    }}
+                <Disclosure
+                  className={css.advanced}
+                  bodyClassName={css.advancedBody}
+                  data-clue-dependency-details={dependencyId}
+                  summary={`${t('clueDependencyActualPath')} · ${t('clueDependencyVersion')}`}
+                  meta={current?.manualPath !== undefined
+                    ? t('clueDependencyManualPath')
+                    : undefined}
+                >
+                  <FactRow
+                    label={t('clueDependencyActualPath')}
+                    mono
+                    value={current?.executablePath ?? missingDependencyValue(current)}
                   />
-                  <Action label={t('clueDependencyApplyPath')} onClick={() => { void applyPath(dependencyId) }} />
-                </div>
-                {pathErrors[dependencyId] !== undefined && (
-                  <p className={css.configError} role="alert" data-clue-path-error={dependencyId}>
-                    {pathErrors[dependencyId]}
+                  <FactRow
+                    label={t('clueDependencyVersion')}
+                    mono
+                    value={current?.version ?? missingDependencyValue(current)}
+                  />
+                  {current !== undefined && (
+                    <FactRow
+                      label={t('clueDependencyCompat')}
+                      value={t('clueDependencyRequirement', {
+                        minimum: current.minimumVersion,
+                        recommended: current.recommendedVersion,
+                      })}
+                    />
+                  )}
+                  {current?.manualPath !== undefined && (
+                    <FactRow
+                      label={t('clueDependencyManualPath')}
+                      mono
+                      value={current.manualPath}
+                      action={<Action label={t('clueDependencyClearPath')} onClick={() => { void clearPath(dependencyId) }} />}
+                    />
+                  )}
+                  <div className={css.configInputRow}>
+                    <TextInput
+                      className={css.configInput}
+                      type="text"
+                      spellCheck={false}
+                      aria-label={t('clueDependencyManualPath')}
+                      placeholder={t('clueDependencyPathPlaceholder')}
+                      value={pathDrafts[dependencyId] ?? ''}
+                      onChange={(event) => {
+                        const value = event.currentTarget.value
+                        setPathDrafts(currentDrafts => ({ ...currentDrafts, [dependencyId]: value }))
+                      }}
+                    />
+                    <Action label={t('clueDependencyApplyPath')} onClick={() => { void applyPath(dependencyId) }} />
+                  </div>
+                  {pathErrors[dependencyId] !== undefined && (
+                    <p className={css.configError} role="alert" data-clue-path-error={dependencyId}>
+                      {pathErrors[dependencyId]}
+                    </p>
+                  )}
+                </Disclosure>
+                {rowErrors[dependencyId] !== undefined && (
+                  <p
+                    className={css.configError}
+                    role="alert"
+                    data-clue-dependency-action-error={dependencyId}
+                  >
+                    {rowErrors[dependencyId]}
                   </p>
                 )}
-            </Disclosure>
-            {rowErrors[dependencyId] !== undefined && (
-              <p
-                className={css.configError}
-                role="alert"
-                data-clue-dependency-action-error={dependencyId}
-              >
-                {rowErrors[dependencyId]}
-              </p>
-            )}
-            {pollErrors[dependencyId] !== undefined && (
-              <p
-                className={css.configError}
-                role="alert"
-                data-clue-poll-error={dependencyId}
-              >
-                {pollErrors[dependencyId]}
-              </p>
-            )}
-
-            {!installable && current !== undefined && (
-              <>
-                <p className={css.configHint}>{t('clueDependencyInstallUnavailable')}</p>
-                {current.manualInstall !== undefined && (
-                  <FactRow label={t('clueDependencyManualInstall')} value={<>
-                    {current.manualInstall.instructions}
-                    {current.manualInstall.url !== undefined && (
-                      <>
-                        {' '}
-                        <a className={css.authLink} href={current.manualInstall.url} target="_blank" rel="noreferrer">
-                          {current.manualInstall.url}
-                        </a>
-                      </>
-                    )}
-                  </>} />
+                {pollErrors[dependencyId] !== undefined && (
+                  <p
+                    className={css.configError}
+                    role="alert"
+                    data-clue-poll-error={dependencyId}
+                  >
+                    {pollErrors[dependencyId]}
+                  </p>
                 )}
-              </>
-            )}
-            {current?.state === 'installing' && current.installation !== undefined && currentTask === undefined && (
-              <FactRow label={t('clueDependencyInstall')} value={current.installation.stage === undefined
-                ? t('clueStateInstalling')
-                : t(STAGE_COPY[current.installation.stage])} />
-            )}
 
-            {currentPlan !== undefined && (
-              <div className={css.plan} data-clue-plan={currentPlan.planId}>
-                <FactRow value={t('clueDependencyPlanTitle', { name: currentPlan.name, version: currentPlan.version })} />
-                <FactRow value={t('clueDependencyPlanTarget', { path: currentPlan.targetDir })} />
-                {/* S2 §6.1: confirm the exact asset being installed --
+                {!installable && current !== undefined && (
+                  <>
+                    <p className={css.configHint}>{t('clueDependencyInstallUnavailable')}</p>
+                    {current.manualInstall !== undefined && (
+                      <FactRow
+                        label={t('clueDependencyManualInstall')}
+                        value={(
+                          <>
+                            {current.manualInstall.instructions}
+                            {current.manualInstall.url !== undefined && (
+                              <>
+                                {' '}
+                                <a className={css.authLink} href={current.manualInstall.url} target="_blank" rel="noreferrer">
+                                  {current.manualInstall.url}
+                                </a>
+                              </>
+                            )}
+                          </>
+                        )}
+                      />
+                    )}
+                  </>
+                )}
+                {current?.state === 'installing' && current.installation !== undefined && currentTask === undefined && (
+                  <FactRow
+                    label={t('clueDependencyInstall')}
+                    value={current.installation.stage === undefined
+                      ? t('clueStateInstalling')
+                      : t(STAGE_COPY[current.installation.stage])}
+                  />
+                )}
+
+                {currentPlan !== undefined && (
+                  <div className={css.plan} data-clue-plan={currentPlan.planId}>
+                    <FactRow value={t('clueDependencyPlanTitle', { name: currentPlan.name, version: currentPlan.version })} />
+                    <FactRow value={t('clueDependencyPlanTarget', { path: currentPlan.targetDir })} />
+                    {/* S2 §6.1: confirm the exact asset being installed --
                     platform/arch, distribution source+kind, the PATH copy
                     that will be left untouched, and the plan's expiry. */}
-                <FactRow label={t('clueDependencyPlanPlatform')} mono value={`${currentPlan.platform} / ${currentPlan.arch}`} />
-                <FactRow label={t('clueDependencyPlanDistribution')}
-                  value={`${currentPlan.distribution.source} · ${t(DISTRIBUTION_COPY[currentPlan.distribution.kind])}`} />
-                <p className={css.configHint}>
-                  {t('clueDependencyPlanExpires', { time: new Date(currentPlan.expiresAt).toLocaleString() })}
-                </p>
-                {!currentPlan.installable && (
-                  <p className={css.configHint}>
-                    {t('clueDependencyInstallUnavailable')}
-                    {currentPlan.unavailableReason === undefined
-                      ? ''
-                      : ` — ${currentPlan.unavailableReason}`}
-                  </p>
-                )}
-                {/* The confirm decision stays on the main surface (version,
+                    <FactRow label={t('clueDependencyPlanPlatform')} mono value={`${currentPlan.platform} / ${currentPlan.arch}`} />
+                    <FactRow
+                      label={t('clueDependencyPlanDistribution')}
+                      value={`${currentPlan.distribution.source} · ${t(DISTRIBUTION_COPY[currentPlan.distribution.kind])}`}
+                    />
+                    <p className={css.configHint}>
+                      {t('clueDependencyPlanExpires', {
+                        time: new Date(currentPlan.expiresAt).toLocaleString(),
+                      })}
+                    </p>
+                    {!currentPlan.installable && (
+                      <p className={css.configHint}>
+                        {t('clueDependencyInstallUnavailable')}
+                        {currentPlan.unavailableReason === undefined
+                          ? ''
+                          : ` — ${currentPlan.unavailableReason}`}
+                      </p>
+                    )}
+                    {/* The confirm decision stays on the main surface (version,
                     target, distribution, platform, expiry). The ordered
                     steps and the existing PATH copy are reference material,
                     so they fold behind one disclosure. */}
-                <Disclosure
-                  className={css.planDetails}
-                  bodyClassName={css.advancedBody}
-                  data-clue-plan-details=""
-                  summary={t('taskWindowDetail')}
-                >
-                  <ul className={css.planActions}>
-                    {currentPlan.actionIds.map((action, index) => (
-                      <li key={`${action}:${index}`}>
-                        {t(ACTION_COPY[action])}
-                      </li>
-                    ))}
-                  </ul>
-                  <FactRow label={t('clueDependencyPlanSystemInstall')} value={currentPlan.systemInstall === undefined
-                    ? t('clueDependencyPlanSystemInstallNone')
-                    : (
-                      <>
-                        <span className={css.configMono}>{currentPlan.systemInstall.executablePath}</span>
-                        {currentPlan.systemInstall.version === undefined
-                          ? ''
-                          : ` · ${currentPlan.systemInstall.version}`}
-                        {' · '}
-                        {currentPlan.systemInstall.compatible
-                          ? t('clueDependencyPlanSystemInstallCompatible')
-                          : t('clueDependencyPlanSystemInstallIncompatible')}
-                      </>
-                    )} />
-                </Disclosure>
-                <div className={css.configActions}>
-                  <Action
-                    label={t('cancel')}
-                    disabled={busy !== undefined}
-                    onClick={() => { cancelPlan(dependencyId) }}
-                  />
-                  {currentPlan.installable && (
-                    <Action
-                      label={t('clueDependencyPlanConfirm')}
-                      primary
-                      disabled={busy !== undefined}
-                      onClick={() => { void startPlan(dependencyId) }}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-
-            {currentTask !== undefined && currentTask.state !== 'running' && (
-              <FactRow data-clue-task={currentTask.taskId} label={t('clueDependencyInstall')} value={<>
-                {currentTask.state === 'succeeded'
-                  ? t('tasksStateDone')
-                  : currentTask.state === 'cancelled'
-                    ? t('clueDependencyInstallCancelled')
-                    : t('clueDependencyInstallFailed')}
-                {currentTask.error !== undefined && ` — ${currentTask.error.message}`}
-              </>} />
-            )}
-
-            {currentTask !== undefined && currentTask.state === 'running' && currentTask.progress !== undefined && (
-              <div data-clue-progress={currentTask.taskId}>
-                <div
-                  className={css.progressTrack}
-                  role="progressbar"
-                  aria-label={t('clueDependencyInstall')}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={currentTask.progress.fraction === undefined
-                    ? undefined
-                    : Math.round(currentTask.progress.fraction * 100)}
-                >
-                  <div
-                    className={css.progressFill}
-                    style={{ width: `${Math.round((currentTask.progress.fraction ?? 0) * 100)}%` }}
-                  />
-                </div>
-                <p className={css.configHint}>
-                  {t(STAGE_COPY[currentTask.progress.stage])}
-                  {currentTask.progress.fraction === undefined
-                    ? ''
-                    : ` · ${Math.round(currentTask.progress.fraction * 100)}%`}
-                </p>
-              </div>
-            )}
-          </div>
-        )
-      })}
-    </section>
-  ) : null
-
-  const connectionSection = connectionId !== undefined ? (
-    <section key="connection" className={css.configSection} aria-label={t('clueConnectionHeading')}>
-      <h3 className={css.configHeading}>{t('clueConnectionHeading')}</h3>
-      {connections === null && !connectionReadFailed ? (
-        // The first explicit read is still in flight. "Not configured" is
-        // a terminal verdict this page has not earned yet (the table's
-        // `checked` rule, applied here too).
-        <FactRow label={t('clueConnectionAuthorization')}
-          value={<span className={css.status} data-kind="unchecked">{t(CLUE_SOURCE_STATUS_COPY.unchecked)}</span>} />
-      ) : connection === undefined ? (
-        // A failed read is NOT "this source was never configured": the
-        // distinction is the whole point of the status surface.
-        <FactRow label={t('clueConnectionAuthorization')} value={
-          <span className={css.status} data-kind={connectionReadFailed ? 'request-failed' : 'not-configured'}>
-            {t(connectionReadFailed
-              ? CLUE_SOURCE_STATUS_COPY['request-failed']
-              : CLUE_SOURCE_STATUS_COPY['not-configured'])}
-          </span>
-        } />
-      ) : (
-        <>
-
-          {/* A failed re-read marks the row itself, even when a previous
-              projection is still on screen: the old "Ready" is not the answer. */}
-          <FactRow data-stale={connectionReadFailed ? 'true' : undefined} label={t('clueConnectionAuthorization')}
-            value={connectionReadFailed
-              ? <span className={css.status} data-kind="request-failed">{t(CLUE_SOURCE_STATUS_COPY['request-failed'])}</span>
-              : <span data-authorization={connection.authorization}>{t(CONNECTION_AUTHORIZATION_COPY[connection.authorization])}</span>} />
-          {connection.account !== undefined && (
-            <FactRow label={t('clueConnectionAccount')} value={connection.account} />
-          )}
-          {connection.detail !== undefined && <p className={css.configHint}>{connection.detail}</p>}
-          {connection.error !== undefined && <p className={css.configError} role="alert">{connection.error.message}</p>}
-          {connectionActionError !== null && (
-            <p className={css.configError} role="alert" data-clue-connection-action-error="">
-              {connectionActionError}
-            </p>
-          )}
-
-          {connection.selectableCapabilities !== undefined && connection.selectableCapabilities.length > 0 && (
-            <Disclosure
-              className={css.advanced}
-              data-clue-permissions=""
-              summary={t('clueAuthPermissions')}
-              meta={selectedPermissions.filter(capability => connection.selectableCapabilities!.includes(capability) && PERMISSION_COPY[capability] !== undefined)
-                .map(capability => t(PERMISSION_COPY[capability]!)).join(' · ') || t('clueAuthPermissionsEmpty')}
-            >
-              <fieldset className={css.permissionChoices} disabled={connecting || permissionPreferencesLoading || connection.authorization === 'authorizing'}>
-                <legend className={css.srOnly}>{t('clueAuthPermissions')}</legend>
-                <p className={css.configHint}>{t('clueAuthPermissionsHint')}</p>
-                <div className={css.permissionGrid}>
-                  {connection.selectableCapabilities.filter(capability => PERMISSION_COPY[capability] !== undefined).map(capability => (
-                    <label className={css.permissionChoice} key={capability}>
-                      <Checkbox checked={selectedPermissions.includes(capability)}
-                        onChange={event => { changePermission(capability, event.target.checked) }} />
-                      <span>{t(PERMISSION_COPY[capability]!)}</span>
-                      {grantedCapabilities.includes(capability) && (
-                        <span
-                          className={css.permissionGranted}
-                          data-clue-granted-permissions=""
-                          aria-label={t(connection.authorization === 'ready' && connection.capabilities.includes(capability) ? 'clueStateReady' : 'clueStateUnchecked')}
-                          title={t(connection.authorization === 'ready' && connection.capabilities.includes(capability) ? 'clueStateReady' : 'clueStateUnchecked')}
-                        >
-                          {t(connection.authorization === 'ready' && connection.capabilities.includes(capability) ? 'clueStateReady' : 'clueStateUnchecked')}
-                        </span>
-                      )}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </Disclosure>
-          )}
-          {permissionPreferencesError !== null && (
-            <p className={css.configError} role="alert" data-clue-permission-preference-error="">
-              {permissionPreferencesError}
-            </p>
-          )}
-          {permissionPreferencesLoading && <LoadingIndicator inline label={t('clueAuthPermissions')} />}
-          {connecting && <LoadingIndicator inline label={t('clueConnectionAuthorization')} />}
-          <div className={css.configActions}>
-            {(connection.action !== 'none' || connection.selectableCapabilities !== undefined) && connection.authorization !== 'authorizing' && (
-              <Action
-                label={t(CONNECTION_ACTION_COPY[connection.action === 'none' ? 'grant-scope' : connection.action])}
-                primary={!dependenciesNeedAttention && connection.authorization !== 'ready'}
-                disabled={connecting || (connection.selectableCapabilities !== undefined && !selectedPermissions.some(capability => connection.selectableCapabilities!.includes(capability)))}
-                onClick={() => { void connect() }}
-              />
-            )}
-            {connection.authorization === 'authorizing' && (
-              <>
-                <Action label={t('clueConnectionCancel')} disabled={connecting} onClick={() => { void cancelConnection() }} />
-                <Action label={t('clueConnectionCheck')} primary disabled={connecting} onClick={() => { void pollConnection() }} />
-              </>
-            )}
-          </div>
-
-          {connection.prompt !== undefined && (
-            <div className={css.authPrompt} data-clue-auth-prompt="">
-              {connection.prompt.verificationUrl !== undefined && (
-                <FactRow label={t('clueConnectionUrl')} value={
-                  <a className={css.authLink} href={connection.prompt.verificationUrl} target="_blank" rel="noreferrer">
-                    {connection.prompt.verificationUrl}
-                  </a>
-                } />
-              )}
-              {connection.prompt.userCode !== undefined && (
-                <FactRow label={t('clueConnectionCode')} mono value={connection.prompt.userCode} />
-              )}
-              {connection.prompt.qr !== undefined && (
-                <div className={css.qrBlock} data-clue-qr={connection.prompt.qr.uri}>
-                  {qr !== undefined && (
-                    <svg
-                      className={css.qrImage}
-                      viewBox={`0 0 ${qr.size} ${qr.size}`}
-                      role="img"
-                      aria-label={t('clueConnectionQrAria')}
-                      shapeRendering="crispEdges"
+                    <Disclosure
+                      className={css.planDetails}
+                      bodyClassName={css.advancedBody}
+                      data-clue-plan-details=""
+                      summary={t('taskWindowDetail')}
                     >
-                      <path d={qrPath} fill="currentColor" />
-                    </svg>
-                  )}
-                  <ActionButton
-                    size="sm"
-                    className={css.smallButton}
-                    onClick={() => { void writeClipboard(connection.prompt!.qr!.uri) }}
-                  >
-                    {t('clueAuthCopyLink')}
-                  </ActionButton>
-                </div>
-              )}
-              <p className={css.configHint}>
-                {t('clueConnectionExpires', { time: new Date(connection.prompt.expiresAt).toLocaleString() })}
-              </p>
-              {connection.prompt.instructions !== undefined && (
-                <p className={css.configHint}>{connection.prompt.instructions}</p>
-              )}
+                      <ul className={css.planActions}>
+                        {currentPlan.actionIds.map((action, index) => (
+                          <li key={`${action}:${index}`}>
+                            {t(ACTION_COPY[action])}
+                          </li>
+                        ))}
+                      </ul>
+                      <FactRow
+                        label={t('clueDependencyPlanSystemInstall')}
+                        value={currentPlan.systemInstall === undefined
+                          ? t('clueDependencyPlanSystemInstallNone')
+                          : (
+                              <>
+                                <span className={css.configMono}>{currentPlan.systemInstall.executablePath}</span>
+                                {currentPlan.systemInstall.version === undefined
+                                  ? ''
+                                  : ` · ${currentPlan.systemInstall.version}`}
+                                {' · '}
+                                {currentPlan.systemInstall.compatible
+                                  ? t('clueDependencyPlanSystemInstallCompatible')
+                                  : t('clueDependencyPlanSystemInstallIncompatible')}
+                              </>
+                            )}
+                      />
+                    </Disclosure>
+                    <div className={css.configActions}>
+                      <Action
+                        label={t('cancel')}
+                        disabled={busy !== undefined}
+                        onClick={() => { cancelPlan(dependencyId) }}
+                      />
+                      {currentPlan.installable && (
+                        <Action
+                          label={t('clueDependencyPlanConfirm')}
+                          primary
+                          disabled={busy !== undefined}
+                          onClick={() => { void startPlan(dependencyId) }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {currentTask !== undefined && currentTask.state !== 'running' && (
+                  <FactRow
+                    data-clue-task={currentTask.taskId}
+                    label={t('clueDependencyInstall')}
+                    value={(
+                      <>
+                        {currentTask.state === 'succeeded'
+                          ? t('tasksStateDone')
+                          : currentTask.state === 'cancelled'
+                            ? t('clueDependencyInstallCancelled')
+                            : t('clueDependencyInstallFailed')}
+                        {currentTask.error !== undefined && ` — ${currentTask.error.message}`}
+                      </>
+                    )}
+                  />
+                )}
+
+                {currentTask !== undefined && currentTask.state === 'running' && currentTask.progress !== undefined && (
+                  <div data-clue-progress={currentTask.taskId}>
+                    <div
+                      className={css.progressTrack}
+                      role="progressbar"
+                      aria-label={t('clueDependencyInstall')}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={currentTask.progress.fraction === undefined
+                        ? undefined
+                        : Math.round(currentTask.progress.fraction * 100)}
+                    >
+                      <div
+                        className={css.progressFill}
+                        style={{ width: `${Math.round((currentTask.progress.fraction ?? 0) * 100)}%` }}
+                      />
+                    </div>
+                    <p className={css.configHint}>
+                      {t(STAGE_COPY[currentTask.progress.stage])}
+                      {currentTask.progress.fraction === undefined
+                        ? ''
+                        : ` · ${Math.round(currentTask.progress.fraction * 100)}%`}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </section>
+      )
+    : null
+
+  const connectionSection = connectionId !== undefined
+    ? (
+        <section key="connection" className={css.configSection} aria-label={t('clueConnectionHeading')}>
+          <h3 className={css.configHeading}>{t('clueConnectionHeading')}</h3>
+          {connections === null && !connectionReadFailed
+            ? (
+          // The first explicit read is still in flight. "Not configured" is
+          // a terminal verdict this page has not earned yet (the table's
+          // `checked` rule, applied here too).
+                <FactRow
+                  label={t('clueConnectionAuthorization')}
+                  value={<span className={css.status} data-kind="unchecked">{t(CLUE_SOURCE_STATUS_COPY.unchecked)}</span>}
+                />
+              )
+            : connection === undefined
+              ? (
+            // A failed read is NOT "this source was never configured": the
+            // distinction is the whole point of the status surface.
+                  <FactRow
+                    label={t('clueConnectionAuthorization')}
+                    value={(
+                      <span className={css.status} data-kind={connectionReadFailed ? 'request-failed' : 'not-configured'}>
+                        {t(connectionReadFailed
+                          ? CLUE_SOURCE_STATUS_COPY['request-failed']
+                          : CLUE_SOURCE_STATUS_COPY['not-configured'])}
+                      </span>
+                    )}
+                  />
+                )
+              : (
+                  <>
+
+                    {/* A failed re-read marks the row itself, even when a previous
+              projection is still on screen: the old "Ready" is not the answer. */}
+                    <FactRow
+                      data-stale={connectionReadFailed ? 'true' : undefined}
+                      label={t('clueConnectionAuthorization')}
+                      value={connectionReadFailed
+                        ? <span className={css.status} data-kind="request-failed">{t(CLUE_SOURCE_STATUS_COPY['request-failed'])}</span>
+                        : <span data-authorization={connection.authorization}>{t(CONNECTION_AUTHORIZATION_COPY[connection.authorization])}</span>}
+                    />
+                    {connection.account !== undefined && (
+                      <FactRow label={t('clueConnectionAccount')} value={connection.account} />
+                    )}
+                    {connection.detail !== undefined && <p className={css.configHint}>{connection.detail}</p>}
+                    {connection.error !== undefined && <p className={css.configError} role="alert">{connection.error.message}</p>}
+                    {connectionActionError !== null && (
+                      <p className={css.configError} role="alert" data-clue-connection-action-error="">
+                        {connectionActionError}
+                      </p>
+                    )}
+
+                    {connection.selectableCapabilities !== undefined && connection.selectableCapabilities.length > 0 && (
+                      <Disclosure
+                        className={css.advanced}
+                        data-clue-permissions=""
+                        summary={t('clueAuthPermissions')}
+                        meta={selectedPermissions.filter(capability => connection.selectableCapabilities!.includes(capability) && PERMISSION_COPY[capability] !== undefined)
+                          .map(capability => t(PERMISSION_COPY[capability]!))
+                          .join(' · ') || t('clueAuthPermissionsEmpty')}
+                      >
+                        <fieldset className={css.permissionChoices} disabled={connecting || permissionPreferencesLoading || connection.authorization === 'authorizing'}>
+                          <legend className={css.srOnly}>{t('clueAuthPermissions')}</legend>
+                          <p className={css.configHint}>{t('clueAuthPermissionsHint')}</p>
+                          <div className={css.permissionGrid}>
+                            {connection.selectableCapabilities.filter(capability => PERMISSION_COPY[capability] !== undefined).map(capability => (
+                              <label className={css.permissionChoice} key={capability}>
+                                <Checkbox
+                                  checked={selectedPermissions.includes(capability)}
+                                  onChange={(event) => { changePermission(capability, event.target.checked) }}
+                                />
+                                <span>{t(PERMISSION_COPY[capability]!)}</span>
+                                {grantedCapabilities.includes(capability) && (
+                                  <span
+                                    className={css.permissionGranted}
+                                    data-clue-granted-permissions=""
+                                    aria-label={t(connection.authorization === 'ready' && connection.capabilities.includes(capability)
+                                      ? 'clueStateReady'
+                                      : 'clueStateUnchecked')}
+                                    title={t(connection.authorization === 'ready' && connection.capabilities.includes(capability)
+                                      ? 'clueStateReady'
+                                      : 'clueStateUnchecked')}
+                                  >
+                                    {t(connection.authorization === 'ready' && connection.capabilities.includes(capability)
+                                      ? 'clueStateReady'
+                                      : 'clueStateUnchecked')}
+                                  </span>
+                                )}
+                              </label>
+                            ))}
+                          </div>
+                        </fieldset>
+                      </Disclosure>
+                    )}
+                    {permissionPreferencesError !== null && (
+                      <p className={css.configError} role="alert" data-clue-permission-preference-error="">
+                        {permissionPreferencesError}
+                      </p>
+                    )}
+                    {permissionPreferencesLoading && <LoadingIndicator inline label={t('clueAuthPermissions')} />}
+                    {connecting && <LoadingIndicator inline label={t('clueConnectionAuthorization')} />}
+                    <div className={css.configActions}>
+                      {(connection.action !== 'none' || connection.selectableCapabilities !== undefined) && connection.authorization !== 'authorizing' && (
+                        <Action
+                          label={t(CONNECTION_ACTION_COPY[connection.action === 'none'
+                            ? 'grant-scope'
+                            : connection.action])}
+                          primary={!dependenciesNeedAttention && connection.authorization !== 'ready'}
+                          disabled={connecting || (connection.selectableCapabilities !== undefined && !selectedPermissions.some(capability => connection.selectableCapabilities!.includes(capability)))}
+                          onClick={() => { void connect() }}
+                        />
+                      )}
+                      {connection.authorization === 'authorizing' && (
+                        <>
+                          <Action label={t('clueConnectionCancel')} disabled={connecting} onClick={() => { void cancelConnection() }} />
+                          <Action label={t('clueConnectionCheck')} primary disabled={connecting} onClick={() => { void pollConnection() }} />
+                        </>
+                      )}
+                    </div>
+
+                    {connection.prompt !== undefined && (
+                      <div className={css.authPrompt} data-clue-auth-prompt="">
+                        {connection.prompt.verificationUrl !== undefined && (
+                          <FactRow
+                            label={t('clueConnectionUrl')}
+                            value={(
+                              <a className={css.authLink} href={connection.prompt.verificationUrl} target="_blank" rel="noreferrer">
+                                {connection.prompt.verificationUrl}
+                              </a>
+                            )}
+                          />
+                        )}
+                        {connection.prompt.userCode !== undefined && (
+                          <FactRow label={t('clueConnectionCode')} mono value={connection.prompt.userCode} />
+                        )}
+                        {connection.prompt.qr !== undefined && (
+                          <div className={css.qrBlock} data-clue-qr={connection.prompt.qr.uri}>
+                            {qr !== undefined && (
+                              <svg
+                                className={css.qrImage}
+                                viewBox={`0 0 ${qr.size} ${qr.size}`}
+                                role="img"
+                                aria-label={t('clueConnectionQrAria')}
+                                shapeRendering="crispEdges"
+                              >
+                                <path d={qrPath} fill="currentColor" />
+                              </svg>
+                            )}
+                            <ActionButton
+                              size="sm"
+                              className={css.smallButton}
+                              onClick={() => { void writeClipboard(connection.prompt!.qr!.uri) }}
+                            >
+                              {t('clueAuthCopyLink')}
+                            </ActionButton>
+                          </div>
+                        )}
+                        <p className={css.configHint}>
+                          {t('clueConnectionExpires', {
+                            time: new Date(connection.prompt.expiresAt).toLocaleString(),
+                          })}
+                        </p>
+                        {connection.prompt.instructions !== undefined && (
+                          <p className={css.configHint}>{connection.prompt.instructions}</p>
+                        )}
+                      </div>
+                    )}
+                    <Disclosure
+                      className={css.advanced}
+                      bodyClassName={css.advancedBody}
+                      data-clue-connection-details=""
+                      open={connection.configuration !== 'ready' || connectionReadFailed}
+                      summary={`${t('clueConnectionConfiguration')} · ${t('windowReadOnly')}`}
+                    >
+                      {/* The old projection stays as LAST-KNOWN context, but the row
+                itself says the read failed instead of presenting a stale "Ready". */}
+                      <FactRow
+                        data-stale={connectionReadFailed ? 'true' : undefined}
+                        label={t('clueConnectionConfiguration')}
+                        value={connectionReadFailed
+                          ? (
+                              <>
+                                <span className={css.status} data-kind="request-failed">
+                                  {t(CLUE_SOURCE_STATUS_COPY['request-failed'])}
+                                </span>
+                                {' '}
+                                <span className={css.configHint}>
+                                  {t('clueConnectionLastKnown')}
+                                  {' '}
+                                  {configurationCopy(connection.configuration)}
+                                </span>
+                              </>
+                            )
+                          : (
+                              <span data-configuration={connection.configuration}>{configurationCopy(connection.configuration)}</span>
+                            )}
+                      />
+                    </Disclosure>
+                  </>
+                )}
+          {ids.length === 0 && (
+          // Dependency-less sources have no other Recheck entry point; the
+          // explicit read must stay available after a failed connection read.
+            <div className={css.configActions}>
+              <Action
+                label={t('clueDependencyRecheck')}
+                disabled={refreshing}
+                onClick={() => { void loadAll(true) }}
+              />
             </div>
           )}
-          <Disclosure
-            className={css.advanced}
-            bodyClassName={css.advancedBody}
-            data-clue-connection-details=""
-            open={connection.configuration !== 'ready' || connectionReadFailed}
-            summary={`${t('clueConnectionConfiguration')} · ${t('windowReadOnly')}`}
-          >
-            {/* The old projection stays as LAST-KNOWN context, but the row
-                itself says the read failed instead of presenting a stale "Ready". */}
-            <FactRow data-stale={connectionReadFailed ? 'true' : undefined} label={t('clueConnectionConfiguration')}
-              value={connectionReadFailed ? (
-                <>
-                  <span className={css.status} data-kind="request-failed">
-                    {t(CLUE_SOURCE_STATUS_COPY['request-failed'])}
-                  </span>
-                  {' '}
-                  <span className={css.configHint}>
-                    {t('clueConnectionLastKnown')} {configurationCopy(connection.configuration)}
-                  </span>
-                </>
-              ) : (
-                <span data-configuration={connection.configuration}>{configurationCopy(connection.configuration)}</span>
-              )} />
-          </Disclosure>
-        </>
-      )}
-      {ids.length === 0 && (
-        // Dependency-less sources have no other Recheck entry point; the
-        // explicit read must stay available after a failed connection read.
-        <div className={css.configActions}>
-          <Action
-            label={t('clueDependencyRecheck')}
-            disabled={refreshing}
-            onClick={() => { void loadAll(true) }}
-          />
-        </div>
-      )}
-    </section>
-  ) : null
+        </section>
+      )
+    : null
 
   return (
     <section className={css.config} data-clue-config={sourceId} aria-label={sourceName}>
       {refreshing && <LoadingIndicator inline />}
       {error !== null && <Notice kind="error">{error}</Notice>}
-      {dependenciesNeedAttention ? [dependencySection, connectionSection] : [connectionSection, dependencySection]}
+      {dependenciesNeedAttention
+        ? [dependencySection, connectionSection]
+        : [connectionSection, dependencySection]}
     </section>
   )
 }

@@ -1,7 +1,7 @@
 /** The three-step clue guide in the host's accessible modal layer. */
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 export interface ClueHelpOverlayProps {
-    onClose(): void;
+    onClose: () => void;
 }
 /** Preserve the existing first-visit acknowledgment across the modal change. */
 export declare const CLUE_HELP_SEEN_KEY = "dsh-better-sidebar:clues-help-seen-v2";

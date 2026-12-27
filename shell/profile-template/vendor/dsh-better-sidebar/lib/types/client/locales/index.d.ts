@@ -30,6 +30,10 @@ export declare const zh: {
     selectionInsertMain: string;
     selectionInsertSide: string;
     selectionBack: string;
+    selectionEditPlaceholder: string;
+    selectionConfirm: string;
+    selectionReject: string;
+    selectionAccept: string;
     selectionReset: string;
     selectionOrderUp: string;
     selectionOrderDown: string;
@@ -190,6 +194,7 @@ export declare const zh: {
     deleteSelected: string;
     deleteSelectedTitle: string;
     deleteSelectedDesc: string;
+    collapseToParent: string;
     newFolder: string;
     newFolderPlaceholder: string;
     newFolderInvalid: string;
@@ -214,6 +219,7 @@ export declare const zh: {
     newTab: string;
     brokenSymlink: string;
     close: string;
+    closeWindow: string;
     windowMaximize: string;
     windowRestore: string;
     windowBack: string;
@@ -238,6 +244,11 @@ export declare const zh: {
     preview: string;
     toc: string;
     edit: string;
+    liveView: string;
+    liveViewHint: string;
+    markdownFontSize: string;
+    markdownFontDecrease: string;
+    markdownFontIncrease: string;
     mermaidError: string;
     mermaidZoomIn: string;
     mermaidZoomOut: string;
@@ -302,6 +313,10 @@ export declare const zh: {
     gitStagedChanges: string;
     gitMoreActions: string;
     gitRepository: string;
+    gitRepositories: string;
+    gitExpandRepository: string;
+    gitCollapseRepository: string;
+    gitPublishBranch: string;
     gitDetached: string;
     gitBranchesUnavailable: string;
     gitNoUpstream: string;
@@ -324,6 +339,11 @@ export declare const zh: {
     commitModelEmpty: string;
     commitModelDefaultNote: string;
     commitModelRecentNote: string;
+    commitLangTitle: string;
+    commitLangAuto: string;
+    commitLangZh: string;
+    commitLangEn: string;
+    commitLangDesc: string;
     push: string;
     pull: string;
     pushError: string;
@@ -340,6 +360,10 @@ export declare const zh: {
     graphSelectedCount: string;
     confirm: string;
     graphBranchFilter: string;
+    graphAllAuthors: string;
+    graphAuthorFilter: string;
+    graphAuthorSearch: string;
+    filterNoMatch: string;
     graphEmpty: string;
     graphLoadError: string;
     graphLinearFallback: string;
@@ -376,6 +400,9 @@ export declare const zh: {
     discard: string;
     discardTitle: string;
     discardDesc: string;
+    discardAll: string;
+    discardFolderDesc: string;
+    discardAllDesc: string;
     viewCommitDiff: string;
     copyShortHash: string;
     copyFullHash: string;
@@ -440,6 +467,8 @@ export declare const zh: {
     settingsSubagentDesc: string;
     settingsJobsTitle: string;
     settingsJobsDesc: string;
+    settingsAutoCollapseTitle: string;
+    settingsAutoCollapseDesc: string;
     settingsTasksAutoFoldSettledTitle: string;
     settingsTasksAutoFoldSettledDesc: string;
     settingsTasksAutoFoldBranchesTitle: string;
@@ -486,6 +515,17 @@ export declare const zh: {
     viewerHtml: string;
     viewerJsonl: string;
     viewerMedia: string;
+    viewerImage: string;
+    imageFit: string;
+    imageActualSize: string;
+    imageZoomLevel: string;
+    imageToolPan: string;
+    imageToolSelect: string;
+    imageToolAxis: string;
+    imageToolDistance: string;
+    imageToolErase: string;
+    imageClearMeasurements: string;
+    imageLoadFailed: string;
     mediaUnplayable: string;
     htmlNoSandboxWarning: string;
     sandboxStatusOn: string;
@@ -497,6 +537,8 @@ export declare const zh: {
     settingsHtmlSandboxDesc: string;
     settingsEditorGitGutterTitle: string;
     settingsEditorGitGutterDesc: string;
+    settingsImageMeasureToolsTitle: string;
+    settingsImageMeasureToolsDesc: string;
     subagent: string;
     subagentMainAgent: string;
     subagentEmpty: string;
@@ -519,6 +561,15 @@ export declare const zh: {
     sideChatOfficialReady: string;
     sideChatOfficialRestart: string;
     sideChatOfficialFailed: string;
+    sideChatOfficialOutdated: string;
+    sideChatOfficialOpenPlugins: string;
+    sideChatOfficialReinstallTitle: string;
+    sideChatOfficialReinstallDetail: string;
+    sideChatOfficialReinstallDesc: string;
+    sideChatOfficialReinstall: string;
+    sideChatOfficialReinstalling: string;
+    sideChatOfficialReinstalled: string;
+    sideChatCreateFailed: string;
     sideChatThreads: string;
     sideChatSave: string;
     sideChatBlockCollapse: string;
@@ -573,6 +624,7 @@ export declare const zh: {
     tasksZoomIn: string;
     tasksZoomOut: string;
     tasksZoomFit: string;
+    tasksCanvasHint: string;
     tasksNodeJump: string;
     tasksNodeDetail: string;
     workflowRun: string;
@@ -586,6 +638,7 @@ export declare const zh: {
     tasksNodeDuration: string;
     tasksNodeOpenMain: string;
     tasksNodeMode: string;
+    tasksNodeModel: string;
     tasksNodeTeamRole: string;
     tasksStateRunning: string;
     tasksStateIdle: string;
@@ -1296,11 +1349,11 @@ export declare const LOCALE_NS = "betterSidebar";
  * whole tree on switches.
  */
 export declare function attachLocale(service: {
-    getSnapshot(): {
+    getSnapshot: () => {
         active: string;
     };
     /** Optional namespace binding ({@link chatT} needs it; a bare snapshot face is still valid). */
-    bind?(ns: string): (key: string, params?: Record<string, string | number>) => string;
+    bind?: (ns: string) => (key: string, params?: Record<string, string | number>) => string;
 } | undefined): void;
 /**
  * Translate a key in the HOST's own `chat` namespace — the wording the main

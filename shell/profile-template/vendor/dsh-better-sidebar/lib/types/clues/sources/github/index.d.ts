@@ -1,14 +1,14 @@
-import type { ClueSourceRegistration } from '../../service.ts';
 import type { ClueConnectionDefinition, ClueDependencyDefinition, ClueRuntime } from '../../runtime/types.ts';
-export * from './ids.ts';
-export * from './url.ts';
-export * from './scope.ts';
-export * from './revision.ts';
+import type { ClueSourceRegistration } from '../../service.ts';
+export * from './connection.ts';
+export * from './dependency.ts';
 export * from './errors.ts';
 export * from './gh.ts';
-export * from './dependency.ts';
-export * from './connection.ts';
+export * from './ids.ts';
+export * from './revision.ts';
+export * from './scope.ts';
 export * from './sources.ts';
+export * from './url.ts';
 /** Options of {@link createGithubSources}. */
 export interface GithubSourcesOptions {
     /** Lazy accessor for the ONE shared S2 runtime (installed after the sources). */
@@ -30,7 +30,7 @@ export interface GithubSourcesInstall {
     readonly connectionId: string;
     readonly typeIds: readonly string[];
     /** Abort in-flight login attempts and clear adapter state (idempotent). */
-    dispose(): void;
+    dispose: () => void;
 }
 /**
  * Build the built-in GitHub sources.

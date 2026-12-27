@@ -1,27 +1,30 @@
 /** The three-step clue guide in the host's accessible modal layer. */
-import { type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   IconContextInjectionOutlineRegular,
   IconFolderOpenRegular,
   IconLinkOutlineRegular,
   IconPaperPlaneOutlineRegular,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { ActionButton, Dialog } from '../../ui/index.ts'
 import { t } from '../../locales/index.ts'
+import { ActionButton, Dialog } from '../../ui/index.ts'
 import css from './help.module.css'
 
-export interface ClueHelpOverlayProps { onClose(): void }
+export interface ClueHelpOverlayProps { onClose: () => void }
 
 /** Preserve the existing first-visit acknowledgment across the modal change. */
 export const CLUE_HELP_SEEN_KEY = 'dsh-better-sidebar:clues-help-seen-v2'
 export function clueHelpSeen(): boolean {
-  try { return window.localStorage.getItem(CLUE_HELP_SEEN_KEY) === '1' } catch { return false }
+  try { return window.localStorage.getItem(CLUE_HELP_SEEN_KEY) === '1' }
+  catch { return false }
 }
 export function markClueHelpSeen(): void {
-  try { window.localStorage.setItem(CLUE_HELP_SEEN_KEY, '1') } catch { /* Storage is optional. */ }
+  try { window.localStorage.setItem(CLUE_HELP_SEEN_KEY, '1') }
+  catch { /* Storage is optional. */ }
 }
 export function forgetClueHelpSeen(): void {
-  try { window.localStorage.removeItem(CLUE_HELP_SEEN_KEY) } catch { /* Storage is optional. */ }
+  try { window.localStorage.removeItem(CLUE_HELP_SEEN_KEY) }
+  catch { /* Storage is optional. */ }
 }
 
 export function ClueHelpOverlay({ onClose }: ClueHelpOverlayProps): ReactNode {

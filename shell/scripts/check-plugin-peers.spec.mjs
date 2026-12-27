@@ -119,3 +119,32 @@ test('空语料（没有包声明 DSH peer）→ fail-loud（退出码 2）', ()
     assert.match(r.out, /空语料/);
   });
 });
+
+test('engines.dsh 存在时单独决定兼容性（与内核同源）：覆盖则通过，peer 不参与', () => {
+  withTempDir((dir) => {
+    const p = path.join(dir, 'p-engines');
+    fs.mkdirSync(p, { recursive: true });
+    fs.writeFileSync(path.join(p, 'package.json'), JSON.stringify({
+      name: 'p-engines', version: '1.0.0',
+      engines: { dsh: '>=0.1.0-rc.1 <0.2.0' },
+      peerDependencies: { '@deepseek-ai/dsh-session': '^0.0.9' },
+    }, null, 2));
+    const r = runGate(dir);
+    assert.equal(r.code, 0, `engines.dsh 覆盖时 peer 不该判违规\n${r.out}`);
+    assert.match(r.out, /受检 1 个/);
+  });
+});
+
+test('engines.dsh 不覆盖内核 → 退出码 1', () => {
+  withTempDir((dir) => {
+    const p = path.join(dir, 'p-engines-old');
+    fs.mkdirSync(p, { recursive: true });
+    fs.writeFileSync(path.join(p, 'package.json'), JSON.stringify({
+      name: 'p-engines-old', version: '1.0.0',
+      engines: { dsh: '>=0.0.1 <0.1.0' },
+    }, null, 2));
+    const r = runGate(dir);
+    assert.equal(r.code, 1);
+    assert.match(r.out, /engines\.dsh@/);
+  });
+});

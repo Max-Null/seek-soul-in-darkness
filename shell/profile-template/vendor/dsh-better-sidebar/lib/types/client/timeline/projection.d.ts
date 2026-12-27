@@ -1,11 +1,11 @@
 import type { Context } from '../../shared/context-types.ts';
-import { type TimelineSettings, type TimelineView } from './model.ts';
+import type { TimelineSettings, TimelineView } from './model.ts';
 export declare const OFFICIAL_TIMELINE_PLUGIN_ID = "@deepseek-ai/dsh-timeline";
 export declare const TIMELINE_PROJECTION = "timeline";
 export declare const TIMELINE_CONFIG_ID = "timeline-experimental";
 interface ProjectionFace {
-    getSnapshot(): unknown;
-    subscribe(listener: () => void): () => void;
+    getSnapshot: () => unknown;
+    subscribe: (listener: () => void) => () => void;
 }
 /** Whether the official `@deepseek-ai/dsh-timeline` plugin currently holds `timeline`. */
 export declare function officialTimelineInstalled(ctx: Context): boolean;

@@ -1,6 +1,6 @@
-import { type ClueWindowSurface } from '../../shell/prefs.ts';
-import { type SidebarPrefs } from '../../../shared/prefs-shared.ts';
 import type { ClueSourceDescriptor, ClueSourceDisplayDescriptor } from '../../../clues/types.ts';
+import type { SidebarPrefs } from '../../../shared/prefs-shared.ts';
+import type { ClueWindowSurface } from '../../shell/prefs.ts';
 import type { ClueSourceStatus } from './status.ts';
 /** Props of the whole sources panel. */
 export interface ClueSourcesPanelProps {
@@ -31,17 +31,17 @@ export interface ClueSourcesPanelProps {
      * so would falsely label every known source as a missing plugin.
      */
     readonly catalogueLoaded: boolean;
-    onToggleSource(sourceId: string, next: boolean): void;
-    onToggleMention(sourceId: string, next: boolean): void;
-    onTogglePacksMention(next: boolean): void;
-    onChangeWindowSurface?(surface: ClueWindowSurface): void;
-    onEnableAll(): void;
-    onDisableAll(): void;
-    onMentionAll(): void;
-    onMentionNone(): void;
-    onConfigure(sourceId: string): void;
-    onAddSource(): void;
-    onReload(): void;
+    onToggleSource: (sourceId: string, next: boolean) => void;
+    onToggleMention: (sourceId: string, next: boolean) => void;
+    onTogglePacksMention: (next: boolean) => void;
+    onChangeWindowSurface?: (surface: ClueWindowSurface) => void;
+    onEnableAll: () => void;
+    onDisableAll: () => void;
+    onMentionAll: () => void;
+    onMentionNone: () => void;
+    onConfigure: (sourceId: string) => void;
+    onAddSource: () => void;
+    onReload: () => void;
 }
 /** Whether a source declares something the configuration page can show. */
 export declare function hasSourceConfiguration(source: ClueSourceDescriptor): boolean;

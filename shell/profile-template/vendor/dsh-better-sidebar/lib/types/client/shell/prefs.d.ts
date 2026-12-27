@@ -1,3 +1,4 @@
+import type { ClueWindowSurface, SidebarPrefs, TimelineFoldLevel } from '../../shared/prefs-shared.ts';
 /**
  * Client-side read of the user-facing "Side card" preferences. The host owns
  * the namespace through the settings seam (in-process); the DSH settings RPC
@@ -9,12 +10,13 @@
  * must keep working exactly as composed when the settings surface is missing.
  */
 import type { api } from './api.ts';
-import { CLUE_PREFS_ID, CLUE_WINDOW_SURFACE_SETTING, EXPLORER_EXCLUDE_DEFAULTS, SIDEBAR_PREFS_DEFAULTS, isCluePacksMentionEnabled, isClueSourceEnabled, isClueSourceMentionEnabled, parseClueWindowSurface, type ClueWindowSurface, type SidebarPrefs, type TimelineFoldLevel } from '../../shared/prefs-shared.ts';
-export { CLUE_PREFS_ID, CLUE_WINDOW_SURFACE_SETTING, EXPLORER_EXCLUDE_DEFAULTS, SIDEBAR_PREFS_DEFAULTS, isCluePacksMentionEnabled, isClueSourceEnabled, isClueSourceMentionEnabled, parseClueWindowSurface, };
+import { CLUE_PREFS_ID, CLUE_WINDOW_SURFACE_SETTING, EXPLORER_EXCLUDE_DEFAULTS, isCluePacksMentionEnabled, isClueSourceEnabled, isClueSourceMentionEnabled, parseClueWindowSurface, SIDEBAR_PREFS_DEFAULTS } from '../../shared/prefs-shared.ts';
+export { CLUE_PREFS_ID, CLUE_WINDOW_SURFACE_SETTING, EXPLORER_EXCLUDE_DEFAULTS, isCluePacksMentionEnabled, isClueSourceEnabled, isClueSourceMentionEnabled, parseClueWindowSurface, SIDEBAR_PREFS_DEFAULTS, };
 export type { ClueWindowSurface, SidebarPrefs };
 /** The settings wire face the preferences need (a subset of the plugin api). */
 export type SidebarSettingsClient = Pick<typeof api, 'settingsGet' | 'settingsUpdate'>;
-/** Validate one raw resolved value into {@link SidebarPrefs}. Used for the
+/**
+ * Validate one raw resolved value into {@link SidebarPrefs}. Used for the
  * settings.get payload AND the settings.update response (both carry the
  * layered resolved value); any malformed field falls back to its default.
  * @param value - the raw resolved section from the settings wire.
@@ -49,11 +51,13 @@ export declare function loadPrefs(settings: SidebarSettingsClient): Promise<Side
  * @returns the external-disable flag (false on any failure).
  */
 export declare function loadExternalDisable(settings: SidebarSettingsClient): Promise<boolean>;
-/** The boot decision both the prefs and the external-disable flag need:
+/**
+ * The boot decision both the prefs and the external-disable flag need:
  *  ONE settings fetch answers both (the boot path used to await
  *  {@link loadPrefs} and {@link loadExternalDisable} serially — two round
  *  trips of the same document before the first paint, and the second had no
- *  timeout, so a stalled wire could keep the sidebar unmounted forever). */
+ *  timeout, so a stalled wire could keep the sidebar unmounted forever).
+ */
 export interface BootDecision {
     prefs: SidebarPrefs;
     suspended: boolean;

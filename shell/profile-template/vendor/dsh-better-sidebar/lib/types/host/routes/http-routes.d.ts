@@ -1,5 +1,5 @@
 import type { Context, SidebarHttpRequest } from '../../shared/context-types.ts';
-import { type ArchiveTasks } from '../archive/archive-route.ts';
+import type { ArchiveTasks } from '../archive/archive-route.ts';
 import type { AgentOpenRegistry } from './agent-opens.ts';
 import type { ApiMethod } from './api-dispatch.ts';
 /** Content type served by /sidebar/file and /sidebar/html; unknowns use a binary-safe fallback. */

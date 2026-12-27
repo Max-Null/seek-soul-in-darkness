@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import type { BetterSidebarCluesClientFace } from '../registry.ts';
+import type { ClueWindowSurface } from '../../shell/prefs.ts';
 import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts';
-import { type ClueWindowSurface } from '../../shell/prefs.ts';
+import type { BetterSidebarCluesClientFace } from '../registry.ts';
 /** Options of {@link openShareWindow}. */
 interface OpenShareWindowOptions {
     readonly windows: BetterSidebarWindowsClientFace;

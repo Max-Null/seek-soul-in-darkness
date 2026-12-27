@@ -1,14 +1,4 @@
-/**
- * Fixed, credential-free reasons used by the cluepack boundary.
- *
- * A source error message can contain a bearer token, a cookie, a private URL
- * or a sender-local absolute path. That message must never travel in a
- * manifest: the receiver sees `manifest.issues[].reason` and
- * `clues[].portable.reason`, so both are written from this catalogue instead
- * of from the raw error. The importer uses the same catalogue when it persists
- * an unresolved row, which keeps a later re-export safe too.
- */
-import { type ClueErrorCategory } from '../types.ts';
+import type { ClueErrorCategory } from '../types.ts';
 /** Fixed, context-neutral wording of one failing clue category. */
 export declare const SAFE_FAILURE_REASONS: Record<ClueErrorCategory, string>;
 /** Fixed reason for a stored unresolved row whose original reason is untrusted. */

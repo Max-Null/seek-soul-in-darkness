@@ -1,3 +1,32 @@
+import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
+import type {
+  Clue,
+  ClueBinding,
+  ClueCandidate,
+  CluePack,
+  CluesBindingsResult,
+  CluesLibraryResult,
+  ClueSourceDescriptor,
+  ClueSourceDisplayDescriptor,
+  CluesPacksResult,
+  CluesSourcesCatalogResult,
+  JsonValue,
+} from '../../../clues/types.ts'
+import type { ClueWindowSurface } from '../../shell/prefs.ts'
+import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts'
+import type { BetterSidebarCluesClientFace } from '../registry.ts'
+import type { ScopeForm } from '../tab/browser-shared.tsx'
+import type { ClueDetailTarget } from './detail.tsx'
+import {
+  IconChevronRightOutlineRegular,
+  IconCloseOutlineRegular,
+  IconContextInjectionOutlineRegular,
+  IconInspectOutlineRegular,
+  IconPlusOutlineRegular,
+  IconShareOutlineRegular,
+  IconTrashOutlineRegular,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 /**
  * The clue pack management window (S9).
  *
@@ -24,65 +53,49 @@
  *   the surface never claims the save landed.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
-import {
-  IconChevronRightOutlineRegular,
-  IconCloseOutlineRegular,
-  IconContextInjectionOutlineRegular,
-  IconInspectOutlineRegular,
-  IconPlusOutlineRegular,
-  IconShareOutlineRegular,
-  IconTrashOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {
-  Clue,
-  ClueBinding,
-  ClueCandidate,
-  CluePack,
-  ClueSourceDescriptor,
-  ClueSourceDisplayDescriptor,
-  CluesBindingsResult,
-  CluesLibraryResult,
-  CluesPacksResult,
-  CluesSourcesCatalogResult,
-  JsonValue,
-} from '../../../clues/types.ts'
 import { BUILTIN_SOURCE_IDS } from '../../../clues/types.ts'
+import { t } from '../../locales/index.ts'
+import { preferredClueWindowSurface } from '../../shell/prefs.ts'
 import {
-  EMPTY_FORM,
-  ScopeFields,
-  SourceNavigation,
-  type ScopeForm,
+  ActionButton,
+  ActionFooter,
+  Checkbox,
+  Disclosure,
+  EmptyState,
+  ErrorBlock,
+  IconButton,
+  ListRow,
+  Menu,
+  Notice,
+  SearchField,
+  TextInput,
+} from '../../ui/index.ts'
+import { LoadingIndicator } from '../../ui/loading-indicator.tsx'
+import { SelectMenu } from '../../ui/select-menu.tsx'
+import { useScrollLoad } from '../../ui/use-scroll-load.ts'
+import { cluesApi, invalidateClueRequests, peekClueRequest, subscribeClueDataChanges } from '../api.ts'
+import { categoryOf, clueErrorMessage } from '../copy.ts'
+import { isGithubClueSource } from '../default-scope.ts'
+import { ResourceFilters } from '../resource-filters.tsx'
+import { ResourceInlineMeta } from '../resource-summary.tsx'
+import { SourceReadiness } from '../sources/readiness.tsx'
+import {
   candidateKey,
+  EMPTY_FORM,
   formOf,
   listNeedsScope,
   looksLikeResource,
+  resourceIcon,
+  ScopeFields,
+
   scopeOfForm,
   scopeSummary,
   searchNeedsScope,
-  resourceIcon,
-} from '../tab/BrowserShared.tsx'
-import type { BetterSidebarCluesClientFace } from '../registry.ts'
-import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts'
-import { categoryOf, clueErrorMessage } from '../copy.ts'
-import { cluesApi, invalidateClueRequests, peekClueRequest, subscribeClueDataChanges } from '../api.ts'
-import { openShareWindow } from './Share.tsx'
-import { openClueDetailWindow } from './Detail.tsx'
-import { isGithubClueSource } from '../default-scope.ts'
-import { ResourceInlineMeta } from '../ResourceSummary.tsx'
-import { ResourceFilters } from '../ResourceFilters.tsx'
-import { SourceReadiness } from '../sources/Readiness.tsx'
-import { SelectMenu } from '../../ui/SelectMenu.tsx'
-import { LoadingIndicator } from '../../ui/LoadingIndicator.tsx'
-import {
-  ActionButton, ActionFooter, Checkbox, Disclosure, EmptyState, ErrorBlock, IconButton, ListRow, Menu, Notice, SearchField, TextInput,
-} from '../../ui/index.ts'
-import { useScrollLoad } from '../../ui/use-scroll-load.ts'
-import { preferredClueWindowSurface, type ClueWindowSurface } from '../../shell/prefs.ts'
-import { t } from '../../locales/index.ts'
-import type { ClueDetailTarget } from './Detail.tsx'
+  SourceNavigation,
+} from '../tab/browser-shared.tsx'
+import { openClueDetailWindow } from './detail.tsx'
 import css from './pack.module.css'
+import { openShareWindow } from './share.tsx'
 
 /** The workspace the pack belongs to (display only; never used to guess). */
 interface PackWorkspaceChoice {
@@ -94,7 +107,7 @@ interface PackWorkspaceChoice {
 export interface PackDraftGuard {
   dirty: boolean
   /** Called by the page whenever the draft dirtiness changes. */
-  notify?(dirty: boolean): void
+  notify?: (dirty: boolean) => void
 }
 
 /** Options of {@link openPackManagementWindow}. */
@@ -105,15 +118,15 @@ interface PackManagementOptions {
   readonly workspaces: readonly PackWorkspaceChoice[]
   readonly pack: CluePack
   readonly sessionId?: string
-  onInsertClue(clueId: string, title: string): boolean
-  onInsertPack(pack: CluePack): boolean
-  onNotice(message: string): void
+  onInsertClue: (clueId: string, title: string) => boolean
+  onInsertPack: (pack: CluePack) => boolean
+  onNotice: (message: string) => void
   /** Collection bridge supplied by the tab (same one the detail window uses). */
-  onAddToPack?(target: ClueDetailTarget): void
+  onAddToPack?: (target: ClueDetailTarget) => void
   /** Persisted per-source ranges (same document the tab browser writes). */
   readonly scopes?: Readonly<Record<string, JsonValue | undefined>>
   /** Persist one explicitly chosen range (same shape as the tab browser). */
-  onScopeChange?(sourceId: string, scope: JsonValue | undefined): void
+  onScopeChange?: (sourceId: string, scope: JsonValue | undefined) => void
   readonly surface?: ClueWindowSurface
 }
 
@@ -124,15 +137,15 @@ interface MemberRow {
 }
 
 /** One add-member page request (same three jobs as the tab browser). */
-type AddView =
-  | { readonly kind: 'list' }
-  | { readonly kind: 'search'; readonly query: string }
-  | { readonly kind: 'resolve'; readonly text: string }
+type AddView
+  = | { readonly kind: 'list' }
+    | { readonly kind: 'search', readonly query: string }
+    | { readonly kind: 'resolve', readonly text: string }
 
 /** One open row context menu (cursor or keyboard position). */
-type RowMenu =
-  | { readonly kind: 'member'; readonly row: MemberRow; readonly x: number; readonly y: number }
-  | { readonly kind: 'candidate'; readonly candidate: ClueCandidate; readonly x: number; readonly y: number }
+type RowMenu
+  = | { readonly kind: 'member', readonly row: MemberRow, readonly x: number, readonly y: number }
+    | { readonly kind: 'candidate', readonly candidate: ClueCandidate, readonly x: number, readonly y: number }
 
 const ADD_PAGE_LIMIT = 20
 
@@ -140,7 +153,7 @@ const ADD_PAGE_LIMIT = 20
 const ADD_SEARCH_DEBOUNCE_MS = 300
 
 /** Cursor position of a right-click row menu. */
-function contextMenuPoint(event: ReactMouseEvent<HTMLElement>): { x: number; y: number } {
+function contextMenuPoint(event: ReactMouseEvent<HTMLElement>): { x: number, y: number } {
   event.preventDefault()
   event.stopPropagation()
   return { x: event.clientX, y: event.clientY }
@@ -151,8 +164,9 @@ function contextMenuPoint(event: ReactMouseEvent<HTMLElement>): { x: number; y: 
  * @param event - row keydown.
  * @returns the row-local anchor point, or undefined when another key fired.
  */
-function keyboardMenuPoint(event: ReactKeyboardEvent<HTMLElement>): { x: number; y: number } | undefined {
-  if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return undefined
+function keyboardMenuPoint(event: ReactKeyboardEvent<HTMLElement>): { x: number, y: number } | undefined {
+  if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10'))
+    return undefined
   event.preventDefault()
   event.stopPropagation()
   const rect = event.currentTarget.getBoundingClientRect()
@@ -168,15 +182,22 @@ function mergeCandidates(
   current: readonly ClueCandidate[],
   incoming: readonly ClueCandidate[],
 ): ClueCandidate[] {
-  if (incoming.length === 0) return [...current]
+  if (incoming.length === 0)
+    return [...current]
   const seen = new Set(current.map(candidateKey))
   const appended = incoming.filter((candidate) => {
     const key = candidateKey(candidate)
-    if (seen.has(key)) return false
+    if (seen.has(key))
+      return false
     seen.add(key)
     return true
   })
-  return appended.length === 0 ? [...current] : [...current, ...appended]
+  return appended.length === 0
+    ? [...current]
+    : [
+        ...current,
+        ...appended,
+      ]
 }
 
 /** Member rows of a pack, resolving titles through the local library. */
@@ -185,7 +206,9 @@ function memberRowsOf(pack: CluePack, clues: readonly Clue[]): MemberRow[] {
   return pack.members
     .map((id): MemberRow | undefined => {
       const clue = clueById.get(id)
-      return clue === undefined ? undefined : { clue, readable: clue.unresolved === undefined }
+      return clue === undefined
+        ? undefined
+        : { clue, readable: clue.unresolved === undefined }
     })
     .filter((row): row is MemberRow => row !== undefined)
 }
@@ -202,25 +225,36 @@ function packWindowId(packId: string): string {
 export function openPackManagementWindow(options: PackManagementOptions): WindowHandle {
   const guard: PackDraftGuard = { dirty: false }
   const titleFor = (dirty: boolean): string =>
-    dirty ? `${options.pack.name} · ${t('cluePackUnsaved')}` : options.pack.name
+    dirty
+      ? `${options.pack.name} · ${t('cluePackUnsaved')}`
+      : options.pack.name
   const handle: WindowHandle = options.windows.open({
-    id: packWindowId(options.pack.id) + (options.sessionId === undefined ? '' : ':session:' + options.sessionId),
+    id: packWindowId(options.pack.id) + (options.sessionId === undefined
+      ? ''
+      : `:session:${options.sessionId}`),
     sessionId: options.sessionId,
     surface: options.surface ?? preferredClueWindowSurface(),
     title: titleFor(false),
     size: 'collection',
     content: <PackManagementPage {...options} guard={guard} />,
     onBeforeClose: () => {
-      if (!guard.dirty) return Promise.resolve(true)
+      if (!guard.dirty)
+        return Promise.resolve(true)
       // Never refuse silently: the title bar carries the dirty marker and the
       // localized "unsaved name" suffix, so the reader sees what blocks the
       // close and can save or Cancel in the surface below.
-      handle.update({ dirty: true, title: titleFor(true) })
+      handle.update({
+        dirty: true,
+        title: titleFor(true),
+      })
       return Promise.resolve(false)
     },
   })
   guard.notify = (dirty: boolean): void => {
-    handle.update({ dirty, title: titleFor(dirty) })
+    handle.update({
+      dirty,
+      title: titleFor(dirty),
+    })
   }
   return handle
 }
@@ -237,7 +271,8 @@ export function PackManagementPage(
    * loader. The reads themselves still come from the shared cache below.
    */
   const [seeded] = useState(() => {
-    if (face.api !== cluesApi) return undefined
+    if (face.api !== cluesApi)
+      return undefined
     const library = peekClueRequest<CluesLibraryResult>('clues.clues', workspaceId, { workspaceId })
     const packs = peekClueRequest<CluesPacksResult>('clues.packs.list', workspaceId, { workspaceId })
     const sources = peekClueRequest<CluesSourcesCatalogResult>('clues.sources', undefined, {})
@@ -329,13 +364,16 @@ export function PackManagementPage(
    * remounting the member list.
    */
   const refreshMembers = useCallback(async (): Promise<void> => {
-    if (face.api !== cluesApi) return
+    if (face.api !== cluesApi)
+      return
     const token = ++memberRefreshSeq.current
     try {
       const library = await face.api.clues(workspaceId)
-      if (token !== memberRefreshSeq.current) return
+      if (token !== memberRefreshSeq.current)
+        return
       setMembers(memberRowsOf(packRef.current, library.clues))
-    } catch {
+    }
+    catch {
       // A failed silent refresh is not an empty pack: keep the current rows.
     }
   }, [face, workspaceId])
@@ -345,10 +383,13 @@ export function PackManagementPage(
   // rows that may describe the previous identity, then re-reads the local
   // library. The pack list, sources and the add page are intentionally untouched.
   useEffect(() => {
-    if (face.api !== cluesApi) return
+    if (face.api !== cluesApi)
+      return
     const unsubscribe = subscribeClueDataChanges((change) => {
-      if (change.workspaceId !== undefined && change.workspaceId !== workspaceId) return
-      if (change.kind === 'auth') setMembers([])
+      if (change.workspaceId !== undefined && change.workspaceId !== workspaceId)
+        return
+      if (change.kind === 'auth')
+        setMembers([])
       void refreshMembers()
     })
     return () => {
@@ -386,7 +427,8 @@ export function PackManagementPage(
 
   const load = useCallback(async (signal?: AbortSignal): Promise<void> => {
     // A warm page refreshes in place; only a cold window owns the loader.
-    if (!loadedOnce.current) setLoading(true)
+    if (!loadedOnce.current)
+      setLoading(true)
     setError(null)
     setSaveError(null)
     setConflict(false)
@@ -396,26 +438,33 @@ export function PackManagementPage(
         face.api.packsList(workspaceId),
         face.api.sources(signal),
       ])
-      if (signal?.aborted === true) return
+      if (signal?.aborted === true)
+        return
       const fresh = packsResult.packs.find(candidate => candidate.id === props.pack.id)
       if (fresh !== undefined) {
         setPack(fresh)
-        setName(current => (current === props.pack.name ? fresh.name : current))
+        setName(current => (current === props.pack.name
+          ? fresh.name
+          : current))
       }
       const clueById = new Map(library.clues.map(clue => [clue.id, clue]))
       const current = fresh ?? props.pack
       setMembers(current.members
         .map((id): MemberRow | undefined => {
           const clue = clueById.get(id)
-          return clue === undefined ? undefined : { clue, readable: clue.unresolved === undefined }
+          return clue === undefined
+            ? undefined
+            : { clue, readable: clue.unresolved === undefined }
         })
         .filter((row): row is MemberRow => row !== undefined))
       setSources(catalogue.sources)
       setDisplays(face.getSourceDisplays())
       loadedOnce.current = true
       setLoading(false)
-    } catch (failure) {
-      if (signal?.aborted === true) return
+    }
+    catch (failure) {
+      if (signal?.aborted === true)
+        return
       setError(clueErrorMessage(failure, t('error')))
       setLoading(false)
     }
@@ -423,7 +472,8 @@ export function PackManagementPage(
 
   useEffect(() => {
     const controller = new AbortController()
-    if (!loadedOnce.current) void load(controller.signal)
+    if (!loadedOnce.current)
+      void load(controller.signal)
     const unsubscribe = face.subscribe(() => { setDisplays(face.getSourceDisplays()) })
     return () => {
       controller.abort()
@@ -435,7 +485,8 @@ export function PackManagementPage(
   // Bindings live in the workspace that AUTO-PROVIDES the reference, so the
   // panel reads and writes the SELECTED target workspace, not the pack's own.
   useEffect(() => {
-    if (bindingTarget === '') return
+    if (bindingTarget === '')
+      return
     const cached = face.api === cluesApi
       ? peekClueRequest<CluesBindingsResult>('clues.bindings.list', bindingTarget, {
           workspaceId: bindingTarget,
@@ -450,17 +501,24 @@ export function PackManagementPage(
     const controller = new AbortController()
     setBindingsError(false)
     void face.api.bindingsList(bindingTarget).then((result) => {
-      if (controller.signal.aborted) return
+      if (controller.signal.aborted)
+        return
       setBindings(result.bindings.filter(binding =>
         binding.target.kind === 'pack' && binding.target.packId === props.pack.id))
     }).catch(() => {
-      if (controller.signal.aborted) return
+      if (controller.signal.aborted)
+        return
       // A failed read is NOT "unbound": say that the request failed and keep
       // Retry reachable instead of silently offering Bind.
       setBindingsError(true)
     })
     return () => { controller.abort() }
-  }, [face, bindingTarget, props.pack.id, bindingsAttempt])
+  }, [
+    face,
+    bindingTarget,
+    props.pack.id,
+    bindingsAttempt,
+  ])
 
   const displayName = (sourceId: string): string =>
     displays.find(display => display.sourceId === sourceId)?.name
@@ -468,7 +526,8 @@ export function PackManagementPage(
     ?? sourceId
 
   const saveName = useCallback(async (): Promise<void> => {
-    if (renameBusy.current || name.trim() === '' || name.trim() === pack.name) return
+    if (renameBusy.current || name.trim() === '' || name.trim() === pack.name)
+      return
     renameBusy.current = true
     setNameSaved(false)
     setSaving(true)
@@ -484,15 +543,19 @@ export function PackManagementPage(
       setName(result.pack.name)
       setNameSaved(true)
       setSaveError(null)
-    } catch (failure) {
+    }
+    catch (failure) {
       // A stale revision is a CONFLICT (re-read and retry). Every other
       // failure (network, permission, missing pack) is an ordinary request
       // failure and must not claim the pack changed elsewhere.
       const conflict = categoryOf(failure) === 'conflict'
       setConflict(conflict)
-      setSaveError(conflict ? null : t('cluePackSaveFailed'))
+      setSaveError(conflict
+        ? null
+        : t('cluePackSaveFailed'))
       props.onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
-    } finally {
+    }
+    finally {
       renameBusy.current = false
       setSaving(false)
     }
@@ -508,13 +571,15 @@ export function PackManagementPage(
       setPack(result.pack)
       setMembers(current => current.filter(row => row.clue.id !== clueId))
       props.onNotice(t('cluePackMemberRemoved'))
-    } catch (failure) {
+    }
+    catch (failure) {
       props.onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
     }
   }, [face, workspaceId, pack, props])
 
   const addBinding = useCallback(async (): Promise<void> => {
-    if (bindingTarget === '') return
+    if (bindingTarget === '')
+      return
     setBindingBusy(true)
     try {
       const result = await face.api.bindingsAdd(bindingTarget, {
@@ -522,9 +587,11 @@ export function PackManagementPage(
       })
       setBindings(result.bindings.filter(binding =>
         binding.target.kind === 'pack' && binding.target.packId === pack.id))
-    } catch (failure) {
+    }
+    catch (failure) {
       props.onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
-    } finally {
+    }
+    finally {
       setBindingBusy(false)
     }
   }, [face, pack, bindingTarget, props])
@@ -537,9 +604,11 @@ export function PackManagementPage(
       })
       setBindings(result.bindings.filter(binding =>
         binding.target.kind === 'pack' && binding.target.packId === pack.id))
-    } catch (failure) {
+    }
+    catch (failure) {
       props.onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
-    } finally {
+    }
+    finally {
       setBindingBusy(false)
     }
   }, [face, pack, bindingTarget, props])
@@ -549,17 +618,23 @@ export function PackManagementPage(
   const enabledSources = sources.filter(source => face.isSourceEnabled(source.sourceId))
   const enabledSourceKey = enabledSources.map(source => source.sourceId).join('\u0000')
   // `null` is the settings tombstone of a cleared range, never a scope value.
-  const addScope = addSourceId === null ? undefined : addScopes[addSourceId] ?? automaticScopes[addSourceId]
-  const addSummary = addSourceId === null ? undefined : scopeSummary(addSourceId, addScope)
+  const addScope = addSourceId === null
+    ? undefined
+    : addScopes[addSourceId] ?? automaticScopes[addSourceId]
+  const addSummary = addSourceId === null
+    ? undefined
+    : scopeSummary(addSourceId, addScope)
 
   useEffect(() => {
-    if (!addOpen) return
+    if (!addOpen)
+      return
     const unsubscribe = face.subscribe(() => { setDisplays(face.getSourceDisplays()) })
     return () => { unsubscribe() }
   }, [addOpen, face])
 
   useEffect(() => {
-    if (addSourceId === null) return
+    if (addSourceId === null)
+      return
     setAddScopeForm(formOf(addSourceId, addScopes[addSourceId] ?? automaticScopes[addSourceId]))
     setAddScopeError(null)
   }, [addSourceId, addScopes, automaticScopes])
@@ -567,8 +642,10 @@ export function PackManagementPage(
   // A source switched off elsewhere leaves the page: drop the active one (the
   // cross-source selection itself is preserved).
   useEffect(() => {
-    if (addSourceId === null) return
-    if (enabledSourceKey.split('\u0000').includes(addSourceId)) return
+    if (addSourceId === null)
+      return
+    if (enabledSourceKey.split('\u0000').includes(addSourceId))
+      return
     resetAdd()
     setAddSourceId(null)
   }, [addSourceId, enabledSourceKey, resetAdd])
@@ -592,7 +669,8 @@ export function PackManagementPage(
   ): Promise<void> => {
     const source = sources.find(candidate =>
       candidate.sourceId === sourceId && face.isSourceEnabled(candidate.sourceId))
-    if (source === undefined) return
+    if (source === undefined)
+      return
     const fresh = cursor === undefined
     const seq = addRequestSeq.current + 1
     addRequestSeq.current = seq
@@ -610,19 +688,24 @@ export function PackManagementPage(
     setAddNeedsScope(null)
     const rawScope = (scopesOverride ?? addScopes)[sourceId]
     // A tombstone (`null`) means "no range chosen", not an explicit null scope.
-    let scope: JsonValue | undefined = rawScope === null ? undefined : rawScope
+    let scope: JsonValue | undefined = rawScope === null
+      ? undefined
+      : rawScope
     if (scope === undefined && requested.kind !== 'resolve') {
       if (isGithubClueSource(sourceId)) {
-        if (fresh) setAddLoading(true)
+        if (fresh)
+          setAddLoading(true)
         try {
           const result = await face.api.defaultScope(workspaceId, { sourceId }, controller.signal)
-          if (controller.signal.aborted || seq !== addRequestSeq.current) return
+          if (controller.signal.aborted || seq !== addRequestSeq.current)
+            return
           scope = result.scope
           if (scope !== undefined) {
             const inferred = scope
             setAutomaticScopes(current => ({ ...current, [sourceId]: inferred }))
           }
-        } catch (failure) {
+        }
+        catch (failure) {
           if (!controller.signal.aborted && seq === addRequestSeq.current) {
             setAddError(clueErrorMessage(failure, t('error')))
             setAddLoading(false)
@@ -630,7 +713,8 @@ export function PackManagementPage(
           }
           return
         }
-      } else if (sourceId === BUILTIN_SOURCE_IDS.feishuDocs && requested.kind === 'list') {
+      }
+      else if (sourceId === BUILTIN_SOURCE_IDS.feishuDocs && requested.kind === 'list') {
         scope = { kind: 'drive-root' }
       }
     }
@@ -645,7 +729,9 @@ export function PackManagementPage(
         setAddNext(undefined)
         setAddLoading(false)
         setAddMoreLoading(false)
-        setAddNeedsScope(requested.kind === 'search' ? 'search' : 'list')
+        setAddNeedsScope(requested.kind === 'search'
+          ? 'search'
+          : 'list')
         return
       }
     }
@@ -665,12 +751,14 @@ export function PackManagementPage(
       setAddMoreLoading(false)
       return
     }
-    if (fresh) setAddLoading(true)
+    if (fresh)
+      setAddLoading(true)
     else setAddMoreLoading(true)
     try {
       if (requested.kind === 'resolve') {
         const resolved = await face.api.resolve(workspaceId, { text: requested.text }, controller.signal)
-        if (controller.signal.aborted || seq !== addRequestSeq.current) return
+        if (controller.signal.aborted || seq !== addRequestSeq.current)
+          return
         setAddCandidates(resolved.candidates)
         setAddNext(undefined)
         setAddView(requested)
@@ -678,34 +766,46 @@ export function PackManagementPage(
       }
       const params = {
         sourceId,
-        ...(rawScope === undefined || rawScope === null ? {} : { scope: rawScope }),
-        ...(cursor === undefined ? {} : { cursor }),
+        ...(rawScope === undefined || rawScope === null
+          ? {}
+          : { scope: rawScope }),
+        ...(cursor === undefined
+          ? {}
+          : { cursor }),
         limit: ADD_PAGE_LIMIT,
       }
       const result = requested.kind === 'list'
         ? await face.api.list(workspaceId, params, controller.signal)
         : await face.api.search(workspaceId, { ...params, query: requested.query }, controller.signal)
-      if (controller.signal.aborted || seq !== addRequestSeq.current) return
+      if (controller.signal.aborted || seq !== addRequestSeq.current)
+        return
       // Same guard as the tab browser: a source that re-issues an already
       // consumed cursor would otherwise append forever. Keep every loaded row
       // (the looping page is not merged) and surface the failure at the bottom
       // with an explicit Retry; `addNext` stays untouched so Retry can resume
       // if the source recovers.
-      if (cursor !== undefined) addSeenCursors.current.add(cursor)
+      if (cursor !== undefined)
+        addSeenCursors.current.add(cursor)
       if (result.nextCursor !== undefined && addSeenCursors.current.has(result.nextCursor)) {
         throw new Error('Repeated clue cursor')
       }
-      setAddCandidates(current => fresh ? result.items : mergeCandidates(current, result.items))
+      setAddCandidates(current => fresh
+        ? result.items
+        : mergeCandidates(current, result.items))
       setAddNext(result.nextCursor)
       setAddView(requested)
-    } catch (failure) {
-      if (controller.signal.aborted || seq !== addRequestSeq.current) return
+    }
+    catch (failure) {
+      if (controller.signal.aborted || seq !== addRequestSeq.current)
+        return
       const message = clueErrorMessage(failure, t('error'))
       // An append failure keeps every row already read and offers Retry at the
       // bottom of the list; a first-page failure owns the page-level error.
-      if (fresh) setAddError(message)
+      if (fresh)
+        setAddError(message)
       else setAddMoreError(message)
-    } finally {
+    }
+    finally {
       if (seq === addRequestSeq.current) {
         setAddLoading(false)
         setAddMoreLoading(false)
@@ -719,8 +819,10 @@ export function PackManagementPage(
    * `addMoreLoading` render lands.
    */
   const loadMoreAdd = useCallback((): void => {
-    if (addSourceId === null || addNext === undefined) return
-    if (addLoadMoreLock.current) return
+    if (addSourceId === null || addNext === undefined)
+      return
+    if (addLoadMoreLock.current)
+      return
     addLoadMoreLock.current = true
     void loadAdd(addSourceId, addView, addNext).finally(() => {
       addLoadMoreLock.current = false
@@ -740,7 +842,8 @@ export function PackManagementPage(
 
   /** Cancel the pending trailing keyword search (page/source switch, Enter, clear). */
   const cancelAddSearch = useCallback((): void => {
-    if (addSearchTimer.current === undefined) return
+    if (addSearchTimer.current === undefined)
+      return
     window.clearTimeout(addSearchTimer.current)
     addSearchTimer.current = undefined
   }, [])
@@ -754,14 +857,19 @@ export function PackManagementPage(
    * box returns to browsing, and IME composition never fires a request.
    */
   useEffect(() => {
-    if (!addOpen || addSourceId === null || composing) return
+    if (!addOpen || addSourceId === null || composing)
+      return
     const text = addQuery.trim()
-    if (text === '' || looksLikeResource(text)) return
+    if (text === '' || looksLikeResource(text))
+      return
     const source = sourcesRef.current.find(candidate => candidate.sourceId === addSourceId)
-    if (source?.capabilities.search !== true) return
+    if (source?.capabilities.search !== true)
+      return
     const current = addViewRef.current
-    if (current.kind === 'search' && current.query === text) return
-    if (lastAutoSearch.current === text) return
+    if (current.kind === 'search' && current.query === text)
+      return
+    if (lastAutoSearch.current === text)
+      return
     const timer = window.setTimeout(() => {
       addSearchTimer.current = undefined
       lastAutoSearch.current = text
@@ -770,11 +878,19 @@ export function PackManagementPage(
     }, ADD_SEARCH_DEBOUNCE_MS)
     addSearchTimer.current = timer
     return () => {
-      if (addSearchTimer.current !== timer) return
+      if (addSearchTimer.current !== timer)
+        return
       window.clearTimeout(timer)
       addSearchTimer.current = undefined
     }
-  }, [addQuery, composing, addOpen, addSourceId, loadAdd, resetAdd])
+  }, [
+    addQuery,
+    composing,
+    addOpen,
+    addSourceId,
+    loadAdd,
+    resetAdd,
+  ])
 
   // A row menu belongs to the page that opened it.
   useEffect(() => { setRowMenu(null) }, [addOpen, addSourceId])
@@ -794,7 +910,8 @@ export function PackManagementPage(
   }, [cancelAddSearch, loadAdd, resetAdd])
 
   const applyAddScope = useCallback((): void => {
-    if (addSourceId === null) return
+    if (addSourceId === null)
+      return
     const built = scopeOfForm(addSourceId, addScopeForm)
     if (built.error !== undefined) {
       setAddScopeError(built.error)
@@ -809,10 +926,20 @@ export function PackManagementPage(
     setAddScopeOpen(false)
     resetAdd()
     void loadAdd(addSourceId, addView, undefined, nextScopes)
-  }, [addSourceId, addScopeForm, addScopes, addView, cancelAddSearch, loadAdd, props, resetAdd])
+  }, [
+    addSourceId,
+    addScopeForm,
+    addScopes,
+    addView,
+    cancelAddSearch,
+    loadAdd,
+    props,
+    resetAdd,
+  ])
 
   const submitAddQuery = useCallback((): void => {
-    if (addSourceId === null) return
+    if (addSourceId === null)
+      return
     cancelAddSearch()
     const text = addQuery.trim()
     lastAutoSearch.current = text
@@ -821,26 +948,42 @@ export function PackManagementPage(
       addSourceId,
       text === ''
         ? { kind: 'list' }
-        : looksLikeResource(text) ? { kind: 'resolve', text } : { kind: 'search', query: text },
+        : looksLikeResource(text)
+          ? { kind: 'resolve', text }
+          : { kind: 'search', query: text },
     )
-  }, [addQuery, addSourceId, cancelAddSearch, loadAdd, resetAdd])
+  }, [
+    addQuery,
+    addSourceId,
+    cancelAddSearch,
+    loadAdd,
+    resetAdd,
+  ])
 
   /** The box changed: clearing it returns to browsing immediately. */
   const changeAddQuery = useCallback((value: string): void => {
     setAddQuery(value)
-    if (value.trim() !== '') return
+    if (value.trim() !== '')
+      return
     cancelAddSearch()
     lastAutoSearch.current = ''
-    if (addSourceId === null || addViewRef.current.kind === 'list') return
+    if (addSourceId === null || addViewRef.current.kind === 'list')
+      return
     resetAdd()
     void loadAdd(addSourceId, { kind: 'list' })
-  }, [addSourceId, cancelAddSearch, loadAdd, resetAdd])
+  }, [
+    addSourceId,
+    cancelAddSearch,
+    loadAdd,
+    resetAdd,
+  ])
 
   const toggleAddSelection = useCallback((candidate: ClueCandidate): void => {
     const key = candidateKey(candidate)
     setAddSelected((current) => {
       const next = new Map(current)
-      if (next.has(key)) next.delete(key)
+      if (next.has(key))
+        next.delete(key)
       else next.set(key, candidate)
       return next
     })
@@ -848,45 +991,97 @@ export function PackManagementPage(
 
   const openMemberDetail = useCallback((row: MemberRow): void => {
     openClueDetailWindow({
-      windows: props.windows, face, workspaceId,
-      target: { sourceId: row.clue.sourceId, typeId: row.clue.typeId, clueId: row.clue.id, title: row.clue.title, info: row.clue.info, subtitle: row.clue.subtitle },
-      workspaces, onInsertClue: props.onInsertClue, sessionId: props.sessionId,
-      ...(props.onAddToPack === undefined ? {} : { onAddToPack: props.onAddToPack }),
+      windows: props.windows,
+      face,
+      workspaceId,
+      target: {
+        sourceId: row.clue.sourceId,
+        typeId: row.clue.typeId,
+        clueId: row.clue.id,
+        title: row.clue.title,
+        info: row.clue.info,
+        subtitle: row.clue.subtitle,
+      },
+      workspaces,
+      onInsertClue: props.onInsertClue,
+      sessionId: props.sessionId,
+      ...(props.onAddToPack === undefined
+        ? {}
+        : { onAddToPack: props.onAddToPack }),
     })
-  }, [face, props.onAddToPack, props.onInsertClue, props.sessionId, props.windows, workspaceId, workspaces])
+  }, [
+    face,
+    props.onAddToPack,
+    props.onInsertClue,
+    props.sessionId,
+    props.windows,
+    workspaceId,
+    workspaces,
+  ])
 
   const openCandidateDetail = useCallback((candidate: ClueCandidate): void => {
     openClueDetailWindow({
-      windows: props.windows, face, workspaceId,
+      windows: props.windows,
+      face,
+      workspaceId,
       target: {
         sourceId: candidate.sourceId,
         typeId: candidate.typeId,
-        ...(candidate.clueId === undefined ? {} : { clueId: candidate.clueId }),
+        ...(candidate.clueId === undefined
+          ? {}
+          : { clueId: candidate.clueId }),
         locator: candidate.locator,
         title: candidate.title,
-          info: candidate.info, subtitle: candidate.subtitle,
+        info: candidate.info,
+        subtitle: candidate.subtitle,
       },
-      workspaces, onInsertClue: props.onInsertClue, sessionId: props.sessionId,
-      ...(props.onAddToPack === undefined ? {} : { onAddToPack: props.onAddToPack }),
+      workspaces,
+      onInsertClue: props.onInsertClue,
+      sessionId: props.sessionId,
+      ...(props.onAddToPack === undefined
+        ? {}
+        : { onAddToPack: props.onAddToPack }),
     })
-  }, [face, props.onAddToPack, props.onInsertClue, props.sessionId, props.windows, workspaceId, workspaces])
+  }, [
+    face,
+    props.onAddToPack,
+    props.onInsertClue,
+    props.sessionId,
+    props.windows,
+    workspaceId,
+    workspaces,
+  ])
 
   const onRowMenuSelect = useCallback((id: string): void => {
     const menu = rowMenu
     setRowMenu(null)
-    if (menu === null) return
+    if (menu === null)
+      return
     if (menu.kind === 'member') {
-      if (id === 'preview') openMemberDetail(menu.row)
-      else if (id === 'insert') props.onInsertClue(menu.row.clue.id, menu.row.clue.title)
-      else if (id === 'remove') void removeMember(menu.row.clue.id)
+      if (id === 'preview')
+        openMemberDetail(menu.row)
+      else if (id === 'insert')
+        props.onInsertClue(menu.row.clue.id, menu.row.clue.title)
+      else if (id === 'remove')
+        void removeMember(menu.row.clue.id)
       return
     }
-    if (id === 'preview') openCandidateDetail(menu.candidate)
-    else if (id === 'select') toggleAddSelection(menu.candidate)
-  }, [openCandidateDetail, openMemberDetail, props, removeMember, rowMenu, toggleAddSelection])
+    if (id === 'preview')
+      openCandidateDetail(menu.candidate)
+    else if (id === 'select')
+      toggleAddSelection(menu.candidate)
+  }, [
+    openCandidateDetail,
+    openMemberDetail,
+    props,
+    removeMember,
+    rowMenu,
+    toggleAddSelection,
+  ])
 
   const addMembers = useCallback(async (): Promise<void> => {
-    if (addSelected.size === 0) return
+    if (addSelected.size === 0)
+      return
     setSaving(true)
     try {
       let revision = pack.revision
@@ -897,7 +1092,8 @@ export function PackManagementPage(
           typeId: candidate.typeId,
           locator: candidate.locator,
           title: candidate.title,
-          info: candidate.info, subtitle: candidate.subtitle,
+          info: candidate.info,
+          subtitle: candidate.subtitle,
         })
         const result = await face.api.packsAddMember(workspaceId, {
           packId: pack.id,
@@ -912,12 +1108,21 @@ export function PackManagementPage(
       setAddOpen(false)
       await load()
       props.onNotice(t('cluePackMembersAdded', { name: latest.name }))
-    } catch (failure) {
+    }
+    catch (failure) {
       props.onNotice(clueErrorMessage(failure, t('cluePackSaveFailed')))
-    } finally {
+    }
+    finally {
       setSaving(false)
     }
-  }, [addSelected, face, workspaceId, pack, load, props])
+  }, [
+    addSelected,
+    face,
+    workspaceId,
+    pack,
+    load,
+    props,
+  ])
 
   const bound = bindings.length > 0
   /** Explicit discard of the name draft (member writes are already committed). */
@@ -932,8 +1137,16 @@ export function PackManagementPage(
     ? []
     : rowMenu.kind === 'member'
       ? [
-          { id: 'preview', label: t('preview'), icon: <IconInspectOutlineRegular size={14} /> },
-          { id: 'insert', label: t('clueBrowserInsert'), icon: <IconContextInjectionOutlineRegular size={14} /> },
+          {
+            id: 'preview',
+            label: t('preview'),
+            icon: <IconInspectOutlineRegular size={14} />,
+          },
+          {
+            id: 'insert',
+            label: t('clueBrowserInsert'),
+            icon: <IconContextInjectionOutlineRegular size={14} />,
+          },
           { type: 'separator', id: 'sep' },
           {
             id: 'remove',
@@ -942,7 +1155,11 @@ export function PackManagementPage(
           },
         ]
       : [
-          { id: 'preview', label: t('preview'), icon: <IconInspectOutlineRegular size={14} /> },
+          {
+            id: 'preview',
+            label: t('preview'),
+            icon: <IconInspectOutlineRegular size={14} />,
+          },
           {
             id: 'select',
             label: t('clueBrowserSelectRow', { title: rowMenu.candidate.title }),
@@ -968,8 +1185,10 @@ export function PackManagementPage(
                   discardDraft()
                   return
                 }
-                if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229) return
-                if (!pendingName) return
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229)
+                  return
+                if (!pendingName)
+                  return
                 event.preventDefault()
                 void saveName()
               }}
@@ -980,7 +1199,12 @@ export function PackManagementPage(
                 icon={<IconShareOutlineRegular size={14} />}
                 label={t('clueShareExport')}
                 onClick={() => {
-                  openShareWindow({ windows: props.windows, workspaceId, face, packIds: [pack.id] })
+                  openShareWindow({
+                    windows: props.windows,
+                    workspaceId,
+                    face,
+                    packIds: [pack.id],
+                  })
                 }}
               />
             </div>
@@ -991,17 +1215,21 @@ export function PackManagementPage(
         {error !== null && <Notice kind="error">{error}</Notice>}
         {saveError !== null && <Notice kind="error">{saveError}</Notice>}
         {conflict && (
-          <ErrorBlock message={t('cluePackConflict')} retryLabel={t('retry')} onRetry={() => {
+          <ErrorBlock
+            message={t('cluePackConflict')}
+            retryLabel={t('retry')}
+            onRetry={() => {
             // A CAS conflict means the pack library (and its members'
             // titles/bindings) changed elsewhere; refresh those families,
             // not the whole activation cache.
-            invalidateClueRequests(workspaceId, [
-              'clues.clues',
-              'clues.packs.list',
-              'clues.bindings.list',
-            ])
-            void load()
-          }} />
+              invalidateClueRequests(workspaceId, [
+                'clues.clues',
+                'clues.packs.list',
+                'clues.bindings.list',
+              ])
+              void load()
+            }}
+          />
         )}
 
         <div className={css.sectionHead}>
@@ -1018,316 +1246,406 @@ export function PackManagementPage(
             }}
           >
             {!addOpen && <IconPlusOutlineRegular size={14} />}
-            {addOpen ? t('cluePackBack') : t('cluePackAddMembers')}
+            {addOpen
+              ? t('cluePackBack')
+              : t('cluePackAddMembers')}
           </ActionButton>
         </div>
 
-        {addOpen ? (
-          <div className={css.addPage} data-clue-add-member>
-            <div className={css.addToolbar}>
-              <SourceNavigation
-                sources={enabledSources}
-                displays={displays}
-                activeId={addSourceId ?? ''}
-                onChange={pickSource}
-              />
-              {addSourceId !== null && addSourceId !== BUILTIN_SOURCE_IDS.feishuTasks && (
-                <button
-                  type="button"
-                  className={css.scopeTrigger}
-                  aria-expanded={addScopeOpen}
-                  aria-label={t('clueBrowserScopeEdit')}
-                  title={`${t('clueBrowserScopeHeading')}: ${addSummary ?? t('clueBrowserScopeNeeded')}`}
-                  onClick={() => { setAddScopeOpen(value => !value) }}
-                >
-                  <span>{addSummary ?? t('clueBrowserScopeEdit')}</span>
-                  <IconChevronRightOutlineRegular size={12} />
-                </button>
-              )}
-              <span className={css.toolbarSpacer} />
-              {addSourceId !== null && enabledSources.find(source => source.sourceId === addSourceId) !== undefined && (
-                <ResourceFilters
-                  source={enabledSources.find(source => source.sourceId === addSourceId)!}
-                  scope={addScope}
-                  mode={addView.kind === 'search' ? 'search' : 'list'}
-                  onChange={next => {
-                    if (addSourceId === null) return
-                    cancelAddSearch()
-                    const nextScopes = { ...addScopes, [addSourceId]: next }
-                    setAddScopes(nextScopes)
-                    props.onScopeChange?.(addSourceId, next)
-                    resetAdd()
-                    void loadAdd(addSourceId, addView, undefined, nextScopes)
-                  }}
-                />
-              )}
-            </div>
-            {enabledSources.length === 0 && <EmptyState title={t('clueBrowserAllDisabled')} />}
-
-            {addSourceId === null ? (
-              <EmptyState title={t('cluePackPickSource')} />
-            ) : (
-              <>
-                {addSourceId === BUILTIN_SOURCE_IDS.feishuTasks && (
-                  <span className={css.scopeHint}>{t('clueBrowserScopeTasksHint')}</span>
-                )}
-
-                {addScopeOpen && addSourceId !== BUILTIN_SOURCE_IDS.feishuTasks && (
-                  <form
-                    className={css.scopeEditor}
-                    onSubmit={(event) => { event.preventDefault(); applyAddScope() }}
-                  >
-                    <ScopeFields
-                      sourceId={addSourceId}
-                      form={addScopeForm}
-                      onChange={(next) => { setAddScopeForm(next) }}
-                    />
-                    {addScopeError !== null && <span className={css.fieldError} role="alert">{addScopeError}</span>}
-                    <div className={css.scopeActions}>
-                      <ActionButton size="sm" onClick={() => { setAddScopeOpen(false); setAddScopeError(null) }}>
-                        {t('cancel')}
-                      </ActionButton>
-                      <ActionButton size="sm" type="submit" variant="primary">{t('clueBrowserScopeApply')}</ActionButton>
-                    </div>
-                  </form>
-                )}
-
-                <div className={css.queryRow}>
-                  <SearchField
-                    className={css.searchInput}
-                    value={addQuery}
-                    placeholder={t('clueBrowserSearchPlaceholder')}
-                    aria-label={t('clueBrowserSearchPlaceholder')}
-                    onChange={(event) => { changeAddQuery(event.target.value) }}
-                    onCompositionStart={() => { setComposing(true); cancelAddSearch() }}
-                    onCompositionEnd={() => { setComposing(false) }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Escape' && addQuery !== '') {
-                        event.preventDefault()
-                        event.stopPropagation()
-                        changeAddQuery('')
-                        return
-                      }
-                      if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229) return
-                      event.preventDefault()
-                      submitAddQuery()
-                    }}
-                    trailing={addQuery !== ''
-                      ? (
-                        <>
-                          <IconButton
-                            size="sm"
-                            label={t('clueClearSearch')}
-                            onClick={() => { changeAddQuery('') }}
-                            icon={<IconCloseOutlineRegular size={12} />}
-                          />
-                          <IconButton
-                            size="sm"
-                            label={looksLikeResource(addQuery.trim()) ? t('clueBrowserResolveAction') : t('clueBrowserSearchAction')}
-                            onClick={submitAddQuery}
-                            icon={<IconChevronRightOutlineRegular size={14} />}
-                          />
-                        </>
-                      )
-                      : undefined}
+        {addOpen
+          ? (
+              <div className={css.addPage} data-clue-add-member>
+                <div className={css.addToolbar}>
+                  <SourceNavigation
+                    sources={enabledSources}
+                    displays={displays}
+                    activeId={addSourceId ?? ''}
+                    onChange={pickSource}
                   />
-                </div>
-                {/* Setup is actionable below the query row: a probe must never
-                    insert a checking row that moves the search box. */}
-                {enabledSources.find(source => source.sourceId === addSourceId) !== undefined && <SourceReadiness
-                  key={addSourceId} source={enabledSources.find(source => source.sourceId === addSourceId)!}
-                  display={displays.find(display => display.sourceId === addSourceId)}
-                  windows={props.windows} visible={addOpen} onReady={() => { if (addSourceId !== null) void loadAdd(addSourceId, addView) }} />}
-
-                {addNeedsScope !== null && (
-                  <EmptyState data-add-state="needs-scope"
-                    title={addNeedsScope === 'search' ? t('clueBrowserSearchScopeNeeded') : t('clueBrowserScopeNeeded')} />
-                )}
-                {addView.kind === 'search'
-                  && addSourceId === BUILTIN_SOURCE_IDS.feishuDocs
-                  && addScope === undefined && (
-                  <div className={css.scopeHint} data-add-global-search>
-                    {t('clueBrowserSearchGlobalHint')}
-                  </div>
-                )}
-                {addLoading && <LoadingIndicator />}
-                {addError !== null && <ErrorBlock message={addError} />}
-                {!addLoading && addError === null && addNeedsScope === null && addCandidates.length === 0 && (
-                  <EmptyState title={addView.kind === 'search' ? t('clueBrowserNoResults') : t('clueBrowserEmpty')} />
-                )}
-                <div className={css.addScroll} data-clue-add-scroll>
-                  <ul className={css.addList}>
-                    {addCandidates.map((candidate) => {
-                      const key = candidateKey(candidate)
-                      return (
-                        <li
-                          key={key}
-                          className={css.addRow}
-                          data-selected={addSelected.has(key) ? 'true' : undefined}
-                          onContextMenu={(event) => {
-                            setRowMenu({ kind: 'candidate', candidate, ...contextMenuPoint(event) })
-                          }}
-                          onKeyDown={(event) => {
-                            const point = keyboardMenuPoint(event)
-                            if (point !== undefined) setRowMenu({ kind: 'candidate', candidate, ...point })
-                          }}
-                        >
-                          <label className={css.addLabel}>
-                            <Checkbox
-                              checked={addSelected.has(key)}
-                              aria-label={t('clueBrowserSelectRow', { title: candidate.title })}
-                              onChange={() => { toggleAddSelection(candidate) }}
-                            />
-                            <span className={css.memberGlyph} aria-hidden="true">{resourceIcon(candidate, displays)}</span>
-                            <span className={css.addTitle} title={candidate.title}>{candidate.title}</span>
-                            <span className={css.memberSource}><ResourceInlineMeta info={candidate.info} />{candidate.info?.state === undefined ? candidate.subtitle : null}</span>
-                          </label>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                  {addMoreLoading && <LoadingIndicator inline />}
-                  {addMoreError !== null && (
-                    <ErrorBlock data-clue-add-more-error message={addMoreError} retryLabel={t('retry')} onRetry={() => {
-                      // Retry only the paged resource reads; shelves, pins and
-                      // runtime observations are unrelated to this failure.
-                      invalidateClueRequests(workspaceId, [
-                        'clues.list',
-                        'clues.search',
-                        'clues.resolve',
-                      ])
-                      loadMoreAdd()
-                    }} />
+                  {addSourceId !== null && addSourceId !== BUILTIN_SOURCE_IDS.feishuTasks && (
+                    <button
+                      type="button"
+                      className={css.scopeTrigger}
+                      aria-expanded={addScopeOpen}
+                      aria-label={t('clueBrowserScopeEdit')}
+                      title={`${t('clueBrowserScopeHeading')}: ${addSummary ?? t('clueBrowserScopeNeeded')}`}
+                      onClick={() => { setAddScopeOpen(value => !value) }}
+                    >
+                      <span>{addSummary ?? t('clueBrowserScopeEdit')}</span>
+                      <IconChevronRightOutlineRegular size={12} />
+                    </button>
                   )}
-                  <div ref={addSentinelRef} data-clue-add-sentinel aria-hidden="true" />
-                </div>
-
-              </>
-            )}
-          </div>
-        ) : (
-          <div className={css.body}>
-            {members.length === 0
-              ? <EmptyState title={t('cluePackNoMembers')} />
-              : (
-                <ul className={css.memberList}>
-                  {members.map(row => (
-                    <li
-                      key={row.clue.id}
-                      data-clue-pack-member={row.clue.id}
-                      data-unresolved={row.readable ? undefined : 'true'}
-                      onContextMenu={(event) => {
-                        setRowMenu({ kind: 'member', row, ...contextMenuPoint(event) })
+                  <span className={css.toolbarSpacer} />
+                  {addSourceId !== null && enabledSources.some(source => source.sourceId === addSourceId) && (
+                    <ResourceFilters
+                      source={enabledSources.find(source => source.sourceId === addSourceId)!}
+                      scope={addScope}
+                      mode={addView.kind === 'search'
+                        ? 'search'
+                        : 'list'}
+                      onChange={(next) => {
+                        if (addSourceId === null)
+                          return
+                        cancelAddSearch()
+                        const nextScopes = { ...addScopes, [addSourceId]: next }
+                        setAddScopes(nextScopes)
+                        props.onScopeChange?.(addSourceId, next)
+                        resetAdd()
+                        void loadAdd(addSourceId, addView, undefined, nextScopes)
                       }}
-                      onKeyDown={(event) => {
-                        const point = keyboardMenuPoint(event)
-                        if (point !== undefined) setRowMenu({ kind: 'member', row, ...point })
-                      }}
-                    >
-                      <ListRow
-                        title={row.clue.title}
-                        titleLabel={row.clue.title}
-                        titleAs="button"
-                        dimmed={!row.readable}
-                        onTitleClick={() => { openMemberDetail(row) }}
-                        leading={<span className={css.memberGlyph} aria-hidden="true">{resourceIcon(row.clue, displays)}</span>}
-                        subtitle={row.clue.info === undefined ? undefined : <ResourceInlineMeta info={row.clue.info} />}
-                        meta={<>
-                          {row.clue.info?.state === undefined && <span className={css.memberSource}>{displayName(row.clue.sourceId)}</span>}
-                          {!row.readable && <span className={css.memberState}>{t('cluePackMemberUnresolved')}</span>}
-                        </>}
-                        actions={<>
-                          <IconButton
-                            size="sm"
-                            icon={<IconContextInjectionOutlineRegular size={14} />}
-                            label={t('clueBrowserInsertRow', { title: row.clue.title })}
-                            title={t('clueBrowserInsert')}
-                            onClick={() => { props.onInsertClue(row.clue.id, row.clue.title) }}
-                          />
-                          <IconButton
-                            size="sm"
-                            icon={<IconTrashOutlineRegular size={14} />}
-                            label={t('cluePackRemoveMember', { title: row.clue.title })}
-                            disabled={saving}
-                            onClick={() => { void removeMember(row.clue.id) }}
-                          />
-                        </>}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-            <Disclosure
-              className={css.binding}
-              data-clue-binding-panel
-              summary={t('cluePackBindingHeading')}
-            >
-              {bindingsError
-                ? (
-                  <ErrorBlock message={t('clueStateRequestFailed')} retryLabel={t('retry')}
-                    onRetry={() => { setBindingsAttempt(value => value + 1) }} />
-                )
-                : bound
-                ? (
-                  <div className={css.bindingRow}>
-                    <span className={css.bindingState}>{t('cluePackBound')}</span>
-                    <ActionButton
-                      size="sm"
-                      disabled={bindingBusy}
-                      onClick={() => { void removeBinding() }}
-                    >
-                      {t('cluePackUnbind')}
-                    </ActionButton>
-                  </div>
-                )
-                : (
-                  <div className={css.bindingRow}>
-                    <SelectMenu
-                      className={css.select}
-                      ariaLabel={t('cluePackBindingChoose')}
-                      value={bindingTarget}
-                      disabled={bindingBusy}
-                      onChange={setBindingTarget}
-                      options={workspaces.map(workspace => ({ value: workspace.workspaceId, label: workspace.title }))}
                     />
-                    <ActionButton
-                      size="sm"
-                      disabled={bindingBusy || workspaces.length === 0}
-                      onClick={() => { void addBinding() }}
-                    >
-                      {t('cluePackBind')}
-                    </ActionButton>
-                  </div>
-                )}
-            </Disclosure>
+                  )}
+                </div>
+                {enabledSources.length === 0 && <EmptyState title={t('clueBrowserAllDisabled')} />}
 
-          </div>
-        )}
+                {addSourceId === null
+                  ? (
+                      <EmptyState title={t('cluePackPickSource')} />
+                    )
+                  : (
+                      <>
+                        {addSourceId === BUILTIN_SOURCE_IDS.feishuTasks && (
+                          <span className={css.scopeHint}>{t('clueBrowserScopeTasksHint')}</span>
+                        )}
+
+                        {addScopeOpen && addSourceId !== BUILTIN_SOURCE_IDS.feishuTasks && (
+                          <form
+                            className={css.scopeEditor}
+                            onSubmit={(event) => { event.preventDefault(); applyAddScope() }}
+                          >
+                            <ScopeFields
+                              sourceId={addSourceId}
+                              form={addScopeForm}
+                              onChange={(next) => { setAddScopeForm(next) }}
+                            />
+                            {addScopeError !== null && <span className={css.fieldError} role="alert">{addScopeError}</span>}
+                            <div className={css.scopeActions}>
+                              <ActionButton size="sm" onClick={() => { setAddScopeOpen(false); setAddScopeError(null) }}>
+                                {t('cancel')}
+                              </ActionButton>
+                              <ActionButton size="sm" type="submit" variant="primary">{t('clueBrowserScopeApply')}</ActionButton>
+                            </div>
+                          </form>
+                        )}
+
+                        <div className={css.queryRow}>
+                          <SearchField
+                            className={css.searchInput}
+                            value={addQuery}
+                            placeholder={t('clueBrowserSearchPlaceholder')}
+                            aria-label={t('clueBrowserSearchPlaceholder')}
+                            onChange={(event) => { changeAddQuery(event.target.value) }}
+                            onCompositionStart={() => { setComposing(true); cancelAddSearch() }}
+                            onCompositionEnd={() => { setComposing(false) }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Escape' && addQuery !== '') {
+                                event.preventDefault()
+                                event.stopPropagation()
+                                changeAddQuery('')
+                                return
+                              }
+                              if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229)
+                                return
+                              event.preventDefault()
+                              submitAddQuery()
+                            }}
+                            trailing={addQuery !== ''
+                              ? (
+                                  <>
+                                    <IconButton
+                                      size="sm"
+                                      label={t('clueClearSearch')}
+                                      onClick={() => { changeAddQuery('') }}
+                                      icon={<IconCloseOutlineRegular size={12} />}
+                                    />
+                                    <IconButton
+                                      size="sm"
+                                      label={looksLikeResource(addQuery.trim())
+                                        ? t('clueBrowserResolveAction')
+                                        : t('clueBrowserSearchAction')}
+                                      onClick={submitAddQuery}
+                                      icon={<IconChevronRightOutlineRegular size={14} />}
+                                    />
+                                  </>
+                                )
+                              : undefined}
+                          />
+                        </div>
+                        {/* Setup is actionable below the query row: a probe must never
+                    insert a checking row that moves the search box. */}
+                        {enabledSources.some(source => source.sourceId === addSourceId) && (
+                          <SourceReadiness
+                            key={addSourceId}
+                            source={enabledSources.find(source => source.sourceId === addSourceId)!}
+                            display={displays.find(display => display.sourceId === addSourceId)}
+                            windows={props.windows}
+                            visible={addOpen}
+                            onReady={() => {
+                              if (addSourceId !== null)
+                                void loadAdd(addSourceId, addView)
+                            }}
+                          />
+                        )}
+
+                        {addNeedsScope !== null && (
+                          <EmptyState
+                            data-add-state="needs-scope"
+                            title={addNeedsScope === 'search'
+                              ? t('clueBrowserSearchScopeNeeded')
+                              : t('clueBrowserScopeNeeded')}
+                          />
+                        )}
+                        {addView.kind === 'search'
+                          && addSourceId === BUILTIN_SOURCE_IDS.feishuDocs
+                          && addScope === undefined && (
+                          <div className={css.scopeHint} data-add-global-search>
+                            {t('clueBrowserSearchGlobalHint')}
+                          </div>
+                        )}
+                        {addLoading && <LoadingIndicator />}
+                        {addError !== null && <ErrorBlock message={addError} />}
+                        {!addLoading && addError === null && addNeedsScope === null && addCandidates.length === 0 && (
+                          <EmptyState title={addView.kind === 'search'
+                            ? t('clueBrowserNoResults')
+                            : t('clueBrowserEmpty')}
+                          />
+                        )}
+                        <div className={css.addScroll} data-clue-add-scroll>
+                          <ul className={css.addList}>
+                            {addCandidates.map((candidate) => {
+                              const key = candidateKey(candidate)
+                              return (
+                                <li
+                                  key={key}
+                                  className={css.addRow}
+                                  data-selected={addSelected.has(key)
+                                    ? 'true'
+                                    : undefined}
+                                  onContextMenu={(event) => {
+                                    setRowMenu({
+                                      kind: 'candidate',
+                                      candidate,
+                                      ...contextMenuPoint(event),
+                                    })
+                                  }}
+                                  onKeyDown={(event) => {
+                                    const point = keyboardMenuPoint(event)
+                                    if (point !== undefined)
+                                      setRowMenu({ kind: 'candidate', candidate, ...point })
+                                  }}
+                                >
+                                  <label className={css.addLabel}>
+                                    <Checkbox
+                                      checked={addSelected.has(key)}
+                                      aria-label={t('clueBrowserSelectRow', { title: candidate.title })}
+                                      onChange={() => { toggleAddSelection(candidate) }}
+                                    />
+                                    <span className={css.memberGlyph} aria-hidden="true">{resourceIcon(candidate, displays)}</span>
+                                    <span className={css.addTitle} title={candidate.title}>{candidate.title}</span>
+                                    <span className={css.memberSource}>
+                                      <ResourceInlineMeta info={candidate.info} />
+                                      {candidate.info?.state === undefined
+                                        ? candidate.subtitle
+                                        : null}
+                                    </span>
+                                  </label>
+                                </li>
+                              )
+                            })}
+                          </ul>
+                          {addMoreLoading && <LoadingIndicator inline />}
+                          {addMoreError !== null && (
+                            <ErrorBlock
+                              data-clue-add-more-error
+                              message={addMoreError}
+                              retryLabel={t('retry')}
+                              onRetry={() => {
+                                // Retry only the paged resource reads; shelves, pins and
+                                // runtime observations are unrelated to this failure.
+                                invalidateClueRequests(workspaceId, [
+                                  'clues.list',
+                                  'clues.search',
+                                  'clues.resolve',
+                                ])
+                                loadMoreAdd()
+                              }}
+                            />
+                          )}
+                          <div ref={addSentinelRef} data-clue-add-sentinel aria-hidden="true" />
+                        </div>
+
+                      </>
+                    )}
+              </div>
+            )
+          : (
+              <div className={css.body}>
+                {members.length === 0
+                  ? <EmptyState title={t('cluePackNoMembers')} />
+                  : (
+                      <ul className={css.memberList}>
+                        {members.map(row => (
+                          <li
+                            key={row.clue.id}
+                            data-clue-pack-member={row.clue.id}
+                            data-unresolved={row.readable ? undefined : 'true'}
+                            onContextMenu={(event) => {
+                              setRowMenu({
+                                kind: 'member',
+                                row,
+                                ...contextMenuPoint(event),
+                              })
+                            }}
+                            onKeyDown={(event) => {
+                              const point = keyboardMenuPoint(event)
+                              if (point !== undefined)
+                                setRowMenu({ kind: 'member', row, ...point })
+                            }}
+                          >
+                            <ListRow
+                              title={row.clue.title}
+                              titleLabel={row.clue.title}
+                              titleAs="button"
+                              dimmed={!row.readable}
+                              onTitleClick={() => { openMemberDetail(row) }}
+                              leading={<span className={css.memberGlyph} aria-hidden="true">{resourceIcon(row.clue, displays)}</span>}
+                              subtitle={row.clue.info === undefined
+                                ? undefined
+                                : <ResourceInlineMeta info={row.clue.info} />}
+                              meta={(
+                                <>
+                                  {row.clue.info?.state === undefined && <span className={css.memberSource}>{displayName(row.clue.sourceId)}</span>}
+                                  {!row.readable && <span className={css.memberState}>{t('cluePackMemberUnresolved')}</span>}
+                                </>
+                              )}
+                              actions={(
+                                <>
+                                  <IconButton
+                                    size="sm"
+                                    icon={<IconContextInjectionOutlineRegular size={14} />}
+                                    label={t('clueBrowserInsertRow', { title: row.clue.title })}
+                                    title={t('clueBrowserInsert')}
+                                    onClick={() => { props.onInsertClue(row.clue.id, row.clue.title) }}
+                                  />
+                                  <IconButton
+                                    size="sm"
+                                    icon={<IconTrashOutlineRegular size={14} />}
+                                    label={t('cluePackRemoveMember', { title: row.clue.title })}
+                                    disabled={saving}
+                                    onClick={() => { void removeMember(row.clue.id) }}
+                                  />
+                                </>
+                              )}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                <Disclosure
+                  className={css.binding}
+                  data-clue-binding-panel
+                  summary={t('cluePackBindingHeading')}
+                >
+                  {bindingsError
+                    ? (
+                        <ErrorBlock
+                          message={t('clueStateRequestFailed')}
+                          retryLabel={t('retry')}
+                          onRetry={() => { setBindingsAttempt(value => value + 1) }}
+                        />
+                      )
+                    : bound
+                      ? (
+                          <div className={css.bindingRow}>
+                            <span className={css.bindingState}>{t('cluePackBound')}</span>
+                            <ActionButton
+                              size="sm"
+                              disabled={bindingBusy}
+                              onClick={() => { void removeBinding() }}
+                            >
+                              {t('cluePackUnbind')}
+                            </ActionButton>
+                          </div>
+                        )
+                      : (
+                          <div className={css.bindingRow}>
+                            <SelectMenu
+                              className={css.select}
+                              ariaLabel={t('cluePackBindingChoose')}
+                              value={bindingTarget}
+                              disabled={bindingBusy}
+                              onChange={setBindingTarget}
+                              options={workspaces.map(workspace => ({ value: workspace.workspaceId, label: workspace.title }))}
+                            />
+                            <ActionButton
+                              size="sm"
+                              disabled={bindingBusy || workspaces.length === 0}
+                              onClick={() => { void addBinding() }}
+                            >
+                              {t('cluePackBind')}
+                            </ActionButton>
+                          </div>
+                        )}
+                </Disclosure>
+
+              </div>
+            )}
 
       </div>
 
       {addOpen && addSelected.size > 0 && (
-        <ActionFooter bleed data-clue-pack-add-footer
+        <ActionFooter
+          bleed
+          data-clue-pack-add-footer
           start={t('clueBrowserSelected', { n: addSelected.size })}
-          end={<ActionButton size="sm" variant="primary" busy={saving} onClick={() => { void addMembers() }}>
-            {t('cluePackAddSelected')}
-          </ActionButton>} />
+          end={(
+            <ActionButton size="sm" variant="primary" busy={saving} onClick={() => { void addMembers() }}>
+              {t('cluePackAddSelected')}
+            </ActionButton>
+          )}
+        />
       )}
 
       {!addOpen && (
-        <ActionFooter bleed data-clue-pack-footer
-          start={<span data-clue-pack-save-status>{pendingName ? t('unsaved') : nameSaved ? t('saved') : null}</span>}
-          end={pendingName ? (
-            <>
-              <ActionButton size="sm" disabled={saving} onClick={discardDraft}>{t('cancel')}</ActionButton>
-              <ActionButton size="sm" variant="primary" busy={saving} disabled={name.trim() === ''}
-                onClick={() => { void saveName() }}>{t('save')}</ActionButton>
-            </>
-          ) : (
-            <ActionButton size="sm" variant="primary" disabled={saving || loading || error !== null}
-              onClick={() => { props.onInsertPack(pack) }}>{t('cluePackInsert')}</ActionButton>
-          )} />
+        <ActionFooter
+          bleed
+          data-clue-pack-footer
+          start={(
+            <span data-clue-pack-save-status>
+              {pendingName
+                ? t('unsaved')
+                : nameSaved
+                  ? t('saved')
+                  : null}
+            </span>
+          )}
+          end={pendingName
+            ? (
+                <>
+                  <ActionButton size="sm" disabled={saving} onClick={discardDraft}>{t('cancel')}</ActionButton>
+                  <ActionButton
+                    size="sm"
+                    variant="primary"
+                    busy={saving}
+                    disabled={name.trim() === ''}
+                    onClick={() => { void saveName() }}
+                  >
+                    {t('save')}
+                  </ActionButton>
+                </>
+              )
+            : (
+                <ActionButton
+                  size="sm"
+                  variant="primary"
+                  disabled={saving || loading || error !== null}
+                  onClick={() => { props.onInsertPack(pack) }}
+                >
+                  {t('cluePackInsert')}
+                </ActionButton>
+              )}
+        />
       )}
 
       <Menu
@@ -1339,7 +1657,9 @@ export function PackManagementPage(
         portal
         compact
         align="start"
-        anchorPoint={rowMenu === null ? undefined : { x: rowMenu.x, y: rowMenu.y }}
+        anchorPoint={rowMenu === null
+          ? undefined
+          : { x: rowMenu.x, y: rowMenu.y }}
         anchor={<span />}
       />
     </div>

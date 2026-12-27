@@ -20,23 +20,26 @@
  * never rendered as ready.
  */
 import type { ReactNode } from 'react'
+import type { ClueSourceDescriptor, ClueSourceDisplayDescriptor } from '../../../clues/types.ts'
+import type { SidebarPrefs } from '../../../shared/prefs-shared.ts'
+import type { CopyKey } from '../../locales/index.ts'
+import type { ClueWindowSurface } from '../../shell/prefs.ts'
+import type { ClueSourceStatus, ClueSourceStatusKind } from './status.ts'
 import { FileTypeIcon, IconLinkOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { BUILTIN_SOURCE_IDS } from '../../../clues/types.ts'
-import { CluePackArtwork } from '../Artwork.tsx'
-import { LoadingIndicator } from '../../ui/LoadingIndicator.tsx'
-import { ActionButton, Disclosure, EmptyState, ErrorBlock, SettingRow, ToggleSwitch } from '../../ui/index.ts'
-import { t, type CopyKey } from '../../locales/index.ts'
-import { clueWindowSurfaceOf, type ClueWindowSurface } from '../../shell/prefs.ts'
 import {
   CLUE_PREFS_ID,
   CLUE_WINDOW_SURFACE_SETTING,
   isCluePacksMentionEnabled,
   isClueSourceEnabled,
   isClueSourceMentionEnabled,
-  type SidebarPrefs,
+
 } from '../../../shared/prefs-shared.ts'
-import type { ClueSourceDescriptor, ClueSourceDisplayDescriptor } from '../../../clues/types.ts'
-import type { ClueSourceStatus, ClueSourceStatusKind } from './status.ts'
+import { t } from '../../locales/index.ts'
+import { clueWindowSurfaceOf } from '../../shell/prefs.ts'
+import { ActionButton, Disclosure, EmptyState, ErrorBlock, SettingRow, ToggleSwitch } from '../../ui/index.ts'
+import { LoadingIndicator } from '../../ui/loading-indicator.tsx'
+import { CluePackArtwork } from '../artwork.tsx'
 import { CLUE_SOURCE_STATUS_COPY } from './copy.ts'
 import css from './settings.module.css'
 
@@ -69,17 +72,17 @@ export interface ClueSourcesPanelProps {
    * so would falsely label every known source as a missing plugin.
    */
   readonly catalogueLoaded: boolean
-  onToggleSource(sourceId: string, next: boolean): void
-  onToggleMention(sourceId: string, next: boolean): void
-  onTogglePacksMention(next: boolean): void
-  onChangeWindowSurface?(surface: ClueWindowSurface): void
-  onEnableAll(): void
-  onDisableAll(): void
-  onMentionAll(): void
-  onMentionNone(): void
-  onConfigure(sourceId: string): void
-  onAddSource(): void
-  onReload(): void
+  onToggleSource: (sourceId: string, next: boolean) => void
+  onToggleMention: (sourceId: string, next: boolean) => void
+  onTogglePacksMention: (next: boolean) => void
+  onChangeWindowSurface?: (surface: ClueWindowSurface) => void
+  onEnableAll: () => void
+  onDisableAll: () => void
+  onMentionAll: () => void
+  onMentionNone: () => void
+  onConfigure: (sourceId: string) => void
+  onAddSource: () => void
+  onReload: () => void
 }
 
 /** Whether a source declares something the configuration page can show. */
@@ -99,7 +102,8 @@ export function hasSourceConfiguration(source: ClueSourceDescriptor): boolean {
  * click.
  */
 function configureLabel(kind: ClueSourceStatusKind): CopyKey {
-  if (kind === 'missing' || kind === 'incompatible') return 'clueDependencyInstall'
+  if (kind === 'missing' || kind === 'incompatible')
+    return 'clueDependencyInstall'
   if (kind === 'not-authorized' || kind === 'auth-expired' || kind === 'authorizing') {
     return 'clueConnectionAuthorize'
   }
@@ -116,10 +120,14 @@ function configureLabel(kind: ClueSourceStatusKind): CopyKey {
  * labeled switches), so the icon is never the only identity.
  */
 function displayIcon(display: ClueSourceDisplayDescriptor | undefined, sourceId: string): ReactNode {
-  if (display?.icon === undefined) return sourceId === BUILTIN_SOURCE_IDS.files
-    ? <FileTypeIcon kind="folder" size={16} />
-    : <IconLinkOutlineRegular size={16} />
-  return typeof display.icon === 'function' ? display.icon(16) : display.icon
+  if (display?.icon === undefined) {
+    return sourceId === BUILTIN_SOURCE_IDS.files
+      ? <FileTypeIcon kind="folder" size={16} />
+      : <IconLinkOutlineRegular size={16} />
+  }
+  return typeof display.icon === 'function'
+    ? display.icon(16)
+    : display.icon
 }
 
 /**
@@ -133,21 +141,26 @@ export function sourceDisplayName(
   source: ClueSourceDescriptor,
   display: ClueSourceDisplayDescriptor | undefined,
 ): string {
-  if (source.sourceId === BUILTIN_SOURCE_IDS.files) return t('clueLocalFilesName')
-  if (display?.name !== undefined && display.name.trim() !== '') return display.name
-  if (source.name.trim() !== '') return source.name
+  if (source.sourceId === BUILTIN_SOURCE_IDS.files)
+    return t('clueLocalFilesName')
+  if (display?.name !== undefined && display.name.trim() !== '')
+    return display.name
+  if (source.name.trim() !== '')
+    return source.name
   return source.sourceId
 }
 
 /** One compact status badge (its detail is also rendered on the row). */
-function StatusBadge(props: { status: ClueSourceStatus; detailId?: string }) {
+function StatusBadge(props: { status: ClueSourceStatus, detailId?: string }) {
   const { status, detailId } = props
   return (
     <span
       className={css.status}
       data-kind={status.kind}
       title={status.detail}
-      aria-describedby={status.detail === undefined ? undefined : detailId}
+      aria-describedby={status.detail === undefined
+        ? undefined
+        : detailId}
     >
       {t(CLUE_SOURCE_STATUS_COPY[status.kind])}
     </span>
@@ -173,15 +186,23 @@ export function ClueSourcesPanel(props: ClueSourcesPanelProps) {
   // outside this Spec). Writing such entries from a catalogue read would
   // fabricate "configured" sources, so it is deliberately not done.
   const configuredOnly = catalogueLoaded
-    ? [...new Set([
-      ...Object.keys(prefs.clueSourcesEnabled),
-      ...Object.keys(prefs.clueSourcesMentionEnabled),
-    ])].filter(sourceId => !registered.has(sourceId)).sort()
+    ? [
+        ...new Set([
+          ...Object.keys(prefs.clueSourcesEnabled),
+          ...Object.keys(prefs.clueSourcesMentionEnabled),
+        ]),
+      ].filter(sourceId => !registered.has(sourceId)).sort()
     : []
 
-  const modifiedMentionCount = [...sources.map(source => source.sourceId), ...configuredOnly]
-    .filter(sourceId => !isClueSourceMentionEnabled(prefs, sourceId)).length
-    + (isCluePacksMentionEnabled(prefs) ? 0 : 1)
+  const modifiedMentionCount = [
+    ...sources.map(source => source.sourceId),
+    ...configuredOnly,
+  ]
+    .filter(sourceId => !isClueSourceMentionEnabled(prefs, sourceId))
+    .length
+    + (isCluePacksMentionEnabled(prefs)
+      ? 0
+      : 1)
 
   /** One @ switch row (inside the advanced disclosure). */
   const mentionRow = (sourceId: string, name: string, mention: boolean, disabled: boolean) => (
@@ -191,8 +212,10 @@ export function ClueSourcesPanel(props: ClueSourcesPanelProps) {
         aria-label={t('clueSourceMentionAria', { source: name })}
         checked={mention}
         disabled={disabled}
-        title={disabled ? t('clueSourcesIntro') : undefined}
-        onChange={next => { props.onToggleMention(sourceId, next) }}
+        title={disabled
+          ? t('clueSourcesIntro')
+          : undefined}
+        onChange={(next) => { props.onToggleMention(sourceId, next) }}
       />
       {writeErrors[`sourceMention:${sourceId}`] !== undefined && (
         <p className={css.rowError} role="alert" data-settings-error={`sourceMention:${sourceId}`}>
@@ -231,10 +254,14 @@ export function ClueSourcesPanel(props: ClueSourcesPanelProps) {
                 role="radio"
                 data-clue-window-surface={option}
                 aria-checked={windowSurface === option}
-                className={windowSurface === option ? `${css.surfaceSegment} ${css.surfaceSegmentOn}` : css.surfaceSegment}
+                className={windowSurface === option
+                  ? `${css.surfaceSegment} ${css.surfaceSegmentOn}`
+                  : css.surfaceSegment}
                 onClick={() => { props.onChangeWindowSurface?.(option) }}
               >
-                {t(option === 'sidebar' ? 'clueWindowSurfaceSidebar' : 'clueWindowSurfaceFloating')}
+                {t(option === 'sidebar'
+                  ? 'clueWindowSurfaceSidebar'
+                  : 'clueWindowSurfaceFloating')}
               </ActionButton>
             ))}
           </span>
@@ -254,214 +281,227 @@ export function ClueSourcesPanel(props: ClueSourcesPanelProps) {
         <ErrorBlock message={t('clueStateRequestFailed')} detail={statusError} retryLabel={t('retry')} onRetry={props.onReload} />
       )}
 
-      {loading && !catalogueLoaded ? (
-        <>
-          <LoadingIndicator className={css.loading} />
-          {addSourceEntry}
-        </>
-      ) : (
-        <>
-          {/* A reload over an already-loaded table keeps the old rows visible;
+      {loading && !catalogueLoaded
+        ? (
+            <>
+              <LoadingIndicator className={css.loading} />
+              {addSourceEntry}
+            </>
+          )
+        : (
+            <>
+              {/* A reload over an already-loaded table keeps the old rows visible;
               this busy line is the only cue that the list is being refreshed. */}
-          {loading && (
-            <LoadingIndicator className={css.loading} />
-          )}
+              {loading && (
+                <LoadingIndicator className={css.loading} />
+              )}
 
-          {!catalogueLoaded && error === null ? (
-            <LoadingIndicator className={css.loading} />
-          ) : catalogueLoaded ? (
-            sources.length === 0 && configuredOnly.length === 0
-              ? <EmptyState title={t('clueSourcesEmpty')} />
-              : (
-                <ul className={css.sourceList} aria-label={t('settingsGroupSources')}>
-                  {sources.map(source => {
-                    const display = displayById.get(source.sourceId)
-                    const name = sourceDisplayName(source, display)
-                    const enabled = isClueSourceEnabled(prefs, source.sourceId)
-                    const status = statuses.get(source.sourceId) ?? { kind: 'unchecked' as const }
-                    const detailId = `clue-source-status-detail:${source.sourceId}`
-                    return (
-                      <li
-                        key={source.sourceId}
-                        className={css.sourceRow}
-                        data-clue-source={source.sourceId}
-                        data-clue-source-status={status.kind}
-                      >
-                        <span className={css.sourceIdentity}>
-                          {/* The descriptor's serializable icon id is preserved on
+              {!catalogueLoaded && error === null
+                ? (
+                    <LoadingIndicator className={css.loading} />
+                  )
+                : catalogueLoaded
+                  ? (
+                      sources.length === 0 && configuredOnly.length === 0
+                        ? <EmptyState title={t('clueSourcesEmpty')} />
+                        : (
+                            <ul className={css.sourceList} aria-label={t('settingsGroupSources')}>
+                              {sources.map((source) => {
+                                const display = displayById.get(source.sourceId)
+                                const name = sourceDisplayName(source, display)
+                                const enabled = isClueSourceEnabled(prefs, source.sourceId)
+                                const status = statuses.get(source.sourceId) ?? { kind: 'unchecked' as const }
+                                const detailId = `clue-source-status-detail:${source.sourceId}`
+                                return (
+                                  <li
+                                    key={source.sourceId}
+                                    className={css.sourceRow}
+                                    data-clue-source={source.sourceId}
+                                    data-clue-source-status={status.kind}
+                                  >
+                                    <span className={css.sourceIdentity}>
+                                      {/* The descriptor's serializable icon id is preserved on
                               the DOM for a future display registration; without
                               one the generic glyph renders and the row's text
                               names the source (the icon stays decorative). */}
-                          <span
-                            className={css.sourceIcon}
-                            aria-hidden="true"
-                            data-clue-source-icon={display?.icon === undefined ? 'fallback' : 'display'}
-                            {...(display?.icon === undefined && source.icon !== undefined
-                              ? { 'data-clue-source-icon-id': source.icon }
-                              : {})}
-                          >
-                            {displayIcon(display, source.sourceId)}
-                          </span>
-                          <span className={css.sourceText}>
-                            <span className={css.sourceName}>{name}</span>
-                          </span>
-                        </span>
-                        <StatusBadge status={status} detailId={detailId} />
-                        <span className={css.sourceControls}>
-                          {hasSourceConfiguration(source) && (
-                            <ActionButton variant="outline"
-                              size="sm"
-                              type="button"
-                              className={css.smallButton}
-                              aria-label={t('clueSourceConfigureAria', { source: name })}
-                              onClick={() => { props.onConfigure(source.sourceId) }}
-                            >
-                              {t(configureLabel(status.kind))}
-                            </ActionButton>
-                          )}
-                          <ToggleSwitch
-                            aria-label={t('clueSourceToggleAria', { source: name })}
-                            checked={enabled}
-                            onChange={next => { props.onToggleSource(source.sourceId, next) }}
-                          />
-                        </span>
-                        {writeErrors[`source:${source.sourceId}`] !== undefined && (
-                          <p className={css.rowError} role="alert" data-settings-error={`source:${source.sourceId}`}>
-                            {writeErrors[`source:${source.sourceId}`]}
-                          </p>
-                        )}
-                        {/* The sanitized reason is ROW TEXT (plus the badge's
+                                      <span
+                                        className={css.sourceIcon}
+                                        aria-hidden="true"
+                                        data-clue-source-icon={display?.icon === undefined
+                                          ? 'fallback'
+                                          : 'display'}
+                                        {...(display?.icon === undefined && source.icon !== undefined
+                                          ? { 'data-clue-source-icon-id': source.icon }
+                                          : {})}
+                                      >
+                                        {displayIcon(display, source.sourceId)}
+                                      </span>
+                                      <span className={css.sourceText}>
+                                        <span className={css.sourceName}>{name}</span>
+                                      </span>
+                                    </span>
+                                    <StatusBadge status={status} detailId={detailId} />
+                                    <span className={css.sourceControls}>
+                                      {hasSourceConfiguration(source) && (
+                                        <ActionButton
+                                          variant="outline"
+                                          size="sm"
+                                          type="button"
+                                          className={css.smallButton}
+                                          aria-label={t('clueSourceConfigureAria', { source: name })}
+                                          onClick={() => { props.onConfigure(source.sourceId) }}
+                                        >
+                                          {t(configureLabel(status.kind))}
+                                        </ActionButton>
+                                      )}
+                                      <ToggleSwitch
+                                        aria-label={t('clueSourceToggleAria', { source: name })}
+                                        checked={enabled}
+                                        onChange={(next) => { props.onToggleSource(source.sourceId, next) }}
+                                      />
+                                    </span>
+                                    {writeErrors[`source:${source.sourceId}`] !== undefined && (
+                                      <p className={css.rowError} role="alert" data-settings-error={`source:${source.sourceId}`}>
+                                        {writeErrors[`source:${source.sourceId}`]}
+                                      </p>
+                                    )}
+                                    {/* The sanitized reason is ROW TEXT (plus the badge's
                             aria-describedby), not a hover-only title: keyboard and
                             screen-reader users get the same explanation. */}
-                        {status.detail !== undefined && (
-                          <p
-                            className={css.sourceDetail}
-                            id={detailId}
-                            data-clue-source-detail={source.sourceId}
-                          >
-                            {status.detail}
-                          </p>
-                        )}
-                      </li>
-                    )
-                  })}
+                                    {status.detail !== undefined && (
+                                      <p
+                                        className={css.sourceDetail}
+                                        id={detailId}
+                                        data-clue-source-detail={source.sourceId}
+                                      >
+                                        {status.detail}
+                                      </p>
+                                    )}
+                                  </li>
+                                )
+                              })}
 
-                  {/* Configured-but-unloaded sources: the stored switches and the
+                              {/* Configured-but-unloaded sources: the stored switches and the
                       fact that the plugin is missing are both preserved (never
                       presented as ready, never silently dropped). */}
-                  {configuredOnly.map(sourceId => {
-                    const enabled = isClueSourceEnabled(prefs, sourceId)
-                    return (
-                      <li
-                        key={sourceId}
-                        className={css.sourceRow}
-                        data-clue-source={sourceId}
-                        data-clue-source-status="unavailable"
-                      >
-                        <span className={css.sourceIdentity}>
-                          <span className={css.sourceIcon} aria-hidden="true" data-clue-source-icon="fallback">
-                            <IconLinkOutlineRegular size={16} />
-                          </span>
-                          <span className={css.sourceText}>
-                            <span className={css.sourceName}>{sourceId}</span>
-                          </span>
-                        </span>
-                        <span className={css.status} data-kind="unavailable" title={t('clueSourcesUnavailable')}>
-                          {t('clueSourcesUnavailable')}
-                        </span>
-                        <span className={css.sourceControls}>
-                          <ToggleSwitch
-                            aria-label={t('clueSourceToggleAria', { source: sourceId })}
-                            checked={enabled}
-                            disabled
-                            title={t('clueSourcesUnavailable')}
-                            onChange={() => {}}
-                          />
-                        </span>
-                      </li>
+                              {configuredOnly.map((sourceId) => {
+                                const enabled = isClueSourceEnabled(prefs, sourceId)
+                                return (
+                                  <li
+                                    key={sourceId}
+                                    className={css.sourceRow}
+                                    data-clue-source={sourceId}
+                                    data-clue-source-status="unavailable"
+                                  >
+                                    <span className={css.sourceIdentity}>
+                                      <span className={css.sourceIcon} aria-hidden="true" data-clue-source-icon="fallback">
+                                        <IconLinkOutlineRegular size={16} />
+                                      </span>
+                                      <span className={css.sourceText}>
+                                        <span className={css.sourceName}>{sourceId}</span>
+                                      </span>
+                                    </span>
+                                    <span className={css.status} data-kind="unavailable" title={t('clueSourcesUnavailable')}>
+                                      {t('clueSourcesUnavailable')}
+                                    </span>
+                                    <span className={css.sourceControls}>
+                                      <ToggleSwitch
+                                        aria-label={t('clueSourceToggleAria', { source: sourceId })}
+                                        checked={enabled}
+                                        disabled
+                                        title={t('clueSourcesUnavailable')}
+                                        onChange={() => {}}
+                                      />
+                                    </span>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          )
                     )
-                  })}
-                </ul>
-              )
-          ) : null}
+                  : null}
 
-          {addSourceEntry}
+              {addSourceEntry}
 
-          {/* Secondary preferences and bulk operations. The disclosure is a
+              {/* Secondary preferences and bulk operations. The disclosure is a
               native <details> (keyboard/touch semantics for free); the pack
               switch stays available even when the catalogue itself failed, so
               no capability depends on a successful read. */}
-          <Disclosure
-            className={css.advanced}
-            bodyClassName={css.advancedBody}
-            data-clue-advanced=""
-            summary={t('clueSettingsAdvanced')}
-            meta={modifiedMentionCount > 0 ? t('clueSettingsModified', { count: String(modifiedMentionCount) }) : undefined}
-          >
-              {catalogueLoaded && sources.map(source => mentionRow(
-                source.sourceId,
-                sourceDisplayName(source, displayById.get(source.sourceId)),
-                isClueSourceMentionEnabled(prefs, source.sourceId),
-                !isClueSourceEnabled(prefs, source.sourceId),
-              ))}
-              {configuredOnly.map(sourceId => mentionRow(
-                sourceId,
-                sourceId,
-                isClueSourceMentionEnabled(prefs, sourceId),
-                true,
-              ))}
+              <Disclosure
+                className={css.advanced}
+                bodyClassName={css.advancedBody}
+                data-clue-advanced=""
+                summary={t('clueSettingsAdvanced')}
+                meta={modifiedMentionCount > 0
+                  ? t('clueSettingsModified', {
+                      count: String(modifiedMentionCount),
+                    })
+                  : undefined}
+              >
+                {catalogueLoaded && sources.map(source => mentionRow(
+                  source.sourceId,
+                  sourceDisplayName(source, displayById.get(source.sourceId)),
+                  isClueSourceMentionEnabled(prefs, source.sourceId),
+                  !isClueSourceEnabled(prefs, source.sourceId),
+                ))}
+                {configuredOnly.map(sourceId => mentionRow(
+                  sourceId,
+                  sourceId,
+                  isClueSourceMentionEnabled(prefs, sourceId),
+                  true,
+                ))}
 
-              {/* The local clue-pack library is NOT a source: its own @ switch,
+                {/* The local clue-pack library is NOT a source: its own @ switch,
                   no source switch and no configure entry. */}
-              <div className={css.advancedRow} data-clue-packs="">
-                <span className={css.packIdentity}>
-                  <span className={css.sourceIcon} aria-hidden="true"><CluePackArtwork size={16} /></span>
-                  <span className={css.sourceText}>
-                    <span className={css.sourceName}>{t('cluePacksName')}</span>
+                <div className={css.advancedRow} data-clue-packs="">
+                  <span className={css.packIdentity}>
+                    <span className={css.sourceIcon} aria-hidden="true"><CluePackArtwork size={16} /></span>
+                    <span className={css.sourceText}>
+                      <span className={css.sourceName}>{t('cluePacksName')}</span>
+                    </span>
                   </span>
-                </span>
-                <ToggleSwitch
-                  aria-label={t('cluePacksMentionAria')}
-                  checked={isCluePacksMentionEnabled(prefs)}
-                  onChange={next => { props.onTogglePacksMention(next) }}
-                />
-                {writeErrors.packs !== undefined && (
-                  <p className={css.rowError} role="alert" data-settings-error="packs">
-                    {writeErrors.packs}
-                  </p>
-                )}
-              </div>
-
-              {catalogueLoaded && (
-                <div className={css.batchBar} role="group" aria-label={t('settingsGroupSources')}>
-                  <span className={css.batchScope}>{t('clueSourcesBatchScope')}</span>
-                  <span className={css.batchButtons}>
-                    {/* No registered source = no batch scope: the handlers would
-                        no-op, so the controls must not look actionable. */}
-                    <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onEnableAll}>
-                      {t('clueSourcesEnableAll')}
-                    </ActionButton>
-                    <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onDisableAll}>
-                      {t('clueSourcesDisableAll')}
-                    </ActionButton>
-                    <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onMentionAll}>
-                      {t('clueSourcesMentionAll')}
-                    </ActionButton>
-                    <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onMentionNone}>
-                      {t('clueSourcesMentionNone')}
-                    </ActionButton>
-                  </span>
-                  {writeErrors.batch !== undefined && (
-                    <p className={css.rowError} role="alert" data-settings-error="batch">
-                      {writeErrors.batch}
+                  <ToggleSwitch
+                    aria-label={t('cluePacksMentionAria')}
+                    checked={isCluePacksMentionEnabled(prefs)}
+                    onChange={(next) => { props.onTogglePacksMention(next) }}
+                  />
+                  {writeErrors.packs !== undefined && (
+                    <p className={css.rowError} role="alert" data-settings-error="packs">
+                      {writeErrors.packs}
                     </p>
                   )}
                 </div>
-              )}
-          </Disclosure>
 
-        </>
-      )}
+                {catalogueLoaded && (
+                  <div className={css.batchBar} role="group" aria-label={t('settingsGroupSources')}>
+                    <span className={css.batchScope}>{t('clueSourcesBatchScope')}</span>
+                    <span className={css.batchButtons}>
+                      {/* No registered source = no batch scope: the handlers would
+                        no-op, so the controls must not look actionable. */}
+                      <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onEnableAll}>
+                        {t('clueSourcesEnableAll')}
+                      </ActionButton>
+                      <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onDisableAll}>
+                        {t('clueSourcesDisableAll')}
+                      </ActionButton>
+                      <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onMentionAll}>
+                        {t('clueSourcesMentionAll')}
+                      </ActionButton>
+                      <ActionButton variant="outline" size="sm" type="button" className={css.smallButton} disabled={sources.length === 0} onClick={props.onMentionNone}>
+                        {t('clueSourcesMentionNone')}
+                      </ActionButton>
+                    </span>
+                    {writeErrors.batch !== undefined && (
+                      <p className={css.rowError} role="alert" data-settings-error="batch">
+                        {writeErrors.batch}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </Disclosure>
+
+            </>
+          )}
     </div>
   )
 }

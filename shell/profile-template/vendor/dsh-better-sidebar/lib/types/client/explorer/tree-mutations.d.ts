@@ -23,7 +23,7 @@
  * targeted channel for a session that is not on screen).
  */
 import type { Context } from '../../shared/context-types.ts';
-import { type SidebarStore } from '../shell/state.ts';
+import type { SidebarStore } from '../shell/state.ts';
 /**
  * The rename-marker key for one tab: the session its editor runs in, plus the
  * tab id.
@@ -38,15 +38,20 @@ import { type SidebarStore } from '../shell/state.ts';
  * build the same key.
  */
 export declare function pathTabKey(sessionId: string, tabId: string): string;
-/** Whether this exact move is one `key` has not applied yet. Consumes it: a
- *  tab that never sees the move must not swallow a later, unrelated one. */
+/**
+ * Whether this exact move is one `key` has not applied yet. Consumes it: a
+ *  tab that never sees the move must not swallow a later, unrelated one.
+ */
 export declare function consumeRetargetedPath(key: string, from: string, to: string): boolean;
-/** Forget a key's pending retargets. Called where the announcement can no
+/**
+ * Forget a key's pending retargets. Called where the announcement can no
  *  longer be claimed — the editor unmounted (a fresh mount loads the record's
  *  current path anyway), loaded something else, or its tab is being closed —
- *  so the map cannot grow for the life of the page. */
+ *  so the map cannot grow for the life of the page.
+ */
 export declare function clearRetargetedPath(key: string): void;
-/** Retarget tabs after `oldPath` became `newPath`.
+/**
+ * Retarget tabs after `oldPath` became `newPath`.
  *
  *  Files and anything under a renamed DIRECTORY are retargeted — the same
  *  subtree rule the delete path uses — in EVERY session the store has cached.
@@ -60,9 +65,11 @@ export declare function clearRetargetedPath(key: string): void;
  *  file with a title of its own (`use-host-feeds` → `openFile(scope, path,
  *  title)`), and a consumer plugin may label a page itself. A directory rename
  *  never retitles a descendant anyway (their basenames do not change), so this
- *  is the same rule seen from the file side. */
+ *  is the same rule seen from the file side.
+ */
 export declare function retargetPathTabs(ctx: Context, store: SidebarStore, oldPath: string, newPath: string): void;
-/** Close tabs at or under the removed `target` (a directory takes its whole
+/**
+ * Close tabs at or under the removed `target` (a directory takes its whole
  *  subtree of open files with it). A tab holding an unsaved draft asks first
  *  (the same guard + copy as the sidebar's tab close); declining keeps the
  *  tab — which is the user's call for the bottom workbench, and stays a
@@ -72,5 +79,6 @@ export declare function retargetPathTabs(ctx: Context, store: SidebarStore, oldP
  *  by `sessionId::tabId`, so a bare id read would look up a same-numbered tab in
  *  some other session (or nothing at all) and close a live draft unprompted.
  *  Every session the store has cached is walked (a background conversation's
- *  page would otherwise come back with its next save). */
+ *  page would otherwise come back with its next save).
+ */
 export declare function closePathTabs(ctx: Context, store: SidebarStore, target: string, unsavedMessage: string): void;

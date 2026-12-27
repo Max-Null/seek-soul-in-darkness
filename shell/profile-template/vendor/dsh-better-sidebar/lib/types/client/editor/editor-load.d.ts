@@ -26,8 +26,10 @@ import type { FileViewerDescriptor } from '../service.ts';
  * plain `{ code, message }` object, and the code is the whole contract.
  */
 export declare function isDirectoryReadError(error: unknown): boolean;
-/** One host fs.read result (mirror of the wire; `head` present when binary
- *  or when the file was too large to hand over as a document). */
+/**
+ * One host fs.read result (mirror of the wire; `head` present when binary
+ *  or when the file was too large to hand over as a document).
+ */
 export type FsReadOutcome = {
     kind: 'text';
     content: string;
@@ -43,9 +45,7 @@ export type FsReadOutcome = {
     reason?: EditLimitReason;
 };
 /** What the editor host should do next. */
-export type EditorLoadAction = 
-/** No renderer: show the download UI. */
-{
+export type EditorLoadAction = {
     kind: 'binary';
 }
 /** Render `viewer`'s component with the carried payload. */
@@ -54,10 +54,12 @@ export type EditorLoadAction =
     viewer: FileViewerDescriptor;
     content?: string;
     size?: number;
-    /** Present when the host refused the document (byte limit or one line
+    /**
+     * Present when the host refused the document (byte limit or one line
      *  above the edit buffer's line limit): the viewer must render the
      *  read-only paged preview rather than an editor. `reason` tells the two
-     *  apart so the viewer can say why. */
+     *  apart so the viewer can say why.
+     */
     largeFile?: {
         size: number;
         reason?: EditLimitReason;

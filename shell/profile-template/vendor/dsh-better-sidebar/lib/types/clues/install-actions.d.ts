@@ -1,8 +1,8 @@
 import type { Context } from '../shared/context-types.ts';
-import { type ClueDraftManager } from './drafts.ts';
-import { type ClueActionDelivery, type ClueLocalFileResolver } from './actions.ts';
-import type { CluesService } from './service.ts';
+import type { ClueActionDelivery, ClueLocalFileResolver } from './actions.ts';
+import type { ClueDraftManager } from './drafts.ts';
 import type { ClueRuntime } from './runtime/types.ts';
+import type { CluesService } from './service.ts';
 /**
  * Detect an editable `builtin.files` target and answer the canonical absolute
  * path an agent should edit in place. A remote (or unknown) resource answers

@@ -1,5 +1,5 @@
-import { type ClueSourceDescriptor, type ClueTypeDescriptor, type Locator } from './types.ts';
 import type { ClueSourceRegistration } from './service.ts';
+import type { ClueSourceDescriptor, ClueTypeDescriptor, Locator } from './types.ts';
 /** Built-in source id (`builtin.files`). */
 export declare const LOCAL_FILE_SOURCE_ID: "builtin.files";
 /** The three content types the local source offers. */

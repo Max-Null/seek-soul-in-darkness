@@ -14,7 +14,7 @@ export interface ByteRange {
  *
  * @returns the window to send (206), `'unsatisfiable'` when the header asked
  *  for a window past EOF (the caller answers 416 with `content-range: bytes
- *  *\/size`), or `undefined` when there is nothing to honour (no header, a
+ *  \/size`), or `undefined` when there is nothing to honour (no header, a
  *  malformed one, or a unit other than bytes) — the caller then sends 200.
  */
 export declare function byteRangeOf(header: string | undefined, size: number): ByteRange | 'unsatisfiable' | undefined;

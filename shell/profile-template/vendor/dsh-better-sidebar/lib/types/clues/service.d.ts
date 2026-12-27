@@ -1,6 +1,6 @@
+import type { ClueApiContext, ClueApiHandler, ClueAsset, ClueCaller, ClueCandidate, ClueCommentCreateResult, ClueCommentsCreateParams, ClueCommentsListParams, ClueDefaultScopeResult, ClueDiscussionPage, ClueEditDocument, ClueListResult, ClueLocatorContext, ClueOperationContext, CluePortableRef, ClueReadResult, ClueSaveEditInput, ClueSaveEditResult, CluesBindingMutationParams, CluesBindingsResult, CluesDefaultScopeParams, CluesEnsureParams, CluesEnsureResult, CluesImportUnresolvedParams, CluesLibraryResult, CluesListParams, ClueSnapshotMeta, ClueSnapshotRecord, ClueSourceDescriptor, CluesPackCreateParams, CluesPackDeleteParams, CluesPackDeleteResult, CluesPackMemberParams, CluesPackMutationResult, CluesPackRenameParams, CluesPacksResult, CluesPinMutationParams, CluesPinsResult, CluesReadParams, CluesResolveParams, CluesSearchParams, CluesSnapshotReadParams, ClueTypeDescriptor, JsonValue, Locator } from './types.ts';
 import { CluesStore } from './store.ts';
-import type { ClueCommentsListParams, ClueCommentsCreateParams, ClueCommentCreateResult, ClueDiscussionPage } from './types.ts';
-import { CLUE_CODEC_SOURCE, PACK_CODEC_SOURCE, type ClueApiContext, type ClueApiHandler, type ClueAsset, type ClueCaller, type ClueCandidate, type ClueEditDocument, type ClueListResult, type ClueDefaultScopeResult, type CluesDefaultScopeParams, type ClueLocatorContext, type ClueOperationContext, type CluesBindingMutationParams, type CluesBindingsResult, type CluesEnsureParams, type CluesEnsureResult, type CluesImportUnresolvedParams, type CluesLibraryResult, type CluesListParams, type CluesPackCreateParams, type CluesPackDeleteParams, type CluesPackDeleteResult, type CluesPackMemberParams, type CluesPackMutationResult, type CluesPackRenameParams, type CluesPacksResult, type CluesPinMutationParams, type CluesPinsResult, type CluesReadParams, type CluesResolveParams, type CluesSearchParams, type CluesSnapshotReadParams, type CluePortableRef, type ClueReadResult, type ClueSaveEditInput, type ClueSaveEditResult, type ClueSnapshotMeta, type ClueSnapshotRecord, type ClueSourceDescriptor, type ClueTypeDescriptor, type JsonValue, type Locator } from './types.ts';
+import { CLUE_CODEC_SOURCE, PACK_CODEC_SOURCE } from './types.ts';
 /** What a source's `resolve` receives (workspace identity lives in the context). */
 export interface ClueResolveInput {
     readonly text?: string;
@@ -42,27 +42,27 @@ export interface ClueSourceSaveInput extends ClueSourceReadInput {
  */
 export interface ClueSourceOperations {
     /** Parse a user-supplied text or an existing locator into canonical candidates. */
-    resolve?(input: ClueResolveInput, context: ClueOperationContext): Promise<ClueCandidate | readonly ClueCandidate[] | undefined>;
-    list?(input: ClueSourceListInput, context: ClueOperationContext): Promise<ClueListResult>;
-    search?(input: ClueSourceSearchInput, context: ClueOperationContext): Promise<ClueListResult>;
-    read?(input: ClueSourceReadInput, context: ClueOperationContext): Promise<ClueReadResult>;
-    listComments?(input: ClueSourceReadInput & {
+    resolve?: (input: ClueResolveInput, context: ClueOperationContext) => Promise<ClueCandidate | readonly ClueCandidate[] | undefined>;
+    list?: (input: ClueSourceListInput, context: ClueOperationContext) => Promise<ClueListResult>;
+    search?: (input: ClueSourceSearchInput, context: ClueOperationContext) => Promise<ClueListResult>;
+    read?: (input: ClueSourceReadInput, context: ClueOperationContext) => Promise<ClueReadResult>;
+    listComments?: (input: ClueSourceReadInput & {
         readonly cursor?: string;
         readonly limit?: number;
         readonly parentId?: string;
-    }, context: ClueOperationContext): Promise<ClueDiscussionPage>;
-    createComment?(input: ClueSourceReadInput & {
+    }, context: ClueOperationContext) => Promise<ClueDiscussionPage>;
+    createComment?: (input: ClueSourceReadInput & {
         readonly body: string;
         readonly replyToId?: string;
         readonly requestId: string;
-    }, context: ClueOperationContext): Promise<ClueCommentCreateResult>;
-    loadEdit?(input: ClueSourceReadInput, context: ClueOperationContext): Promise<ClueEditDocument>;
-    saveEdit?(input: ClueSourceSaveInput, context: ClueOperationContext): Promise<ClueSaveEditResult>;
-    portable?(input: ClueSourceReadInput, context: ClueOperationContext): Promise<CluePortableRef>;
+    }, context: ClueOperationContext) => Promise<ClueCommentCreateResult>;
+    loadEdit?: (input: ClueSourceReadInput, context: ClueOperationContext) => Promise<ClueEditDocument>;
+    saveEdit?: (input: ClueSourceSaveInput, context: ClueOperationContext) => Promise<ClueSaveEditResult>;
+    portable?: (input: ClueSourceReadInput, context: ClueOperationContext) => Promise<CluePortableRef>;
     /** Canonicalize a locator (the source owns resource identity). */
-    normalizeLocator?(locator: Locator, context: ClueLocatorContext): Locator;
+    normalizeLocator?: (locator: Locator, context: ClueLocatorContext) => Locator;
     /** Stable equality key of one (already normalized) locator. */
-    locatorKey?(locator: Locator): string;
+    locatorKey?: (locator: Locator) => string;
 }
 /** One source registration; the disposer removes exactly this registration. */
 export interface ClueSourceRegistration {
@@ -113,23 +113,23 @@ export interface ClueSnapshotInput {
 }
 /** The host clue service face (published as `betterSidebarClues`). */
 export interface CluesService {
-    registerSource(registration: ClueSourceRegistration): () => void;
-    getSources(): readonly ClueSourceDescriptor[];
-    getSource(sourceId: string): ClueSourceDescriptor | undefined;
-    getTypes(sourceId?: string): readonly ClueTypeDescriptor[];
-    defaultScope(params: CluesDefaultScopeParams, options?: ClueCallOptions): Promise<ClueDefaultScopeResult>;
-    resolve(params: CluesResolveParams, options?: ClueCallOptions): Promise<readonly ClueCandidate[]>;
-    list(params: CluesListParams, options?: ClueCallOptions): Promise<ClueListResult>;
-    search(params: CluesSearchParams, options?: ClueCallOptions): Promise<ClueListResult>;
-    read(params: CluesReadParams, options?: ClueCallOptions): Promise<ClueReadResult>;
-    commentsList(params: ClueCommentsListParams, options?: ClueCallOptions): Promise<ClueDiscussionPage>;
-    commentsCreate(params: ClueCommentsCreateParams, options?: ClueCallOptions): Promise<ClueCommentCreateResult>;
-    loadEdit(params: CluesReadParams, options?: ClueCallOptions): Promise<ClueEditDocument>;
-    saveEdit(params: CluesReadParams & {
+    registerSource: (registration: ClueSourceRegistration) => () => void;
+    getSources: () => readonly ClueSourceDescriptor[];
+    getSource: (sourceId: string) => ClueSourceDescriptor | undefined;
+    getTypes: (sourceId?: string) => readonly ClueTypeDescriptor[];
+    defaultScope: (params: CluesDefaultScopeParams, options?: ClueCallOptions) => Promise<ClueDefaultScopeResult>;
+    resolve: (params: CluesResolveParams, options?: ClueCallOptions) => Promise<readonly ClueCandidate[]>;
+    list: (params: CluesListParams, options?: ClueCallOptions) => Promise<ClueListResult>;
+    search: (params: CluesSearchParams, options?: ClueCallOptions) => Promise<ClueListResult>;
+    read: (params: CluesReadParams, options?: ClueCallOptions) => Promise<ClueReadResult>;
+    commentsList: (params: ClueCommentsListParams, options?: ClueCallOptions) => Promise<ClueDiscussionPage>;
+    commentsCreate: (params: ClueCommentsCreateParams, options?: ClueCallOptions) => Promise<ClueCommentCreateResult>;
+    loadEdit: (params: CluesReadParams, options?: ClueCallOptions) => Promise<ClueEditDocument>;
+    saveEdit: (params: CluesReadParams & {
         readonly document: ClueSaveEditInput;
-    }, options?: ClueCallOptions): Promise<ClueSaveEditResult>;
-    portable(params: CluesReadParams, options?: ClueCallOptions): Promise<CluePortableRef>;
-    ensure(params: CluesEnsureParams, options?: ClueCallOptions): Promise<CluesEnsureResult>;
+    }, options?: ClueCallOptions) => Promise<ClueSaveEditResult>;
+    portable: (params: CluesReadParams, options?: ClueCallOptions) => Promise<CluePortableRef>;
+    ensure: (params: CluesEnsureParams, options?: ClueCallOptions) => Promise<CluesEnsureResult>;
     /**
      * Core-only (S7 import): persist a stable reference whose source is not
      * available here. Not registered as an HTTP API method. Dedupes by
@@ -137,28 +137,28 @@ export interface CluesService {
      * clue wins (`created: false`), an existing unresolved row is updated in
      * place so its id stays stable.
      */
-    importUnresolved(params: CluesImportUnresolvedParams, options?: ClueCallOptions): Promise<CluesEnsureResult>;
-    listClues(workspaceId: string): Promise<CluesLibraryResult>;
-    listPins(workspaceId: string): Promise<CluesPinsResult>;
-    addPin(params: CluesPinMutationParams, options?: ClueCallOptions): Promise<CluesPinsResult>;
-    removePin(params: CluesPinMutationParams, options?: ClueCallOptions): Promise<CluesPinsResult>;
-    listPacks(workspaceId: string): Promise<CluesPacksResult>;
-    createPack(params: CluesPackCreateParams, options?: ClueCallOptions): Promise<CluesPackMutationResult>;
-    renamePack(params: CluesPackRenameParams, options?: ClueCallOptions): Promise<CluesPackMutationResult>;
-    addPackMember(params: CluesPackMemberParams, options?: ClueCallOptions): Promise<CluesPackMutationResult>;
-    removePackMember(params: CluesPackMemberParams, options?: ClueCallOptions): Promise<CluesPackMutationResult>;
-    deletePack(params: CluesPackDeleteParams, options?: ClueCallOptions): Promise<CluesPackDeleteResult>;
-    listBindings(workspaceId: string): Promise<CluesBindingsResult>;
-    addBinding(params: CluesBindingMutationParams, options?: ClueCallOptions): Promise<CluesBindingsResult>;
-    removeBinding(params: CluesBindingMutationParams, options?: ClueCallOptions): Promise<CluesBindingsResult>;
-    putSnapshot(workspaceId: string, input: ClueSnapshotInput): Promise<ClueSnapshotMeta>;
-    readSnapshot(params: CluesSnapshotReadParams): Promise<ClueSnapshotRecord>;
-    listSnapshots(workspaceId: string): Promise<readonly ClueSnapshotMeta[]>;
-    registerApi(name: string, handler: ClueApiHandler): () => void;
-    hasApi(name: string): boolean;
-    invokeApi(name: string, payload: unknown, context?: ClueApiContext): Promise<unknown>;
+    importUnresolved: (params: CluesImportUnresolvedParams, options?: ClueCallOptions) => Promise<CluesEnsureResult>;
+    listClues: (workspaceId: string) => Promise<CluesLibraryResult>;
+    listPins: (workspaceId: string) => Promise<CluesPinsResult>;
+    addPin: (params: CluesPinMutationParams, options?: ClueCallOptions) => Promise<CluesPinsResult>;
+    removePin: (params: CluesPinMutationParams, options?: ClueCallOptions) => Promise<CluesPinsResult>;
+    listPacks: (workspaceId: string) => Promise<CluesPacksResult>;
+    createPack: (params: CluesPackCreateParams, options?: ClueCallOptions) => Promise<CluesPackMutationResult>;
+    renamePack: (params: CluesPackRenameParams, options?: ClueCallOptions) => Promise<CluesPackMutationResult>;
+    addPackMember: (params: CluesPackMemberParams, options?: ClueCallOptions) => Promise<CluesPackMutationResult>;
+    removePackMember: (params: CluesPackMemberParams, options?: ClueCallOptions) => Promise<CluesPackMutationResult>;
+    deletePack: (params: CluesPackDeleteParams, options?: ClueCallOptions) => Promise<CluesPackDeleteResult>;
+    listBindings: (workspaceId: string) => Promise<CluesBindingsResult>;
+    addBinding: (params: CluesBindingMutationParams, options?: ClueCallOptions) => Promise<CluesBindingsResult>;
+    removeBinding: (params: CluesBindingMutationParams, options?: ClueCallOptions) => Promise<CluesBindingsResult>;
+    putSnapshot: (workspaceId: string, input: ClueSnapshotInput) => Promise<ClueSnapshotMeta>;
+    readSnapshot: (params: CluesSnapshotReadParams) => Promise<ClueSnapshotRecord>;
+    listSnapshots: (workspaceId: string) => Promise<readonly ClueSnapshotMeta[]>;
+    registerApi: (name: string, handler: ClueApiHandler) => () => void;
+    hasApi: (name: string) => boolean;
+    invokeApi: (name: string, payload: unknown, context?: ClueApiContext) => Promise<unknown>;
     /** Release every registration. Persisted data is untouched (HMR-safe). */
-    dispose(): void;
+    dispose: () => void;
     /** Public identity constants clients/other specs need (never duplicated). */
     readonly codecs: {
         readonly clues: typeof CLUE_CODEC_SOURCE;

@@ -7,7 +7,7 @@
  * `done` on parent group tasks so re-import never fails validation).
  */
 import type { Context } from '../../shared/context-types.ts';
-import { type TimelineAnnotation, type TimelineAnnotationTarget, type TimelinePriority, type TimelineTask, type TimelineTree } from './model.ts';
+import type { TimelineAnnotation, TimelineAnnotationTarget, TimelinePriority, TimelineTask, TimelineTree } from './model.ts';
 export declare const TIMELINE_CHANNEL = "/timeline";
 export declare const TIMELINE_EDIT = "edit";
 export declare class TimelineEditError extends Error {

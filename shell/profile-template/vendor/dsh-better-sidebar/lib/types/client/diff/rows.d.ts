@@ -8,8 +8,10 @@
  */
 /** One rendered diff row. */
 export interface DiffRow {
-    /** Change class: 'context' shared, 'del' removed, 'add' added, 'mod'
-     *  rewritten (paired del+add), 'meta' an attached marker row. */
+    /**
+     * Change class: 'context' shared, 'del' removed, 'add' added, 'mod'
+     *  rewritten (paired del+add), 'meta' an attached marker row.
+     */
     readonly kind: 'context' | 'del' | 'add' | 'mod' | 'meta';
     /** Old-side 1-based line number; absent on pure additions. */
     readonly oldLine?: number;
@@ -58,9 +60,11 @@ export interface HunkSegment {
 /** One collapsed run of unchanged rows (the "… n 行" fold). */
 export interface FoldSegment {
     readonly kind: 'fold';
-    /** The rows this fold hides, when the producer knows them (session diffs
+    /**
+     * The rows this fold hides, when the producer knows them (session diffs
      *  re-derive them from full contents; git gaps never emitted the text, so
-     *  those folds carry only their line ranges and cannot expand). */
+     *  those folds carry only their line ranges and cannot expand).
+     */
     readonly rows?: readonly DiffRow[];
     /** How many rows the fold hides. */
     readonly count: number;

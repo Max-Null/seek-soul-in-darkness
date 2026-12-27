@@ -1,7 +1,7 @@
-import { type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm';
+import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm';
 import type { Context } from '../../shared/context-types.ts';
 import type { SidebarSettingsFace } from '../settings-face.ts';
-import { type CommitModelRoute } from './commit-message.ts';
+import type { CommitModelRoute } from './commit-message.ts';
 /** Optional repository selected by the Git panel when cwd is a container. */
 export declare function selectedRepoOf(payload: unknown): string | undefined;
 /** One required 1-based line number of a `git blame -L` request. */
@@ -28,9 +28,11 @@ export declare function resolveGitPath(cwd: string, raw: string, selected?: stri
  * back to itself, where the git command fails exactly as it did before.
  */
 export declare function resolveStatusPath(cwd: string, raw: string, selected?: string): Promise<string>;
-/** Max providers / per-provider models the `git.models` catalog answers with.
+/**
+ * Max providers / per-provider models the `git.models` catalog answers with.
  *  The catalog only feeds the Git card's pinned-model dropdown, so a huge
- *  deployment still resolves to a bounded, fast reply. */
+ *  deployment still resolves to a bounded, fast reply.
+ */
 export declare const MODEL_CATALOG_PROVIDER_LIMIT = 20;
 export declare const MODEL_CATALOG_MODEL_LIMIT = 50;
 /**
@@ -55,11 +57,13 @@ export declare function conversationModelRoute(ctx: Context, sessionId: string):
  * and in a deployment whose LLM adapters advertise no catalog.
  */
 export declare function defaultModelRoute(ctx: Context): CommitModelRoute | undefined;
-/** The LLM service surface this route uses (all optional: the service is a
- *  harness surface the plugin deliberately does not depend on). */
+/**
+ * The LLM service surface this route uses (all optional: the service is a
+ *  harness surface the plugin deliberately does not depend on).
+ */
 export interface LlmServiceFace {
-    stream(options: GenerateOptions): AsyncIterable<StreamChunk>;
-    resolveModelInfo?(provider: string, model: string): Promise<unknown>;
+    stream: (options: GenerateOptions) => AsyncIterable<StreamChunk>;
+    resolveModelInfo?: (provider: string, model: string) => Promise<unknown>;
 }
 /**
  * The reasoning effort to request for one route: the LOWEST the model

@@ -1,5 +1,5 @@
 import type { Locator } from '../../types.ts';
-import { type FeishuDocLocator, type FeishuDocProjection, type FeishuDriveFolderLocator, type FeishuTaskLocator, type FeishuWikiLocator, type FeishuWikiSpaceLocator } from './format.ts';
+import type { FeishuDocLocator, FeishuDocProjection, FeishuDriveFolderLocator, FeishuTaskLocator, FeishuWikiLocator, FeishuWikiSpaceLocator } from './format.ts';
 /** A Docx URL/token recognized in free text. */
 export interface ParsedDocxText {
     readonly kind: 'docx';

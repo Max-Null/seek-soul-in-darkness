@@ -3,9 +3,10 @@ export declare function useCenterColumn(
 bottomRef: {
     readonly current: HTMLDivElement | null;
 }, 
-/** Re-runs the whole locate/measure chain on change (opening the bottom
- *  panel re-runs the chain: a panel opened before the center column was
- *  ever found must not stay invisible forever). */
+/**
+ * Opening the bottom panel measures immediately without tearing down or
+ *  recreating the observers; a closed panel skips layout measurements.
+ */
 bottomOpen: boolean | undefined): {
     centerColRef: import("react").MutableRefObject<HTMLElement | null>;
     centerRectRef: import("react").MutableRefObject<{

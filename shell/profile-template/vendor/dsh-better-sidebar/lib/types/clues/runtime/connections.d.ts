@@ -13,21 +13,21 @@ export interface ConnectionsRuntimeOptions {
 }
 /** The connection runtime face consumed by `ClueRuntime` and source adapters. */
 export interface ConnectionsRuntime {
-    register(definition: ClueConnectionDefinition): () => void;
-    getDefinition(connectionId: string): ClueConnectionDefinition | undefined;
-    getDefinitions(): readonly ClueConnectionDefinition[];
-    status(connectionId?: string, options?: {
+    register: (definition: ClueConnectionDefinition) => () => void;
+    getDefinition: (connectionId: string) => ClueConnectionDefinition | undefined;
+    getDefinitions: () => readonly ClueConnectionDefinition[];
+    status: (connectionId?: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<readonly ConnectionStatusProjection[]>;
-    connect(connectionId: string, options?: ConnectionConnectInput): Promise<ConnectionStatusProjection>;
-    poll(connectionId: string, options?: {
+    }) => Promise<readonly ConnectionStatusProjection[]>;
+    connect: (connectionId: string, options?: ConnectionConnectInput) => Promise<ConnectionStatusProjection>;
+    poll: (connectionId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ConnectionStatusProjection>;
-    cancel(connectionId: string, options?: {
+    }) => Promise<ConnectionStatusProjection>;
+    cancel: (connectionId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ConnectionStatusProjection>;
-    report(connectionId: string, inspection: ConnectionInspection): void;
-    dispose(): void;
+    }) => Promise<ConnectionStatusProjection>;
+    report: (connectionId: string, inspection: ConnectionInspection) => void;
+    dispose: () => void;
 }
 /** Validate selections before either the API or an adapter can start a flow. */
 export declare function validateConnectionCapabilities(definition: ClueConnectionDefinition | undefined, value: unknown): readonly string[] | undefined;

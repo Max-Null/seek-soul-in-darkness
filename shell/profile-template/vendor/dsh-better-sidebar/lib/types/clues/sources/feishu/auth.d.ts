@@ -1,3 +1,7 @@
+import type { ClueRuntime, ConnectionInspection } from '../../runtime/types.ts';
+import type { JsonValue } from '../../types.ts';
+import type { FeishuConnectionCapability } from './format.ts';
+import type { LarkRequest, LarkSuccess } from './lark.ts';
 /**
  * Feishu authorization observations shared by the two sources (S4).
  *
@@ -25,10 +29,6 @@
  * the source exactly like the old token-only projection did.
  */
 import { ClueError } from '../../types.ts';
-import type { JsonValue } from '../../types.ts';
-import type { ClueRuntime, ConnectionInspection } from '../../runtime/types.ts';
-import { type FeishuConnectionCapability } from './format.ts';
-import { type LarkRequest, type LarkSuccess } from './lark.ts';
 /** Validate direct adapter calls too; omitted selection defaults to docs read/search. */
 export declare function scopesForCapabilities(capabilities?: readonly string[]): string[];
 /**

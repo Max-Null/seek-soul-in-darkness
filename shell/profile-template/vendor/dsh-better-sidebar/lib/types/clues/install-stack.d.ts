@@ -29,11 +29,11 @@
  */
 import type { Context, SidebarHttpRequest } from '../shared/context-types.ts';
 import type { SidebarPrefs } from '../shared/prefs-shared.ts';
-import type { CluesService } from './service.ts';
 import type { ClueRuntime } from './runtime/types.ts';
-import { type CluesShareService } from './share/index.ts';
-import { type GithubSourcesInstall } from './sources/github/index.ts';
+import type { CluesService } from './service.ts';
+import type { CluesShareService } from './share/index.ts';
 import type { FeishuSourcesBundle } from './sources/feishu/types.ts';
+import type { GithubSourcesInstall } from './sources/github/index.ts';
 /**
  * The client-facing workspace lookup (session → host workspace id).
  *

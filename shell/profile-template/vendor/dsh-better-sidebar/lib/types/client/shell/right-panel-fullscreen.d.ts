@@ -11,8 +11,7 @@
  *
  * 镜像而不自建状态：宿主的 `data-sidebar-right-panel` 是**唯一权威**（普通态
  * `"push"`、全屏态 `"fullscreen"`，被保留的会话还会留下不可见的副本）。本模块
- * 只把同一个判断结果搬到 body 上，不写宿主属性、也不判可见性 —— 与原来那条
- * `:has()` 规则的匹配条件逐字一致。
+ * 只镜像当前会话的面板；会话或面板归属未知时仍按全屏标记判断。
  *
  * 观察面刻意只取**属性变更**：`attributeFilter` 在事件产生前就过滤掉其它属性，
  * 别的属性再怎么变都不产生回调。进入/退出全屏正是宿主在同一个面板元素上翻属性
@@ -27,9 +26,9 @@ export declare const FULLSCREEN_BODY_ATTR = "data-dsh-sidebar-fullscreen";
  * 时什么都不做。
  * @returns 当前是否全屏。
  */
-export declare function syncRightPanelFullscreen(): boolean;
+export declare function syncRightPanelFullscreen(ownerSessionId?: string): boolean;
 /**
  * 开始把宿主的全屏态镜像到 `<body>`：立刻读一次，此后只在该属性变化时重读。
  * @returns 拆掉观察者并抹掉自己写的标签（侧栏卸载 / 插件停用时调用）。
  */
-export declare function installRightPanelFullscreenFlag(): () => void;
+export declare function installRightPanelFullscreenFlag(getOwnerSessionId?: () => string | undefined): () => void;

@@ -1,11 +1,10 @@
-import type { WindowHandle } from '../../windows/types.ts';
-import type { BetterSidebarWindowsClientFace } from '../../windows/types.ts';
 import type { ClueReadResult, JsonValue, Locator } from '../../../clues/types.ts';
-import { type ClueClientResourceInput, type ClueDataChange } from '../api.ts';
-import type { ClueWorkspaceChoice } from '../workspace-id.ts';
+import type { ClueWindowSurface } from '../../shell/prefs.ts';
+import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts';
+import type { ClueClientResourceInput, ClueDataChange } from '../api.ts';
 import type { BetterSidebarCluesClientFace } from '../registry.ts';
-import { type ClueWindowSurface } from '../../shell/prefs.ts';
-import { type ClueResourceInfo } from '../ResourceSummary.tsx';
+import type { ClueResourceInfo } from '../resource-summary.tsx';
+import type { ClueWorkspaceChoice } from '../workspace-id.ts';
 /**
  * One data-change event of the shared clue cache: a library write (a save or
  * ensure changed the workspace) or an actual authorization boundary (the
@@ -22,10 +21,10 @@ export type ClueDetailDataChangeListener = (change: ClueDetailDataChange) => voi
  * the shared cache with no call-site change.
  */
 export interface ClueDetailReadCache {
-    peek(workspaceId: string, input: ClueClientResourceInput): ClueReadResult | undefined;
-    invalidate(workspaceId: string, input: ClueClientResourceInput): void;
+    peek: (workspaceId: string, input: ClueClientResourceInput) => ClueReadResult | undefined;
+    invalidate: (workspaceId: string, input: ClueClientResourceInput) => void;
     /** Production shared-cache subscription; tests may inject a fake listener. */
-    subscribe?(listener: ClueDetailDataChangeListener): () => void;
+    subscribe?: (listener: ClueDetailDataChangeListener) => () => void;
 }
 /** One clue resource address the browser can open. */
 export interface ClueDetailTarget {
@@ -53,13 +52,13 @@ interface ClueDetailWindowOptions {
     /** Test/integration seam for the shared synchronous read cache. */
     readonly readCache?: ClueDetailReadCache;
     /** Insert one stable clue id into the draft (the footer's insert action). */
-    onInsertClue?(clueId: string, title: string): boolean;
+    onInsertClue?: (clueId: string, title: string) => boolean;
     /**
      * Add this resource to a clue pack. The tab supplies this by reusing its
      * browser collection window (selection + one explicit CAS write); the detail
      * window never grows a second write path.
      */
-    onAddToPack?(target: ClueDetailTarget): void;
+    onAddToPack?: (target: ClueDetailTarget) => void;
 }
 /** The window id of one detail target (stable across repeated opens). */
 export declare function clueDetailWindowId(target: ClueDetailTarget): string;

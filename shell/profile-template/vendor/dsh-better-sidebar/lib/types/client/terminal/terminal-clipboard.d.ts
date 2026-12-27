@@ -13,15 +13,15 @@
  */
 /** The slice of xterm the handler reads and drives. */
 export interface TerminalClipboardTarget {
-    hasSelection(): boolean;
-    getSelection(): string;
-    clearSelection(): void;
-    paste(data: string): void;
+    hasSelection: () => boolean;
+    getSelection: () => string;
+    clearSelection: () => void;
+    paste: (data: string) => void;
 }
 /** The slice of `navigator.clipboard` the handler uses. */
 export interface TerminalClipboardFace {
-    writeText(text: string): Promise<void>;
-    readText(): Promise<string>;
+    writeText: (text: string) => Promise<void>;
+    readText: () => Promise<string>;
 }
 /**
  * Handle one xterm key event.

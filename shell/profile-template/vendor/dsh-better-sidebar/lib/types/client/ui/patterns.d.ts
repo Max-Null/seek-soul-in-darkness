@@ -28,9 +28,9 @@
  */
 import type { MouseEvent, ReactNode } from 'react';
 /** `data-*` passthrough used by every component here (e2e stable locators). */
-type DataAttributes = {
+interface DataAttributes {
     readonly [key: `data-${string}`]: string | number | boolean | undefined;
-};
+}
 /** Ink rung of one fact / status; absent means the neutral secondary ink. */
 export type PatternTone = 'error' | 'warn' | 'success' | 'business';
 /** One row of a {@link FactList}. */
@@ -75,38 +75,38 @@ export declare function FactList({ facts, className, label }: FactListProps): Re
 /** Props of {@link ListRow}. */
 export interface ListRowProps extends DataAttributes {
     /** Glyph or status dot at the leading edge. */
-    readonly leading?: ReactNode;
-    readonly title: ReactNode;
+    readonly 'leading'?: ReactNode;
+    readonly 'title': ReactNode;
     /**
      * `data-*` for the title element itself. The title owns the ellipsis, so a
      * caller's locator must land on the title, not on a wrapper inside it — a
      * nested span would inherit the truncation but not the measured style.
      */
-    readonly titleData?: DataAttributes;
+    readonly 'titleData'?: DataAttributes;
     /**
      * Accessible name of the title button when the visible title alone would be
      * ambiguous ("Release clues" → "Manage pack: Release clues"). Ignored for a
      * plain title, which is text rather than a control.
      */
-    readonly titleLabel?: string;
+    readonly 'titleLabel'?: string;
     /** Secondary line under the title (a subtitle, not a second fact column). */
-    readonly subtitle?: ReactNode;
+    readonly 'subtitle'?: ReactNode;
     /** Facts at the trailing edge, before the actions. */
-    readonly meta?: ReactNode;
+    readonly 'meta'?: ReactNode;
     /** Row actions; hidden until the row is hovered or focused. */
-    readonly actions?: ReactNode;
+    readonly 'actions'?: ReactNode;
     /**
      * `button` makes the title the row's single navigation target — the shape a
      * browse result uses. `plain` (default) leaves the title as text, for a row
      * whose whole surface is a click target of the caller's own control.
      */
-    readonly titleAs?: 'plain' | 'button';
-    readonly onTitleClick?: () => void;
-    readonly selected?: boolean;
+    readonly 'titleAs'?: 'plain' | 'button';
+    readonly 'onTitleClick'?: () => void;
+    readonly 'selected'?: boolean;
     /** A row that exists but is not actionable yet (unresolved reference). */
-    readonly dimmed?: boolean;
+    readonly 'dimmed'?: boolean;
     /** The row's own control is inert: the title button gets `disabled` and the shell `data-disabled`. */
-    readonly disabled?: boolean;
+    readonly 'disabled'?: boolean;
     /**
      * ARIA state of the row's control, for a collapsible section header that is
      * one real button. `aria-expanded` / `aria-controls` / `aria-label` land on
@@ -117,7 +117,7 @@ export interface ListRowProps extends DataAttributes {
     readonly 'aria-controls'?: string;
     /** Accessible name, overriding the derived {@link ListRowProps.titleLabel}. */
     readonly 'aria-label'?: string;
-    readonly onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
+    readonly 'onContextMenu'?: (event: MouseEvent<HTMLElement>) => void;
     /**
      * Roving-focus membership for {@link useListNavigation}: the title button
      * carries `data-list-primary` and is the list's one Tab stop when `true`,
@@ -125,8 +125,8 @@ export interface ListRowProps extends DataAttributes {
      * "mark each title with data-list-primary", so the row honours it here
      * instead of making every caller reach into the button.
      */
-    readonly primary?: boolean;
-    readonly className?: string;
+    readonly 'primary'?: boolean;
+    readonly 'className'?: string;
 }
 /**
  * The one list-row shell: leading glyph, title (optionally a real button),

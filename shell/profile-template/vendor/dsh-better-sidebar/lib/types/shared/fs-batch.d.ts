@@ -8,3 +8,8 @@
  * runtime dependencies so the browser bundle pulls nothing in with it.
  */
 export declare const FS_TREES_MAX_PATHS = 64;
+/**
+ * Host directory listing lifetime. A reconnect may have missed invalidations
+ * during the outage, so its catch-up read must outlive a pre-reconnect entry.
+ */
+export declare const DIRECTORY_CACHE_TTL_MS = 1500;

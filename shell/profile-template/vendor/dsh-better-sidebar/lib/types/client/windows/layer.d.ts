@@ -3,18 +3,18 @@ export declare const WINDOW_LAYER_BASE_Z = 90;
 /** A mounted window's handle on the layer (raise/dispose/z lookup). */
 export interface WindowLayerRegistration {
     /** Move this window to the top of the shared z-order. */
-    raise(): void;
+    raise: () => void;
     /** Remove this window from the layer (called on unmount). */
-    dispose(): void;
+    dispose: () => void;
     /** The current z-index slot, bottom = {@link WINDOW_LAYER_BASE_Z}. */
-    zIndex(): number;
+    zIndex: () => number;
 }
 /** Register one mounted floating window. The returned registration owns its entry. */
 export declare function registerWindowLayer(options: {
     /** Stable identity for imperative `raiseWindowLayer` calls (window host ids). */
     key?: string;
     /** How Escape closes THIS window (must run its own draft guard). */
-    close(): void;
+    close: () => void;
 }): WindowLayerRegistration;
 /** Subscribe to z-order / membership changes. */
 export declare function subscribeWindowLayer(listener: () => void): () => void;
@@ -28,8 +28,8 @@ export declare function raiseWindowLayer(key: string): boolean;
 export declare function useWindowLayer(options: {
     enabled?: boolean;
     key?: string;
-    close(): void;
+    close: () => void;
 }): {
     zIndex: number;
-    raise(): void;
+    raise: () => void;
 };

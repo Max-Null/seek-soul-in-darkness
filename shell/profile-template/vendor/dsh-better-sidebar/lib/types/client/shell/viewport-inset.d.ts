@@ -1,14 +1,14 @@
 /** The slice of `navigator.windowControlsOverlay` this module needs. */
 export interface WindowControlsOverlayLike {
     readonly visible: boolean;
-    getTitlebarAreaRect(): {
+    getTitlebarAreaRect: () => {
         readonly x: number;
         readonly y: number;
         readonly width: number;
         readonly height: number;
     };
-    addEventListener(type: 'geometrychange', listener: () => void): void;
-    removeEventListener(type: 'geometrychange', listener: () => void): void;
+    addEventListener: (type: 'geometrychange', listener: () => void) => void;
+    removeEventListener: (type: 'geometrychange', listener: () => void) => void;
 }
 /** The current inset in CSS pixels (0 when there is none). */
 export declare function getViewportInset(): number;

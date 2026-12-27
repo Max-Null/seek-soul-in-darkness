@@ -11,8 +11,8 @@
  * explicit `false` is the only disable.
  */
 import type { ClueFormatRenderer, ClueSourceDisplayDescriptor } from '../../clues/types.ts';
-import { type SidebarPrefs } from '../../shared/prefs-shared.ts';
-import { type CluesClientApi } from './api.ts';
+import type { SidebarPrefs } from '../../shared/prefs-shared.ts';
+import type { CluesClientApi } from './api.ts';
 /** The clue extension face published as `ctx.betterSidebar.clues`. */
 export interface BetterSidebarCluesClientFace {
     /**
@@ -21,27 +21,27 @@ export interface BetterSidebarCluesClientFace {
      * order never silently wins. The returned disposer only removes this
      * registration (a re-registration after disposal is accepted again).
      */
-    registerSourceDisplay(descriptor: ClueSourceDisplayDescriptor): () => void;
+    registerSourceDisplay: (descriptor: ClueSourceDisplayDescriptor) => () => void;
     /** Every registered display, in registration order. */
-    getSourceDisplays(): readonly ClueSourceDisplayDescriptor[];
+    getSourceDisplays: () => readonly ClueSourceDisplayDescriptor[];
     /**
      * Register the React renderer of one content format (S6 composes the
      * editor/floating window). A duplicate format is rejected explicitly and
      * the returned disposer removes exactly this registration.
      */
-    registerFormatRenderer(format: string, renderer: ClueFormatRenderer): () => void;
+    registerFormatRenderer: (format: string, renderer: ClueFormatRenderer) => () => void;
     /** The renderer registered for one format, if any. */
-    getFormatRenderer(format: string): ClueFormatRenderer | undefined;
+    getFormatRenderer: (format: string) => ClueFormatRenderer | undefined;
     /** Every format renderer, in registration order (a copy). */
-    getFormatRenderers(): ReadonlyMap<string, ClueFormatRenderer>;
+    getFormatRenderers: () => ReadonlyMap<string, ClueFormatRenderer>;
     /** Subscribe to display/format-renderer registration/disposal. */
-    subscribe(listener: () => void): () => void;
+    subscribe: (listener: () => void) => () => void;
     /** Whether a clue source is enabled (absent pref entry = ON). */
-    isSourceEnabled(sourceId: string): boolean;
+    isSourceEnabled: (sourceId: string) => boolean;
     /** Whether a source contributes @ candidates (absent = ON; a disabled source is effectively off). */
-    isSourceMentionEnabled(sourceId: string): boolean;
+    isSourceMentionEnabled: (sourceId: string) => boolean;
     /** Whether the local pack library contributes @ candidates (absent = ON). */
-    isPacksMentionEnabled(): boolean;
+    isPacksMentionEnabled: () => boolean;
     /** The typed wire methods of the clue surface. */
     readonly api: CluesClientApi;
 }

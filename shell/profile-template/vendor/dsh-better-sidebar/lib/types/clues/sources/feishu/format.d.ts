@@ -1,25 +1,4 @@
-/**
- * The S4 Feishu vocabulary shared by the host source adapters AND the client
- * preview/editor renderers.
- *
- * This module is deliberately node-free (types, constants and pure functions
- * only) so the browser bundle can import it without pulling a `node:*` import
- * in. It owns:
- * - the two source ids and the three type ids (`docx`, `wiki`, `task`);
- * - the content format ids the client registers renderers for;
- * - the JSON shapes a read/edit returns;
- * - pure task validation / diffing shared by the form editor and the host
- *   save path, so the UI and the write path can never disagree about the
- *   start-due rule.
- *
- * Editing: the docs source edits ONLY text blocks through lark-cli's native
- * block-scoped `docs +update block_replace` (the target block id comes from
- * `docs +fetch --detail full`). Tables, callouts, grids, images and other
- * complex containers stay read-only because rebuilding them is not a lossless
- * text-block operation. Markdown remains a read-only projection and is never a
- * save input. See {@link DOCS_EDIT_SCOPE_NOTE}.
- */
-import { type JsonValue } from '../../types.ts';
+import type { JsonValue } from '../../types.ts';
 /** The two built-in source ids this module implements. */
 export declare const FEISHU_SOURCE_IDS: {
     readonly docs: "builtin.feishu.docs";
@@ -80,20 +59,20 @@ export type FeishuConnectionCapability = (typeof FEISHU_CONNECTION_CAPABILITIES)
 /** Which document surface a locator points at. */
 export type FeishuDocProjection = 'xml' | 'markdown';
 /** A direct Docx document reference. */
-export type FeishuDocxLocator = {
+export interface FeishuDocxLocator {
     readonly kind: 'docx';
     readonly docToken: string;
     /** Original browser URL, when the resource arrived through one. */
     readonly url?: string;
     /** Explicit read projection; XML is the default. */
     readonly projection?: FeishuDocProjection;
-};
+}
 /**
  * A wiki node reference. `wikiToken` is the NODE token and must never be
  * treated as a docx token; `objToken`/`objType` are the resolved underlying
  * object (only `docx` objects are supported as documents).
  */
-export type FeishuWikiLocator = {
+export interface FeishuWikiLocator {
     readonly kind: 'wiki';
     readonly wikiToken: string;
     readonly objToken?: string;
@@ -101,33 +80,33 @@ export type FeishuWikiLocator = {
     readonly spaceId?: string;
     readonly url?: string;
     readonly projection?: FeishuDocProjection;
-};
+}
 /** A wiki SPACE is a browsing scope, not a document (list picker only). */
-export type FeishuWikiSpaceLocator = {
+export interface FeishuWikiSpaceLocator {
     readonly kind: 'wiki-space';
     readonly spaceId: string;
     readonly url?: string;
-};
+}
 /**
  * A Drive FOLDER is a browsing scope, not a document. It carries the folder
  * token needed to list the direct children of one level; the user must choose
  * the folder explicitly to descend (no recursive scan).
  */
-export type FeishuDriveFolderLocator = {
+export interface FeishuDriveFolderLocator {
     readonly kind: 'drive-folder';
     readonly folderToken: string;
     readonly url?: string;
-};
+}
 /** One document-surface locator (docx, wiki node, wiki space or Drive scope row). */
 export type FeishuDocLocator = FeishuDocxLocator | FeishuWikiLocator | FeishuWikiSpaceLocator | FeishuDriveFolderLocator;
 /** One task locator: the OpenAPI GUID, never the display number. */
-export type FeishuTaskLocator = {
+export interface FeishuTaskLocator {
     readonly kind: 'task';
     readonly guid: string;
     readonly url?: string;
-};
+}
 /** The `data` of one document read. */
-export type FeishuDocReadData = {
+export interface FeishuDocReadData {
     readonly kind: 'docx' | 'wiki';
     readonly title: string;
     readonly projection: FeishuDocProjection;
@@ -145,7 +124,7 @@ export type FeishuDocReadData = {
      * means the content is the whole document.
      */
     readonly fragment?: 'blocks' | 'bytes';
-};
+}
 /**
  * One editable text block of the XML edit model.
  *
@@ -207,12 +186,12 @@ export interface FeishuDocReadOnlyBlock {
     readonly url?: string;
 }
 /** One task time. `timestamp` is an epoch-millisecond instant; `isAllDay` keeps the task's own semantics. */
-export type FeishuTaskTime = {
+export interface FeishuTaskTime {
     readonly timestamp: string;
     readonly isAllDay: boolean;
-};
+}
 /** The `data` of one task read / edit document. */
-export type FeishuTaskDocumentData = {
+export interface FeishuTaskDocumentData {
     readonly kind: 'task';
     readonly guid: string;
     readonly title: string;
@@ -223,7 +202,7 @@ export type FeishuTaskDocumentData = {
     readonly completedAt?: string;
     readonly updatedAt?: string;
     readonly url?: string;
-};
+}
 /** One field-level validation failure the form can render. */
 export type FeishuTaskField = 'title' | 'description' | 'start' | 'due' | 'completed';
 /** Stable validation codes the client maps to localized copy. */

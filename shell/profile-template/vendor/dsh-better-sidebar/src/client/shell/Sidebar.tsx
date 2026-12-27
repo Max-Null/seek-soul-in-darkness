@@ -1,3 +1,10 @@
+import type { DragEvent as ReactDragEvent, ReactNode } from 'react'
+import type { Context } from '../../shared/context-types.ts'
+import type { DropZone, SidebarStore, SidebarTab } from './state.ts'
+import type { TabDragPayload } from './tab-bar.tsx'
+import type { WorkbenchActions } from './workbench.tsx'
+import { IconCloseFillRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import clsx from 'clsx'
 /**
  * The sidebar shell: ONE surface — the bottom workbench docked to the
  * conversation column.
@@ -24,40 +31,43 @@
  * content to the views. New tabs come from the + menu (explorer / git;
  * editors open from the explorer).
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSyncExternalStore } from 'react'
-import clsx from 'clsx'
-import { IconCloseFillRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { Context } from '../../shared/context-types.ts'
-import { referenceInChat as referenceInChatShared } from '../sidechat/reference-in-chat.ts'
-import { appendPathToConversation } from '../sidechat/path-in-chat.ts'
-import { DockFallback } from './DockFallback.tsx'
-import {
-  BOTTOM_MIN, CONVERSATION_MIN,
-  isUnread,
-  leafWithTab, moveTab, moveTabToEdge, openDiffTab, resizeSplitIn,
-  setBottomHeight, toggleBottomPanel, toggleExpanded,
-  type DropZone, type SidebarStore, type SidebarTab,
-} from './state.ts'
-import { IconPanelBottomOutline16 } from './icons.tsx'
-import { Workbench, type WorkbenchActions } from './Workbench.tsx'
-import { useViewportSize } from './breakpoints.ts'
-import { bottomPushHeight } from './layout-push.ts'
-import { TabContent, buildNewTabOptions } from './TabContent.tsx'
-import { flushDraftBackups } from '../editor/editor-draft-backup.ts'
 import { confirmDiscardDraft, dirtyCount, editorDirtyRevision, subscribeEditorDirty } from '../editor/editor-dirty.ts'
+import { flushDraftBackups } from '../editor/editor-draft-backup.ts'
 import { createOpenInApp } from '../explorer/open-in-app.ts'
+import { localeSignature, t } from '../locales/index.ts'
+import { mountedSessions } from '../native/surface.ts'
+import { appendPathToConversation } from '../sidechat/path-in-chat.ts'
+import { referenceInChat as referenceInChatShared } from '../sidechat/reference-in-chat.ts'
+import design from '../ui/design.module.css'
+import { IconButton } from '../ui/index.ts'
+import { useViewportSize } from './breakpoints.ts'
+import { DockFallback } from './dock-fallback.tsx'
+import { IconPanelBottomOutline16 } from './icons.tsx'
+import { bottomPushHeight } from './layout-push.ts'
+import { installRightPanelFullscreenFlag, syncRightPanelFullscreen } from './right-panel-fullscreen.ts'
+import { useSessionScope } from './session-scope.ts'
+import css from './shell.module.css'
+import {
+  BOTTOM_MIN,
+  CONVERSATION_MIN,
+
+  isUnread,
+  leafWithTab,
+  moveTab,
+  moveTabToEdge,
+  openDiffTab,
+  resizeSplitIn,
+  setBottomHeight,
+  toggleBottomPanel,
+  toggleExpanded,
+} from './state.ts'
+import { buildNewTabOptions, TabContent } from './tab-content.tsx'
 import { useCenterColumn } from './use-center-column.ts'
 import { useHostFeeds } from './use-host-feeds.ts'
-import { installRightPanelFullscreenFlag } from './right-panel-fullscreen.ts'
-import { mountedSessions } from '../native/surface.ts'
-import type { TabDragPayload } from './TabBar.tsx'
-import { localeSignature, t } from '../locales/index.ts'
 import { useSessionRoot } from './use-session-root.ts'
-import { useSessionScope } from './session-scope.ts'
-import { IconButton } from '../ui/index.ts'
-import design from '../ui/design.module.css'
-import css from './shell.module.css'
+import { Workbench } from './workbench.tsx'
 
 /**
  * OS file drags over the sidebar belong to the sidebar, not to the chat:
@@ -72,8 +82,9 @@ import css from './shell.module.css'
  * gated on the 'Files' type so in-app drags (tab reorder, split zones)
  * propagate exactly as before.
  */
-const swallowOsFileDrag = (event: ReactDragEvent): void => {
-  if (!(event.dataTransfer?.types.includes('Files') ?? false)) return
+function swallowOsFileDrag(event: ReactDragEvent): void {
+  if (!(event.dataTransfer?.types.includes('Files') ?? false))
+    return
   event.preventDefault()
   event.stopPropagation()
 }
@@ -100,7 +111,7 @@ function injectUserCss(attr: string, id: string, cssText: string): HTMLStyleElem
   return tag
 }
 
-export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
+export function Sidebar(props: { ctx: Context, store: SidebarStore }) {
   const { ctx, store } = props
 
   // Copy freshness: re-render the whole tree when the DSH locale switches or
@@ -121,7 +132,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const [tabsVersion, setTabsVersion] = useState(0)
   useEffect(() => {
     const service = ctx.get('betterSidebar')
-    if (service === undefined) return
+    if (service === undefined)
+      return
     return service.subscribe(() => setTabsVersion(version => version + 1))
   }, [ctx])
 
@@ -141,22 +153,29 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const [visualViewportHeight, setVisualViewportHeight] = useState<number | null>(null)
   useEffect(() => {
     const vv = window.visualViewport
-    if (vv === null || vv === undefined) return
+    if (vv === null || vv === undefined)
+      return
     let frame: number | null = null
     const measure = (): void => {
       frame = null
       const inset = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop))
-      setKeyboardInset(inset > 1 ? Math.round(inset) : 0)
+      setKeyboardInset(inset > 1
+        ? Math.round(inset)
+        : 0)
       setVisualViewportHeight(Math.max(0, Math.round(vv.height)))
     }
-    const onResize = (): void => { if (frame === null) frame = requestAnimationFrame(measure) }
+    const onResize = (): void => {
+      if (frame === null)
+        frame = requestAnimationFrame(measure)
+    }
     vv.addEventListener('resize', onResize)
     vv.addEventListener('scroll', onResize)
     measure()
     return () => {
       vv.removeEventListener('resize', onResize)
       vv.removeEventListener('scroll', onResize)
-      if (frame !== null) cancelAnimationFrame(frame)
+      if (frame !== null)
+        cancelAnimationFrame(frame)
     }
   }, [])
   // The bottom workbench is offset above the on-screen keyboard. Cap its
@@ -202,7 +221,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const dirtyRevision = useSyncExternalStore(subscribeEditorDirty, () => editorDirtyRevision())
   useEffect(() => {
     const onBeforeUnload = (event: BeforeUnloadEvent): void => {
-      if (dirtyCount() === 0) return
+      if (dirtyCount() === 0)
+        return
       // Persist the latest drafts before the page may go away: the Desktop
       // shell's quit is shell-owned and can complete without ever rendering
       // this guard's prompt (docs/host-contracts.md), so the durable copy is
@@ -234,7 +254,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const customCss = snapshot.prefs.customCss
   useEffect(() => {
     const tags: HTMLStyleElement[] = []
-    if (customCss !== '') tags.push(injectUserCss('data-dsh-custom-css', 'custom', customCss))
+    if (customCss !== '')
+      tags.push(injectUserCss('data-dsh-custom-css', 'custom', customCss))
     return () => { for (const tag of tags) tag.remove() }
   }, [customCss])
 
@@ -255,7 +276,9 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   // viewport resize): fresh arrays per render re-rendered every LeafView's
   // + affordance whether or not anything tab-related moved.
   const newTabOptions = useMemo(
-    () => (state === undefined || shellScope === undefined ? [] : buildNewTabOptions(state, ctx, shellScope)),
+    () => (state === undefined || shellScope === undefined
+      ? []
+      : buildNewTabOptions(state, ctx, shellScope)),
     // state is the whole session state — every field it wraps is fair game
     // for the descriptors' available() callbacks. (The render's own guard
     // sits below every hook; this memo must handle the no-session case
@@ -293,7 +316,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   // fires to refresh centerRect — this explicit re-measure covers that gap.
   useEffect(() => {
     draggingRef.current = draggingBottom
-    if (!draggingBottom) measureCenter()
+    if (!draggingBottom)
+      measureCenter()
     // draggingRef is a stable ref object from useCenterColumn (same
     // provenance note as the hook's own comments).
   }, [draggingBottom, measureCenter, draggingRef])
@@ -303,29 +327,37 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const clampHeight = (height: number): number =>
     Math.min(Math.max(BOTTOM_MIN, Math.round(height)), Math.max(BOTTOM_MIN, window.innerHeight - CONVERSATION_MIN))
 
-  /** Single writer for the layout-push variable: the app shell gives up the
+  /**
+   * Single writer for the layout-push variable: the app shell gives up the
    *  workbench's height while it is open (0 while collapsed) through
    *  layout.css's margin on the center column. Every size change — drag
    *  frames and committed state — flows through here so the push never
    *  forks between paths. The right column is DSH's native Sidebar, so no
-   *  width is written. */
+   *  width is written.
+   */
   const writeGeometry = (height: number): void => {
     document.documentElement.style.setProperty('--dsh-sidebar-height', `${height}px`)
   }
 
-  /** Last height a drag actually applied to the DOM (updated by applyDrag).
+  /**
+   * Last height a drag actually applied to the DOM (updated by applyDrag).
    *  When a pointer stream dies without any position info (issue #247: an
    *  ultra-fast flick whose release events carried no usable coordinates),
    *  the abort path adopts this instead of rolling back to the pre-drag
-   *  value — the DOM's current size is the only truthful record left. */
+   *  value — the DOM's current size is the only truthful record left.
+   */
   const lastDragHeight = useRef<number | null>(null)
 
-  /** Apply a drag height to the DOM without touching React state or the
-   *  store. The layout push rides the shared writer (writeGeometry). */
+  /**
+   * Apply a drag height to the DOM without touching React state or the
+   *  store. The layout push rides the shared writer (writeGeometry).
+   */
   const applyDrag = (height: number): void => {
     lastDragHeight.current = height
     bottomRef.current?.style.setProperty('height', `${height}px`)
-    const push = state?.bottomOpen === true ? height + keyboardInset : 0
+    const push = state?.bottomOpen === true
+      ? height + keyboardInset
+      : 0
     writeGeometry(push)
   }
 
@@ -337,7 +369,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const pendingDrag = useRef<number | null>(null)
   const scheduleDrag = (height: number): void => {
     pendingDrag.current = height
-    if (dragFrame.current !== null) return
+    if (dragFrame.current !== null)
+      return
     dragFrame.current = requestAnimationFrame(() => {
       dragFrame.current = null
       const pending = pendingDrag.current
@@ -348,8 +381,10 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
     })
   }
 
-  /** Flush any pending drag write and stop scheduling (the store commit on
-   *  pointer up applies the final clamped values). */
+  /**
+   * Flush any pending drag write and stop scheduling (the store commit on
+   *  pointer up applies the final clamped values).
+   */
   const stopDragScheduling = (): void => {
     if (dragFrame.current !== null) {
       cancelAnimationFrame(dragFrame.current)
@@ -376,9 +411,11 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
     store.reduce(s => setBottomHeight(s, height))
   }
 
-  /** Set once a drag's pointerup handler commits — premature capture loss
+  /**
+   * Set once a drag's pointerup handler commits — premature capture loss
    *  (pointercancel / lostpointercapture without pointerup) must then be told
-   *  apart from a normal release. */
+   *  apart from a normal release.
+   */
   const dragCommitted = useRef(false)
   /**
    * Abort a drag whose pointer stream was interrupted (pointercancel, or
@@ -403,12 +440,14 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
    * and then roll the same drag back.
    */
   const abortDrag = (reset: () => void, event?: { clientY: number }): void => {
-    if (dragCommitted.current) return
+    if (dragCommitted.current)
+      return
     const pending = pendingDrag.current
     let height: number | undefined
     if (pending !== null) {
       height = pending
-    } else if (event !== undefined) {
+    }
+    else if (event !== undefined) {
       // No move ever landed: the cancel position is all we have — commit it
       // (clamped) instead of rolling back the flick.
       height = clampHeight(bottomDrag.current.startHeight + (bottomDrag.current.startY - event.clientY))
@@ -420,7 +459,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
       draggingRef.current = false
       measureCenter()
       store.reduce(s => setBottomHeight(s, height))
-    } else {
+    }
+    else {
       // No pending write and no usable event coordinates: keep the height the
       // drag last applied instead of rolling back to the pre-drag value (the
       // flick's moves may have been consumed by the rAF just before the
@@ -447,8 +487,15 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
       height: snapshot.state?.bottomHeight ?? 0,
       viewportHeight: layoutViewportHeight,
     })
-    writeGeometry(snapshot.state?.bottomOpen === true ? height + keyboardInset : 0)
-  }, [snapshot.state?.bottomOpen, snapshot.state?.bottomHeight, layoutViewportHeight, keyboardInset])
+    writeGeometry(snapshot.state?.bottomOpen === true
+      ? height + keyboardInset
+      : 0)
+  }, [
+    snapshot.state?.bottomOpen,
+    snapshot.state?.bottomHeight,
+    layoutViewportHeight,
+    keyboardInset,
+  ])
   // Unmount must release the push (issue #31): when the boundary swaps the
   // whole sidebar after a render crash (or the plugin fiber is disposed /
   // HMR), the CSS variable would otherwise stay on <html> and layout.css
@@ -463,14 +510,16 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
     }
   }, [])
   useEffect(() => {
-    if (draggingBottom) document.body.setAttribute('data-dsh-sidebar-dragging', '')
+    if (draggingBottom)
+      document.body.setAttribute('data-dsh-sidebar-dragging', '')
     else document.body.removeAttribute('data-dsh-sidebar-dragging')
   }, [draggingBottom])
   // 宿主右侧栏全屏时收起工作台：全屏态由宿主写在 panel 的
   // data-sidebar-right-panel 上，这里把它镜像成 body 上的布尔标签，CSS 只读标签
   // （见 sidebar/right-panel-fullscreen.ts）。卸载即摘掉标签，工作台连同原展开
   // 状态一起恢复。
-  useEffect(() => installRightPanelFullscreenFlag(), [])
+  useEffect(() => installRightPanelFullscreenFlag(() => store.getSnapshot().sessionId), [store])
+  useEffect(() => { syncRightPanelFullscreen(sessionId) }, [sessionId])
 
   const actions: WorkbenchActions = useMemo(() => ({
     closeTab: (paneId, tabId) => {
@@ -478,7 +527,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
       // The confirmation is the SAME guard the refresh button uses, so every
       // close path (tab X, middle click, tab context menu, the tree's
       // close-on-rename/delete) funnels through here and warns exactly once.
-      if (!confirmDiscardDraft(tabId, t('closeUnsavedConfirm'), sessionId)) return
+      if (!confirmDiscardDraft(tabId, t('closeUnsavedConfirm'), sessionId))
+        return
       // Route through the service: the tab-bar close is the canonical close
       // path (finds the pane itself, fires descriptor.onClose); the session
       // scope (with its cwd) rides to the callback.
@@ -522,7 +572,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
    * conditional return (React counts hooks per render).
    */
   const referenceInChat = useCallback((path: string, isDir: boolean): void => {
-    if (sessionId === undefined) return
+    if (sessionId === undefined)
+      return
     referenceInChatShared(ctx, sessionId, path, isDir)
   }, [ctx, sessionId])
 
@@ -533,7 +584,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
    * conversation exists, so a tree outside a session keeps the menu it had.
    */
   const addToConversation = useCallback((path: string): void => {
-    if (sessionId === undefined) return
+    if (sessionId === undefined)
+      return
     appendPathToConversation(ctx, sessionId, path)
   }, [ctx, sessionId])
 
@@ -551,7 +603,8 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const openInApp = useMemo(() => createOpenInApp(ctx), [ctx])
   const revealTabFile = useCallback((path: string): void => {
     void openInApp.reveal(path).then((ok) => {
-      if (!ok) console.error(`[dsh-better-sidebar] reveal in file manager failed: ${path}`)
+      if (!ok)
+        console.error(`[dsh-better-sidebar] reveal in file manager failed: ${path}`)
     }).catch((error: unknown) => {
       console.error('[dsh-better-sidebar] reveal in file manager error:', error)
     })
@@ -574,8 +627,11 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   const onNewTab = (optionId: string): void => {
     const service = ctx.get('betterSidebar')
     const descriptor = service?.getTab(optionId)
-    if (service === undefined || descriptor === undefined) return
-    const title = typeof descriptor.title === 'function' ? descriptor.title() : descriptor.title
+    if (service === undefined || descriptor === undefined)
+      return
+    const title = typeof descriptor.title === 'function'
+      ? descriptor.title()
+      : descriptor.title
     // The session scope rides along: lifecycle callbacks receive it. The
     // open is bottom-targeted so the tab lands in THIS workbench, not in the
     // native right Sidebar.
@@ -594,8 +650,11 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
       return ctx.get('betterSidebar')?.fileIcon(tab.path, 14) ?? null
     }
     const descriptor = ctx.get('betterSidebar')?.getTab(tab.type)
-    if (descriptor === undefined) return null
-    return typeof descriptor.icon === 'function' ? descriptor.icon(14) : descriptor.icon
+    if (descriptor === undefined)
+      return null
+    return typeof descriptor.icon === 'function'
+      ? descriptor.icon(14)
+      : descriptor.icon
   }
 
   /**
@@ -605,16 +664,23 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
    */
   const tabBadgeOf = (tab: SidebarTab): ReactNode => {
     const descriptor = ctx.get('betterSidebar')?.getTab(tab.type)
-    if (descriptor?.badge === undefined || shellScope === undefined) return null
+    if (descriptor?.badge === undefined || shellScope === undefined)
+      return null
     let value: string | number | null | undefined
     try {
       value = descriptor.badge(ctx, shellScope, state)
-    } catch (error) {
+    }
+    catch (error) {
       console.error('[dsh-better-sidebar] tab badge error:', error)
       return null
     }
-    if (value === null || value === undefined || value === '') return null
-    const text = typeof value === 'number' ? (value > 99 ? '99+' : String(value)) : String(value)
+    if (value === null || value === undefined || value === '')
+      return null
+    const text = typeof value === 'number'
+      ? (value > 99
+          ? '99+'
+          : String(value))
+      : String(value)
     return <span className={css.tabBadge}>{text}</span>
   }
 
@@ -637,10 +703,12 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
    */
   const tabRightActionsOf = (tab: SidebarTab, paneId: string): ReactNode => {
     const descriptor = ctx.get('betterSidebar')?.getTab(tab.type)
-    if (descriptor?.rightActions === undefined || shellScope === undefined) return null
+    if (descriptor?.rightActions === undefined || shellScope === undefined)
+      return null
     try {
       return descriptor.rightActions(ctx, shellScope, state, tab, paneId)
-    } catch (error) {
+    }
+    catch (error) {
       console.error('[dsh-better-sidebar] tab rightActions error:', error)
       return null
     }
@@ -701,7 +769,9 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
           left: centerRectRef.current.left,
           // Keep the panel above the on-screen keyboard when the visual
           // viewport shrinks (see the keyboardInset effect).
-          bottom: keyboardInset > 0 ? `${keyboardInset}px` : undefined,
+          bottom: keyboardInset > 0
+            ? `${keyboardInset}px`
+            : undefined,
           // Direct from the center column's measured right edge: the bottom
           // panel spans ONLY the center column, ending exactly at the
           // details column's left edge.
@@ -722,13 +792,16 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
             setDraggingBottom(true)
           }}
           onPointerMove={(event) => {
-            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
+            if (!event.currentTarget.hasPointerCapture(event.pointerId))
+              return
             const { startY, startHeight } = bottomDrag.current
             scheduleDrag(clampHeight(startHeight + (startY - event.clientY)))
           }}
           onPointerUp={(event) => {
-            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
-            if (dragCommitted.current) return
+            if (!event.currentTarget.hasPointerCapture(event.pointerId))
+              return
+            if (dragCommitted.current)
+              return
             dragCommitted.current = true
             event.currentTarget.releasePointerCapture(event.pointerId)
             const { startY, startHeight } = bottomDrag.current
@@ -773,8 +846,10 @@ export function Sidebar(props: { ctx: Context; store: SidebarStore }) {
   )
 }
 
-/** The header control that expands/collapses the bottom workbench (see
- *  sidebar/bottom-toggle.tsx — registered into DSH's session header). */
+/**
+ * The header control that expands/collapses the bottom workbench (see
+ *  sidebar/bottom-toggle.tsx — registered into DSH's session header).
+ */
 export function BottomDockToggle(props: { store: SidebarStore }) {
   const { store } = props
   const snapshot = useSyncExternalStore(
@@ -785,7 +860,9 @@ export function BottomDockToggle(props: { store: SidebarStore }) {
   // （Split / Fullscreen / Collapse right sidebar）左侧的独立一列，不会被它们盖住。
   // 早先这里在右栏展开时早退，结果「先开右栏就再也打不开工作台」。
   const open = snapshot.state?.bottomOpen === true
-  const label = open ? t('collapseBottomPanel') : t('expandBottomPanel')
+  const label = open
+    ? t('collapseBottomPanel')
+    : t('expandBottomPanel')
   return (
     <Tooltip label={label} side="bottom" delayMs={500}>
       <IconButton

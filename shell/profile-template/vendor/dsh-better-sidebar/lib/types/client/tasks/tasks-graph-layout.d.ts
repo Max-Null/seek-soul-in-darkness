@@ -10,9 +10,11 @@
  * the core bundle; <100-node trees need no virtualisation).
  */
 import type { TasksNode } from './tasks-model.ts';
-/** Geometry constants of the canvas (px, pre-scale). The design target is the
+/**
+ * Geometry constants of the canvas (px, pre-scale). The design target is the
  *  NARROW native right sidebar (~360px): a 190px card fits two per row plus
- *  the gutter, and the card's own rows stay readable at the fit's floor. */
+ *  the gutter, and the card's own rows stay readable at the fit's floor.
+ */
 export declare const GRAPH_NODE_W = 190;
 /** Lines the text tail may show at most. */
 export declare const NODE_TEXT_MAX_LINES = 3;
@@ -22,15 +24,12 @@ export declare const GRAPH_TEXT_MAX_H: number;
  * An AGENT card: badges + TWO title lines + the state bar. Long agent names are
  * clamped to two lines instead of ellipsizing to a couple of characters (see
  * `.cardName` in tasks-graph.module.css), so the reserve covers that second
- * line. The mode word moved into the badge row, so an agent card carries no
- * mono meta line — reserving one left a visible 16px hole above the bar.
+ * line. Only agents with a recorded model add a mono meta line.
  */
 export declare const GRAPH_AGENT_NODE_H: number;
 /**
- * The tallest card on the canvas: a workflow RUN keeps its mono meta line
- * (status · member tally), which no badge can express. {@link rowStrideFor}
- * narrows the row pitch back to {@link GRAPH_AGENT_NODE_H} for a model without
- * runs, so agent-only trees do not grow 16px of empty gutter per row.
+ * The base height for cards with a meta line: workflow runs show status and
+ * member count, and agents show their model route when available.
  */
 export declare const GRAPH_NODE_H: number;
 /** Extra height of an agent node carrying a shared-task line (team members). */

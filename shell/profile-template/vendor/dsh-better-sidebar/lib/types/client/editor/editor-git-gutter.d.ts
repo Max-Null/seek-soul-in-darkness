@@ -1,10 +1,13 @@
-import { Compartment, type Extension } from '@codemirror/state';
+import type { Extension } from '@codemirror/state';
+import type { GitBlameLine, SessionScope } from '../shell/api.ts';
+import { Compartment } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import { type GitBlameLine, type SessionScope } from '../shell/api.ts';
 /** The change class of one line, as the gutter paints it. */
 export type GitLineKind = 'add' | 'mod' | 'del';
-/** The line-number ink of each class (the file tree's own tone mapping:
- *  added/untracked green, modified amber, deleted red). */
+/**
+ * The line-number ink of each class (the file tree's own tone mapping:
+ *  added/untracked green, modified amber, deleted red).
+ */
 export declare const GIT_LINE_CLASS: Record<GitLineKind, string>;
 /** Structural class of the bar gutter (also the DOM hook tests query). */
 export declare const GIT_BAR_GUTTER_CLASS = "cm-dsh-git-gutter";
@@ -49,8 +52,10 @@ export declare class CmGitGutterCompartment {
 }
 /** Drop the memo of one file (its change set was recomputed or cleared). */
 export declare function forgetBlame(sessionId: string, path: string): void;
-/** Blame one line, or null when git has no answer (untracked file, no
- *  repository, command failure) — the tooltip then simply never shows. */
+/**
+ * Blame one line, or null when git has no answer (untracked file, no
+ *  repository, command failure) — the tooltip then simply never shows.
+ */
 export declare function loadBlameLine(scope: SessionScope, path: string, line: number): Promise<GitBlameLine | null>;
 /** Everything the gutter needs from the editor component. */
 export interface EditorGitGutterOptions {

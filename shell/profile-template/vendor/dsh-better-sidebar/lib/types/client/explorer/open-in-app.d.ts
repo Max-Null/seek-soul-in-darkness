@@ -12,21 +12,21 @@ export interface OpenInAppEntry {
 /** The adapter the pages consume. */
 export interface OpenInApp {
     /** Whether the host can open paths on a desktop; null until probed. */
-    available(): boolean | null;
+    available: () => boolean | null;
     /** Probe availability once (shared across callers). */
-    probe(): Promise<boolean>;
+    probe: () => Promise<boolean>;
     /** The installed-application catalog, in host menu order (directories). */
-    directoryApps(): Promise<readonly OpenInAppEntry[]>;
+    directoryApps: () => Promise<readonly OpenInAppEntry[]>;
     /** The OS handlers registered for one file, or null when the query failed. */
-    fileApps(path: string): Promise<readonly OpenInAppEntry[] | null>;
+    fileApps: (path: string) => Promise<readonly OpenInAppEntry[] | null>;
     /** Open a path with its default handler, or with one explicit application. */
-    open(path: string, application?: string): Promise<boolean>;
+    open: (path: string, application?: string) => Promise<boolean>;
     /** Reveal a path in the OS file manager. */
-    reveal(path: string): Promise<boolean>;
+    reveal: (path: string) => Promise<boolean>;
 }
 /** A ctx that can resolve client services (the cordis client root). */
 interface CtxLike {
-    get(name: string): unknown;
+    get: (name: string) => unknown;
 }
 /** Build the adapter for one client ctx. */
 export declare function createOpenInApp(ctx: CtxLike): OpenInApp;

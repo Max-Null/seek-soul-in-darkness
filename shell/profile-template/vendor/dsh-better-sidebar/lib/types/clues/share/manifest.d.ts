@@ -1,35 +1,4 @@
-/**
- * The `.cluepack` manifest (formatVersion 2): the single metadata document at
- * the archive root.
- *
- * Layout:
- * ```
- * manifest.json                        ← this module
- * content/<clue-key>.json|.bin         ← one optional snapshot per clue record
- * content/<clue-key>.discussion.json   ← optional v2 discussion beside it
- * ```
- *
- * Design rules pinned here:
- * - `formatVersion` is an INTEGER. This plugin WRITES 2 and still READS 1:
- *   parse preserves the archive's own version so a v1 archive is imported with
- *   v1 semantics (no discussion descriptor) instead of being relabelled.
- *   A version outside `1 | 2` is refused with `unsupported` — the importer
- *   never guesses what a newer field means.
- * - unknown extension keys are IGNORED at every level; the validator copies
- *   only the documented fields, so an untrusted manifest cannot smuggle
- *   arbitrary data into the imported records. A `discussion` descriptor in a
- *   v1 archive is therefore an unknown extension and stays absent.
- * - package keys (`source-1`, `clue-1`, …) only name relationships inside one
- *   archive. They are NOT runtime identities; the importer lets S1 mint local
- *   clue/snapshot ids.
- * - a snapshot descriptor is a per-clue optional field, never a top-level
- *   map; one clue carries at most one snapshot per archive.
- * - no credential-shaped field exists: sources carry an attribution
- *   (plugin/source/name/transport) and clues carry a credential-free portable
- *   locator or an explicit not-portable reason.
- */
-import { type ClueErrorCategory, type CluePortableRef, type Locator } from '../types.ts';
-import type { SourceTransport } from '../types.ts';
+import type { ClueErrorCategory, CluePortableRef, Locator, SourceTransport } from '../types.ts';
 /** The only manifest format identifier this plugin accepts. */
 export declare const CLUEPACK_FORMAT = "dsh-cluepack";
 /**

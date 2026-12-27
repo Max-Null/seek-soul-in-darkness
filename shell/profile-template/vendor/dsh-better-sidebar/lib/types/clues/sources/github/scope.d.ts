@@ -1,18 +1,5 @@
-/**
- * Explicit single-repository browse/search ranges and opaque cursors (S3).
- *
- * Every list/search call names exactly one `owner/repo` (plus an open/closed/
- * all filter). An absent scope is a request error, never a silent "search
- * everything": the source must not resolve the current project or sweep the
- * account's repositories.
- *
- * A cursor is an opaque base64url value bound to the source, kind, repository,
- * state and query that produced it. Changing any of them resets pagination —
- * the old cursor is refused instead of continuing into another range, which is
- * what keeps a late page from a previous query out of the new result.
- */
-import { type JsonValue } from '../../types.ts';
-import { type GithubKind, type GithubListScope, type GithubStateFilter } from './ids.ts';
+import type { JsonValue } from '../../types.ts';
+import type { GithubKind, GithubListScope, GithubStateFilter } from './ids.ts';
 /** The range a cursor belongs to (also used to detect stale cursors). */
 export interface GithubCursorRange {
     readonly sourceId: string;

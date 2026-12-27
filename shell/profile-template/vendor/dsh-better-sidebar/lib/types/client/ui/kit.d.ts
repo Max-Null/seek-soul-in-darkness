@@ -1,31 +1,14 @@
-/**
- * The plugin's GLOBAL UI atoms — the one place the files page, the changes
- * page, the tasks page and every future page take their row chrome, badges,
- * state lines and confirmations from.
- *
- * Why they exist: the repo carried 14 duplicated empty/error/hint classes
- * across four stylesheets (two of them byte-identical), two copies of the
- * Cancel/Confirm modal, five icon-button recipes (including a class-NAME
- * collision: `.iconButton` was a 28px circle in one sheet and a 24px square
- * in another) and five chip/toggle recipes. These components own those
- * pictures ONCE, cut to the plugin's native scale (see
- * `docs/plans/2026-09-27-files-changes-uiux.md` §1): 12px body, 11px meta,
- * 28px controls/rows, 2/3/4/8px radii, one accent.
- *
- * Skin contract: every paint comes from `kit.module.css` and resolves to a
- * `--dsw-*` / `--ds-*` token (`tests/theme.spec.ts` scans the sheet).
- */
-import { type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
-type DataAttributes = {
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
+interface DataAttributes {
     readonly [key: `data-${string}`]: string | number | boolean | undefined;
-};
+}
 /** Props of {@link IconButton}. */
 export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'size'> & DataAttributes & {
     icon: ReactNode;
     /** Accessible name; also the default hover title. */
     label: string;
     title?: string;
-    onClick(event: MouseEvent<HTMLButtonElement>): void;
+    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
     size?: 'xs' | 'sm' | 'md';
     active?: boolean;
     disabled?: boolean;
@@ -37,12 +20,12 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
  * icon button of the plugin. Callers that need a pressed state pass `active`;
  * the danger tone only recolors the glyph/hover, never the geometry.
  */
-export declare const IconButton: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "size"> & DataAttributes & {
+export declare const IconButton: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "size" | "children"> & DataAttributes & {
     icon: ReactNode;
     /** Accessible name; also the default hover title. */
     label: string;
     title?: string;
-    onClick(event: MouseEvent<HTMLButtonElement>): void;
+    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
     size?: "xs" | "sm" | "md";
     active?: boolean;
     disabled?: boolean;
@@ -74,9 +57,9 @@ export declare function Chip(props: {
     count?: number;
     title?: string;
     disabled?: boolean;
-    onClick(): void;
+    onClick: () => void;
     className?: string | undefined;
-}): ReactNode;
+} & DataAttributes): ReactNode;
 /**
  * Props of {@link FileAttachmentChip}.
  */
@@ -171,8 +154,8 @@ export declare function ConfirmDialog(props: {
     cancelLabel: string;
     danger?: boolean;
     busy?: boolean;
-    onConfirm(): void;
-    onClose(): void;
+    onConfirm: () => void;
+    onClose: () => void;
 }): ReactNode;
 /**
  * The status vocabulary shared by git rows, session-op rows, diff kinds, and

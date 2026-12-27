@@ -7,6 +7,7 @@
  * HMR-safe).
  */
 import type { Context } from '../../shared/context-types.ts';
+import type { AgentCardBadgeComponent } from '../agent-card-badges.tsx';
 import type { BetterSidebarService } from '../service.ts';
 /**
  * Register all built-in tabs and viewers with the service. Returns a
@@ -15,4 +16,4 @@ import type { BetterSidebarService } from '../service.ts';
  * (the bottom terminal's `onClose` probes `ctx.webTerminals` to end the host
  * process; components read `ctx.betterSidebar` from their props).
  */
-export declare function registerBuiltins(ctx: Context, service: BetterSidebarService): () => void;
+export declare function registerBuiltins(ctx: Context, service: BetterSidebarService, AgentCardBadges?: AgentCardBadgeComponent): () => void;

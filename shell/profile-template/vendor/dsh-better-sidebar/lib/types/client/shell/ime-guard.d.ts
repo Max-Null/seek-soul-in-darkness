@@ -51,23 +51,29 @@
  * swallowing it made the backspaces land while the replacement text never
  * did: the word silently disappeared instead of being rewritten.
  */
-/** The key-event shape both predicates accept. `isComposing` is optional:
+/**
+ * The key-event shape both predicates accept. `isComposing` is optional:
  *  React's synthetic KeyboardEvent type does not declare it (the DOM event
- *  always carries it). */
-type ImeKeyEvent = {
+ *  always carries it).
+ */
+interface ImeKeyEvent {
     isComposing?: boolean;
     keyCode: number;
-};
-/** The CAPTURE guard's decision: is this keyboard event part of an IME
+}
+/**
+ * The CAPTURE guard's decision: is this keyboard event part of an IME
  *  composition? NOT a pure function of its argument — it consults the
  *  guard's module-level composition state (above) to scope the legacy 229
  *  signal. Never reuse it as a generic "is IME" helper: see the module doc
- *  for why non-intercepting callers want `isLikelyImeKey` instead. */
+ *  for why non-intercepting callers want `isLikelyImeKey` instead.
+ */
 export declare function isImeComposition(event: ImeKeyEvent): boolean;
-/** The CONSERVATIVE decision, for non-intercepting callers where misreading a
+/**
+ * The CONSERVATIVE decision, for non-intercepting callers where misreading a
  *  composition key costs more than ignoring an ordinary one: a bare 229 counts
  *  even outside a composition window. Pure — reads no module state, so it
- *  answers the same before, during and after a composition. */
+ *  answers the same before, during and after a composition.
+ */
 export declare function isLikelyImeKey(event: ImeKeyEvent): boolean;
 /**
  * Register the document-level capture guard. Returns the disposer

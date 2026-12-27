@@ -43,7 +43,7 @@ export type EditLimitReason = 'size' | 'line';
  * and the renderer hangs — the only recovery is restarting the process (#1165:
  * a 327 KB minified HTML file, i.e. far below {@link MAX_EDITABLE_BYTES}).
  * The diff renderer already bounds its own rows at 20 K chars
- * (`MAX_RENDERED_LINE_CHARS` in `src/client/diff/DiffRows.tsx`); this is the
+ * (`MAX_RENDERED_LINE_CHARS` in `src/client/diff/diff-rows.tsx`); this is the
  * editor-side twin of that line.
  */
 export declare const MAX_EDITABLE_LINE_CHARS = 20000;

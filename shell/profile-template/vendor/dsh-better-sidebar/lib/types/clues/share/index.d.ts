@@ -48,15 +48,15 @@
  */
 import type { Context, SidebarHttpRequest, SidebarWebRoute } from '../../shared/context-types.ts';
 import type { CluesService } from '../service.ts';
-import { type ClueErrorCategory } from '../types.ts';
-import { type ClueShareExportDeps, type ClueShareExportInspection, type ClueShareExportParams, type ClueShareExportPreview, type ClueShareExportProgress, type ClueShareExportResult } from './export.ts';
-import { type ClueShareImportDeps, type ClueShareImportParams, type ClueShareImportPreview, type ClueShareImportProgress, type ClueShareImportResult } from './import.ts';
+import type { ClueErrorCategory } from '../types.ts';
+import type { ClueShareExportDeps, ClueShareExportInspection, ClueShareExportParams, ClueShareExportPreview, ClueShareExportProgress, ClueShareExportResult } from './export.ts';
+import type { ClueShareImportDeps, ClueShareImportParams, ClueShareImportPreview, ClueShareImportProgress, ClueShareImportResult } from './import.ts';
 import type { CluepackIssue } from './manifest.ts';
-import { type ZipReadLimits } from './zip.ts';
-export * from './zip.ts';
-export * from './manifest.ts';
+import type { ZipReadLimits } from './zip.ts';
 export * from './export.ts';
 export * from './import.ts';
+export * from './manifest.ts';
+export * from './zip.ts';
 /** Default maximum archive accepted by the raw import routes. */
 export declare const DEFAULT_MAX_IMPORT_BYTES: number;
 /**
@@ -173,23 +173,23 @@ export interface ClueShareImportStatus {
 }
 /** Bounded, in-memory import progress channel shared by the routes and the API. */
 export interface CluesShareImportProgressStore {
-    record(importId: string, progress: ClueShareImportProgress): void;
-    finish(importId: string, result: ClueShareImportResult): void;
-    fail(importId: string, error: unknown): void;
-    read(importId: string): ClueShareImportStatus | undefined;
-    dispose(): void;
+    record: (importId: string, progress: ClueShareImportProgress) => void;
+    finish: (importId: string, result: ClueShareImportResult) => void;
+    fail: (importId: string, error: unknown) => void;
+    read: (importId: string) => ClueShareImportStatus | undefined;
+    dispose: () => void;
 }
 /** Bounded, in-memory export progress channel shared by the routes and the API. */
 export interface CluesShareExportProgressStore {
     /** Record one progress event of an in-flight export. */
-    record(exportId: string, progress: ClueShareExportProgress): void;
+    record: (exportId: string, progress: ClueShareExportProgress) => void;
     /** Record a produced archive (complete or partial) and its issue list. */
-    finish(exportId: string, result: ClueShareExportResult): void;
+    finish: (exportId: string, result: ClueShareExportResult) => void;
     /** Record a terminal failure/cancellation (the route still throws its envelope). */
-    fail(exportId: string, error: unknown): void;
+    fail: (exportId: string, error: unknown) => void;
     /** Latest known state, or `undefined` for an unknown/expired id. */
-    read(exportId: string): ClueShareExportStatus | undefined;
-    dispose(): void;
+    read: (exportId: string) => ClueShareExportStatus | undefined;
+    dispose: () => void;
 }
 /**
  * Create one bounded export progress store. Entries expire after a TTL and the
@@ -213,18 +213,18 @@ export declare function createCluesShareImportProgressStore(options?: {
 }): CluesShareImportProgressStore;
 /** The share business service returned by {@link installCluesShare}. */
 export interface CluesShareService {
-    previewExport(params: ClueShareExportParams): Promise<ClueShareExportPreview>;
+    previewExport: (params: ClueShareExportParams) => Promise<ClueShareExportPreview>;
     /** Resolve the exact portable references for the share-confirmation screen. */
-    inspectExport(params: ClueShareExportParams): Promise<ClueShareExportInspection>;
-    exportPack(params: ClueShareExportParams): Promise<ClueShareExportResult>;
-    previewImport(params: ClueShareImportParams): Promise<ClueShareImportPreview>;
-    importPack(params: ClueShareImportParams): Promise<ClueShareImportResult>;
+    inspectExport: (params: ClueShareExportParams) => Promise<ClueShareExportInspection>;
+    exportPack: (params: ClueShareExportParams) => Promise<ClueShareExportResult>;
+    previewImport: (params: ClueShareImportParams) => Promise<ClueShareImportPreview>;
+    importPack: (params: ClueShareImportParams) => Promise<ClueShareImportResult>;
     /** Progress channel of the raw export route (bounded, in-memory). */
     readonly progress: CluesShareExportProgressStore;
     /** Progress channel of the raw import route (bounded, in-memory). */
     readonly importProgress: CluesShareImportProgressStore;
     /** Releases registered API methods and progress; persisted clue data is untouched. */
-    dispose(): void;
+    dispose: () => void;
 }
 /** Concrete services the share layer wraps (exported for S9/tests). */
 export interface ClueShareServiceDeps {

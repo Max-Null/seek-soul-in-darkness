@@ -38,12 +38,13 @@
  */
 import type { SidebarWebRoute, SidebarWebServer } from '../shared/context-types.ts';
 import type { CluesService } from './service.ts';
-import { CLUE_AGENT_READ_ROUTE_PATH, isLoopbackAddress, type ClueReaderRegistry, type ClueReaderValue } from './tools.ts';
+import type { ClueReaderRegistry, ClueReaderValue } from './tools.ts';
+import { CLUE_AGENT_READ_ROUTE_PATH, isLoopbackAddress } from './tools.ts';
 export { CLUE_AGENT_READ_ROUTE_PATH, isLoopbackAddress };
 /** The listener facts this route consumes (dynamic getters supply them). */
 export interface ClueAgentReadWebServer {
     readonly port?: number;
-    getOrigin?(): string;
+    getOrigin?: () => string;
 }
 /** Dependencies of {@link createClueAgentReadRoute}. */
 export interface ClueAgentReadDeps {
@@ -56,7 +57,7 @@ export interface ClueAgentReadDeps {
     /** Dynamic workspace registry (the service may appear after this plugin). */
     readonly getWorkspaceRegistry?: () => ClueReaderRegistry | undefined;
     readonly logger?: {
-        warn?(message: string): void;
+        warn?: (message: string) => void;
     };
 }
 /**
@@ -73,7 +74,7 @@ export declare function createClueAgentReadRoute(deps: ClueAgentReadDeps): Sideb
  */
 export declare function installClueAgentRead(ctx: {
     readonly webServer: SidebarWebServer;
-    get?(name: string): unknown;
+    get?: (name: string) => unknown;
 }, clues: CluesService): () => void;
 /** Re-export the canonical value type for the route's test seam. */
 export type { ClueReaderValue };

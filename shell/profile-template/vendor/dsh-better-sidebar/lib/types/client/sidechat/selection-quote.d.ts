@@ -39,7 +39,7 @@
  * loudly (the codec throws), never silently.
  */
 import type { Context } from '../../shared/context-types.ts';
-import { type SelectionLines } from './selection-payload.ts';
+import type { SelectionLines } from './selection-payload.ts';
 /** The input-trigger source name the quote chips route by. */
 export declare const QUOTE_SOURCE = "betterSidebarQuote";
 /** localStorage key for the quote record store (FIFO, see module doc). */
@@ -95,26 +95,26 @@ export interface QuoteRecord {
  * stays next to its single consumer.
  */
 export interface SidebarInputTriggerService {
-    registerSource(src: SidebarQuoteSource): () => void;
+    registerSource: (src: SidebarQuoteSource) => () => void;
 }
 /** The source face (structural mirror of the host's `InputTriggerSource`). */
 export interface SidebarQuoteSource {
     trigger: '@';
     name: string;
     showGroupTitle?: boolean;
-    candidates(session: {
+    candidates: (session: {
         sessionId: string;
-    }, req: object): Promise<readonly unknown[]>;
-    onPick(pick: object): unknown;
-    openReference?(session: {
+    }, req: object) => Promise<readonly unknown[]>;
+    onPick: (pick: object) => unknown;
+    openReference?: (session: {
         sessionId: string;
     }, reference: {
         ref: string;
         appearance?: string;
-    }): boolean;
+    }) => boolean;
     codec?: {
-        clipboardText(ref: string): string;
-        serialize(ref: string, signal: AbortSignal): Promise<string>;
+        clipboardText: (ref: string) => string;
+        serialize: (ref: string, signal: AbortSignal) => Promise<string>;
     };
 }
 /**

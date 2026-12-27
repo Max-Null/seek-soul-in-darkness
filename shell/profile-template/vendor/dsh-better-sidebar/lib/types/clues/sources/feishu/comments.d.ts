@@ -1,7 +1,6 @@
-/** Bounded whole-document discussions and native task replies through fixed CLI APIs. */
-import { type ClueCommentCreateResult, type ClueDiscussionPage, type ClueOperationContext } from '../../types.ts';
-import type { ClueSourceReadInput } from '../../service.ts';
 import type { ClueRuntime } from '../../runtime/types.ts';
+import type { ClueSourceReadInput } from '../../service.ts';
+import type { ClueCommentCreateResult, ClueDiscussionPage, ClueOperationContext } from '../../types.ts';
 export type CommentListInput = ClueSourceReadInput & {
     cursor?: string;
     limit?: number;
@@ -13,8 +12,8 @@ export type CommentCreateInput = ClueSourceReadInput & {
     requestId: string;
 };
 export interface FeishuCommentOperations {
-    listComments(input: CommentListInput, context: ClueOperationContext): Promise<ClueDiscussionPage>;
-    createComment(input: CommentCreateInput, context: ClueOperationContext): Promise<ClueCommentCreateResult>;
+    listComments: (input: CommentListInput, context: ClueOperationContext) => Promise<ClueDiscussionPage>;
+    createComment: (input: CommentCreateInput, context: ClueOperationContext) => Promise<ClueCommentCreateResult>;
 }
 export declare function createFeishuTaskCommentOperations(getRuntime: () => ClueRuntime): FeishuCommentOperations;
 /** Wiki resolution belongs to the owning docs adapter, keeping its token/type validation authoritative. */

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { CluePack } from '../../../clues/types.ts';
-import type { BetterSidebarCluesClientFace } from '../registry.ts';
 import type { BetterSidebarWindowsClientFace } from '../../windows/types.ts';
+import type { BetterSidebarCluesClientFace } from '../registry.ts';
 /** Props of the pack library. */
 export interface CluePacksSectionProps {
     readonly workspaceId: string;
@@ -15,20 +15,20 @@ export interface CluePacksSectionProps {
     /** This tab descriptor's plugin settings blob (recent-use order). */
     readonly settings: Record<string, unknown>;
     /** Persist the sparse plugin settings blob (recent-use order only). */
-    onSettingsChange(next: Record<string, unknown>): void;
+    onSettingsChange: (next: Record<string, unknown>) => void;
     /** Insert one pack reference into the draft; returns whether the chip landed. */
-    onInsertPack(pack: CluePack): boolean;
+    onInsertPack: (pack: CluePack) => boolean;
     /** Open the S6 pack management window. */
-    onOpenPack(pack: CluePack): void;
+    onOpenPack: (pack: CluePack) => void;
     /** Open the S6 share/import window. */
-    onImport(): void;
-    onNotice(message: string): void;
+    onImport: () => void;
+    onNotice: (message: string) => void;
     /**
      * Whether this shelf's own floating task (the create-pack window) is open.
      * The tab owner pins the workspace/scope while it is true so a create that
      * outlives a workspace switch still lands in its original shelf.
      */
-    onTaskOpenChange?(open: boolean): void;
+    onTaskOpenChange?: (open: boolean) => void;
 }
 /** The pack library section. */
 export declare function CluePacksSection(props: CluePacksSectionProps): ReactNode;

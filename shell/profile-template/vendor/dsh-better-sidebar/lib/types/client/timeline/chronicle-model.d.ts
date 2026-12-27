@@ -1,18 +1,4 @@
-/**
- * Unified Chronological Stream (`时间脉络`) model.
- *
- * Merges all three timestamped Timeline data streams onto one reverse-chronological
- * axis (newest first):
- * 1. Interval Reports (`TimelineReport`) — using real active burst windows (`report.ranges`)
- *    and collapsing degenerate 1-to-1 single-child rollup chains (`unwrapDegenerateRollup`)
- * 2. Task Milestones (`task.history` revisions & synthetic task transitions) — clustered
- *    into 5-minute work bursts so even fresh (<15m) sessions have a rich, live timeline
- * 3. Discussions & Control Requests (`TimelineAnnotation`) — interleaved at exact timestamps
- *
- * Also computes hiatus dividers (`>= 30m` gaps) and a non-linear Episode Scrubber so
- * multi-day idle gaps never compress active work into invisible 1-pixel specks.
- */
-import { type TimelineAnnotation, type TimelineReport, type TimelineReportBranch, type TimelineStatus, type TimelineView, type TimelineWindowTaskEvent } from './model.ts';
+import type { TimelineAnnotation, TimelineReport, TimelineReportBranch, TimelineStatus, TimelineView, TimelineWindowTaskEvent } from './model.ts';
 export type ChronicleFilter = 'all' | 'reports' | 'milestones' | 'discussions';
 export interface ChronicleMilestoneEvent {
     treeId: string;

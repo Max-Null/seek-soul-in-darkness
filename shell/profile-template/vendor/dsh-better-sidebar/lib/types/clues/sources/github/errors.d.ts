@@ -1,3 +1,4 @@
+import type { CliResult } from '../../runtime/types.ts';
 /**
  * Map a failed gh run to S1's fixed error categories (S3).
  *
@@ -8,7 +9,6 @@
  * or account data — only a category and a fixed, user-renderable message.
  */
 import { ClueError } from '../../types.ts';
-import type { CliResult } from '../../runtime/types.ts';
 /** One GraphQL error entry (structured fields only). */
 export interface GithubGraphqlError {
     readonly type?: string;

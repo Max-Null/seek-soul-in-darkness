@@ -40,9 +40,9 @@ export interface HostTabEntry {
 /** The catalog face the settings section consumes. */
 export interface HostTabCatalog {
     /** Reference-stable snapshot of the registered foreign types. */
-    getSnapshot(): readonly HostTabEntry[];
+    getSnapshot: () => readonly HostTabEntry[];
     /** Observe registry changes. */
-    subscribe(listener: () => void): () => void;
+    subscribe: (listener: () => void) => () => void;
 }
 /**
  * Create the catalog and wait for the host registry.

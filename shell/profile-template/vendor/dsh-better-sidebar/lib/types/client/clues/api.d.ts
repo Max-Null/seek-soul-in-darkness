@@ -1,6 +1,6 @@
+import type { ClueBinding, ClueBindingTarget, ClueCommentCreateResult, ClueDefaultScopeResult, ClueDiscussionPage, ClueEditDocument, ClueListResult, CluePortableRef, ClueReadResult, ClueSaveEditInput, ClueSaveEditResult, CluesBindingsResult, CluesEnsureParams, CluesEnsureResult, CluesLibraryResult, CluesListParams, ClueSnapshotMeta, ClueSnapshotRecord, ClueSourceDescriptor, CluesPackCreateParams, CluesPackDeleteParams, CluesPackDeleteResult, CluesPackMemberParams, CluesPackMutationResult, CluesPackRenameParams, CluesPacksResult, CluesPinMutationParams, CluesPinsResult, CluesReadParams, CluesResolveParams, CluesResolveResult, CluesSearchParams, CluesSnapshotReadParams, CluesSourcesCatalogResult, ClueTypeDescriptor, Locator } from '../../clues/types.ts';
 export { invalidateClueRequest, invalidateClueRequests, peekClueRequest, subscribeClueDataChanges, } from './request-cache.ts';
 export type { ClueDataChange, ClueDataChangeListener } from './request-cache.ts';
-import type { ClueBindingTarget, ClueDiscussionPage, ClueCommentCreateResult, ClueDefaultScopeResult, ClueBinding, ClueEditDocument, ClueListResult, CluePortableRef, ClueReadResult, ClueSaveEditInput, ClueSaveEditResult, ClueSourceDescriptor, ClueSnapshotMeta, ClueSnapshotRecord, ClueTypeDescriptor, CluesBindingsResult, CluesEnsureParams, CluesEnsureResult, CluesLibraryResult, CluesListParams, CluesPackCreateParams, CluesPackDeleteParams, CluesPackDeleteResult, CluesPackMemberParams, CluesPackMutationResult, CluesPackRenameParams, CluesPacksResult, CluesPinMutationParams, CluesPinsResult, CluesReadParams, CluesResolveParams, CluesResolveResult, CluesSearchParams, CluesSnapshotReadParams, CluesSourcesCatalogResult, Locator } from '../../clues/types.ts';
 /** Params that name a clue OR a direct source resource (no workspace). */
 export type ClueClientReadInput = {
     readonly clueId: string;
@@ -58,51 +58,51 @@ export interface ClueClientBindingInput {
 }
 /** The typed client face of every S1 method. */
 export interface CluesClientApi {
-    sources(signal?: AbortSignal): Promise<CluesSourcesCatalogResult>;
-    defaultScope(workspaceId: string, input: {
+    sources: (signal?: AbortSignal) => Promise<CluesSourcesCatalogResult>;
+    defaultScope: (workspaceId: string, input: {
         sourceId: string;
-    }, signal?: AbortSignal): Promise<ClueDefaultScopeResult>;
-    resolve(workspaceId: string, input: ClueClientResolveInput, signal?: AbortSignal): Promise<CluesResolveResult>;
-    list(workspaceId: string, input: ClueClientListInput, signal?: AbortSignal): Promise<ClueListResult>;
-    search(workspaceId: string, input: ClueClientSearchInput, signal?: AbortSignal): Promise<ClueListResult>;
-    read(workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal): Promise<ClueReadResult>;
+    }, signal?: AbortSignal) => Promise<ClueDefaultScopeResult>;
+    resolve: (workspaceId: string, input: ClueClientResolveInput, signal?: AbortSignal) => Promise<CluesResolveResult>;
+    list: (workspaceId: string, input: ClueClientListInput, signal?: AbortSignal) => Promise<ClueListResult>;
+    search: (workspaceId: string, input: ClueClientSearchInput, signal?: AbortSignal) => Promise<ClueListResult>;
+    read: (workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal) => Promise<ClueReadResult>;
     /**
      * Explicit fresh document read: bypasses the activation cache, then retains
      * the fresh answer for later ordinary reads. Send-time content must use this.
      */
     readonly readFresh?: (workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal) => Promise<ClueReadResult>;
     readonly readRefresh?: (workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal) => Promise<ClueReadResult>;
-    commentsList?(workspaceId: string, input: ClueClientResourceInput & {
+    commentsList?: (workspaceId: string, input: ClueClientResourceInput & {
         readonly cursor?: string;
         readonly limit?: number;
         readonly parentId?: string;
-    }, signal?: AbortSignal): Promise<ClueDiscussionPage>;
-    commentsCreate?(workspaceId: string, input: ClueClientResourceInput & {
+    }, signal?: AbortSignal) => Promise<ClueDiscussionPage>;
+    commentsCreate?: (workspaceId: string, input: ClueClientResourceInput & {
         readonly body: string;
         readonly replyToId?: string;
         readonly requestId: string;
-    }, signal?: AbortSignal): Promise<ClueCommentCreateResult>;
-    loadEdit(workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal): Promise<ClueEditDocument>;
-    saveEdit(workspaceId: string, input: ClueClientSaveInput, signal?: AbortSignal): Promise<ClueSaveEditResult>;
-    portable(workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal): Promise<CluePortableRef>;
-    ensure(workspaceId: string, input: ClueClientEnsureInput, signal?: AbortSignal): Promise<CluesEnsureResult>;
-    clues(workspaceId: string): Promise<CluesLibraryResult>;
-    pinsList(workspaceId: string): Promise<CluesPinsResult>;
-    pinsAdd(workspaceId: string, input: ClueClientPinInput, signal?: AbortSignal): Promise<CluesPinsResult>;
-    pinsRemove(workspaceId: string, input: ClueClientPinInput, signal?: AbortSignal): Promise<CluesPinsResult>;
-    packsList(workspaceId: string): Promise<CluesPacksResult>;
-    packsCreate(workspaceId: string, input: ClueClientPackCreateInput, signal?: AbortSignal): Promise<CluesPackMutationResult>;
-    packsRename(workspaceId: string, input: ClueClientPackRenameInput, signal?: AbortSignal): Promise<CluesPackMutationResult>;
-    packsAddMember(workspaceId: string, input: ClueClientPackMemberInput, signal?: AbortSignal): Promise<CluesPackMutationResult>;
-    packsRemoveMember(workspaceId: string, input: ClueClientPackMemberInput, signal?: AbortSignal): Promise<CluesPackMutationResult>;
-    packsDelete(workspaceId: string, input: ClueClientPackDeleteInput, signal?: AbortSignal): Promise<CluesPackDeleteResult>;
-    bindingsList(workspaceId: string): Promise<CluesBindingsResult>;
-    bindingsAdd(workspaceId: string, input: ClueClientBindingInput, signal?: AbortSignal): Promise<CluesBindingsResult>;
-    bindingsRemove(workspaceId: string, input: ClueClientBindingInput, signal?: AbortSignal): Promise<CluesBindingsResult>;
-    snapshotsList(workspaceId: string): Promise<{
+    }, signal?: AbortSignal) => Promise<ClueCommentCreateResult>;
+    loadEdit: (workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal) => Promise<ClueEditDocument>;
+    saveEdit: (workspaceId: string, input: ClueClientSaveInput, signal?: AbortSignal) => Promise<ClueSaveEditResult>;
+    portable: (workspaceId: string, input: ClueClientResourceInput, signal?: AbortSignal) => Promise<CluePortableRef>;
+    ensure: (workspaceId: string, input: ClueClientEnsureInput, signal?: AbortSignal) => Promise<CluesEnsureResult>;
+    clues: (workspaceId: string) => Promise<CluesLibraryResult>;
+    pinsList: (workspaceId: string) => Promise<CluesPinsResult>;
+    pinsAdd: (workspaceId: string, input: ClueClientPinInput, signal?: AbortSignal) => Promise<CluesPinsResult>;
+    pinsRemove: (workspaceId: string, input: ClueClientPinInput, signal?: AbortSignal) => Promise<CluesPinsResult>;
+    packsList: (workspaceId: string) => Promise<CluesPacksResult>;
+    packsCreate: (workspaceId: string, input: ClueClientPackCreateInput, signal?: AbortSignal) => Promise<CluesPackMutationResult>;
+    packsRename: (workspaceId: string, input: ClueClientPackRenameInput, signal?: AbortSignal) => Promise<CluesPackMutationResult>;
+    packsAddMember: (workspaceId: string, input: ClueClientPackMemberInput, signal?: AbortSignal) => Promise<CluesPackMutationResult>;
+    packsRemoveMember: (workspaceId: string, input: ClueClientPackMemberInput, signal?: AbortSignal) => Promise<CluesPackMutationResult>;
+    packsDelete: (workspaceId: string, input: ClueClientPackDeleteInput, signal?: AbortSignal) => Promise<CluesPackDeleteResult>;
+    bindingsList: (workspaceId: string) => Promise<CluesBindingsResult>;
+    bindingsAdd: (workspaceId: string, input: ClueClientBindingInput, signal?: AbortSignal) => Promise<CluesBindingsResult>;
+    bindingsRemove: (workspaceId: string, input: ClueClientBindingInput, signal?: AbortSignal) => Promise<CluesBindingsResult>;
+    snapshotsList: (workspaceId: string) => Promise<{
         snapshots: readonly ClueSnapshotMeta[];
     }>;
-    snapshotsRead(workspaceId: string, snapshotId: string): Promise<ClueSnapshotRecord>;
+    snapshotsRead: (workspaceId: string, snapshotId: string) => Promise<ClueSnapshotRecord>;
 }
 /** A tracked Agent draft reached a terminal write outcome; preserve dirty UI drafts. */
 export declare function invalidateClueAgentSave(workspaceId: string, input: ClueClientResourceInput): void;
@@ -117,4 +117,4 @@ export declare function peekCluePortable(workspaceId: string, input: ClueClientR
 /** One API and one bounded read cache, shared by native tabs and floating windows. */
 export declare const cluesApi: CluesClientApi;
 /** Unused-type guards for consumers importing the re-exported vocabulary. */
-export type { ClueBinding, ClueSourceDescriptor, ClueTypeDescriptor, ClueSnapshotRecord, CluesReadParams, CluesListParams, CluesSearchParams, CluesResolveParams, CluesSnapshotReadParams, };
+export type { ClueBinding, CluesListParams, ClueSnapshotRecord, ClueSourceDescriptor, CluesReadParams, CluesResolveParams, CluesSearchParams, CluesSnapshotReadParams, ClueTypeDescriptor, };

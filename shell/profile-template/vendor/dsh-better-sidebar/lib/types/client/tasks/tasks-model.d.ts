@@ -22,11 +22,11 @@
  *   ({@link TasksModelInput.expandedGroups}) keeps its members visible while
  *   its sibling group stays folded.
  */
-import type { SidebarSessionSummary, SidebarSubagentAddress, SidebarSubagentCatalogEntry, SidebarTeamTaskView } from '../../shared/context-types.ts';
+import type { SidebarModelRoute, SidebarSessionList, SidebarSessionSummary, SidebarSubagentAddress, SidebarSubagentCatalogEntry, SidebarTeamTaskView } from '../../shared/context-types.ts';
 import type { SidebarChildLiveView } from '../../shared/context-types.ts';
 import type { WorkflowRunView } from '../../shared/workflow-runs.ts';
-import { type SubagentCatalogView } from './subagent-catalog.ts';
 import type { SessionMetrics } from './session-metrics.ts';
+import type { SubagentCatalogView } from './subagent-catalog.ts';
 import type { TeamMemberRow } from './team-projection.ts';
 /** Display state of one agent node (drives the dot + fold candidacy). */
 export type TasksNodeState = 'running' | 'idle' | 'done' | 'error';
@@ -56,6 +56,8 @@ export interface TasksAgentNode {
     current: boolean;
     /** Live tail of a running child (the merged activity + newest text). */
     live?: SidebarChildLiveView;
+    /** Last used model route, or the recorded selection before the first request. */
+    model?: SidebarModelRoute;
     /** Token usage + turn timing of the node's own session (see ./session-metrics.ts). */
     metrics?: SessionMetrics;
     /** Team enrichment (roster row matched by session id). */
@@ -138,6 +140,7 @@ export interface TasksModelInput {
      * hides the row.
      */
     metrics?: Readonly<Record<string, SessionMetrics | undefined>>;
+    projections?: SidebarSessionList['projectionsBySession'];
     runs: readonly WorkflowRunView[];
     teamMembers: readonly TeamMemberRow[];
     /** The team's shared tasks; each lands on its OWNER's node. */

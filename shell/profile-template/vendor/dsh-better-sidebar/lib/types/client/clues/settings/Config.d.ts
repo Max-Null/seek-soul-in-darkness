@@ -1,4 +1,4 @@
-import { type ClueRuntimeApi } from '../runtime-api.ts';
+import type { ClueRuntimeApi } from '../runtime-api.ts';
 import type { CluePermissionPreferences } from './permission-preferences.ts';
 /** Props of the configuration page (S6 window content). */
 interface SourceConfigPageProps {

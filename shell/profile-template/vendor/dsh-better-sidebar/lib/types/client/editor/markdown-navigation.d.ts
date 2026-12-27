@@ -7,8 +7,10 @@ export type MarkdownAnchorTarget = {
 } | {
     /** A markdown file to open in the sidebar. */
     kind: 'file';
-    /** Absolute target path (`.`/`..` collapsed), or the cwd-relative spelling
-     *  when the surface has no base to resolve against. */
+    /**
+     * Absolute target path (`.`/`..` collapsed), or the cwd-relative spelling
+     *  when the surface has no base to resolve against.
+     */
     path: string;
     /** The percent-decoded fragment to land on once the file has rendered. */
     fragment: string;

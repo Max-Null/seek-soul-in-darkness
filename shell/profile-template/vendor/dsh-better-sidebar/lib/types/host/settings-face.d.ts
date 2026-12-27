@@ -5,8 +5,8 @@
  * `agentOpenTools` preference.
  */
 import type { Context } from '../shared/context-types.ts';
-import { type SidebarPrefs } from './config.ts';
-import { type AgentOpenRegistry } from './routes/agent-opens.ts';
+import type { SidebarPrefs } from './config.ts';
+import type { AgentOpenRegistry } from './routes/agent-opens.ts';
 /**
  * The live face of the side card settings namespace, bound to the settings
  * service when it is mounted. The DSH settings RPC domain only serves
@@ -16,7 +16,7 @@ import { type AgentOpenRegistry } from './routes/agent-opens.ts';
  */
 export interface SidebarSettingsFace {
     /** The current resolved value + revision (undefined while the settings service is absent). */
-    get(): {
+    get: () => {
         value?: unknown;
         revision?: number;
     };
@@ -27,9 +27,9 @@ export interface SidebarSettingsFace {
      * the two right panels are mutually exclusive. False when the namespace is
      * absent (no aionui installed) or the provider is anything else.
      */
-    externalDisable(): boolean;
+    externalDisable: () => boolean;
     /** Merge a patch (revision-guarded) and return the fresh resolved view. */
-    update(patch: Record<string, unknown>, expectedRevision?: number): Promise<{
+    update: (patch: Record<string, unknown>, expectedRevision?: number) => Promise<{
         value?: unknown;
         revision?: number;
     }>;
@@ -48,9 +48,9 @@ export interface SidebarSettingsFace {
  */
 export declare function ownEntryId(ctx: Context): string | undefined;
 export interface BoundSettingsFace {
-    getSettings(): SidebarSettingsFace | undefined;
-    readPrefs(): SidebarPrefs;
-    disposeOpenTools(): void;
+    getSettings: () => SidebarSettingsFace | undefined;
+    readPrefs: () => SidebarPrefs;
+    disposeOpenTools: () => void;
 }
 /**
  * Bind the settings service (when present) and synchronize the `agentOpenTools`

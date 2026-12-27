@@ -452,17 +452,21 @@ async function attachCopiedToWorkspaces(
   present: Array<{ id: string, source: string }>,
 ): Promise<number> {
   const registry = ctx.get('workspaceRegistry') as {
-    list?: () => Array<{ path: string, attachSession: (id: string) => Promise<void> }>
+    resolveByPath?: (path: string) => Promise<{ attachSession: (id: string) => Promise<void> } | undefined>
   } | undefined
-  if (registry === undefined) return 0
-  const workspaces = registry.list?.() ?? []
+  if (registry?.resolveByPath === undefined) return 0
   let attached = 0
   for (const item of present) {
     const cwd = readArtifactHeaderCwd(item.source)
     if (cwd === undefined) continue
     let real: string
     try { real = realpathSync(cwd) } catch { continue }
-    const ws = workspaces.find(w => w.path === real)
+    let ws: { attachSession: (id: string) => Promise<void> } | undefined
+    try {
+      ws = await registry.resolveByPath(real)
+    } catch {
+      continue
+    }
     if (ws === undefined) continue
     try {
       await ws.attachSession(item.id)

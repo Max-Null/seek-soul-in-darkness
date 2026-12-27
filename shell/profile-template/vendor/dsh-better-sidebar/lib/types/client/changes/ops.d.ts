@@ -8,6 +8,8 @@ export type FileOpKind = 'read' | 'write' | 'edit';
 export interface FileOp {
     /** 直接调用使用 callId，PTC 子调用使用 subCallId。 */
     readonly callId: string;
+    /** 一次调用拆成多条记录时的行身份（apply_patch）；其余操作沿用 callId。 */
+    readonly id?: string;
     readonly kind: FileOpKind;
     /** Path resolved against the session cwd when available. */
     readonly path: string;
@@ -29,6 +31,8 @@ export interface FileOp {
     /** For 'read': the file content returned by the tool result. */
     readonly read?: string;
 }
+/** The stable identity of one row: split apply_patch rows mint an id. */
+export declare function fileOpId(op: FileOp): string;
 /**
  * Fold a session event log into the file operations it contains, newest
  * first. A `tool/call` seeds a running op (payload from the model's

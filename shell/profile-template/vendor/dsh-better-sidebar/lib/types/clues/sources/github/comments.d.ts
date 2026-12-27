@@ -1,5 +1,4 @@
-/** Whole-resource GitHub discussion: a single timeline cursor includes PR reviews. */
-import { type ClueComment } from '../../types.ts';
+import type { ClueComment } from '../../types.ts';
 import type { GithubResource } from './ids.ts';
 export interface GithubDiscussionQuery {
     readonly resource: GithubResource;

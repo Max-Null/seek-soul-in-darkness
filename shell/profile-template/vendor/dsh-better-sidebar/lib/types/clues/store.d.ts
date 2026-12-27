@@ -1,4 +1,4 @@
-import { type Clue, type ClueBinding, type CluePack, type CluePin, type ClueSnapshotContent, type ClueSnapshotMeta } from './types.ts';
+import type { Clue, ClueBinding, CluePack, CluePin, ClueSnapshotContent, ClueSnapshotMeta } from './types.ts';
 /** The authoritative in-memory shape of one workspace's clue library. */
 export interface WorkspaceState {
     /** Monotonic revision; incremented on every committed write. */
@@ -112,4 +112,4 @@ export declare class CluesStore {
     /** Run one task after every previously queued task of the same workspace. */
     private enqueue;
 }
-export { parseClueDiscussion, MAX_DISCUSSION_PAGE_ITEMS } from './discussion.ts';
+export { MAX_DISCUSSION_PAGE_ITEMS, parseClueDiscussion } from './discussion.ts';

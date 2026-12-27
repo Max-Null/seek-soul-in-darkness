@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import type { CluePack, JsonValue } from '../../../clues/types.ts';
-import type { BetterSidebarCluesClientFace } from '../registry.ts';
+import type { ClueWindowSurface } from '../../shell/prefs.ts';
 import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts';
-import { type ClueWindowSurface } from '../../shell/prefs.ts';
-import type { ClueDetailTarget } from './Detail.tsx';
+import type { BetterSidebarCluesClientFace } from '../registry.ts';
+import type { ClueDetailTarget } from './detail.tsx';
 /** The workspace the pack belongs to (display only; never used to guess). */
 interface PackWorkspaceChoice {
     readonly workspaceId: string;
@@ -13,7 +13,7 @@ interface PackWorkspaceChoice {
 export interface PackDraftGuard {
     dirty: boolean;
     /** Called by the page whenever the draft dirtiness changes. */
-    notify?(dirty: boolean): void;
+    notify?: (dirty: boolean) => void;
 }
 /** Options of {@link openPackManagementWindow}. */
 interface PackManagementOptions {
@@ -23,15 +23,15 @@ interface PackManagementOptions {
     readonly workspaces: readonly PackWorkspaceChoice[];
     readonly pack: CluePack;
     readonly sessionId?: string;
-    onInsertClue(clueId: string, title: string): boolean;
-    onInsertPack(pack: CluePack): boolean;
-    onNotice(message: string): void;
+    onInsertClue: (clueId: string, title: string) => boolean;
+    onInsertPack: (pack: CluePack) => boolean;
+    onNotice: (message: string) => void;
     /** Collection bridge supplied by the tab (same one the detail window uses). */
-    onAddToPack?(target: ClueDetailTarget): void;
+    onAddToPack?: (target: ClueDetailTarget) => void;
     /** Persisted per-source ranges (same document the tab browser writes). */
     readonly scopes?: Readonly<Record<string, JsonValue | undefined>>;
     /** Persist one explicitly chosen range (same shape as the tab browser). */
-    onScopeChange?(sourceId: string, scope: JsonValue | undefined): void;
+    onScopeChange?: (sourceId: string, scope: JsonValue | undefined) => void;
     readonly surface?: ClueWindowSurface;
 }
 /**

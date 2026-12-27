@@ -53,9 +53,11 @@ export declare function fileUrlToLocalPath(destination: string): string | undefi
  * prefix. The host's `requireAbsolute` (`path.resolve`) normalizes anyway,
  * but producing a canonical path here keeps the media URLs clean.
  * Shared with the markdown navigation resolver (`markdown-navigation.ts`),
- * which canonicalizes a claimed link target the same way.
+ * which canonicalizes a claimed link target the same way. Image destinations
+ * may still be workspace-relative: preserve their leading parents until the
+ * workspace root is known, without changing navigation's absolute-path default.
  */
-export declare function normalizeLocalPath(path: string): string;
+export declare function normalizeLocalPath(path: string, preserveRelativeParents?: boolean): string;
 /**
  * The absolute local target of one markdown destination, or undefined when
  * the destination is not a local path this vocabulary serves. Relative
@@ -106,7 +108,7 @@ export declare function createMarkdownPathImages(scope: SessionScope | undefined
  * Resolve one raw-HTML media destination to a displayable URL: local
  * (relative or absolute) paths become absolute page-base `/sidebar/file` URLs,
  * while remote URLs, `#`-anchors and empty destinations are returned
- * untouched. Used by the preview's raw-HTML sanitizer (`MarkdownHtml.tsx`),
+ * untouched. Used by the preview's raw-HTML sanitizer (`markdown-html.tsx`),
  * whose `<img src>` renders as plain DOM; markdown-syntax images go through
  * {@link createMarkdownPathImages} instead.
  * @param dest - One `src`/`poster` value from the sanitized HTML.

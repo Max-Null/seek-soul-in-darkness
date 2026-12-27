@@ -1,9 +1,9 @@
 import type { Context } from '../../shared/context-types.ts';
 import type { SidebarPrefs } from '../../shared/prefs-shared.ts';
-import type { HostShellCatalog } from '../terminal/terminal-client.ts';
-import type { SidebarStore } from '../shell/state.ts';
 import type { BetterSidebarService } from '../service.ts';
-import { type NativeGuideCatalog, type NativeGuideEntry } from './guide-catalog.ts';
+import type { SidebarStore } from '../shell/state.ts';
+import type { HostShellCatalog } from '../terminal/terminal-client.ts';
+import type { NativeGuideCatalog, NativeGuideEntry } from './guide-catalog.ts';
 /** The terminal service slice the card's native menu needs. */
 export interface GuideShellMenu {
     launchShells: (signal: AbortSignal) => Promise<HostShellCatalog>;

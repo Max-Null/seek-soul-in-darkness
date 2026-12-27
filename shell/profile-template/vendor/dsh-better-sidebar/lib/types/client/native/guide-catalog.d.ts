@@ -34,9 +34,9 @@ export interface NativeGuideEntry {
 /** The catalog face the guide body and the settings section share. */
 export interface NativeGuideCatalog {
     /** Reference-stable snapshot of the registered guide cards. */
-    getSnapshot(): readonly NativeGuideEntry[];
+    getSnapshot: () => readonly NativeGuideEntry[];
     /** Observe registry changes. */
-    subscribe(listener: () => void): () => void;
+    subscribe: (listener: () => void) => () => void;
 }
 /**
  * Merge the live guide cards with every enabled descriptor's synthetic card.

@@ -40,9 +40,9 @@ import type { Context, SidebarTeamTaskMutationResult } from '../../shared/contex
 /** The Agent Teams write routes of the sidebar API. */
 export interface SidebarTeamsRoutes {
     /** Create one shared task (payload = `{ rootSessionId, ...request }`). */
-    taskCreate(payload: unknown): Promise<SidebarTeamTaskMutationResult>;
+    taskCreate: (payload: unknown) => Promise<SidebarTeamTaskMutationResult>;
     /** CAS-mutate one shared task (payload = `{ rootSessionId, ...request }`). */
-    taskUpdate(payload: unknown): Promise<SidebarTeamTaskMutationResult>;
+    taskUpdate: (payload: unknown) => Promise<SidebarTeamTaskMutationResult>;
 }
 /**
  * Build the Agent Teams write routes bound to the plugin context.

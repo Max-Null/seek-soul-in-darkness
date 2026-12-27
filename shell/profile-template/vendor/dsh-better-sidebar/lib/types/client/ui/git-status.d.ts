@@ -1,4 +1,4 @@
-import { type GitStatusResult, type SessionScope } from '../shell/api.ts';
+import type { GitStatusResult, SessionScope } from '../shell/api.ts';
 /** The semantic class of one changed path (drives the row's ink). */
 export type GitTone = 'modified' | 'added' | 'deleted' | 'untracked' | 'renamed' | 'copied' | 'conflict';
 /** One path's git state, derived from its two-letter porcelain code. */
@@ -31,11 +31,11 @@ export interface GitStatusView {
     loading: boolean;
     error: boolean;
     /** Re-read now (queued when a fetch is already in flight). */
-    refresh(): void;
+    refresh: () => void;
     /** The status of one absolute path, or undefined when clean/unknown. */
-    statusOf(absolutePath: string): GitFileStatus | undefined;
+    statusOf: (absolutePath: string) => GitFileStatus | undefined;
     /** Whether `absoluteDir` or anything under it has a change. */
-    dirHasChanges(absoluteDir: string): boolean;
+    dirHasChanges: (absoluteDir: string) => boolean;
 }
 /**
  * Subscribe to the shared git status of one session (optionally of one linked

@@ -276,9 +276,9 @@ export interface InstallNpmInput {
  * bytes/builds a tree inside the directory it is handed.
  */
 export interface InstallTransport {
-    download(input: InstallDownloadInput): Promise<void>;
-    extract(input: InstallExtractInput): Promise<void>;
-    npmInstall(input: InstallNpmInput): Promise<void>;
+    download: (input: InstallDownloadInput) => Promise<void>;
+    extract: (input: InstallExtractInput) => Promise<void>;
+    npmInstall: (input: InstallNpmInput) => Promise<void>;
 }
 /** One resolved CLI invocation. `command` is an absolute executable path. */
 export interface CliCommandRequest {
@@ -323,43 +323,39 @@ export interface CliSpawnOptions {
 }
 /** One process's readable stream. */
 export interface CliReadable {
-    on(event: 'data', listener: (chunk: string | Uint8Array) => void): unknown;
-    on(event: 'error', listener: (error: Error) => void): unknown;
+    on: ((event: 'data', listener: (chunk: string | Uint8Array) => void) => unknown) & ((event: 'error', listener: (error: Error) => void) => unknown);
     /**
      * Release the underlying pipe. Required to settle a timed-out run when a
      * surviving grandchild inherited the stream and `close` never fires.
      */
-    destroy?(): void;
+    destroy?: () => void;
 }
 /** One process's writable stdin. */
 export interface CliWritable {
-    write(chunk: string | Uint8Array): boolean;
-    end(): void;
-    on?(event: 'error', listener: (error: Error) => void): unknown;
-    /** Emitted once `end()` flushed every buffered byte to the OS pipe. */
-    on?(event: 'finish', listener: () => void): unknown;
+    write: (chunk: string | Uint8Array) => boolean;
+    end: () => void;
+    on?: ((event: 'error', listener: (error: Error) => void) => unknown) & ((event: 'finish', listener: () => void) => unknown);
     /** Release the pipe (see {@link CliReadable.destroy}). */
-    destroy?(): void;
+    destroy?: () => void;
 }
 /** The subset of node:child_process.ChildProcess the CLI runner consumes. */
 export interface CliChildProcess {
     readonly stdout: CliReadable | null;
     readonly stderr: CliReadable | null;
     readonly stdin: CliWritable | null;
-    on(event: 'error', listener: (error: Error) => void): unknown;
-    on(event: 'close', listener: (code: number | null, signal: string | null) => void): unknown;
-    kill(signal?: string): boolean;
+    on: ((event: 'error', listener: (error: Error) => void) => unknown) & ((event: 'close', listener: (code: number | null, signal: string | null) => void) => unknown);
+    kill: (signal?: string) => boolean;
 }
 /** Injectable spawn (tests pass a fake; production wraps node:child_process). */
 export type CliSpawn = (command: string, args: readonly string[], options: CliSpawnOptions) => CliChildProcess;
 /** Runner used by probes / install transports as well as source operations. */
 export interface CliRunner {
-    run(request: CliCommandRequest): Promise<CliResult>;
+    run: (request: CliCommandRequest) => Promise<CliResult>;
     /**
      * Run a JSON-producing command. Non-zero exit, empty output, truncated
      * output and malformed JSON all throw: a parse failure never becomes `[]`.
      */
-    runJson<T = JsonValue>(request: CliCommandRequest): Promise<T>;
+    runJson: <T = JsonValue>(request: CliCommandRequest) => Promise<T>;
 }
 /** A host credential reference resolved per operation (never cached/copied). */
 export interface ClueHttpCredential {
@@ -407,18 +403,18 @@ export interface ClueFetchResponse {
     readonly status: number;
     readonly statusText?: string;
     readonly headers: {
-        get(name: string): string | null;
+        get: (name: string) => string | null;
     };
     readonly body?: {
-        getReader(): {
-            read(): Promise<{
+        getReader: () => {
+            read: () => Promise<{
                 done: boolean;
                 value?: Uint8Array;
             }>;
-            cancel(): Promise<void>;
+            cancel: () => Promise<void>;
         };
     } | null;
-    text?(): Promise<string>;
+    text?: () => Promise<string>;
 }
 /** The structural fetch options this runtime sets. */
 export interface ClueFetchInit {
@@ -432,9 +428,9 @@ export interface ClueFetchInit {
 export type ClueFetch = (url: string, init: ClueFetchInit) => Promise<ClueFetchResponse>;
 /** The HTTP boundary exposed on {@link ClueRuntime}. */
 export interface ClueHttpClient {
-    request(request: ClueHttpRequest, options?: {
+    request: (request: ClueHttpRequest, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ClueHttpResult>;
+    }) => Promise<ClueHttpResult>;
 }
 /** One MCP invocation request. */
 export interface McpCallRequest {
@@ -464,11 +460,11 @@ export type McpCallResult = {
 };
 /** The DSH-MCP bridge exposed on {@link ClueRuntime}. */
 export interface ClueMcpBridge {
-    callTool(request: McpCallRequest, context: {
+    callTool: (request: McpCallRequest, context: {
         readonly caller: ClueCaller;
         readonly sessionId?: string;
         readonly signal?: AbortSignal;
-    }): Promise<McpCallResult>;
+    }) => Promise<McpCallResult>;
 }
 /** Step one: is the non-secret application configuration present? */
 export type ConnectionConfigurationState = 'unknown' | 'missing' | 'ready' | 'not-required';
@@ -524,9 +520,9 @@ export interface ConnectionAdapterContext {
     readonly signal?: AbortSignal;
     readonly now: () => string;
     /** Resolve a host credential for one operation (per call, never cached). */
-    resolveCredential(ref: string): Promise<string | undefined>;
+    resolveCredential: (ref: string) => Promise<string | undefined>;
     /** Publish an observation (normal resource requests update state this way). */
-    report(inspection: ConnectionInspection): void;
+    report: (inspection: ConnectionInspection) => void;
 }
 /** Input of `connection.connect`. */
 export interface ConnectionConnectInput {
@@ -566,18 +562,18 @@ export interface ClueConnectionDefinition {
      * Observe configuration/authorization WITHOUT an account request. The
      * runtime calls this only for an explicit status request, never on a timer.
      */
-    inspect(input: ConnectionConnectInput, context: ConnectionAdapterContext): Promise<ConnectionInspection>;
+    inspect: (input: ConnectionConnectInput, context: ConnectionAdapterContext) => Promise<ConnectionInspection>;
     /**
      * Explicit user action. Normally begins authorization; when the application
      * `configuration` is missing it may run the adapter's own setup flow and
      * answer a `missing`/`ready` inspection. The runtime projects the resulting
      * state and never invents a provider-specific configuration protocol.
      */
-    connect?(input: ConnectionConnectInput, context: ConnectionAdapterContext): Promise<ConnectionConnectStart>;
+    connect?: (input: ConnectionConnectInput, context: ConnectionAdapterContext) => Promise<ConnectionConnectStart>;
     /** Explicit user action: poll an in-flight device-code authorization. */
-    poll?(input: ConnectionPollInput, context: ConnectionAdapterContext): Promise<ConnectionPollResult>;
+    poll?: (input: ConnectionPollInput, context: ConnectionAdapterContext) => Promise<ConnectionPollResult>;
     /** Explicit user action: cancel an in-flight authorization. */
-    cancel?(input: ConnectionCancelInput, context: ConnectionAdapterContext): Promise<void>;
+    cancel?: (input: ConnectionCancelInput, context: ConnectionAdapterContext) => Promise<void>;
 }
 /** One connection as the settings UI sees it (no secrets, no handles). */
 export interface ConnectionStatusProjection {
@@ -618,61 +614,61 @@ export interface ResolvedDependency {
 }
 /** Registration + inspection + install operations of the dependency runtime. */
 export interface ClueDependenciesRuntime {
-    register(definition: ClueDependencyDefinition): () => void;
-    getDefinition(dependencyId: string): ClueDependencyDefinition | undefined;
-    getDefinitions(): readonly ClueDependencyDefinition[];
+    register: (definition: ClueDependencyDefinition) => () => void;
+    getDefinition: (dependencyId: string) => ClueDependencyDefinition | undefined;
+    getDefinitions: () => readonly ClueDependencyDefinition[];
     /** Inspect one dependency or all of them (single-flight probe cache). */
-    inspect(dependencyId?: string, options?: {
+    inspect: (dependencyId?: string, options?: {
         readonly refresh?: boolean;
         readonly signal?: AbortSignal;
-    }): Promise<readonly DependencyStatus[]>;
+    }) => Promise<readonly DependencyStatus[]>;
     /** Resolve an executable for a source operation (throws dependency-missing/incompatible). */
-    resolve(dependencyId: string, options?: {
+    resolve: (dependencyId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ResolvedDependency>;
+    }) => Promise<ResolvedDependency>;
     /** Build a fresh, expiring install plan (never starts work). */
-    plan(dependencyId: string, options?: {
+    plan: (dependencyId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallPlan>;
+    }) => Promise<DependencyInstallPlan>;
     /** Start the confirmed plan; a second start for the same dependency shares the task. */
-    start(input: {
+    start: (input: {
         readonly dependencyId: string;
         readonly planId: string;
     }, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallTask>;
+    }) => Promise<DependencyInstallTask>;
     /** The latest task per dependency (or just one dependency's latest). */
-    tasks(dependencyId?: string): readonly DependencyInstallTask[];
-    cancel(dependencyId: string, taskId?: string, options?: {
+    tasks: (dependencyId?: string) => readonly DependencyInstallTask[];
+    cancel: (dependencyId: string, taskId?: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<DependencyInstallTask>;
+    }) => Promise<DependencyInstallTask>;
     /** Explicit override: takes precedence over managed/PATH and never falls back silently. */
-    setManualPath(dependencyId: string, path: string): Promise<DependencyStatus>;
-    clearManualPath(dependencyId: string): Promise<DependencyStatus>;
+    setManualPath: (dependencyId: string, path: string) => Promise<DependencyStatus>;
+    clearManualPath: (dependencyId: string) => Promise<DependencyStatus>;
     /** Invalidate probe caches (an adapter observed a changed install). */
-    invalidate(dependencyId?: string): void;
-    dispose(): void;
+    invalidate: (dependencyId?: string) => void;
+    dispose: () => void;
 }
 /** Registration + explicit status/authorization operations of the connection runtime. */
 export interface ClueConnectionsRuntime {
-    register(definition: ClueConnectionDefinition): () => void;
-    getDefinition(connectionId: string): ClueConnectionDefinition | undefined;
-    getDefinitions(): readonly ClueConnectionDefinition[];
+    register: (definition: ClueConnectionDefinition) => () => void;
+    getDefinition: (connectionId: string) => ClueConnectionDefinition | undefined;
+    getDefinitions: () => readonly ClueConnectionDefinition[];
     /** Explicit status read; the only path that calls `inspect` (no timers). */
-    status(connectionId?: string, options?: {
+    status: (connectionId?: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<readonly ConnectionStatusProjection[]>;
-    connect(connectionId: string, options?: ConnectionConnectInput): Promise<ConnectionStatusProjection>;
+    }) => Promise<readonly ConnectionStatusProjection[]>;
+    connect: (connectionId: string, options?: ConnectionConnectInput) => Promise<ConnectionStatusProjection>;
     /** Explicit device-code poll; never scheduled by the runtime. */
-    poll(connectionId: string, options?: {
+    poll: (connectionId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ConnectionStatusProjection>;
-    cancel(connectionId: string, options?: {
+    }) => Promise<ConnectionStatusProjection>;
+    cancel: (connectionId: string, options?: {
         readonly signal?: AbortSignal;
-    }): Promise<ConnectionStatusProjection>;
+    }) => Promise<ConnectionStatusProjection>;
     /** Adapter observation from a normal resource request. */
-    report(connectionId: string, inspection: ConnectionInspection): void;
-    dispose(): void;
+    report: (connectionId: string, inspection: ConnectionInspection) => void;
+    dispose: () => void;
 }
 /** The whole S2 runtime returned by `installCluesRuntime`. */
 export interface ClueRuntime {
@@ -681,10 +677,10 @@ export interface ClueRuntime {
     readonly http: ClueHttpClient;
     readonly mcp: ClueMcpBridge;
     /** Resolve and validate before a provider gate reserves an actual process start. */
-    prepareCli(request: CliRunRequest): Promise<() => Promise<CliResult>>;
+    prepareCli: (request: CliRunRequest) => Promise<() => Promise<CliResult>>;
     /** Resolve `dependencyId`, then run it with the dependency's env allowlist. */
-    runCli(request: CliRunRequest): Promise<CliResult>;
+    runCli: (request: CliRunRequest) => Promise<CliResult>;
     /** `runCli` + strict JSON parsing (non-zero/empty/malformed/truncated → throws). */
-    runCliJson<T = JsonValue>(request: CliRunRequest): Promise<T>;
-    dispose(): void;
+    runCliJson: <T = JsonValue>(request: CliRunRequest) => Promise<T>;
+    dispose: () => void;
 }

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import type { ClueCandidate } from '../../../clues/types.ts';
-import type { BetterSidebarCluesClientFace } from '../registry.ts';
 import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts';
-import type { ClueDetailTarget } from './Detail.tsx';
+import type { BetterSidebarCluesClientFace } from '../registry.ts';
+import type { ClueDetailTarget } from './detail.tsx';
 /** Drop retained drafts (tests start from a clean browser). */
 export declare function clearClueCollectionDrafts(): void;
 /** The mutable close guard the hosted window reads. */
@@ -17,13 +17,13 @@ interface OpenClueCollectionWindowOptions {
     readonly workspaceId: string;
     /** The snapshot this instance collects; never mutated by the caller. */
     readonly targets: readonly ClueCandidate[];
-    onNotice(message: string): void;
+    onNotice: (message: string) => void;
     /** The still-uncommitted targets, after every landed write. */
-    onPendingChange?(pending: readonly ClueCandidate[]): void;
+    onPendingChange?: (pending: readonly ClueCandidate[]) => void;
     /** At least one write landed, but the batch did not fully finish. */
-    onCommitted?(): void;
+    onCommitted?: () => void;
     /** The whole batch landed and the window is closing. */
-    onAdded?(): void;
+    onAdded?: () => void;
     /** The control that opened the window (initial placement only). */
     readonly anchor?: HTMLElement | null;
 }
@@ -33,10 +33,10 @@ interface OpenClueCollectionForTargetOptions {
     readonly face: BetterSidebarCluesClientFace;
     readonly workspaceId: string;
     readonly target: ClueDetailTarget;
-    onNotice(message: string): void;
-    onPendingChange?(pending: readonly ClueCandidate[]): void;
-    onCommitted?(): void;
-    onAdded?(): void;
+    onNotice: (message: string) => void;
+    onPendingChange?: (pending: readonly ClueCandidate[]) => void;
+    onCommitted?: () => void;
+    onAdded?: () => void;
     readonly anchor?: HTMLElement | null;
 }
 /**

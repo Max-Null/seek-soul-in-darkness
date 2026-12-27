@@ -21,42 +21,52 @@
  */
 import type { ComponentType, ReactNode } from 'react';
 import type { Context } from '../shared/context-types.ts';
-import { type SidebarSnapshot, type SidebarState, type SidebarStore, type SidebarTab, type TabType } from './shell/state.ts';
-import { type BetterSidebarCluesClientFace } from './clues/registry.ts';
-import type { BetterSidebarWindowsClientFace, WindowHostController } from './windows/types.ts';
-import type { SessionScope } from './shell/api.ts';
-import type { SidebarPrefs } from '../shared/prefs-shared.ts';
 import type { EditLimitReason } from '../shared/editor-limits.ts';
-export type { BetterSidebarCluesClientFace } from './clues/registry.ts';
+import type { SidebarPrefs } from '../shared/prefs-shared.ts';
+import type { AgentCardBadgeDescriptor } from './agent-card-badges.tsx';
+import type { BetterSidebarCluesClientFace } from './clues/registry.ts';
+import type { SessionScope } from './shell/api.ts';
+import type { SidebarSnapshot, SidebarState, SidebarStore, SidebarTab, TabType } from './shell/state.ts';
+import type { BetterSidebarWindowsClientFace, WindowHostController } from './windows/types.ts';
+import { createAgentCardBadges } from './agent-card-badges.tsx';
+export type { SidebarPrefs } from '../shared/prefs-shared.ts';
+export type { AgentCardBadgeDescriptor, AgentCardBadgeProps } from './agent-card-badges.tsx';
 export type { CluesClientApi } from './clues/api.ts';
-export type { BetterSidebarWindowsClientFace, WindowBodyLayout, WindowBox, WindowContent, WindowDocumentContent, WindowHandle, WindowHostController, WindowHostSnapshot, WindowNavigation, WindowOpenOptions, WindowPage, WindowPageView, WindowSidebarAdapter, WindowSize, WindowSizePreset, WindowUpdate, WindowView, } from './windows/types.ts';
+export type { BetterSidebarCluesClientFace } from './clues/registry.ts';
+export type { SessionScope } from './shell/api.ts';
 /**
  * Public state vocabulary re-exported for consumers (type-only; the values
  * stay internal). External plugins name these types in their descriptors —
  * e.g. `dedupeKey: (tab: SidebarTab) => tab.id`, `createTab: (state: SidebarState) => …`,
  * or `badge: (…, state: SidebarState) => …`.
  */
-export type { SidebarTab, SidebarState, SidebarStore, SidebarSnapshot, SidebarDiffRef, TabType, } from './shell/state.ts';
-export type { SessionScope } from './shell/api.ts';
-export type { SidebarPrefs } from '../shared/prefs-shared.ts';
+export type { SidebarDiffRef, SidebarSnapshot, SidebarState, SidebarStore, SidebarTab, TabType, } from './shell/state.ts';
+export type { BetterSidebarWindowsClientFace, WindowBodyLayout, WindowBox, WindowContent, WindowDocumentContent, WindowHandle, WindowHostController, WindowHostSnapshot, WindowNavigation, WindowOpenOptions, WindowPage, WindowPageView, WindowSidebarAdapter, WindowSize, WindowSizePreset, WindowUpdate, WindowView, } from './windows/types.ts';
 /** The row control a declarative setting renders as in the settings popup. */
 export type SidebarSettingToggleType = 'switch' | 'text' | 'number' | 'select' | 'patterns';
 /** One option of a `type: 'select'` setting row. */
 export interface SidebarSettingSelectOption {
-    /** The value written to the setting key when this option is picked
-     *  (JSON-serializable: string / number / boolean). */
+    /**
+     * The value written to the setting key when this option is picked
+     *  (JSON-serializable: string / number / boolean).
+     */
     value: string | number | boolean;
     /** Option title (i18n friendly: string or () => string). */
     title: string | (() => string);
-    /** Option description (i18n friendly); rendered under the title in the
-     *  icon dropdown. */
+    /**
+     * Option description (i18n friendly); rendered under the title in the
+     *  icon dropdown.
+     */
     desc?: string | (() => string);
-    /** Option icon: when ANY option declares one, the dropdown renders
+    /**
+     * Option icon: when ANY option declares one, the dropdown renders
      *  big-icon option cards and the closed control shows the selected
-     *  option's icon too; without icons both are a single line of text. */
+     *  option's icon too; without icons both are a single line of text.
+     */
     icon?: ReactNode | ((size: number) => ReactNode);
 }
-/** One declarative setting of a tab/viewer, rendered as a nested row in the
+/**
+ * One declarative setting of a tab/viewer, rendered as a nested row in the
  *  Side card settings page (e.g. the Subagent page's "auto-open when a
  *  subagent appears" switch, or the terminal's custom font rows). `type`
  *  selects the control: 'switch' (default) renders the custom switch,
@@ -66,7 +76,8 @@ export interface SidebarSettingSelectOption {
  *  the array of picked values and defaults to false), 'patterns' an
  *  editable string list (chips with a remove button + an add input) that
  *  commits the whole `string[]` value — the setting key must hold a string
- *  array (the editor's `explorerExclude` glob list uses it). */
+ *  array (the editor's `explorerExclude` glob list uses it).
+ */
 export interface SidebarSettingToggle {
     /** The SidebarPrefs field this toggle reads and writes ('autoOpenSubagent'). */
     key: string;
@@ -88,8 +99,10 @@ export interface SidebarSettingToggle {
     unit?: string;
     /** Options of a `type: 'select'` row. */
     options?: readonly SidebarSettingSelectOption[];
-    /** Whether a `type: 'select'` row allows picking several options (the
-     *  stored value is then an array of option values); defaults to false. */
+    /**
+     * Whether a `type: 'select'` row allows picking several options (the
+     *  stored value is then an array of option values); defaults to false.
+     */
     multi?: boolean;
     /**
      * The value the row SHOWS (and the feature acts on) before the user ever
@@ -119,9 +132,9 @@ export interface SidebarSettingsRenderProps {
     /** This descriptor's own persisted settings blob (from `pluginSettings[id]`). */
     pluginSettings: Record<string, unknown>;
     /** Persist one plugin-owned setting of this descriptor. */
-    updatePluginSetting(key: string, value: unknown): void;
+    updatePluginSetting: (key: string, value: unknown) => void;
     /** Close the settings popup. */
-    close(): void;
+    close: () => void;
 }
 /** Declarative settings of one registered tab or file viewer. */
 export interface SidebarSettingsDeclaration {
@@ -163,8 +176,10 @@ export interface TabComponentProps {
     revealed?: string[];
     onToggleDir?: (path: string) => void;
     onReferenceFile?: (path: string, isDir: boolean) => void;
-    /** Append the row's absolute path to the composer draft (the explorer's
-     *  "add to conversation" row; absent → that row is not rendered). */
+    /**
+     * Append the row's absolute path to the composer draft (the explorer's
+     *  "add to conversation" row; absent → that row is not rendered).
+     */
     onAddToConversation?: (path: string, isDir: boolean) => void;
     onOpenFile?: (path: string) => void;
     onOpenDiff?: (tab: SidebarTab) => void;
@@ -328,28 +343,36 @@ export interface FileViewerProps {
     title: string;
     /** The matching descriptor's id (`'code'`, `'my-plugin:csv'`). */
     viewerId: string;
-    /** The 1-based line the tab's file reference named, when it carried one
+    /**
+     * The 1-based line the tab's file reference named, when it carried one
      *  (`a/b.c#L131`, `a/b.c:131` — see #826). A viewer that renders text
      *  positions the reader there once, on arrival; every other viewer ignores
-     *  it. Absent on an ordinary open. */
+     *  it. Absent on an ordinary open.
+     */
     line?: number;
-    /** The last 1-based line of the landing RANGE, with {@link
+    /**
+     * The last 1-based line of the landing RANGE, with {@link
      *  FileViewerProps.line} — a quote chip's click-through carries the quoted
      *  span, and the text viewer flashes `line..lineEnd` so the span is visible
      *  at a glance rather than a caret somewhere. It rides the plugin's own
      *  side channel (`line-target.ts`), not the host's resource parameters,
-     *  which declare `line` only. Absent = a single-line landing. */
+     *  which declare `line` only. Absent = a single-line landing.
+     */
     lineEnd?: number;
-    /** The viewer reports that it has APPLIED the `line` it was handed (or that
+    /**
+     * The viewer reports that it has APPLIED the `line` it was handed (or that
      *  the line does not apply to it), and the host stops handing it out: the
      *  line is one navigation, not a mode of the file. The host has to own that
      *  memory — a reload remounts the viewer, so a viewer that only remembers
      *  the line inside itself would receive it again after every refresh (for
      *  markdown/html that means re-forcing the editor open, and the reader could
-     *  never return to preview). Optional: absent means "keep handing it out". */
+     *  never return to preview). Optional: absent means "keep handing it out".
+     */
     onLineConsumed?: () => void;
-    /** fsRead text content (fetchStrategy='fsRead'). Absent when the file is
-     *  above the editable threshold — see {@link largeFile}. */
+    /**
+     * fsRead text content (fetchStrategy='fsRead'). Absent when the file is
+     *  above the editable threshold — see {@link largeFile}.
+     */
     content?: string;
     /** The file's size in bytes, as the host measured it for this read. */
     size?: number;
@@ -365,57 +388,79 @@ export interface FileViewerProps {
         size: number;
         reason?: EditLimitReason;
     };
-    /** Last-modified time (ms) of the loaded bytes — the built-in text editor's
+    /**
+     * Last-modified time (ms) of the loaded bytes — the built-in text editor's
      *  save baseline (a file that changed on disk since refuses the write).
-     *  Absent for viewers/loads that carry no baseline. */
+     *  Absent for viewers/loads that carry no baseline.
+     */
     mtimeMs?: number;
     /** mediaUrl for the path (fetchStrategy='mediaUrl'). */
     mediaUrl?: string;
     /** custom load() return value (fetchStrategy='custom'). */
     customData?: unknown;
-    /** Internal (built-in text editor): 'host' asks the viewer to skip its own
+    /**
+     * Internal (built-in text editor): 'host' asks the viewer to skip its own
      *  toolbar row — the editor host's merged-mode header renders it instead,
      *  fed through the two callbacks below. Viewers that ignore these fields
-     *  render exactly as before. */
+     *  render exactly as before.
+     */
     toolbar?: 'self' | 'host';
-    /** Internal: whether this tab is the ACTIVE one with its panel open. Native
+    /**
+     * Internal: whether this tab is the ACTIVE one with its panel open. Native
      *  tabs stay mounted while parked, so an over-limit preview must know to
-     *  stop reading pages for a tab nobody is looking at. Absent = visible. */
+     *  stop reading pages for a tab nobody is looking at. Absent = visible.
+     */
     visible?: boolean;
     /** Internal: the viewer reports its toolbar state (mode/dirty/save). */
     onToolbarState?: (state: EditorToolbarState) => void;
-    /** Internal: the viewer registers its toolbar commands on mount (null on
-     *  unmount). */
+    /**
+     * Internal: the viewer registers its toolbar commands on mount (null on
+     *  unmount).
+     */
     onToolbarControls?: (controls: EditorToolbarControls | null) => void;
     /** Internal: reload the file from disk (the save-conflict banner's action). */
     onReload?: () => void;
 }
+/**
+ * Which surface a text editor shows: the rendered preview, the raw source
+ * editor, or `live` — the editor with markdown rendered in place (headings,
+ * emphasis, quotes, lists, tables, task boxes) and the syntax marks revealed
+ * only on the lines the caret touches.
+ */
+export type EditorViewMode = 'preview' | 'edit' | 'live';
 /** The toolbar state a text editor reports to the host's merged-mode header. */
 export interface EditorToolbarState {
     /** Whether the preview/edit mode toggle applies (markdown / html / jsonl). */
     modes: boolean;
-    mode: 'preview' | 'edit';
+    mode: EditorViewMode;
+    /**
+     * Whether `live` is offered: markdown rendered in place, only when the
+     *  document is editable.
+     */
+    live?: boolean;
     dirty: boolean;
     /** Whether saving applies (an editable document was loaded). */
     editable: boolean;
-    /** Whether the viewer is showing the read-only paged preview for an
+    /**
+     * Whether the viewer is showing the read-only paged preview for an
      *  over-limit file. Nothing can be edited or saved in that state, so the
      *  header drops the save button and the viewer's own notice carries the
-     *  size and the download escape hatch. */
+     *  size and the download escape hatch.
+     */
     largeFile?: boolean;
     saveState: 'idle' | 'saving' | 'saved' | 'failed';
 }
 /** The commands the host's merged-mode header sends back to the viewer. */
 export interface EditorToolbarControls {
-    setMode(mode: 'preview' | 'edit'): void;
-    save(): void;
+    setMode: (mode: EditorViewMode) => void;
+    save: () => void;
     /**
      * Open the viewer's find panel (the header's magnifier). OPTIONAL: a viewer
      * with no find surface omits it, and the host renders no find button. The
      * built-in text editor flips a markdown/html/jsonl preview to edit first,
      * because the panel lives in the CodeMirror surface (issue #1214).
      */
-    search?(): void;
+    search?: () => void;
 }
 /** Describes one file previewer (builtins register themselves too). */
 export interface FileViewerDescriptor {
@@ -435,8 +480,10 @@ export interface FileViewerDescriptor {
      * is consulted before its `exts` (per-descriptor, in priority order).
      */
     detect?: (path: string, head: Uint8Array) => boolean;
-    /** fetchStrategy='custom' loader. `signal` (v0.12.0+) aborts on viewer
-     *  teardown / re-match; loaders that ignore it keep working. */
+    /**
+     * fetchStrategy='custom' loader. `signal` (v0.12.0+) aborts on viewer
+     *  teardown / re-match; loaders that ignore it keep working.
+     */
     load?: (path: string, scope: SessionScope, signal?: AbortSignal) => Promise<unknown>;
     /**
      * Declarative settings shown in the Side card settings page: every
@@ -638,8 +685,10 @@ export interface TreeToolbarActionContext {
 export interface TreeToolbarActionDescriptor {
     /** Unique id (`'my-plugin:run'`). Re-registering the same id throws. */
     id: string;
-    /** Button label: the accessible name and the default tooltip (i18n-friendly:
-     * string or a thunk). The row is icon-only, so this is never painted. */
+    /**
+     * Button label: the accessible name and the default tooltip (i18n-friendly:
+     * string or a thunk). The row is icon-only, so this is never painted.
+     */
     label: string | ((context: TreeToolbarActionContext) => string);
     /** Tooltip / accessible name; defaults to the label. */
     title?: string | ((context: TreeToolbarActionContext) => string);
@@ -799,24 +848,34 @@ export interface NativeTabParams {
  * invisible to the store, so this is the only handle on its open files.
  */
 export interface NativePathTab {
-    /** The SEAT session the tab is drawn in (native tab ids restart per session,
-     *  so this is what tells two same-numbered tabs apart). */
+    /**
+     * The SEAT session the tab is drawn in (native tab ids restart per session,
+     *  so this is what tells two same-numbered tabs apart).
+     */
     sessionId: string;
-    /** The session the tab's CONTENT belongs to — the `scope.sessionId` its
-     *  editor runs with. */
+    /**
+     * The session the tab's CONTENT belongs to — the `scope.sessionId` its
+     *  editor runs with.
+     */
     scopeSessionId: string;
-    /** That session's workspace root, for resolving `path` when the address
-     *  stored it workspace-relative (a chat link does). */
+    /**
+     * That session's workspace root, for resolving `path` when the address
+     *  stored it workspace-relative (a chat link does).
+     */
     cwd: string | undefined;
     /** The native tab id. */
     id: string;
-    /** The path the tab is bound to — a file path, or a browser tab's address
-     *  (a url seed is stored on the same field). */
+    /**
+     * The path the tab is bound to — a file path, or a browser tab's address
+     *  (a url seed is stored on the same field).
+     */
     path: string;
-    /** The chip's current title. The rename reconciliation reads it to tell a
+    /**
+     * The chip's current title. The rename reconciliation reads it to tell a
      *  title the tree DERIVED from the file name (the basename it wrote on open)
      *  from one its author chose — a model-driven open names its own title, and
-     *  that is not the tree's to rewrite. */
+     *  that is not the tree's to rewrite.
+     */
     title: string;
 }
 /**
@@ -827,11 +886,11 @@ export interface NativePathTab {
  * plugin's own vocabulary while the content lands natively. Without it the
  * service writes into the plugin's own layout (the pre-0.1.5 behavior, which
  * the bottom workbench still uses).
- * @internal Not part of the consumer contract.
+ * @internal
  */
 export interface SidebarSurface {
     /** Open a page type in one session's native surface. */
-    openTab(input: {
+    openTab: (input: {
         sessionId: string;
         kind: string;
         params: NativeTabParams;
@@ -840,35 +899,35 @@ export interface SidebarSurface {
         reveal?: boolean;
         reuseTab?: () => boolean;
         matchTab?: (tab: SidebarTab) => boolean;
-    }): void;
+    }) => void;
     /** Find a bound occurrence across live and saved native layouts. */
-    findTab?(sessionId: string, kind: string, match: (tab: SidebarTab) => boolean): string | undefined;
+    findTab?: (sessionId: string, kind: string, match: (tab: SidebarTab) => boolean) => string | undefined;
     /** Open a resource address in one session's native surface. */
-    openResource(input: {
+    openResource: (input: {
         sessionId: string;
         address: string;
         line?: number;
         revealIfOpened: boolean;
         preferNewPane?: boolean;
-    }): void;
+    }) => void;
     /** The file address of one path (the native surface owns the grammar). */
-    fileAddress(sessionId: string, cwd: string | undefined, path: string): string;
+    fileAddress: (sessionId: string, cwd: string | undefined, path: string) => string;
     /**
      * The plugin tab type one native tab id belongs to, or undefined when this
      * session has no such tab. Used to clear the unread dot when an activation
      * lands on the native surface — the service cannot see the native records
      * itself, and a tab id is not a type.
      */
-    tabTypeOf?(sessionId: string, tabId: string): string | undefined;
+    tabTypeOf?: (sessionId: string, tabId: string) => string | undefined;
     /**
      * Every native tab bound to a path. The file tree's rename/delete
      * reconciliation walks BOTH tab spaces — the bottom workbench's splits come
      * from the store, and the right column exists only here. A surface that
      * cannot enumerate them omits this.
      */
-    pathTabs?(): NativePathTab[];
+    pathTabs?: () => NativePathTab[];
     /** Close one native tab; the closed record's type/title/meta, or undefined when the id is not native. */
-    close(sessionId: string, tabId: string): {
+    close: (sessionId: string, tabId: string) => {
         type: string;
         title: string;
         meta?: unknown;
@@ -880,23 +939,25 @@ export interface SidebarSurface {
      * (`keepMounted`), so a caller that knows its session should pass it.
      * Omitted, the id resolves against the mounted seat.
      */
-    update(tabId: string, patch: {
+    update: (tabId: string, patch: {
         title?: string;
         path?: string;
         meta?: unknown;
-    }, sessionId?: string): boolean;
+    }, sessionId?: string) => boolean;
     /** Focus a native tab through the host controller; false when it is not native (same `sessionId` rule as `update`). */
-    activate(tabId: string, sessionId?: string): boolean;
+    activate: (tabId: string, sessionId?: string) => boolean;
     /** Whether a tab id belongs to the native surface (same `sessionId` rule as `update`). */
-    has(tabId: string, sessionId?: string): boolean;
+    has: (tabId: string, sessionId?: string) => boolean;
 }
 /**
  * The registry service published as `ctx.betterSidebar`.
  */
 export interface BetterSidebarService {
-    registerTab(descriptor: TabDescriptor): () => void;
-    registerFileViewer(descriptor: FileViewerDescriptor): () => void;
-    registerFileIcon(descriptor: FileIconDescriptor): () => void;
+    /** Contribute inline content beside built-in Tasks agent badges. */
+    registerAgentCardBadge: (descriptor: AgentCardBadgeDescriptor) => () => void;
+    registerTab: (descriptor: TabDescriptor) => () => void;
+    registerFileViewer: (descriptor: FileViewerDescriptor) => () => void;
+    registerFileIcon: (descriptor: FileIconDescriptor) => () => void;
     /**
      * Contribute an action to the file tree's row menu (feature `fileActions`).
      * Menu items appear in `order` (then registration) order, after the
@@ -904,37 +965,37 @@ export interface BetterSidebarService {
      * owns; `row: true` also puts a hover button on the row next to the
      * reference button. The registration is disposed with the plugin fiber.
      */
-    registerFileAction(descriptor: FileActionDescriptor): () => void;
+    registerFileAction: (descriptor: FileActionDescriptor) => () => void;
     /**
      * Contribute a button to the editor's header (feature `tabActions`).
      * Buttons appear right of the built-in controls, in `order` (then
      * registration) order. The registration is disposed with the plugin fiber.
      */
-    registerTabAction(descriptor: TabActionDescriptor): () => void;
+    registerTabAction: (descriptor: TabActionDescriptor) => () => void;
     /**
      * Contribute a button to the file tree's search / refresh / sort / upload
      * row (feature `treeToolbarActions`). Buttons appear after the built-in
      * upload controls, in `order` (then registration) order. The registration
      * is disposed with the plugin fiber.
      */
-    registerTreeToolbarAction(descriptor: TreeToolbarActionDescriptor): () => void;
+    registerTreeToolbarAction: (descriptor: TreeToolbarActionDescriptor) => () => void;
     /**
      * Contribute a component docked under the file list (feature `treeDocks`):
      * below the tree, above the upload overlay, in `order` (then registration)
      * order. The registration is disposed with the plugin fiber.
      */
-    registerTreeDock(descriptor: TreeDockDescriptor): () => void;
-    getTabs(): readonly TabDescriptor[];
-    getFileViewers(): readonly FileViewerDescriptor[];
-    getFileIcons(): readonly FileIconDescriptor[];
+    registerTreeDock: (descriptor: TreeDockDescriptor) => () => void;
+    getTabs: () => readonly TabDescriptor[];
+    getFileViewers: () => readonly FileViewerDescriptor[];
+    getFileIcons: () => readonly FileIconDescriptor[];
     /** Every registered file action, in the order the tree renders them. */
-    getFileActions(): readonly FileActionDescriptor[];
+    getFileActions: () => readonly FileActionDescriptor[];
     /** Every registered tab action, in the order the header renders them. */
-    getTabActions(): readonly TabActionDescriptor[];
+    getTabActions: () => readonly TabActionDescriptor[];
     /** Every registered tree toolbar action, in the order the tree renders them. */
-    getTreeToolbarActions(): readonly TreeToolbarActionDescriptor[];
+    getTreeToolbarActions: () => readonly TreeToolbarActionDescriptor[];
     /** Every registered tree dock, in the order the tree stacks them. */
-    getTreeDocks(): readonly TreeDockDescriptor[];
+    getTreeDocks: () => readonly TreeDockDescriptor[];
     /**
      * Find a SPECIFIC registered file icon for a path (priority desc, then
      * registration order): a `names` match first, then an `exts` match.
@@ -943,7 +1004,7 @@ export interface BetterSidebarService {
      * claim this exact name or extension". Consumers should prefer
      * `fileIcon`/`folderIcon`, which run the whole fallback chain.
      */
-    matchFileIcon(path: string): FileIconDescriptor | undefined;
+    matchFileIcon: (path: string) => FileIconDescriptor | undefined;
     /**
      * Find the registered icon for DIRECTORY rows (priority desc, then
      * registration order): a `folderNames` match on `name` first (pass the
@@ -951,7 +1012,7 @@ export interface BetterSidebarService {
      * exts by `open`. Undefined = fall back to the built-in VSCodicons folder
      * glyphs.
      */
-    matchFolderIcon(open: boolean, name?: string): FileIconDescriptor | undefined;
+    matchFolderIcon: (open: boolean, name?: string) => FileIconDescriptor | undefined;
     /**
      * The authoritative FILE icon for a path (feature `fileIcons`), running
      * the whole chain with per-factory crash isolation:
@@ -965,7 +1026,7 @@ export interface BetterSidebarService {
      * A throwing factory is logged (console.error) and skipped — the caller
      * always gets a valid ReactNode.
      */
-    fileIcon(path: string, size: number): ReactNode;
+    fileIcon: (path: string, size: number) => ReactNode;
     /**
      * The authoritative DIRECTORY icon for a tree row: the registered
      * `folderNames`/`'folder'`/`'folder-open'` icon (priority desc), else the
@@ -974,9 +1035,9 @@ export interface BetterSidebarService {
      * so one descriptor can render both states. Same crash isolation as
      * `fileIcon`.
      */
-    folderIcon(path: string, open: boolean, size: number): ReactNode;
+    folderIcon: (path: string, open: boolean, size: number) => ReactNode;
     /** Find a tab descriptor by id (undefined if not registered). */
-    getTab(id: string): TabDescriptor | undefined;
+    getTab: (id: string) => TabDescriptor | undefined;
     /**
      * Whether a tab type is enabled in the side card prefs. An absent
      * `tabsEnabled[id]` entry means enabled — only an explicit `false`
@@ -990,14 +1051,14 @@ export interface BetterSidebarService {
      * ignored rather than honoured so a value written by an older build cannot
      * keep silently refusing those opens (#1009).
      */
-    isTabEnabled(id: string): boolean;
+    isTabEnabled: (id: string) => boolean;
     /** Whether a file viewer is enabled (absent `viewersEnabled[id]` = enabled). */
-    isViewerEnabled(id: string): boolean;
+    isViewerEnabled: (id: string) => boolean;
     /**
      * Find a file viewer for a path (priority desc; detect first, then exts).
      * Disabled viewers are skipped, so files fall through to the next match.
      */
-    matchFileViewer(path: string, head?: Uint8Array): FileViewerDescriptor | undefined;
+    matchFileViewer: (path: string, head?: Uint8Array) => FileViewerDescriptor | undefined;
     /**
      * Open a tab (used by external tabs and the + menu). `title` overrides
      * the descriptor's title when given (the editor tab shows the file name);
@@ -1020,7 +1081,7 @@ export interface BetterSidebarService {
      * Note: `available` gates the + menu's disabled state only — it does NOT
      * refuse `openTab` (only the settings disable switch does).
      */
-    openTab(seed: OpenTabSeed, scope?: SessionScope): void;
+    openTab: (seed: OpenTabSeed, scope?: SessionScope) => void;
     /**
      * Close a tab by id (fires descriptor.onClose). An unknown tab id is a
      * strict no-op (no state churn, no callbacks). `scope` (v0.12.0+) rides
@@ -1032,11 +1093,11 @@ export interface BetterSidebarService {
      * no notify), which is how the file tree's delete reconciliation reaches a
      * background conversation's pages. Without a scope nothing changes.
      */
-    closeTab(tabId: string, scope?: SessionScope): void;
+    closeTab: (tabId: string, scope?: SessionScope) => void;
     /** Test membership before binding an asynchronous result to a tab. */
-    hasTab?(tabId: string, sessionId: string): boolean;
+    hasTab?: (tabId: string, sessionId: string) => boolean;
     /** Subscribe to registry changes (register/dispose). */
-    subscribe(listener: () => void): () => void;
+    subscribe: (listener: () => void) => () => void;
     /**
      * Clue collection extension face (S1): client renderers for clue sources,
      * the source enable / @ preference semantics, and the typed `clues.*`
@@ -1069,9 +1130,9 @@ export interface BetterSidebarService {
      * geometry, open tabs, expansions), and the side card prefs (v0.12.0+).
      * `state`/`sessionId` are undefined until a session becomes active.
      */
-    getSnapshot(): SidebarSnapshot;
+    getSnapshot: () => SidebarSnapshot;
     /** Subscribe to snapshot changes (session switch, state changes, prefs changes). Returns the disposer. */
-    subscribeState(listener: () => void): () => void;
+    subscribeState: (listener: () => void) => () => void;
     /**
      * Update the display fields of one open tab (title / path / meta) without
      * re-opening it; a missing tab id is a no-op. `sessionId` names the seat
@@ -1090,27 +1151,27 @@ export interface BetterSidebarService {
      * resolving them against the active session. The active session keeps the
      * publishing path, and an omitted `sessionId` behaves exactly as before.
      */
-    updateTab(tabId: string, patch: {
+    updateTab: (tabId: string, patch: {
         title?: string;
         path?: string;
         meta?: unknown;
-    }, sessionId?: string): void;
+    }, sessionId?: string) => void;
     /**
      * Activate an open tab (the tab-bar activation path; fires
      * descriptor.onActivate). An unknown tab id is a strict no-op. `scope`
      * (v0.12.0+) rides to the callback like `closeTab`'s.
      */
-    activateTab(tabId: string, scope?: SessionScope): void;
+    activateTab: (tabId: string, scope?: SessionScope) => void;
     /**
      * Open a file in the sidebar editor of `scope`'s session (title defaults to
      * the file name). `options.line` lands the viewer on that 1-based source
      * line (a quote chip's click-through); `options.lineEnd` extends the
      * landing flash through that line, so the quoted span reads at a glance.
      */
-    openFile(scope: SessionScope, path: string, title?: string, options?: {
+    openFile: (scope: SessionScope, path: string, title?: string, options?: {
         line?: number;
         lineEnd?: number;
-    }): void;
+    }) => void;
     /**
      * Resolve one of the plugin's own host routes (`sidebar/api/fs.read`) into
      * an absolute URL the page can fetch even when the GUI is served under a
@@ -1121,7 +1182,7 @@ export interface BetterSidebarService {
      * prefix and 404s (and a desktop shell's `dsh-app://` origin is not
      * reachable at all). `path` is taken with or without a leading slash.
      */
-    hostRouteUrl(path: string): string;
+    hostRouteUrl: (path: string) => string;
     /**
      * Retire one session's "new page" dot for a tab type — the reader just
      * looked at that page. A type that is not marked is a strict no-op, so a
@@ -1133,19 +1194,19 @@ export interface BetterSidebarService {
      * bottom workbench retires its marks through {@link activateTab} instead
      * (a click there IS an activation), so the native chip is the caller.
      */
-    clearUnread(type: TabType, sessionId: string): void;
+    clearUnread: (type: TabType, sessionId: string) => void;
     /**
      * Install (or clear) the native right-Sidebar write face.
-     * @internal Called once by the client half; not part of the consumer API.
+     * @internal
      */
-    setSurface(surface: SidebarSurface | undefined): void;
+    setSurface: (surface: SidebarSurface | undefined) => void;
     /**
      * Every native tab bound to a path (empty when no native surface is
      * installed).
-     * @internal The file tree's rename/delete reconciliation; not part of the
+     * @internal
      * consumer API.
      */
-    nativePathTabs(): NativePathTab[];
+    nativePathTabs: () => NativePathTab[];
 }
 /**
  * The activation-internal view of the service: the client half (index.tsx)
@@ -1154,6 +1215,7 @@ export interface BetterSidebarService {
  * @internal
  */
 export interface BetterSidebarServiceHost extends BetterSidebarService {
+    readonly agentCardBadges: ReturnType<typeof createAgentCardBadges>;
     /** The same controller as `windows`, with the activation-internal members. */
     readonly windowHost: WindowHostController;
 }
@@ -1174,7 +1236,7 @@ export declare function matchUrlTarget(tabs: readonly TabDescriptor[], url: URL)
  * The plugin version this service instance reports. Keep in lockstep with
  * `package.json`'s version — `tests/service.spec.ts` asserts the pair.
  */
-export declare const SIDEBAR_SERVICE_VERSION = "0.35.1";
+export declare const SIDEBAR_SERVICE_VERSION = "0.36.0";
 /**
  * Monotonic capability list consumers use to gate new API usage (features
  * are never removed). Each string names a v0.12.0+ capability:
@@ -1219,12 +1281,14 @@ export declare const SIDEBAR_SERVICE_VERSION = "0.35.1";
  * - 'treeDocks' (v0.33.0): registerTreeDock/getTreeDocks — external
  *   components docked under the file list (below the tree, above the upload
  *   overlay), mounted with `(sessionId, root, visible)`.
+ * - 'agentCardBadges': registerAgentCardBadge — inline badge content on
+ *   real session cards in the Tasks graph and tree.
  *
  * v0.19.0 REMOVED 'floatWindows': the free-window feature is gone (DSH 0.1.5
  * owns the right column, so the plugin keeps only its bottom workbench).
  * Consumers must not gate on it any more.
  */
-export declare const SIDEBAR_FEATURES: readonly ["badge", "tabLifecycle", "updateTab", "openFile", "targetedOpen", "stateSubscription", "tabMeta", "pluginSettings", "urlTarget", "settingSelect", "fileIcons", "rightActions", "settingPatterns", "hostRouteUrl", "fileActions", "tabActions", "clues", "windowHost", "treeToolbarActions", "treeDocks"];
+export declare const SIDEBAR_FEATURES: readonly ["badge", "tabLifecycle", "updateTab", "openFile", "targetedOpen", "stateSubscription", "tabMeta", "pluginSettings", "urlTarget", "settingSelect", "fileIcons", "rightActions", "settingPatterns", "hostRouteUrl", "fileActions", "tabActions", "clues", "windowHost", "treeToolbarActions", "treeDocks", "agentCardBadges"];
 /**
  * Create one BetterSidebar service bound to a store. The service owns the
  * tab/viewer registries (Map + listener set) and proxies openTab/closeTab

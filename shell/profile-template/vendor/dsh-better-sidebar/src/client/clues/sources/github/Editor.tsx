@@ -1,3 +1,10 @@
+import type { MarkdownPathImages } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { KeyboardEvent, ReactNode } from 'react'
+import type {
+  ClueFormatRenderer,
+  ClueFormatRendererProps,
+  JsonValue,
+} from '../../../../clues/types.ts'
 /**
  * The GitHub `text/markdown` renderer (S3 client half).
  *
@@ -29,18 +36,12 @@
  * renderer never saves by itself (`onSave`, when wired, is exposed on
  * Ctrl/Cmd+Enter and remains the caller's source-owned write path).
  */
-import { createElement, type KeyboardEvent, type ReactNode } from 'react'
-import type { MarkdownPathImages } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {
-  ClueFormatRenderer,
-  ClueFormatRendererProps,
-  JsonValue,
-} from '../../../../clues/types.ts'
+import { createElement } from 'react'
 import { kindOfSourceId } from '../../../../clues/sources/github/ids.ts'
-import { TextDocumentContent } from '../../../windows/format-content.tsx'
-import windowsCss from '../../../windows/windows.module.css'
 import { t } from '../../../locales/index.ts'
 import { TextArea, TextInput } from '../../../ui/index.ts'
+import { TextDocumentContent } from '../../../windows/format-content.tsx'
+import windowsCss from '../../../windows/windows.module.css'
 import css from './github.module.css'
 
 /** Whether one source id is one of the built-in GitHub sources. */
@@ -50,41 +51,55 @@ export function isGithubSource(sourceId: string): boolean {
 
 /** The plain-object view of one document payload. */
 function recordOf(data: JsonValue): Record<string, JsonValue> | undefined {
-  if (data === null || typeof data !== 'object' || Array.isArray(data)) return undefined
+  if (data === null || typeof data !== 'object' || Array.isArray(data))
+    return undefined
   return data as Record<string, JsonValue>
 }
 
 /** The single `text` field S6's built-in carrier understands. */
 function textOf(data: JsonValue): string | undefined {
-  if (typeof data === 'string') return data
+  if (typeof data === 'string')
+    return data
   const record = recordOf(data)
-  return typeof record?.text === 'string' ? record.text : undefined
+  return typeof record?.text === 'string'
+    ? record.text
+    : undefined
 }
 
 /** Replace the text field without dropping any other source-owned field. */
 function withText(data: JsonValue, text: string): JsonValue {
   const record = recordOf(data)
-  return record === undefined ? { text } : { ...record, text }
+  return record === undefined
+    ? { text }
+    : { ...record, text }
 }
 
 /** The GitHub title/body pair, when this payload has one. */
-function titleBodyOf(data: JsonValue): { title: string; body: string } | undefined {
+function titleBodyOf(data: JsonValue): { title: string, body: string } | undefined {
   const record = recordOf(data)
-  if (record === undefined) return undefined
-  if (typeof record.title !== 'string' || typeof record.body !== 'string') return undefined
+  if (record === undefined)
+    return undefined
+  if (typeof record.title !== 'string' || typeof record.body !== 'string')
+    return undefined
   return { title: record.title, body: record.body }
 }
 
 /** Copy the source data and apply one title/body edit. */
-function withFields(data: JsonValue, patch: { readonly title?: string; readonly body?: string }): JsonValue {
-  return { ...(recordOf(data) ?? {}), ...patch }
+function withFields(data: JsonValue, patch: { readonly title?: string, readonly body?: string }): JsonValue {
+  return {
+    ...(recordOf(data) ?? {}),
+    ...patch,
+  }
 }
 
 /** The source-owned read-only marker (or undefined when editable). */
 function sourceReadOnly(data: JsonValue): { reason?: string } | undefined {
   const record = recordOf(data)
-  if (record?.readOnly !== true) return undefined
-  return typeof record.readOnlyReason === 'string' ? { reason: record.readOnlyReason } : {}
+  if (record?.readOnly !== true)
+    return undefined
+  return typeof record.readOnlyReason === 'string'
+    ? { reason: record.readOnlyReason }
+    : {}
 }
 
 /** Localized explanation of a source-owned read-only reason code. */
@@ -116,7 +131,9 @@ function readOnlySurface(
       data-github-document
       data-github-read-only
       data-github-read-only-reason={reason ?? 'read-only'}
-      {...(embedded ? { 'data-github-embedded': '' } : {})}
+      {...(embedded
+        ? { 'data-github-embedded': '' }
+        : {})}
     >
       {/* The detail chrome already shows the window title and the host badge;
           a source-locked document STILL shows why the source refused writes. */}
@@ -140,8 +157,10 @@ function editableSurface(
   onSave: (() => void) | undefined,
 ): ReactNode {
   const saveOnKey = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
-    if (event.key !== 'Enter' || (!event.metaKey && !event.ctrlKey)) return
-    if (saving || onSave === undefined) return
+    if (event.key !== 'Enter' || (!event.metaKey && !event.ctrlKey))
+      return
+    if (saving || onSave === undefined)
+      return
     event.preventDefault()
     onSave()
   }
@@ -177,7 +196,7 @@ function editableSurface(
  */
 export const githubMarkdownRenderer: ClueFormatRenderer = (props: ClueFormatRendererProps): ReactNode => {
   const { sourceId, format, document, readOnly, saving, onChange, onSave } = props
-  const { embedded = false, pathImages } = props as ClueFormatRendererProps & { readonly embedded?: boolean; readonly pathImages?: MarkdownPathImages }
+  const { embedded = false, pathImages } = props as ClueFormatRendererProps & { readonly embedded?: boolean, readonly pathImages?: MarkdownPathImages }
   const data = document.data
   if (!isGithubSource(sourceId)) {
     return (

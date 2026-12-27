@@ -27,9 +27,9 @@ export interface FrameLoopOptions {
 }
 export interface FrameLoop {
     /** Arm the loop, or re-arm it after {@link FrameLoop.stop}; idempotent. */
-    start(): void;
+    start: () => void;
     /** Cancel the pending frame; idempotent, and safe before {@link FrameLoop.start}. */
-    stop(): void;
+    stop: () => void;
     /** Whether a frame is armed right now (false again once the loop stopped itself). */
     readonly running: boolean;
 }

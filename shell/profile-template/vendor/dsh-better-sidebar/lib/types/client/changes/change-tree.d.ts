@@ -13,9 +13,11 @@
  * the renderer only walks the result.
  */
 import type { GitLineCounts, GitStatusEntry } from '../shell/api.ts';
-import { type GitFileStatus } from '../ui/index.ts';
-/** Which band's reading a tree carries: the index side or the worktree side.
- *  Named after `GitStatusEntry`'s own fields so `entry[side]` is the reading. */
+import type { GitFileStatus } from '../ui/index.ts';
+/**
+ * Which band's reading a tree carries: the index side or the worktree side.
+ *  Named after `GitStatusEntry`'s own fields so `entry[side]` is the reading.
+ */
 export type ChangeSide = 'staged' | 'unstaged';
 /** One changed file (a leaf), carrying its porcelain status. */
 export interface ChangeFile {
@@ -25,18 +27,22 @@ export interface ChangeFile {
     /** The repo-relative path exactly as git reported it (the row's identity). */
     path: string;
     status: GitFileStatus;
-    /** THIS GROUP's line counts for the path (#131) — the index side inside the
+    /**
+     * THIS GROUP's line counts for the path (#131) — the index side inside the
      *  staged group, the worktree side inside the unstaged one, so a path changed
      *  on both sides lands in both groups with a reading of its own each. Absent
      *  when git has no numstat row for the path on this side — untracked files
-     *  never have one. */
+     *  never have one.
+     */
     counts?: GitLineCounts;
 }
 /** One directory row: its children plus the number of changed files beneath. */
 export interface ChangeDir {
     kind: 'dir';
-    /** The sort label: one segment, or the compressed chain ('src/client').
-     *  The ROW renders `path`; this stays the ordering key. */
+    /**
+     * The sort label: one segment, or the compressed chain ('src/client').
+     *  The ROW renders `path`; this stays the ordering key.
+     */
     name: string;
     /** The deepest directory this row stands for. */
     path: string;
@@ -62,9 +68,11 @@ export declare function buildChangeTree(entries: readonly GitStatusEntry[], side
 export interface ChangeLineTotals {
     additions: number;
     deletions: number;
-    /** Rows that actually PRINT numbers. 0 means the group has nothing to sum
+    /**
+     * Rows that actually PRINT numbers. 0 means the group has nothing to sum
      *  (only untracked files, binary blobs — or only 0/0 entries such as a pure
-     *  rename), so the header must show no total at all. */
+     *  rename), so the header must show no total at all.
+     */
     files: number;
 }
 /**

@@ -7,8 +7,8 @@
  * activation while bounding memory (`MAX_SESSIONS = 32`, FIFO eviction).
  */
 import type { TimelineFoldLevel } from '../../shared/prefs-shared.ts';
-import type { TimelineAnnotationTarget } from './model.ts';
 import type { ChronicleFilter } from './chronicle-model.ts';
+import type { TimelineAnnotationTarget } from './model.ts';
 export type TimelineSection = 'tasks' | 'reports';
 export type TimelineDetailTarget = TimelineAnnotationTarget | {
     kind: 'tree';
@@ -38,12 +38,12 @@ export interface TimelineSessionViewState {
 }
 export declare function targetDraftKey(target: TimelineDetailTarget): string;
 export interface TimelineViewStore {
-    get(sessionId: string): TimelineSessionViewState;
-    update(sessionId: string, patch: Partial<TimelineSessionViewState>): void;
-    updateDraft(sessionId: string, key: string, patch: Partial<AnnotationDraft>): void;
-    resetDraft(sessionId: string, key: string): void;
-    subscribe(listener: () => void): () => void;
-    forgetTree(sessionId: string, treeId: string): void;
+    get: (sessionId: string) => TimelineSessionViewState;
+    update: (sessionId: string, patch: Partial<TimelineSessionViewState>) => void;
+    updateDraft: (sessionId: string, key: string, patch: Partial<AnnotationDraft>) => void;
+    resetDraft: (sessionId: string, key: string) => void;
+    subscribe: (listener: () => void) => () => void;
+    forgetTree: (sessionId: string, treeId: string) => void;
 }
 export declare function createTimelineViewStore(): TimelineViewStore;
 /** Shared per-activation fallback store when callers do not inject one. */

@@ -1,8 +1,8 @@
 import type { FeishuSourcesBundle, FeishuSourcesOptions } from './types.ts';
-export * from './format.ts';
-export { createFeishuDocsSource, parseDocsListScope, parseDocsSearchScope, type DocsListScope, type DocsSearchScope, } from './docs.ts';
-export { createFeishuTasksSource, parseFeishuTaskSearchScope, parseFeishuTasksScope, type TaskSearchScope, type TasksScope, } from './tasks.ts';
 export { feishuConnectionDefinition, feishuDependencyDefinition, larkAuthLoginArgs, larkAuthPollArgs, larkAuthStatusArgs, } from './definitions.ts';
+export { createFeishuDocsSource, type DocsListScope, type DocsSearchScope, parseDocsListScope, parseDocsSearchScope, } from './docs.ts';
+export * from './format.ts';
+export { createFeishuTasksSource, parseFeishuTaskSearchScope, parseFeishuTasksScope, type TaskSearchScope, type TasksScope, } from './tasks.ts';
 export type { FeishuSourcesBundle, FeishuSourcesOptions } from './types.ts';
 /**
  * Build the two source registrations and the shared definitions.

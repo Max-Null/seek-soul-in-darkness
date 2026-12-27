@@ -31,8 +31,10 @@ export declare function inlineableUrl(reference: string, baseUrl: string): URL |
  * @returns true only for a file at or below the document's folder.
  */
 export declare function insidePreviewFolder(resourceUrl: string, documentUrl: string): boolean;
-/** Base64 in bounded chunks so a multi-megabyte asset cannot overflow the
- *  argument stack through `String.fromCharCode(...bytes)`. */
+/**
+ * Base64 in bounded chunks so a multi-megabyte asset cannot overflow the
+ *  argument stack through `String.fromCharCode(...bytes)`.
+ */
 export declare function bytesToBase64(bytes: Uint8Array): string;
 /**
  * Build the self-contained document for one HTML file.

@@ -1,7 +1,7 @@
 import type { Context } from '../../shared/context-types.ts';
+import type { SidebarPrefs } from '../../shared/prefs-shared.ts';
 import type { CluesService } from '../service.ts';
-import { type SidebarPrefs } from '../../shared/prefs-shared.ts';
-import { type ClueToken } from './tokens.ts';
+import type { ClueToken } from './tokens.ts';
 /**
  * The plugin's producer-owned message source kind.
  *

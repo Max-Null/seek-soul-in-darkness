@@ -7,7 +7,7 @@
  * Session panel section renders) and opens it through one resource address.
  * These helpers are shared by the two surfaces the plugin still owns: the
  * Session-header actions of a side tab (`sidechat-header.tsx`) and the plugin's
- * own hub page (`SideChatHome.tsx`).
+ * own hub page (`side-chat-home.tsx`).
  */
 import type { Context } from '../../shared/context-types.ts';
 /** The host resource address of one side conversation child. */
@@ -32,18 +32,18 @@ export interface SidechatList {
 /** The client sessions face these surfaces use. */
 export interface SidechatSessionsFace {
     list?: {
-        getSnapshot(): SidechatList;
-        subscribe(listener: () => void): () => void;
+        getSnapshot: () => SidechatList;
+        subscribe: (listener: () => void) => () => void;
     };
-    fork?(opts: {
+    fork?: (opts: {
         sessionId: string;
-    }): Promise<string>;
-    binding?(id: string): {
+    }) => Promise<string>;
+    binding?: (id: string) => {
         session: {
-            rename(title: string): Promise<unknown>;
+            rename: (title: string) => Promise<unknown>;
         };
     } | undefined;
-    open?(id: string): void;
+    open?: (id: string) => void;
 }
 /** An empty snapshot for a context without the sessions service. */
 export declare const EMPTY_SIDECHAT_LIST: SidechatList;

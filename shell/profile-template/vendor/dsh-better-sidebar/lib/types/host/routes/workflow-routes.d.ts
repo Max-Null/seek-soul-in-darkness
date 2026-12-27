@@ -18,7 +18,7 @@
  * an empty list (no error — absence is the normal case, not a failure).
  */
 import type { Context } from '../../shared/context-types.ts';
-import { type WorkflowRunView } from '../../shared/workflow-runs.ts';
+import type { WorkflowRunView } from '../../shared/workflow-runs.ts';
 /** The workflow-runs route of the sidebar API. */
 export interface SidebarWorkflowRoutes {
     /**
@@ -27,7 +27,7 @@ export interface SidebarWorkflowRoutes {
      * @returns `{ runs: WorkflowRunView[] }`, oldest run first; empty when the
      *   tree never ran a workflow (or the DSH version predates the recorder).
      */
-    list(payload: unknown): Promise<{
+    list: (payload: unknown) => Promise<{
         runs: WorkflowRunView[];
     }>;
 }

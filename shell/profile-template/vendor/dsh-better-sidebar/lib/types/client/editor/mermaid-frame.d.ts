@@ -1,11 +1,15 @@
 export type MermaidTheme = 'dark' | 'default';
-/** mermaid rejected this diagram (syntax/unsupported feature). Only this
- * diagram falls back to its source; the frame stays healthy. */
+/**
+ * mermaid rejected this diagram (syntax/unsupported feature). Only this
+ * diagram falls back to its source; the frame stays healthy.
+ */
 export declare class MermaidDiagramError extends Error {
     constructor(message: string);
 }
-/** The frame itself failed (load/handshake/timeout/protocol). Retry once, then
- * fail fast for the remaining diagrams on the page. */
+/**
+ * The frame itself failed (load/handshake/timeout/protocol). Retry once, then
+ * fail fast for the remaining diagrams on the page.
+ */
 export declare class MermaidFrameError extends Error {
     constructor(message: string, options?: {
         cause?: unknown;
@@ -29,8 +33,10 @@ export interface MessageEventLike {
 }
 export declare function setMermaidFrameRendererForTests(renderer: ((code: string, theme: MermaidTheme) => Promise<string>) | null): void;
 export declare function setMermaidFrameTransportForTests(transport: ((code: string, theme: MermaidTheme) => Promise<string>) | null): void;
-/** Restore the real frame and clear the breaker (module state persists across
- * specs in one vitest file). */
+/**
+ * Restore the real frame and clear the breaker (module state persists across
+ * specs in one vitest file).
+ */
 export declare function resetMermaidFrameForTests(): void;
 /**
  * Validate one message against the frame protocol.

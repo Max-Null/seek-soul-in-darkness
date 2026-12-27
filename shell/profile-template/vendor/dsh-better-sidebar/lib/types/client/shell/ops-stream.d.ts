@@ -1,4 +1,4 @@
-import { type SessionScope } from './api.ts';
+import type { SessionScope } from './api.ts';
 /** The delta cadence: the changes tab's session-lens poll of the same route. */
 export declare const FILE_OPS_INTERVAL_MS = 2500;
 /** The op kinds that changed a file's bytes. */

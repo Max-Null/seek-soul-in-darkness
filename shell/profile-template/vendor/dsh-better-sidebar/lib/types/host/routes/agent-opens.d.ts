@@ -30,14 +30,18 @@ type Sender = (request: AgentOpenRequest) => void;
 export declare class AgentOpenRegistry {
     private pending;
     private subscribers;
-    /** Queue one open and deliver it immediately when a view is attached.
-     * @returns the request id and whether a connected view received it now. */
+    /**
+     * Queue one open and deliver it immediately when a view is attached.
+     * @returns the request id and whether a connected view received it now.
+     */
     enqueue(sessionId: string, kind: AgentOpenKind, target: string, title: string): {
         id: string;
         delivered: boolean;
     };
-    /** Attach one sidebar view (replays queued requests; consume-on-send).
-     * @returns the disposer detaching the view. */
+    /**
+     * Attach one sidebar view (replays queued requests; consume-on-send).
+     * @returns the disposer detaching the view.
+     */
     attach(sessionId: string, send: Sender): () => void;
     /** Drop every queued request (the feature was turned off mid-session). */
     drainAll(): void;

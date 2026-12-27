@@ -1,14 +1,14 @@
 import type { Context } from '../../shared/context-types.ts';
-import type { ClueFetch, ClueRuntime, InstallTransport } from './types.ts';
 import type { CluesService } from '../service.ts';
-export * from './types.ts';
-export { createCliRunner, createNodeSpawn } from './cli.ts';
-export { createDependenciesRuntime, parseDependencyVersion, pathCommandCandidates, versionAtLeast, type DependenciesRuntime, } from './dependencies.ts';
-export { createConnectionsRuntime, type ConnectionsRuntime } from './connections.ts';
-export { createHttpClient, requireHttpOk } from './http.ts';
-export { createMcpBridge, type McpBridgeOptions } from './mcp.ts';
-export { archiveExtractCommand, confinedPath, createInstallManager, createNodeInstallTransport, managedTargetDir, npmInstallArgs, selectDistribution, sha256File, type InstallManager, } from './install.ts';
+import type { ClueFetch, ClueRuntime, InstallTransport } from './types.ts';
 export { CLUES_RUNTIME_API_METHODS, registerCluesRuntimeApi } from './api.ts';
+export { createCliRunner, createNodeSpawn } from './cli.ts';
+export { type ConnectionsRuntime, createConnectionsRuntime } from './connections.ts';
+export { createDependenciesRuntime, type DependenciesRuntime, parseDependencyVersion, pathCommandCandidates, versionAtLeast, } from './dependencies.ts';
+export { createHttpClient, requireHttpOk } from './http.ts';
+export { archiveExtractCommand, confinedPath, createInstallManager, createNodeInstallTransport, type InstallManager, managedTargetDir, npmInstallArgs, selectDistribution, sha256File, } from './install.ts';
+export { createMcpBridge, type McpBridgeOptions } from './mcp.ts';
+export * from './types.ts';
 /** Options of {@link installCluesRuntime}. Every seam is injectable for tests. */
 export interface InstallCluesRuntimeOptions {
     /** Profile home (`$DSH_HOME`); defaults to `ctx.profileContext.home`. */

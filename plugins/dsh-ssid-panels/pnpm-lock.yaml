@@ -9,19 +9,19 @@ importers:
   .:
     devDependencies:
       '@deepseek-ai/dsh-client-ui-renderer':
-        specifier: '>=0.3.0-rc.2 <0.4.0-0'
+        specifier: '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0'
         version: 0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)
       '@deepseek-ai/dsh-client-ui-slots':
-        specifier: '>=0.3.0-rc.2 <0.4.0-0'
+        specifier: '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0'
         version: 0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)
       '@deepseek-ai/dsh-host-webserver':
-        specifier: '>=0.3.0-rc.2 <0.4.0-0'
+        specifier: '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0'
         version: 0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)
       '@deepseek-ai/dsh-session':
-        specifier: '>=0.3.0-rc.2 <0.4.0-0'
+        specifier: '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0'
         version: 0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)(@deepseek-ai/dsh-llm@0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)(@deepseek-ai/dsh-error@0.3.0-rc.2(@deepseek-ai/cordis@4.2.0)))
       '@deepseek-ai/dsh-web-app':
-        specifier: '>=0.3.0-rc.2 <0.4.0-0'
+        specifier: '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.1 <0.4.1-0'
         version: 0.3.0-rc.2(cb1f3b7dde8289b61d8ffb22c6a01bf0)
       '@types/node':
         specifier: ^26.2.0

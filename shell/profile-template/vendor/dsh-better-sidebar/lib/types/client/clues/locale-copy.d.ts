@@ -1,3 +1,4 @@
+import type { ClueMentionsCopy } from './mentions.ts';
 /**
  * Localized copy handed to the S4/S5 client halves (S9 wiring).
  *
@@ -8,7 +9,6 @@
  * locale contract be tested without mounting the whole client plugin.
  */
 import type { FeishuClientLabels } from './sources/feishu/labels.ts';
-import type { ClueMentionsCopy } from './mentions.ts';
 /** The chip-insert copy root's mentions interface adds with the ref fix. */
 type MentionsCopyWithStale = Partial<ClueMentionsCopy> & {
     readonly clueInsertStale: () => string;

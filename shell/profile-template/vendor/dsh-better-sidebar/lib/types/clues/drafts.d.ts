@@ -1,4 +1,4 @@
-import { type FeishuDraftBridge } from './drafts/feishu.ts';
+import type { FeishuDraftBridge } from './drafts/feishu.ts';
 import type { ClueCallOptions, CluesService } from './service.ts';
 import type { ClueSaveEditResult, CluesReadParams } from './types.ts';
 export type ClueDraftState = 'prepared' | 'committing' | 'committed' | 'failed' | 'partial' | 'uncertain';
@@ -26,10 +26,10 @@ export interface ClueDraftManagerOptions {
     readonly feishu?: FeishuDraftBridge;
 }
 export interface ClueDraftManager {
-    prepare(resource: CluesReadParams, call?: ClueCallOptions): Promise<ClueDraft>;
-    commit(draftId: string): Promise<ClueDraft>;
-    discard(draftId: string): Promise<void>;
-    list(): Promise<readonly ClueDraft[]>;
+    prepare: (resource: CluesReadParams, call?: ClueCallOptions) => Promise<ClueDraft>;
+    commit: (draftId: string) => Promise<ClueDraft>;
+    discard: (draftId: string) => Promise<void>;
+    list: () => Promise<readonly ClueDraft[]>;
 }
 export declare const CLUE_DRAFT_LIMITS: {
     readonly drafts: 64;

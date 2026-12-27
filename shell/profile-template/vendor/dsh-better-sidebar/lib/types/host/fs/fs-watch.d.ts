@@ -10,14 +10,14 @@ export interface DirectoryWatchers {
      * @param dir - absolute directory to watch; already-watched paths are a no-op.
      * @returns true when the directory is now watched (or already was).
      */
-    add(dir: string): boolean;
+    add: (dir: string) => boolean;
     /**
      * Stop watching one directory; idempotent.
      * @param dir - absolute directory that was passed to {@link add}.
      */
-    remove(dir: string): void;
+    remove: (dir: string) => void;
     /** Stop watching everything. */
-    close(): void;
+    close: () => void;
 }
 /**
  * Create the watcher set of one connection.

@@ -1,3 +1,19 @@
+import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
+import type { CluePack } from '../../../clues/types.ts'
+import type { BetterSidebarWindowsClientFace } from '../../windows/types.ts'
+import type { BetterSidebarCluesClientFace } from '../registry.ts'
+import {
+  IconCheckOutlineRegular,
+  IconCloseOutlineRegular,
+  IconContextInjectionOutlineRegular,
+  IconDownloadOutlineRegular,
+  IconFolderOpenRegular,
+  IconPlusOutlineRegular,
+  IconRefreshOutlineRegular,
+  IconShareOutlineRegular,
+  IconTrashOutlineRegular,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 /**
  * The clue tab's collection library view (S9).
  *
@@ -22,33 +38,26 @@
  * the same.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
-import {
-  IconCheckOutlineRegular,
-  IconCloseOutlineRegular,
-  IconContextInjectionOutlineRegular,
-  IconDownloadOutlineRegular,
-  IconFolderOpenRegular,
-  IconPlusOutlineRegular,
-  IconRefreshOutlineRegular,
-  IconShareOutlineRegular,
-  IconTrashOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { CluePackArtwork } from '../Artwork.tsx'
-import type { CluePack } from '../../../clues/types.ts'
-import type { BetterSidebarCluesClientFace } from '../registry.ts'
-import type { BetterSidebarWindowsClientFace } from '../../windows/types.ts'
-import { clueErrorMessage } from '../copy.ts'
-import { cluesApi, invalidateClueRequests, peekClueRequest } from '../api.ts'
-import { openShareWindow } from '../windows/Share.tsx'
-import {
-  ActionButton, ConfirmDialog, EmptyState, ErrorBlock, IconButton, ListRow, LoadingIndicator, Menu,
-  Notice, SearchField, TextInput,
-} from '../../ui/index.ts'
-import { useScrollLoad } from '../../ui/use-scroll-load.ts'
-import { useListNavigation } from '../../ui/use-list-navigation.ts'
 import { t } from '../../locales/index.ts'
+import {
+  ActionButton,
+  ConfirmDialog,
+  EmptyState,
+  ErrorBlock,
+  IconButton,
+  ListRow,
+  LoadingIndicator,
+  Menu,
+  Notice,
+  SearchField,
+  TextInput,
+} from '../../ui/index.ts'
+import { useListNavigation } from '../../ui/use-list-navigation.ts'
+import { useScrollLoad } from '../../ui/use-scroll-load.ts'
+import { cluesApi, invalidateClueRequests, peekClueRequest } from '../api.ts'
+import { CluePackArtwork } from '../artwork.tsx'
+import { clueErrorMessage } from '../copy.ts'
+import { openShareWindow } from '../windows/share.tsx'
 import css from './clues-tab.module.css'
 
 /** Rows rendered before the reader scrolls (also the per-step increment). */
@@ -62,15 +71,16 @@ interface PackMenu {
 }
 
 /** Cursor position of a right-click row menu. */
-function contextMenuPoint(event: ReactMouseEvent<HTMLElement>): { x: number; y: number } {
+function contextMenuPoint(event: ReactMouseEvent<HTMLElement>): { x: number, y: number } {
   event.preventDefault()
   event.stopPropagation()
   return { x: event.clientX, y: event.clientY }
 }
 
 /** Keyboard path of the same menu: the ContextMenu key, or Shift+F10. */
-function keyboardMenuPoint(event: ReactKeyboardEvent<HTMLElement>): { x: number; y: number } | undefined {
-  if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return undefined
+function keyboardMenuPoint(event: ReactKeyboardEvent<HTMLElement>): { x: number, y: number } | undefined {
+  if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10'))
+    return undefined
   event.preventDefault()
   event.stopPropagation()
   const rect = event.currentTarget.getBoundingClientRect()
@@ -90,26 +100,27 @@ export interface CluePacksSectionProps {
   /** This tab descriptor's plugin settings blob (recent-use order). */
   readonly settings: Record<string, unknown>
   /** Persist the sparse plugin settings blob (recent-use order only). */
-  onSettingsChange(next: Record<string, unknown>): void
+  onSettingsChange: (next: Record<string, unknown>) => void
   /** Insert one pack reference into the draft; returns whether the chip landed. */
-  onInsertPack(pack: CluePack): boolean
+  onInsertPack: (pack: CluePack) => boolean
   /** Open the S6 pack management window. */
-  onOpenPack(pack: CluePack): void
+  onOpenPack: (pack: CluePack) => void
   /** Open the S6 share/import window. */
-  onImport(): void
-  onNotice(message: string): void
+  onImport: () => void
+  onNotice: (message: string) => void
   /**
    * Whether this shelf's own floating task (the create-pack window) is open.
    * The tab owner pins the workspace/scope while it is true so a create that
    * outlives a workspace switch still lands in its original shelf.
    */
-  onTaskOpenChange?(open: boolean): void
+  onTaskOpenChange?: (open: boolean) => void
 }
 
 /** Read the recent-use order out of the plugin settings blob (defensive). */
 function recentOf(settings: Record<string, unknown>): string[] {
   const value = settings.recentPacks
-  if (!Array.isArray(value)) return []
+  if (!Array.isArray(value))
+    return []
   return value.filter((id): id is string => typeof id === 'string')
 }
 
@@ -138,14 +149,16 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
   const loadMoreLock = useRef(false)
   /** A warm activation read paints the shelf without a hot loader. */
   const [seeded] = useState(() => face.api === cluesApi
-    ? peekClueRequest<{ packs: readonly CluePack[]; revision: number }>(
+    ? peekClueRequest<{ packs: readonly CluePack[], revision: number }>(
         'clues.packs.list',
         workspaceId,
         { workspaceId },
       )
     : undefined)
   const [packs, setPacks] = useState<readonly CluePack[]>(() => seeded?.packs ?? [])
-  const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>(() => seeded === undefined ? 'loading' : 'ready')
+  const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>(() => seeded === undefined
+    ? 'loading'
+    : 'ready')
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   /** Whether the one full-library transfer has completed at least once. */
@@ -169,7 +182,8 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
 
   // A hidden view owns no open menu.
   useEffect(() => {
-    if (!visible) setPackMenu(null)
+    if (!visible)
+      setPackMenu(null)
   }, [visible])
 
   /** Restart the progressive window at the top of the list. */
@@ -177,33 +191,42 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
     loadMoreLock.current = false
     setShownCount(VISIBLE_STEP)
     const scroll = scrollRef.current
-    if (scroll !== null) scroll.scrollTop = 0
+    if (scroll !== null)
+      scroll.scrollTop = 0
   }, [])
 
   const load = useCallback(async (signal?: AbortSignal): Promise<void> => {
-    if (!activeRef.current) return
+    if (!activeRef.current)
+      return
     // The first read owns the shelf's loading placeholder. Later reads refresh
     // in place: rows, progressive window and scroll position stay put.
     const background = loadedOnce.current
-    if (background) setRefreshing(true)
+    if (background)
+      setRefreshing(true)
     else setPhase('loading')
     setError(null)
     try {
       // ONE transfer: the API has no cursor, so the whole workspace library
       // arrives here and `shownCount` is the only paging state.
       const result = await face.api.packsList(workspaceId)
-      if (signal?.aborted === true) return
+      if (signal?.aborted === true)
+        return
       loadedOnce.current = true
       setPacks(result.packs)
       setPhase('ready')
-    } catch (failure) {
-      if (signal?.aborted === true) return
+    }
+    catch (failure) {
+      if (signal?.aborted === true)
+        return
       // A failed refresh keeps the last library instead of claiming it is empty.
-      if (loadedOnce.current) setPhase('ready')
+      if (loadedOnce.current)
+        setPhase('ready')
       else setPhase('error')
       setError(clueErrorMessage(failure, t('error')))
-    } finally {
-      if (!signal?.aborted) setRefreshing(false)
+    }
+    finally {
+      if (!signal?.aborted)
+        setRefreshing(false)
     }
   }, [face, workspaceId])
 
@@ -211,7 +234,8 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
     // A collapsed or hidden shelf performs no query. Expanding/revealing keeps
     // the loaded library (and its scroll) as-is; only a mutation reported
     // through `refreshRevision` asks for a fresh transfer.
-    if (!visible) return
+    if (!visible)
+      return
     const revisionChanged = lastRefreshRevision.current !== refreshRevision
     if (loadedOnce.current && !revisionChanged) {
       // A revision written while the shelf was collapsed/hidden still needs
@@ -234,13 +258,22 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
       // Same cleanup contract as the browser page: hiding/collapsing aborts the
       // background read and clears its busy state, without dropping the rows,
       // progressive window or scroll position.
-      if (!activeRef.current) setRefreshing(false)
+      if (!activeRef.current)
+        setRefreshing(false)
     }
-  }, [load, visible, refreshRevision, face, workspaceId])
+  }, [
+    load,
+    visible,
+    refreshRevision,
+    face,
+    workspaceId,
+  ])
 
   const visiblePacks = useMemo(() => {
     const query = search.trim().toLowerCase()
-    const filtered = query === '' ? packs : packs.filter(pack => pack.name.toLowerCase().includes(query))
+    const filtered = query === ''
+      ? packs
+      : packs.filter(pack => pack.name.toLowerCase().includes(query))
     return orderPacks(filtered, recentOf(settings))
   }, [packs, search, settings])
 
@@ -258,7 +291,8 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
    * a second functional update would grow the window by more than 12.
    */
   const loadMore = useCallback((): void => {
-    if (loadMoreLock.current || shownRef.current >= visiblePacks.length) return
+    if (loadMoreLock.current || shownRef.current >= visiblePacks.length)
+      return
     loadMoreLock.current = true
     setShownCount(Math.min(shownRef.current + VISIBLE_STEP, visiblePacks.length))
   }, [visiblePacks.length])
@@ -283,7 +317,10 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
   const rememberUse = useCallback((packId: string): void => {
     const recent = recentOf(settings).filter(id => id !== packId)
     recent.unshift(packId)
-    onSettingsChange({ ...settings, recentPacks: recent.slice(0, 20) })
+    onSettingsChange({
+      ...settings,
+      recentPacks: recent.slice(0, 20),
+    })
   }, [settings, onSettingsChange])
 
   const openCreate = useCallback((): void => {
@@ -294,7 +331,8 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
   }, [onTaskOpenChange])
 
   const cancelCreate = useCallback((): void => {
-    if (createBusyRef.current) return
+    if (createBusyRef.current)
+      return
     setCreating(false)
     setNewName('')
     setCreateError(null)
@@ -303,31 +341,47 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
   }, [onTaskOpenChange])
 
   const submitCreate = useCallback(async (): Promise<void> => {
-    if (createBusyRef.current) return
-    const name = newName.trim() === '' ? t('cluePacksUntitled') : newName.trim()
+    if (createBusyRef.current)
+      return
+    const name = newName.trim() === ''
+      ? t('cluePacksUntitled')
+      : newName.trim()
     createBusyRef.current = true
     setCreateBusy(true)
     setCreateError(null)
     try {
       const created = await face.api.packsCreate(workspaceId, { name })
-      setPacks(current => [...current.filter(candidate => candidate.id !== created.pack.id), created.pack])
+      setPacks(current => [
+        ...current.filter(candidate => candidate.id !== created.pack.id),
+        created.pack,
+      ])
       resetVisible()
       setNewName('')
       setCreating(false)
       onTaskOpenChange?.(false)
-    } catch (failure) {
+    }
+    catch (failure) {
       const message = clueErrorMessage(failure, t('cluePackSaveFailed'))
       setCreateError(message)
       onNotice(message)
-    } finally {
+    }
+    finally {
       createBusyRef.current = false
       setCreateBusy(false)
     }
-  }, [face, newName, onNotice, onTaskOpenChange, resetVisible, workspaceId])
+  }, [
+    face,
+    newName,
+    onNotice,
+    onTaskOpenChange,
+    resetVisible,
+    workspaceId,
+  ])
 
   /** Delete the pack only: its clues, the resources and old references stay. */
   const removePack = useCallback(async (): Promise<void> => {
-    if (deleteTarget === null || deleting) return
+    if (deleteTarget === null || deleting)
+      return
     setDeleting(true)
     try {
       await face.api.packsDelete(workspaceId, {
@@ -336,13 +390,21 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
       })
       setPacks(current => current.filter(candidate => candidate.id !== deleteTarget.id))
       setDeleteTarget(null)
-    } catch (failure) {
+    }
+    catch (failure) {
       onNotice(clueErrorMessage(failure, t('clueStateRequestFailed')))
       setDeleteTarget(null)
-    } finally {
+    }
+    finally {
       setDeleting(false)
     }
-  }, [deleteTarget, deleting, face, workspaceId, onNotice])
+  }, [
+    deleteTarget,
+    deleting,
+    face,
+    workspaceId,
+    onNotice,
+  ])
 
   const packMenuItems: readonly MenuEntry[] = packMenu === null
     ? []
@@ -374,175 +436,237 @@ export function CluePacksSection(props: CluePacksSectionProps): ReactNode {
   const onPackMenuSelect = useCallback((id: string): void => {
     const menu = packMenu
     setPackMenu(null)
-    if (menu === null) return
+    if (menu === null)
+      return
     const pack = menu.pack
-    if (id === 'open') onOpenPack(pack)
-    else if (id === 'insert') { if (onInsertPack(pack)) rememberUse(pack.id) }
+    if (id === 'open') {
+      onOpenPack(pack)
+    }
+    else if (id === 'insert') {
+      if (onInsertPack(pack))
+        rememberUse(pack.id)
+    }
     else if (id === 'export') {
-      openShareWindow({ windows, workspaceId, face, packIds: [pack.id] })
-    } else if (id === 'delete') setDeleteTarget(pack)
-  }, [face, onInsertPack, onOpenPack, packMenu, rememberUse, windows, workspaceId])
+      openShareWindow({
+        windows,
+        workspaceId,
+        face,
+        packIds: [pack.id],
+      })
+    }
+    else if (id === 'delete') {
+      setDeleteTarget(pack)
+    }
+  }, [
+    face,
+    onInsertPack,
+    onOpenPack,
+    packMenu,
+    rememberUse,
+    windows,
+    workspaceId,
+  ])
 
   return (
     <>
-    <section className={css.packs} aria-label={t('clueViewPacks')}>
-      <div className={css.packToolbar}>
-        <SearchField className={css.packSearch} type="search" value={search}
-          placeholder={t('cluePacksSearchPlaceholder')} aria-label={t('cluePacksSearchPlaceholder')}
-          onChange={event => { setSearch(event.target.value); resetVisible() }}
-          onKeyDown={event => {
-            if (event.key === 'Escape' && search !== '') {
-              event.preventDefault(); event.stopPropagation(); setSearch(''); resetVisible()
-            }
-          }} />
-        <IconButton size="sm" label={t('clueShareImport')} onClick={onImport}
-          icon={<IconDownloadOutlineRegular size={14} />} />
-        <IconButton size="sm"
-          label={refreshing ? t('clueBrowserRefreshing') : t('refresh')}
-          aria-busy={refreshing || undefined} data-clue-refresh-status={refreshing ? 'refreshing' : undefined}
-          disabled={phase === 'loading' || refreshing} onClick={() => {
-            invalidateClueRequests(workspaceId, 'clues.packs.list'); void load()
-          }}
-          icon={refreshing ? <LoadingIndicator inline size={12} label="" role="presentation" /> : <IconRefreshOutlineRegular size={14} />} />
-        <ActionButton ref={createButtonRef} size="sm" aria-pressed={creating} onClick={openCreate}>
-          <IconPlusOutlineRegular size={14} />{t('cluePacksNew')}
-        </ActionButton>
-      </div>
-
-      {creating && (
-        <form
-          className={css.inlineCreate}
-          data-clue-pack-inline-create
-          aria-busy={createBusy}
-          onSubmit={(event) => { event.preventDefault(); void submitCreate() }}
-        >
-          <span className={css.inlineCreateRow}>
-            <CluePackArtwork size={16} />
-            <TextInput
-              ref={createInputRef}
-              className={css.inlineCreateInput}
-              value={newName}
-              disabled={createBusy}
-              placeholder={t('cluePacksNamePlaceholder')}
-              aria-label={t('cluePacksNamePlaceholder')}
-              onChange={(event) => { setNewName(event.target.value) }}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape' && !createBusy) {
-                  event.preventDefault()
-                  event.stopPropagation()
-                  cancelCreate()
-                }
-              }}
-            />
-            <IconButton
-              size="sm"
-              label={t('cluePacksCreate')}
-              disabled={createBusy}
-              onClick={() => { void submitCreate() }}
-              icon={createBusy ? <LoadingIndicator inline size={12} label="" role="presentation" /> : <IconCheckOutlineRegular size={14} />}
-            />
-            <IconButton
-              size="sm"
-              label={t('cancel')}
-              disabled={createBusy}
-              onClick={cancelCreate}
-              icon={<IconCloseOutlineRegular size={14} />}
-            />
-          </span>
-          {createError !== null && <Notice kind="error" tone="inline">{createError}</Notice>}
-        </form>
-      )}
-
-      <div ref={scrollRef} className={css.packScroll} data-clue-pack-scroll>
-        {phase === 'loading' && <LoadingIndicator centered />}
-        {error !== null && (
-          <ErrorBlock
-            message={error}
-            retryLabel={t('retry')}
-            data-clue-pack-error
-            onRetry={() => {
-              invalidateClueRequests(workspaceId, 'clues.packs.list')
-              void load()
+      <section className={css.packs} aria-label={t('clueViewPacks')}>
+        <div className={css.packToolbar}>
+          <SearchField
+            className={css.packSearch}
+            type="search"
+            value={search}
+            placeholder={t('cluePacksSearchPlaceholder')}
+            aria-label={t('cluePacksSearchPlaceholder')}
+            onChange={(event) => { setSearch(event.target.value); resetVisible() }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && search !== '') {
+                event.preventDefault(); event.stopPropagation(); setSearch(''); resetVisible()
+              }
             }}
           />
-        )}
-        {phase === 'ready' && visiblePacks.length === 0 && !creating && (
-          <EmptyState
-            icon={<CluePackArtwork size={24} />}
-            title={search.trim() === '' ? t('cluePacksEmpty') : t('cluePacksNoMatch')}
-            actions={search.trim() === ''
-              ? <ActionButton size="sm" onClick={openCreate}>{t('cluePacksNew')}</ActionButton>
-              : <ActionButton size="sm" onClick={() => { setSearch(''); resetVisible() }}>{t('clueClearSearch')}</ActionButton>}
+          <IconButton
+            size="sm"
+            label={t('clueShareImport')}
+            onClick={onImport}
+            icon={<IconDownloadOutlineRegular size={14} />}
           />
-        )}
+          <IconButton
+            size="sm"
+            label={refreshing
+              ? t('clueBrowserRefreshing')
+              : t('refresh')}
+            aria-busy={refreshing || undefined}
+            data-clue-refresh-status={refreshing ? 'refreshing' : undefined}
+            disabled={phase === 'loading' || refreshing}
+            onClick={() => {
+              invalidateClueRequests(workspaceId, 'clues.packs.list'); void load()
+            }}
+            icon={refreshing
+              ? <LoadingIndicator inline size={12} label="" role="presentation" />
+              : <IconRefreshOutlineRegular size={14} />}
+          />
+          <ActionButton ref={createButtonRef} size="sm" aria-pressed={creating} onClick={openCreate}>
+            <IconPlusOutlineRegular size={14} />
+            {t('cluePacksNew')}
+          </ActionButton>
+        </div>
 
-        {shown.length > 0 && (
-          <ul className={css.packList} aria-label={t('cluePacksHint')} ref={navigation.ref}
-            onKeyDown={navigation.onKeyDown} onFocusCapture={navigation.onFocusCapture} onClickCapture={navigation.onClickCapture}>
-            {shown.map((pack, index) => (
-              <li
-                key={pack.id}
-                onContextMenu={(event) => {
-                  setPackMenu({ pack, ...contextMenuPoint(event) })
-                }}
+        {creating && (
+          <form
+            className={css.inlineCreate}
+            data-clue-pack-inline-create
+            aria-busy={createBusy}
+            onSubmit={(event) => { event.preventDefault(); void submitCreate() }}
+          >
+            <span className={css.inlineCreateRow}>
+              <CluePackArtwork size={16} />
+              <TextInput
+                ref={createInputRef}
+                className={css.inlineCreateInput}
+                value={newName}
+                disabled={createBusy}
+                placeholder={t('cluePacksNamePlaceholder')}
+                aria-label={t('cluePacksNamePlaceholder')}
+                onChange={(event) => { setNewName(event.target.value) }}
                 onKeyDown={(event) => {
-                  const point = keyboardMenuPoint(event)
-                  if (point !== undefined) setPackMenu({ pack, ...point })
+                  if (event.key === 'Escape' && !createBusy) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    cancelCreate()
+                  }
                 }}
-              >
-                <ListRow
-                  title={pack.name}
-                  titleData={{ 'data-clue-pack-name': pack.name }}
-                  titleLabel={t('cluePacksManageAria', { name: pack.name })}
-                  titleAs="button"
-                  primary={navigation.itemTabIndex(index) === 0}
-                  onTitleClick={() => { onOpenPack(pack) }}
-                  leading={<CluePackArtwork size={16} />}
-                  meta={<span>{t('cluePacksMembers', { n: pack.members.length })}</span>}
-                  actions={(
-                    <IconButton
-                      size="sm"
-                      label={t('cluePacksInsertAria', { name: pack.name })}
-                      title={t('cluePackInsert')}
-                      onClick={() => { if (onInsertPack(pack)) rememberUse(pack.id) }}
-                      icon={<IconContextInjectionOutlineRegular size={14} />}
-                    />
-                  )}
-                />
-              </li>
-            ))}
-          </ul>
+              />
+              <IconButton
+                size="sm"
+                label={t('cluePacksCreate')}
+                disabled={createBusy}
+                onClick={() => { void submitCreate() }}
+                icon={createBusy
+                  ? <LoadingIndicator inline size={12} label="" role="presentation" />
+                  : <IconCheckOutlineRegular size={14} />}
+              />
+              <IconButton
+                size="sm"
+                label={t('cancel')}
+                disabled={createBusy}
+                onClick={cancelCreate}
+                icon={<IconCloseOutlineRegular size={14} />}
+              />
+            </span>
+            {createError !== null && <Notice kind="error" tone="inline">{createError}</Notice>}
+          </form>
         )}
 
-        <div ref={sentinelRef} data-clue-pack-sentinel aria-hidden="true" />
-      </div>
-    </section>
+        <div ref={scrollRef} className={css.packScroll} data-clue-pack-scroll>
+          {phase === 'loading' && <LoadingIndicator centered />}
+          {error !== null && (
+            <ErrorBlock
+              message={error}
+              retryLabel={t('retry')}
+              data-clue-pack-error
+              onRetry={() => {
+                invalidateClueRequests(workspaceId, 'clues.packs.list')
+                void load()
+              }}
+            />
+          )}
+          {phase === 'ready' && visiblePacks.length === 0 && !creating && (
+            <EmptyState
+              icon={<CluePackArtwork size={24} />}
+              title={search.trim() === ''
+                ? t('cluePacksEmpty')
+                : t('cluePacksNoMatch')}
+              actions={search.trim() === ''
+                ? <ActionButton size="sm" onClick={openCreate}>{t('cluePacksNew')}</ActionButton>
+                : <ActionButton size="sm" onClick={() => { setSearch(''); resetVisible() }}>{t('clueClearSearch')}</ActionButton>}
+            />
+          )}
 
-    <Menu
-      open={packMenu !== null}
-      onClose={() => { setPackMenu(null) }}
-      items={packMenuItems}
-      onSelect={onPackMenuSelect}
-      portal
-      compact
-      align="start"
-      anchorPoint={packMenu === null ? undefined : { x: packMenu.x, y: packMenu.y }}
-      anchor={<span />}
-    />
+          {shown.length > 0 && (
+            <ul
+              className={css.packList}
+              aria-label={t('cluePacksHint')}
+              ref={navigation.ref}
+              onKeyDown={navigation.onKeyDown}
+              onFocusCapture={navigation.onFocusCapture}
+              onClickCapture={navigation.onClickCapture}
+            >
+              {shown.map((pack, index) => (
+                <li
+                  key={pack.id}
+                  onContextMenu={(event) => {
+                    setPackMenu({
+                      pack,
+                      ...contextMenuPoint(event),
+                    })
+                  }}
+                  onKeyDown={(event) => {
+                    const point = keyboardMenuPoint(event)
+                    if (point !== undefined)
+                      setPackMenu({ pack, ...point })
+                  }}
+                >
+                  <ListRow
+                    title={pack.name}
+                    titleData={{ 'data-clue-pack-name': pack.name }}
+                    titleLabel={t('cluePacksManageAria', { name: pack.name })}
+                    titleAs="button"
+                    primary={navigation.itemTabIndex(index) === 0}
+                    onTitleClick={() => { onOpenPack(pack) }}
+                    leading={<CluePackArtwork size={16} />}
+                    meta={<span>{t('cluePacksMembers', { n: pack.members.length })}</span>}
+                    actions={(
+                      <IconButton
+                        size="sm"
+                        label={t('cluePacksInsertAria', { name: pack.name })}
+                        title={t('cluePackInsert')}
+                        onClick={() => {
+                          if (onInsertPack(pack))
+                            rememberUse(pack.id)
+                        }}
+                        icon={<IconContextInjectionOutlineRegular size={14} />}
+                      />
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
 
-    {deleteTarget !== null && (
-      <ConfirmDialog
-        open
-        title={t('delete')}
-        description={t('cluePackDeleteConfirm', { name: deleteTarget.name })}
-        confirmLabel={t('delete')}
-        cancelLabel={t('cancel')}
-        danger
-        busy={deleting}
-        onConfirm={() => { void removePack() }}
-        onClose={() => { if (!deleting) setDeleteTarget(null) }}
+          <div ref={sentinelRef} data-clue-pack-sentinel aria-hidden="true" />
+        </div>
+      </section>
+
+      <Menu
+        open={packMenu !== null}
+        onClose={() => { setPackMenu(null) }}
+        items={packMenuItems}
+        onSelect={onPackMenuSelect}
+        portal
+        compact
+        align="start"
+        anchorPoint={packMenu === null
+          ? undefined
+          : { x: packMenu.x, y: packMenu.y }}
+        anchor={<span />}
       />
-    )}
+
+      {deleteTarget !== null && (
+        <ConfirmDialog
+          open
+          title={t('delete')}
+          description={t('cluePackDeleteConfirm', { name: deleteTarget.name })}
+          confirmLabel={t('delete')}
+          cancelLabel={t('cancel')}
+          danger
+          busy={deleting}
+          onConfirm={() => { void removePack() }}
+          onClose={() => {
+            if (!deleting)
+              setDeleteTarget(null)
+          }}
+        />
+      )}
     </>
   )
 }

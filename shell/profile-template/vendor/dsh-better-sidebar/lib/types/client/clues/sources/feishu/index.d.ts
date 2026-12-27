@@ -1,10 +1,9 @@
-import type { ClueFormatRenderer } from '../../../../clues/types.ts';
-import type { ClueSourceDisplayDescriptor } from '../../../../clues/types.ts';
-import { type FeishuClientLabels } from './labels.ts';
+import type { ClueFormatRenderer, ClueSourceDisplayDescriptor } from '../../../../clues/types.ts';
+import type { FeishuClientLabels } from './labels.ts';
 /** The registration subset of `ctx.betterSidebar.clues` this module needs. */
 export interface FeishuClientRegistrationFace {
-    registerSourceDisplay(descriptor: ClueSourceDisplayDescriptor): () => void;
-    registerFormatRenderer(format: string, renderer: ClueFormatRenderer): () => void;
+    registerSourceDisplay: (descriptor: ClueSourceDisplayDescriptor) => () => void;
+    registerFormatRenderer: (format: string, renderer: ClueFormatRenderer) => () => void;
 }
 /** The localized labels, either a snapshot or a live getter. */
 export type FeishuLabelsSource = Partial<FeishuClientLabels> | (() => Partial<FeishuClientLabels> | undefined);

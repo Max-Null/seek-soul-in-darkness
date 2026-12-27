@@ -1,5 +1,5 @@
 import type { SidebarHttpResponse } from '../../shared/context-types.ts';
-import { type ArchiveSpawn, type ArchiveToolSpec } from './archive-tools.ts';
+import type { ArchiveSpawn, ArchiveToolSpec } from './archive-tools.ts';
 /** How many archives one host may build at the same time. */
 export declare const ARCHIVE_MAX_BUILDING = 4;
 /** How long a finished (or failed) archive stays downloadable. */
@@ -86,38 +86,40 @@ export declare function respondArchiveDownload(tasks: ArchiveTasks, query: {
  */
 export interface ArchiveTasks {
     /** Start a build; rejects when the tool is missing or the cap is hit. */
-    start(input: {
+    start: (input: {
         sessionId: string;
         name: string;
         paths: readonly string[];
-    }): Promise<{
+    }) => Promise<{
         id: string;
         name: string;
         entries: number;
     }>;
     /** Poll one task (a settled task past its TTL reads as missing). */
-    status(id: string, sessionId: string): ArchiveStatus;
+    status: (id: string, sessionId: string) => ArchiveStatus;
     /** Look one task up for a download; `sessionId` must match the builder's. */
-    lookup(id: string, sessionId: string): ArchiveLookup;
+    lookup: (id: string, sessionId: string) => ArchiveLookup;
     /** Release a task (called after its bytes were served): deletes the temp file. */
-    release(id: string): void;
+    release: (id: string) => void;
     /** Number of live tasks (tests / diagnostics). */
-    size(): number;
+    size: () => number;
     /**
      * Kill every running build, close every in-flight descriptor, then delete
      * every temp file (plugin teardown). Async because Windows refuses to unlink
      * a file while a handle to it is still open: the descriptor must be closed
      * (and the close awaited) before the `rm`.
      */
-    dispose(): Promise<void>;
+    dispose: () => Promise<void>;
 }
 /** Options of {@link createArchiveTasks} (tests inject the spawn + temp dir). */
 export interface ArchiveTaskOptions {
     spawn?: ArchiveSpawn;
     /** Directory the temp archives live in (defaults to the OS temp directory). */
     tempDir?: string;
-    /** Resolve the archive tool (defaults to the real probe). `spawner` is
-     *  undefined when the table was built without an injected spawn. */
+    /**
+     * Resolve the archive tool (defaults to the real probe). `spawner` is
+     *  undefined when the table was built without an injected spawn.
+     */
     resolveTool?: (spawner: ArchiveSpawn | undefined) => Promise<ArchiveToolSpec | undefined>;
 }
 /** Create one archive task table (one per plugin mount). */

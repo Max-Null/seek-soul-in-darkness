@@ -3,7 +3,7 @@
  * mapping. The key derivation is pure and unit-tested; the factories pull in
  * the CodeMirror language packages (bundled into the client).
  */
-import { Language, LanguageSupport } from '@codemirror/language';
+import type { Language, LanguageSupport } from '@codemirror/language';
 import { extOf } from '../explorer/paths.ts';
 export { extOf };
 /** Language key for an extension, or null for plain text. Pure (tested). */

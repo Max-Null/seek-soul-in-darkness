@@ -12,7 +12,13 @@ export function CluePackArtwork({ size = 16, className }: {
   readonly className?: string
 }): ReactNode {
   return (
-    <span className={`${css.artwork}${className === undefined ? '' : ` ${className}`}`} data-clue-artwork="pack" aria-hidden="true">
+    <span
+      className={`${css.artwork}${className === undefined
+        ? ''
+        : ` ${className}`}`}
+      data-clue-artwork="pack"
+      aria-hidden="true"
+    >
       <svg width={size} height={size} viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
         <path className={css.packBack} fill="currentColor" d="M2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
         <path className={css.packFront} fill="currentColor" d="M8 5h6l5 5v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />

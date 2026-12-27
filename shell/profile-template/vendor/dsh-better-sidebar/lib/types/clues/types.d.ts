@@ -26,9 +26,9 @@ export type JsonValue = JsonPrimitive | JsonValue[] | {
     [key: string]: JsonValue;
 };
 /** A JSON object (the shape every `locator` is built from). */
-export type JsonObject = {
+export interface JsonObject {
     [key: string]: JsonValue;
-};
+}
 /**
  * The source-owned stable address of one resource.
  *
@@ -585,8 +585,8 @@ export interface ClueFormatRendererProps {
     readonly document: ClueEditDocument | ClueReadResult;
     readonly readOnly: boolean;
     readonly saving: boolean;
-    onChange(data: JsonValue): void;
-    onSave?(): void;
+    onChange: (data: JsonValue) => void;
+    onSave?: () => void;
 }
 /** One React renderer for a namespaced content format. */
 export type ClueFormatRenderer = (props: ClueFormatRendererProps) => ReactNode;

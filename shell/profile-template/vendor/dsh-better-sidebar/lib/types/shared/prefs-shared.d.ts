@@ -2,7 +2,7 @@
  * Shared "Side card" preference vocabulary (types + constants), consumed by
  * BOTH halves: the host registers the schemastery schema over these values
  * (config.ts) and the client reads/writes them through the settings RPC
- * (client/prefs.ts, client/SideCardSection.tsx). Kept free of schemastery so
+ * (client/prefs.ts, client/side-card-section.tsx). Kept free of schemastery so
  * the browser bundle never pulls the schema runtime in.
  */
 /** The user-settings namespace holding the side card preferences. */
@@ -20,6 +20,16 @@ export interface SidebarPrefs {
      * conversation (any new job id, not just the first one).
      */
     autoOpenJobs: boolean;
+    /**
+     * Whether a column that the background auto-activation expanded is handed
+     * back once the conversation's own activity has settled: after its live
+     * jobs and running direct subagents are gone and stay gone for
+     * `AUTO_COLLAPSE_IDLE_MS`, that column is collapsed again (its tab stays
+     * open). Only the column the plugin itself opened is owned — one the reader
+     * had already expanded is never touched, and neither is the narrow-viewport
+     * park.
+     */
+    autoCollapseAfterIdle: boolean;
     /**
      * The Tasks page's default presentation: the workflow graph canvas or the
      * classic indentation tree (the in-page toggle still flips it ad hoc).
@@ -75,6 +85,13 @@ export interface SidebarPrefs {
      * plugin takes over — is what the first open lands on. See `guideTakeover`.
      */
     editorExplorer: boolean;
+    /**
+     * Whether the built-in raster image viewer keeps its pixel measurement tools
+     * (pan, single-axis / two-axis distance, eraser, clear) and pixel readout
+     * (dimensions + hover pixel coordinates) visible. Off by default so the
+     * viewer stays visually close to the host preview until opted in.
+     */
+    imageMeasureTools: boolean;
     /**
      * Whether the `code` editor paints its uncommitted changes the way VS Code
      * does (issue #212): the line number takes the tone of its change, a thin

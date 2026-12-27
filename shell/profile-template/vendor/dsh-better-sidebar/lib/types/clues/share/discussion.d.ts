@@ -1,5 +1,5 @@
-import { type Clue, type ClueDiscussionPage, type ClueReadResult } from '../types.ts';
 import type { CluesService } from '../service.ts';
+import type { Clue, ClueDiscussionPage, ClueReadResult } from '../types.ts';
 export declare const DEFAULT_MAX_DISCUSSION_PAGES = 100;
 export declare const DEFAULT_MAX_DISCUSSION_ITEMS = 10000;
 export declare const DEFAULT_MAX_DISCUSSION_BYTES: number;

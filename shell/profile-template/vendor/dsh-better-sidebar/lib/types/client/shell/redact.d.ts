@@ -5,7 +5,7 @@
  * in inspectable DOM. Two layers, both pure and unit-tested:
  *
  * 1. Path layer: files whose NAME marks them as secrets (.env, *secret*,
- *    *credential*, *token*, *api-key*, private keys, …) are masked whole —
+ *    credential*, *token*, *api-key*, private keys, …) are masked whole —
  *    every non-empty line becomes [REDACTED].
  * 2. Content layer: for ordinary files, secret-SHAPED lines and tokens are
  *    masked in place (api_key/access_token/password assignments, sk-/AKIA/

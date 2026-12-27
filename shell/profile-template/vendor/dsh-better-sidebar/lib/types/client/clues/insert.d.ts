@@ -26,7 +26,7 @@
  * field. Failures are reported and leave the draft untouched.
  */
 import type { Context } from '../../shared/context-types.ts';
-import { type ComposerReference, type ComposerSpan } from '../sidechat/conversation-draft.ts';
+import type { ComposerReference, ComposerSpan } from '../sidechat/conversation-draft.ts';
 /** One chip insertion request. */
 export interface ClueInsertRequest {
     readonly kind: 'clue' | 'pack';

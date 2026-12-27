@@ -1,3 +1,4 @@
+import type { ClueErrorCategory } from '../clues/error.ts';
 /**
  * Wire helpers for the /sidebar JSON API: bounded body reading, response
  * writing, and the shared error envelope. Every API method returns
@@ -5,7 +6,6 @@
  * (HTTP 4xx/5xx matching the code) on failure.
  */
 import type { SidebarHttpRequest, SidebarHttpResponse } from '../shared/context-types.ts';
-import { type ClueErrorCategory } from '../clues/error.ts';
 /** Machine-readable error codes of the sidebar API. */
 export type SidebarErrorCode = 'bad-request' | 'not-found' | 'forbidden' | 'method-error' | 'too-large' | 'unavailable' | 'fs-error' | 'fs-directory' | 'fs-conflict' | 'git-error' | 'graph-stale' | 'graph-limit' | 'git-suggest-empty' | 'git-suggest-error' | 'job-error' | 'team-error' | 'team-conflict' | 'selection-error' | 'subagents-unavailable' | 'settings-rejected' | 'settings-conflict' | 'internal';
 /** One API failure with its wire code and HTTP status. */

@@ -3,9 +3,10 @@
  * control.
  *
  * The host already returns every level directory-first, case-insensitively by
- * name (`fs-tree.ts`'s `compareEntries`), and {@link DEFAULT_FILE_TREE_SORT}
- * reproduces exactly that order — so the control's out-of-the-box state is
- * indistinguishable from having no control at all. "Type" groups by extension
+ * name (`fs-tree.ts`'s `compareEntries`), but {@link DEFAULT_FILE_TREE_SORT}
+ * deliberately does NOT reproduce it: the client orders names number-aware
+ * (`v2` before `v10`), so the default order differs from the host's as soon as a
+ * name carries digits. "Type" groups by extension
  * (the part after the last dot, lowercased), the way VS Code's "Sort by Type"
  * does; a directory has no extension, so with "folders first" off it lands
  * with the extension-less files and both fall back to the name order.
@@ -22,7 +23,7 @@ export interface FileTreeSort {
     /** Directories before files, whatever the key says. */
     dirsFirst: boolean;
 }
-/** The default choice — byte-for-byte the order the host listing arrives in. */
+/** The default choice — natural (number-aware) name order, NOT the host's arrival order. */
 export declare const DEFAULT_FILE_TREE_SORT: FileTreeSort;
 /**
  * The extension shown as a row's "type": the text after the LAST dot,
@@ -32,8 +33,10 @@ export declare const DEFAULT_FILE_TREE_SORT: FileTreeSort;
 export declare function typeOf(name: string, isDir: boolean): string;
 /**
  * Order one level's rows for display. The input is never mutated (the level
- * cache is shared), and with {@link DEFAULT_FILE_TREE_SORT} the result equals
- * `fs-tree.ts`'s server order for every input.
+ * cache is shared). The default {@link DEFAULT_FILE_TREE_SORT} is a natural
+ * (number-aware) name order, so it is deliberately NOT `fs-tree.ts`'s server
+ * order as soon as a name carries digits — that is a client-side choice; the
+ * server-side `compareEntries` is untouched.
  *
  * @param entries - the level's rows, in host order.
  * @param sort - the caller's choice (key + folders-first switch).

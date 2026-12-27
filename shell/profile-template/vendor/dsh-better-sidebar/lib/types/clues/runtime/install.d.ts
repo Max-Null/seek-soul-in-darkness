@@ -1,4 +1,4 @@
-import type { ClueDependencyDefinition, CliRunner, ClueFetch, DependencyDistribution, DependencyInstallPlan, DependencyInstallTask, DependencyInstallTaskSummary, DependencySystemInstall, InstallTransport, RuntimeErrorInfo } from './types.ts';
+import type { CliRunner, ClueDependencyDefinition, ClueFetch, DependencyDistribution, DependencyInstallPlan, DependencyInstallTask, DependencyInstallTaskSummary, DependencySystemInstall, InstallTransport, RuntimeErrorInfo } from './types.ts';
 /** Plan lifetime: after this the user must confirm a fresh plan. */
 export declare const DEFAULT_PLAN_TTL_MS: number;
 /** Whether a string is an exact release version (never a tag or a range). */
@@ -51,15 +51,15 @@ export declare function validateArchiveEntries(archive: 'zip' | 'tar.gz', data: 
 export declare function sha256File(path: string): Promise<string>;
 /** The install manager seam consumed by the dependency runtime. */
 export interface InstallManager {
-    plan(definition: ClueDependencyDefinition, signal?: AbortSignal): Promise<DependencyInstallPlan>;
-    start(definition: ClueDependencyDefinition, planId: string, signal?: AbortSignal): Promise<DependencyInstallTask>;
+    plan: (definition: ClueDependencyDefinition, signal?: AbortSignal) => Promise<DependencyInstallPlan>;
+    start: (definition: ClueDependencyDefinition, planId: string, signal?: AbortSignal) => Promise<DependencyInstallTask>;
     /** Latest task of one dependency (running or settled). */
-    latest(dependencyId: string): DependencyInstallTask | undefined;
+    latest: (dependencyId: string) => DependencyInstallTask | undefined;
     /** The latest task per dependency (newest first), not a full history. */
-    list(): readonly DependencyInstallTask[];
-    cancel(dependencyId: string, taskId?: string): Promise<DependencyInstallTask>;
+    list: () => readonly DependencyInstallTask[];
+    cancel: (dependencyId: string, taskId?: string) => Promise<DependencyInstallTask>;
     /** Abort in-flight transports and forget plans (HMR unmount). */
-    dispose(): void;
+    dispose: () => void;
 }
 /** Options of {@link createInstallManager}. */
 export interface InstallManagerOptions {

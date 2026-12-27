@@ -1,7 +1,7 @@
-import { type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
-type DataAttributes = {
+import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
+interface DataAttributes {
     readonly [key: `data-${string}`]: string | number | boolean | undefined;
-};
+}
 type BaseInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & DataAttributes;
 /** Props of {@link TextInput}. */
 export type TextInputProps = BaseInputProps & {
@@ -28,7 +28,7 @@ export declare const TextArea: import("react").ForwardRefExoticComponent<Textare
 export declare const Checkbox: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement> & DataAttributes, "type"> & import("react").RefAttributes<HTMLInputElement>>;
 export declare const ToggleSwitch: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> & DataAttributes & {
     checked: boolean;
-    onChange(checked: boolean): void;
+    onChange: (checked: boolean) => void;
 } & import("react").RefAttributes<HTMLButtonElement>>;
 export interface TabOption {
     readonly [key: `data-${string}`]: string | number | boolean | undefined;
@@ -44,7 +44,7 @@ export interface TabOption {
 export interface TabsProps {
     readonly value: string;
     readonly options: readonly TabOption[];
-    onChange(value: string): void;
+    onChange: (value: string) => void;
     readonly ariaLabel: string;
     readonly className?: string;
     /** 'plain' is the hairline strip; 'segmented' is the full-width host track; 'underline' is the lens underline bar. */

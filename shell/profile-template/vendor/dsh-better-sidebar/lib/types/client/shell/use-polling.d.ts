@@ -12,8 +12,10 @@ export interface UsePollingOptions {
      * flight, ever, so a slow host never sees request storms.
      */
     mode?: 'fixed-interval' | 'self-scheduling';
-    /** Run one task immediately when the poller (re)starts, before the first
-     * scheduled tick. */
+    /**
+     * Run one task immediately when the poller (re)starts, before the first
+     * scheduled tick.
+     */
     immediate?: boolean;
 }
 export declare function usePolling(enabled: boolean, task: PollingTask, { intervalMs, mode, immediate }: UsePollingOptions): void;

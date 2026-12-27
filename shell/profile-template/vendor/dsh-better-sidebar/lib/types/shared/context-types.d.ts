@@ -32,60 +32,72 @@
 import type { Context as CordisContext } from '@deepseek-ai/cordis';
 import type { BetterSidebarService } from '../client/service.ts';
 import type { ProcessActivitySummary } from './process-activity.ts';
-/** The request face route handlers see (structural subset of node's
+/**
+ * The request face route handlers see (structural subset of node's
  *  IncomingMessage: the URL/method/header reads, the async body iteration
  *  `readJsonBody` uses, and the optional peer socket facts the fixed loopback
- *  clue read route needs). */
+ *  clue read route needs).
+ */
 export interface SidebarHttpRequest {
     url?: string;
     method?: string;
     headers: Record<string, string | string[] | undefined>;
-    /** The accepted connection's peer/local endpoints (plain structural facts;
-     *  no Node type enters this declaration graph). */
+    /**
+     * The accepted connection's peer/local endpoints (plain structural facts;
+     *  no Node type enters this declaration graph).
+     */
     socket?: {
         readonly remoteAddress?: string;
         readonly localPort?: number;
     };
     /** Optional close hook (Node emits this on the request). */
-    once?(event: 'aborted' | 'close', listener: () => void): unknown;
-    off?(event: 'aborted' | 'close', listener: () => void): unknown;
-    [Symbol.asyncIterator](): AsyncIterator<string | Uint8Array>;
+    once?: (event: 'aborted' | 'close', listener: () => void) => unknown;
+    off?: (event: 'aborted' | 'close', listener: () => void) => unknown;
+    [Symbol.asyncIterator]: () => AsyncIterator<string | Uint8Array>;
 }
-/** The response face route handlers write to (structural subset of node's
+/**
+ * The response face route handlers write to (structural subset of node's
  *  ServerResponse: the status/header/body writes the routes use).
  *
  *  `write` / `headersSent` / `destroy` exist for the raw byte routes
  *  (`/sidebar/file`, `/sidebar/html`, `/sidebar/archive`), which stream a file
  *  instead of buffering it. They stay plain structural members on purpose —
- *  see the module header on why node types cannot appear here. */
+ *  see the module header on why node types cannot appear here.
+ */
 export interface SidebarHttpResponse {
     statusCode: number;
-    /** True once a status line went out; a late failure can no longer become a
-     *  JSON envelope, so callers destroy the response instead. */
+    /**
+     * True once a status line went out; a late failure can no longer become a
+     *  JSON envelope, so callers destroy the response instead.
+     */
     headersSent?: boolean;
-    writeHead(status: number, headers?: Record<string, string>): void;
+    writeHead: (status: number, headers?: Record<string, string>) => void;
     /** Append one body chunk; false means "wait for drain". */
-    write(chunk: string | Uint8Array): boolean;
-    end(body?: string | Uint8Array): void;
+    write: (chunk: string | Uint8Array) => boolean;
+    end: (body?: string | Uint8Array) => void;
     /** Tear the connection down (mid-stream failure, client abort). */
-    destroy?(error?: Error): void;
+    destroy?: (error?: Error) => void;
     /** Optional close hook used to abort a pending agent read. */
-    once?(event: 'close' | 'finish', listener: () => void): unknown;
-    off?(event: 'close' | 'finish', listener: () => void): unknown;
+    once?: (event: 'close' | 'finish', listener: () => void) => unknown;
+    off?: (event: 'close' | 'finish', listener: () => void) => unknown;
 }
 /** The upgrade socket face (structural subset: the destroy the fences use). */
 export interface SidebarUpgradeSocket {
-    destroy(): void;
+    destroy: () => void;
 }
-/** The upgrade head bytes (Buffer at runtime; typed as bytes so no Node
- *  global leaks into the declaration graph). */
+/**
+ * The upgrade head bytes (Buffer at runtime; typed as bytes so no Node
+ *  global leaks into the declaration graph).
+ */
 export type SidebarUpgradeHead = Uint8Array;
 /** One named webserver route (mirror of the host-webserver WebRoute). */
 export interface SidebarWebRoute {
     kind: 'exact' | 'prefix';
     path: string;
-    /** Host admission policy; DSH 0.2.3 defaults to `required`, so every route
-     *  that enforces admission itself declares `anonymous` and keeps its fence. */
+    /**
+     * Host admission policy; DSH 0.2.3 defaults to `required`, so every route
+     *  that enforces admission itself declares `anonymous` and keeps its fence.
+     */
     auth?: 'anonymous' | 'required' | 'deny';
     handler: (req: SidebarHttpRequest, res: SidebarHttpResponse) => void | Promise<void>;
 }
@@ -98,8 +110,8 @@ export interface SidebarWebUpgradeRoute {
 }
 /** The webServer service face this plugin uses. */
 export interface SidebarWebServer {
-    register(route: SidebarWebRoute): () => void;
-    registerUpgrade(route: SidebarWebUpgradeRoute): () => void;
+    register: (route: SidebarWebRoute) => () => void;
+    registerUpgrade: (route: SidebarWebUpgradeRoute) => () => void;
     /**
      * The OS-assigned listening port (`0` config resolves to the real number
      * once bound). The fixed loopback clue read route compares the request
@@ -107,7 +119,7 @@ export interface SidebarWebServer {
      */
     readonly port?: number;
     /** Root URL local clients use (`http://127.0.0.1:<port>`); may throw before bind. */
-    getOrigin?(): string;
+    getOrigin?: () => string;
 }
 /** A published session's immutable original-project metadata. */
 export interface SidebarSessionHeader {
@@ -115,35 +127,37 @@ export interface SidebarSessionHeader {
 }
 /** The host session store face (`ctx.sessions.get(id)` returns the live session). */
 export interface SidebarSessionStore {
-    get(id: string): {
+    get: (id: string) => {
         header: SidebarSessionHeader;
         /** Live cursor and indexed reads avoid copying the whole log for cache identity. */
         readonly seq?: number;
-        eventAt?(seq: number): SidebarSessionEvent | undefined;
+        eventAt?: (seq: number) => SidebarSessionEvent | undefined;
         /**
          * The live session's append-only event log as an immutable snapshot.
          * Read-only access — the jobs.output route replays `job_output`
          * tool/result rows from it. (The `Session.events` property this face
          * mirrored was renamed to `snapshotEvents()` in DSH 0.1.2-alpha.4.)
          */
-        snapshotEvents(): readonly SidebarSessionEvent[];
+        snapshotEvents: () => readonly SidebarSessionEvent[];
     } | undefined;
 }
 /**
  * Host request admission plus the client transport recovery face.
  */
 export interface SidebarConnectionService {
-    /** Host admission (DSH 0.2.3+): verifies Host/Origin and browser credentials
+    /**
+     * Host admission (DSH 0.2.3+): verifies Host/Origin and browser credentials
      *  through the injected `connection.authentication` verifier and returns an
-     *  object carrying `rejection` when the request is refused. */
-    admit(request: {
+     *  object carrying `rejection` when the request is refused.
+     */
+    admit: (request: {
         headers: Record<string, string | string[] | undefined>;
-    }): unknown;
+    }) => unknown;
     state: {
-        getSnapshot(): 'connected' | 'disconnected' | 'connecting' | undefined;
-        subscribe(listener: () => void): () => void;
+        getSnapshot: () => 'connected' | 'disconnected' | 'connecting' | undefined;
+        subscribe: (listener: () => void) => () => void;
     };
-    reconnect(): void;
+    reconnect: () => void;
 }
 /** Registration options the sidebar passes to `ctx.slots.register` (subset of the real options). */
 export interface SidebarSlotRegisterOptions {
@@ -163,13 +177,13 @@ export interface SidebarSlotRegisterOptions {
 }
 /** The client slots service face (register returns the disposer). */
 export interface SidebarSlotsService {
-    register(options: SidebarSlotRegisterOptions, component: unknown): () => void;
+    register: (options: SidebarSlotRegisterOptions, component: unknown) => () => void;
     /**
      * Run a callback for each declaration lifetime of a slot (the runtime
      * SlotRegistry.inject): a no-op while the slot is undeclared, so the
      * settings section registration waits for the settings shell.
      */
-    inject(key: string, callback: () => () => void): () => void;
+    inject: (key: string, callback: () => () => void) => () => void;
 }
 /** The client session list row the sidebar reads (cwd for the explorer). */
 export interface SidebarSessionSummary {
@@ -297,52 +311,54 @@ export interface SidebarJobsSnapshot {
  */
 export interface SidebarClientJobsService {
     state: {
-        getSnapshot(): SidebarJobsSnapshot;
-        subscribe(listener: () => void): () => void;
+        getSnapshot: () => SidebarJobsSnapshot;
+        subscribe: (listener: () => void) => () => void;
     };
     /** Watch one session's roster; returns the release function (ref-counted). */
-    watchRows(sessionId: string): () => void;
+    watchRows: (sessionId: string) => () => void;
     /**
      * Observe one job's output; returns the release function. `sessionId` may be
      * undefined for a job whose owner the roster has not resolved yet.
      */
-    observe(sessionId: string | undefined, jobId: string): () => void;
+    observe: (sessionId: string | undefined, jobId: string) => () => void;
     /** Request cancellation of one job (owned by `sessionId`). */
-    kill(sessionId: string, jobId: string): Promise<void>;
+    kill: (sessionId: string, jobId: string) => Promise<void>;
 }
 /** The host agent registry face (structural mirror of the runtime `ctx.agents`). */
 export interface SidebarAgentsService {
     /** The live agent registered under a session id, or undefined when not live. */
-    get(id: string): SidebarAgent | undefined;
+    get: (id: string) => SidebarAgent | undefined;
     /**
      * Create a session + agent with a custom seed (mirror of the runtime
      * AgentRegistry.create) — the Side Chat thread-creation seam: the SAME
      * public seam api-proxy's session.fork and the subagent fork provider use.
      */
-    create?(options: unknown): Promise<{
+    create?: (options: unknown) => Promise<{
         agent: SidebarAgent;
-        dispose(): Promise<void>;
+        dispose: () => Promise<void>;
     }>;
     /**
      * Resume an agent on a persisted session (mirror of the runtime
      * AgentRegistry.resume) — the Side Chat cold-continuation seam after a
      * DSH restart or a closed thread.
      */
-    resume?(options: unknown): Promise<{
+    resume?: (options: unknown) => Promise<{
         agent: SidebarAgent;
-        dispose(): Promise<void>;
+        dispose: () => Promise<void>;
     }>;
 }
-/** The host subagent runtime face (`ctx.subagents`; optional — the live
+/**
+ * The host subagent runtime face (`ctx.subagents`; optional — the live
  *  batch route degrades to a 503 when the deployment lacks it). Only the
- *  read-only descendant enumeration this plugin needs is mirrored. */
+ *  read-only descendant enumeration this plugin needs is mirrored.
+ */
 export interface SidebarSubagentsService {
     /**
      * Enumerate the root's complete session-backed subagent tree in stable
      * pre-order without loading or resuming an Agent (mirror of
      * `SubagentRuntime.listDescendants`).
      */
-    listDescendants(rootSessionId: string, signal?: AbortSignal): Promise<SidebarSubagentDescendantEntry[]>;
+    listDescendants: (rootSessionId: string, signal?: AbortSignal) => Promise<SidebarSubagentDescendantEntry[]>;
 }
 /** One descendant row of `ctx.subagents.listDescendants` (structural mirror). */
 export type SidebarSubagentDescendantEntry = {
@@ -361,17 +377,19 @@ export type SidebarSubagentDescendantEntry = {
     parentId: string;
     depth: number;
 };
-/** The host agent-presets service face (mirror of the runtime agentPresets
+/**
+ * The host agent-presets service face (mirror of the runtime agentPresets
  *  service): resolves and mounts the preset composition a session recorded,
  *  so a resumed or forked session rebuilds the same tool/prompt world its
- *  history was produced under. */
+ *  history was produced under.
+ */
 export interface SidebarAgentPresetsService {
     /** Resolve a preset id; undefined resolves the deployment default. */
-    resolve(presetId?: string): Promise<{
+    resolve: (presetId?: string) => Promise<{
         id: string;
     }>;
     /** Mount a preset's composition into an agent scope before publication. */
-    mount(agentCtx: unknown, presetId: string): Promise<void>;
+    mount: (agentCtx: unknown, presetId: string) => Promise<void>;
 }
 /**
  * The Agent Teams service face (`ctx.agentTeams`).
@@ -400,11 +418,11 @@ export interface SidebarAgentPresetsService {
  */
 export interface SidebarAgentTeamsService {
     /** Whether Team tools and the task board are enabled for this agent's tree. */
-    isEnabled(agent: unknown): boolean;
+    isEnabled: (agent: unknown) => boolean;
     /** Create one shared task (CAS-free; ids are server-issued). */
-    createTask(agent: unknown, req: SidebarCreateTeamTaskRequest): Promise<SidebarTeamTaskView>;
+    createTask: (agent: unknown, req: SidebarCreateTeamTaskRequest) => Promise<SidebarTeamTaskView>;
     /** Compare-and-set mutation of one shared task (stale revision → throws). */
-    updateTask(agent: unknown, req: SidebarUpdateTeamTaskRequest): Promise<SidebarTeamTaskView>;
+    updateTask: (agent: unknown, req: SidebarUpdateTeamTaskRequest) => Promise<SidebarTeamTaskView>;
 }
 /**
  * The Lead Session's published team state: the durable mode selection, the
@@ -461,7 +479,7 @@ export interface SidebarTeamTaskMutationResult {
 /** The host session-title service face (mirror of the sessionTitle service). */
 export interface SidebarSessionTitleService {
     /** Rename one live session's title (pins it against auto-regeneration). */
-    rename(session: unknown, title: string): {
+    rename: (session: unknown, title: string) => {
         title: string;
         eventSeq: number;
     };
@@ -477,14 +495,14 @@ export interface SidebarSessionTitleService {
  * goes through {@link readPersistedSession} so the handle is always closed.
  */
 export interface SidebarSessionPersistenceService {
-    open(sessionId: string, access: 'read' | 'write'): Promise<SidebarSessionHandle>;
+    open: (sessionId: string, access: 'read' | 'write') => Promise<SidebarSessionHandle>;
     /**
      * Header-only snapshot of ONE stored session (revision + immutable header).
      * The cold cwd resolver reads the stored header through this: it is the one
      * persistence call that never decodes the log. Absent on a host without it —
      * every caller must degrade to a client hint.
      */
-    stat?(sessionId: string): Promise<{
+    stat?: (sessionId: string) => Promise<{
         /** Immutable stored header (cwd / agentPreset live here). */
         header: {
             cwd?: string;
@@ -510,19 +528,18 @@ export interface SidebarSessionHandle {
      * @param offset - first logical seq to include (defaults to 0).
      * @param length - maximum events (defaults to the rest of the log).
      */
-    read(offset?: number, length?: number): Promise<{
+    read: (offset?: number, length?: number) => Promise<{
         events: readonly SidebarSessionEvent[];
     }>;
     /** Release the handle (idempotent). */
-    close(): Promise<void>;
+    close: () => Promise<void>;
 }
 /** The client session list snapshot the sidebar subscribes to. */
 export interface SidebarSessionList {
     byId: Record<string, SidebarSessionSummary>;
     /**
-     * Host-computed projection values per session (DSH 0.1.7). The only field
-     * this plugin reads is `subagentCatalog`, the direct-child list the 0.1.6
-     * runtime published as `subagentsByParent`.
+     * Host-computed projection values per session (DSH 0.1.7+), including
+     * `subagentCatalog`, the direct-child list that replaced `subagentsByParent`.
      *
      * Three facts the 0.1.6 snapshot carried are gone and must not be brought
      * back: there is no `current` session id (`ctx.sidebarRight.mounted` is the
@@ -535,10 +552,20 @@ export interface SidebarSessionList {
      */
     projectionsBySession?: Readonly<Record<string, SidebarProjectionSnapshot>>;
 }
+export interface SidebarModelRoute {
+    provider: string;
+    model: string;
+    reasoningEffort?: string;
+}
 /** One session's projection values, as the client snapshot publishes them. */
 export interface SidebarProjectionSnapshot {
     values: {
         subagentCatalog?: readonly SidebarSubagentCatalogEntry[];
+        /** Routes recorded by the host for this session's last request and next request. */
+        modelSelection?: {
+            lastUsed: SidebarModelRoute | null;
+            next: SidebarModelRoute | null;
+        };
         /** The Lead Session's team board (only the team's Lead carries one). */
         agentTeam?: SidebarTeamProjection;
         /** Provider-reported token usage, accumulated over the session's log. */
@@ -601,33 +628,33 @@ export interface SidebarSubagentCatalogEntry {
 /** The client sessions service face (only the list feed is needed). */
 export interface SidebarSessionsService {
     list: {
-        getSnapshot(): SidebarSessionList;
-        subscribe(fn: () => void): () => void;
+        getSnapshot: () => SidebarSessionList;
+        subscribe: (fn: () => void) => () => void;
     };
     /**
      * Select a listed session as current (mirror of the runtime ISessions.open)
      * — used to jump back to the main agent from the topology root node.
      */
-    open?(id: string): void;
+    open?: (id: string) => void;
     /**
      * Fork a session from a completed-turn prefix of the source and resolve
      * the child session id (mirror of the runtime ISessions.fork — throws on
      * failure). The Side Chat "save as new session" action uses this to
      * promote a hidden side thread into a top-level session.
      */
-    fork?(opts: {
+    fork?: (opts: {
         sessionId: string;
         atSeq?: number;
         increaseTitle?: boolean;
-    }): Promise<string>;
+    }) => Promise<string>;
     /**
      * Resolve the stable session binding of one listed session (mirror of the
      * runtime ISessions.binding); the saved-session rename uses the face's
      * behavior verbs.
      */
-    binding?(id: string): {
+    binding?: (id: string) => {
         session: {
-            rename(title: string): Promise<unknown>;
+            rename: (title: string) => Promise<unknown>;
         };
     } | undefined;
     /**
@@ -635,20 +662,20 @@ export interface SidebarSessionsService {
      * runtime ISessions.scope) — the ticket `ctx.conversation.input.for`
      * requires to reach that session's composer.
      */
-    scope(id: string): Context | undefined;
+    scope: (id: string) => Context | undefined;
     /**
      * Open a healthy catalog child through its exact direct-parent address
      * (mirror of the runtime ISessions.openSubagent).
      */
-    openSubagent?(address: SidebarSubagentAddress): void;
+    openSubagent?: (address: SidebarSubagentAddress) => void;
     /**
      * Resolve an already discovered direct-parent address without opening it.
      */
-    subagentAddress?(id: string): SidebarSubagentAddress | undefined;
+    subagentAddress?: (id: string) => SidebarSubagentAddress | undefined;
     /**
      * Refresh one direct-child catalog.
      */
-    refreshSubagents?(parentSessionId: string): Promise<void>;
+    refreshSubagents?: (parentSessionId: string) => Promise<void>;
 }
 /**
  * The client locale service face (mirror of @deepseek-ai/dsh-client-locale's
@@ -660,13 +687,13 @@ export interface SidebarSessionsService {
  */
 export interface SidebarLocaleService {
     /** Current immutable locale snapshot (uSES-safe; `active` is 'zh' | 'en' today). */
-    getSnapshot(): {
+    getSnapshot: () => {
         active: string;
     };
     /** Subscribe to snapshot changes (locale switch or dictionary registration). */
-    subscribe(fn: () => void): () => void;
+    subscribe: (fn: () => void) => () => void;
     /** Register one locale's dictionary for a namespace; returns the disposer. */
-    register(ns: string, locale: string, dict: Record<string, string>): () => void;
+    register: (ns: string, locale: string, dict: Record<string, string>) => () => void;
 }
 /**
  * One reference chip's footprint in the draft, in clipboard-projection
@@ -679,8 +706,10 @@ export interface SidebarSessionOccurrence {
     /** Length in the clipboard projection (the chip's whole `clipboardText`). */
     length: number;
 }
-/** One structured reference chip's insertion payload (mirror of the host's
- *  `ReferenceInsert`). */
+/**
+ * One structured reference chip's insertion payload (mirror of the host's
+ *  `ReferenceInsert`).
+ */
 export interface SidebarReferenceInsert {
     /** Trigger source id; `'reference'` for a programmatic insert. */
     source: string;
@@ -695,10 +724,12 @@ export interface SidebarReferenceInsert {
 }
 /** The composer draft face the sidebar reaches through `ctx.conversation.input`. */
 export interface SidebarSessionInput {
-    /** The live input store (draft read for append). `draftRev` is the machine's
-     *  span-CAS revision — required to mint a structured reference chip. */
+    /**
+     * The live input store (draft read for append). `draftRev` is the machine's
+     *  span-CAS revision — required to mint a structured reference chip.
+     */
     state: {
-        getSnapshot(): {
+        getSnapshot: () => {
             draft: string;
             draftRev?: number;
             /**
@@ -732,18 +763,18 @@ export interface SidebarSessionInput {
      * Replace the trigger span with one reference chip (span-CAS'd). Absent on
      * hosts without the chip channel.
      */
-    insertReference?(ref: SidebarReferenceInsert, span: {
+    insertReference?: (ref: SidebarReferenceInsert, span: {
         start: number;
         end: number;
         draftRev: number;
-    }): boolean;
+    }) => boolean;
     /** Replace the draft text — flattens every existing chip into its text. */
-    setDraft(text: string): void;
+    setDraft: (text: string) => void;
 }
 /** The composer draft face the sidebar reaches through `ctx.get('conversation')`. */
 export interface SidebarConversation {
     input: {
-        for(actx: Context): SidebarSessionInput;
+        for: (actx: Context) => SidebarSessionInput;
     };
 }
 /**
@@ -756,12 +787,12 @@ export interface SidebarConversation {
  */
 export interface SidebarInputTriggerServiceFace {
     /** Register one trigger source; `(trigger, name)` must be unique (duplicates throw). */
-    registerSource(src: object): () => void;
+    registerSource: (src: object) => () => void;
 }
 /** Read-only subset of api-workspace-controller's public IWorkspaces.list. */
 export interface SidebarWorkspacesService {
     readonly list: {
-        getSnapshot(): {
+        getSnapshot: () => {
             readonly phase: 'pending' | 'ready';
             readonly state: 'idle' | 'loading' | 'error';
             readonly items: readonly {
@@ -786,9 +817,9 @@ export interface SidebarWorkspacesService {
  */
 export interface SidebarSettingsService {
     /** Redacted descriptors of every configurable profile entry (secrets stripped). */
-    describe(options?: {
+    describe: (options?: {
         redactSecrets?: boolean;
-    }): Array<{
+    }) => Array<{
         /** Profile entry id — NOT a plugin-chosen namespace. */
         ns: string;
         revision: number;
@@ -802,7 +833,7 @@ export interface SidebarSettingsService {
         user?: unknown;
     }>;
     /** Merge editable fields into one entry's config (a stale writer is refused). */
-    update(ns: string, patch: object, expectedRevision?: number): Promise<void>;
+    update: (ns: string, patch: object, expectedRevision?: number) => Promise<void>;
     /**
      * Opt this plugin instance out of the auto-generated page: the plugin ships
      * its own Side card settings section, so the native form must not duplicate
@@ -811,9 +842,9 @@ export interface SidebarSettingsService {
      * @param owner - the plugin instance's fiber (the loader entry's fiber).
      * @returns Disposer; register it with the plugin's effects.
      */
-    configure(presentation: {
+    configure: (presentation: {
         auto?: boolean;
-    }, owner?: unknown): () => void;
+    }, owner?: unknown) => () => void;
 }
 /**
  * The Loader face this plugin consumes (structural mirror of the loader's
@@ -821,12 +852,12 @@ export interface SidebarSettingsService {
  * fiber it owns, which together identify this plugin's own row.
  */
 export interface SidebarLoaderService {
-    entries(): Iterable<SidebarLoaderEntry>;
+    entries: () => Iterable<SidebarLoaderEntry>;
     /**
      * Resolves once every profile entry has been mounted (the Loader settles).
      * Optional: a composition without the loader imports immediately instead.
      */
-    await?(): Promise<unknown>;
+    await?: () => Promise<unknown>;
 }
 /** One configured plugin row inside the profile's entry tree. */
 export interface SidebarLoaderEntry {
@@ -845,12 +876,12 @@ export interface SidebarLoaderEntry {
  */
 export interface SidebarCredentialProvider {
     /** Resolve one environment-variable-style reference, or undefined. */
-    resolve(ref: string): Promise<{
+    resolve: (ref: string) => Promise<{
         value: string;
         source: string;
     } | undefined>;
     /** Presence/writability facts for configuration surfaces (never the value). */
-    describe?(ref: string): Promise<{
+    describe?: (ref: string) => Promise<{
         configured: boolean;
         source?: string;
         writable?: boolean;
@@ -896,9 +927,9 @@ export interface SidebarToolExecutionResult {
  */
 export interface SidebarToolsService {
     /** Register one tool definition (raw JSON-Schema or defineTool-sugar form). */
-    register(tool: unknown): () => void;
+    register: (tool: unknown) => () => void;
     /** Dispatch one tool call through the registry pipeline (guards/approval included). */
-    execute?(input: SidebarToolExecutionInput): Promise<SidebarToolExecutionResult>;
+    execute?: (input: SidebarToolExecutionInput) => Promise<SidebarToolExecutionResult>;
 }
 /**
  * The agent face a tool sees on `exec.agent` (mirror of @deepseek-ai/dsh-agent's
@@ -929,9 +960,9 @@ export interface SidebarContextShape {
     /** Committed current execution directory; the header keeps the original project. */
     workingDirectory: {
         readonly defaultDirectory?: string;
-        get(session: {
+        get: (session: {
             header: SidebarSessionHeader;
-        }): string;
+        }) => string;
     };
     /** Native host request admission and client transport recovery. */
     connection: SidebarConnectionService;
@@ -950,7 +981,7 @@ export interface SidebarContextShape {
     locale: SidebarLocaleService;
     /** The client module system (rc.8+ chunk-loader externals). */
     modules: {
-        import(specifier: string): Promise<unknown>;
+        import: (specifier: string) => Promise<unknown>;
     };
     /** The host background-job registry (optional; routes degrade to 503). */
     jobs: SidebarClientJobsService;
@@ -1003,7 +1034,7 @@ export interface SidebarContextShape {
      * event). The listener receives every appended session event with the
      * LIVE Session instance that appended it.
      */
-    on(event: string, listener: (session: unknown, event: SidebarSessionEvent) => void): () => void;
+    on: (event: string, listener: (session: unknown, event: SidebarSessionEvent) => void) => () => void;
 }
 /**
  * The Context this plugin sees: the vendored cordis Context intersected with

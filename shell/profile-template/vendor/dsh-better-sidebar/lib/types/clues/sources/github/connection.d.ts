@@ -1,4 +1,4 @@
-import type { ClueConnectionDefinition, ConnectionAuthorizationPrompt, ConnectionInspection, ClueRuntime } from '../../runtime/types.ts';
+import type { ClueConnectionDefinition, ClueRuntime, ConnectionAuthorizationPrompt, ConnectionInspection } from '../../runtime/types.ts';
 /** The capability ids the connection can grant (token-level). */
 export declare const GITHUB_CONNECTION_CAPABILITIES: readonly ["issues.read", "issues.write", "pulls.read", "pulls.write"];
 /** Options of {@link createGithubAuthAdapter}. */
@@ -18,7 +18,7 @@ export interface GithubAuthOptions {
 export interface GithubAuthAdapter {
     readonly definition: ClueConnectionDefinition;
     /** Abort every in-flight login and clear adapter state (idempotent). */
-    dispose(): void;
+    dispose: () => void;
 }
 /**
  * Project token scopes to capability ids. Fine-grained tokens report no

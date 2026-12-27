@@ -16,11 +16,13 @@
  * live in another document and never bubble here (and their clicks must keep
  * working inside the sidebar).
  */
-/** The pure decision: the URL a click may hand to the sidebar, or null to let
+/**
+ * The pure decision: the URL a click may hand to the sidebar, or null to let
  *  the click fall through. Extracted so the policy is unit-testable without a
  *  DOM. `anchorHref` must be the ABSOLUTE href (`<a>.href` already is).
  *  The protocol/same-origin policy lives HERE; whether some enabled tab type
- *  actually claims the URL is the caller's `takeoverEnabled` callback. */
+ *  actually claims the URL is the caller's `takeoverEnabled` callback.
+ */
 export declare function shouldInterceptLink(anchorHref: string, selfOrigin: string): string | null;
 /** Whether a left-click may be taken over (unmodified left click only). */
 export declare function isPlainLeftClick(event: {
@@ -76,12 +78,16 @@ export declare function openInterceptedLink(url: string, deps: {
  * links into the sidebar. Returns the disposer (HMR-safe).
  */
 export declare function registerLinkInterception(opts: {
-    /** Whether the takeover may happen for THIS url (the caller's gate —
+    /**
+     * Whether the takeover may happen for THIS url (the caller's gate —
      *  {@link shouldTakeOverLink}: not suspended and claimed by an enabled
-     *  tab type). */
+     *  tab type).
+     */
     takeoverEnabled: (url: URL) => boolean;
-    /** Open the URL — the caller resolves the claimed type and falls back to a
-     *  real browser tab when it is gone ({@link openInterceptedLink}). */
+    /**
+     * Open the URL — the caller resolves the claimed type and falls back to a
+     *  real browser tab when it is gone ({@link openInterceptedLink}).
+     */
     openInSidebar: (url: string) => void;
     /** The GUI's own origin (window.location.origin at registration). */
     selfOrigin: string;

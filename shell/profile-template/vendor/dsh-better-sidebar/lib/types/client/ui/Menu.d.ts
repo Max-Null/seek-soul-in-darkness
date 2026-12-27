@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Menu as HostMenu } from '@deepseek-ai/dsh-client-ui-primitives/client';
 /** Preserve the host's placement and keyboard contracts on a plugin surface. */
 export declare function Menu({ listClassName, ...props }: ComponentProps<typeof HostMenu>): ReactNode;

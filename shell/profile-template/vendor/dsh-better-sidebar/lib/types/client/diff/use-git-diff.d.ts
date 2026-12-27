@@ -1,6 +1,6 @@
 import type { SessionScope } from '../shell/api.ts';
 import type { SidebarDiffRef } from '../shell/state.ts';
-import { type DiffFile, type DiffRow, type FoldSegment } from './rows.ts';
+import type { DiffFile, DiffRow, FoldSegment } from './rows.ts';
 /** The loaded state of one git diff target. */
 export interface GitDiffTarget {
     /** A fetch is in flight (true only while nothing has loaded yet, or after a refresh drops the data). */
@@ -11,7 +11,7 @@ export interface GitDiffTarget {
     /** Untracked-file content rendered as a full addition (undefined otherwise). */
     untracked: string | undefined;
     /** Re-read the diff (and drop the fold cache) with the next tick. */
-    refresh(): void;
+    refresh: () => void;
     /** The on-demand fold loader `DiffFiles` forwards to its rows (undefined without a ref). */
     resolveFold: ((file: DiffFile, segment: FoldSegment) => Promise<readonly DiffRow[]>) | undefined;
 }

@@ -1,6 +1,6 @@
-import { ClueError } from '../../types.ts';
-import type { JsonValue } from '../../types.ts';
 import type { CliResult, ClueRuntime } from '../../runtime/types.ts';
+import type { JsonValue } from '../../types.ts';
+import { ClueError } from '../../types.ts';
 /** Process budget of one ordinary command. */
 export declare const LARK_CLI_TIMEOUT_MS = 60000;
 /** Device-code polling blocks until the user acts or the CLI gives up. */

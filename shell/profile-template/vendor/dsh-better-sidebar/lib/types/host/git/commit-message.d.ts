@@ -9,9 +9,11 @@
  * the Git card's settings (see {@link parseModelRoute}). The plugin never
  * touches a credential: the harness resolves provider endpoints and keys.
  */
-/** Max diff characters fed to the model. A huge change set is truncated (with
+/**
+ * Max diff characters fed to the model. A huge change set is truncated (with
  *  an explicit marker) so bulk renames or generated-file diffs cannot flood
- *  the model context. */
+ *  the model context.
+ */
 export declare const SUGGEST_DIFF_LIMIT = 12000;
 /** The prompt languages the suggestion supports (the panel's own locale). */
 export type CommitPromptLanguage = 'zh' | 'en';
@@ -36,8 +38,10 @@ export declare function truncateDiff(diff: string): string;
  * undefined so the caller falls back to the conversation's own route.
  */
 export declare function parseModelRoute(value: unknown): CommitModelRoute | undefined;
-/** Cap of the conversation-derived route list (the adapter catalog is
- *  capped separately, host-side). */
+/**
+ * Cap of the conversation-derived route list (the adapter catalog is
+ *  capped separately, host-side).
+ */
 export declare const MODEL_ROUTE_HISTORY_LIMIT = 20;
 /**
  * One provider entry of the harness LLM catalog, read tolerantly: the
@@ -117,8 +121,10 @@ export declare function collectModelRoutes(events: readonly {
  * @returns the system and user halves, in that language.
  */
 export declare function buildCommitPrompt(language: CommitPromptLanguage, files: readonly string[], diff: string): CommitPrompt;
-/** Drop the model's prose scaffolding: fenced blocks, quotes and blank runs.
+/**
+ * Drop the model's prose scaffolding: fenced blocks, quotes and blank runs.
  *  Models routinely wrap a one-line commit message in a code fence despite
  *  the instruction; the panel inserts the text straight into the commit box,
- *  so anything but the message itself would land in the commit. */
+ *  so anything but the message itself would land in the commit.
+ */
 export declare function cleanSuggestion(text: string): string;

@@ -1,4 +1,4 @@
-import { type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 /**
  * One title Tab entry in a native list; other controls keep their native Tab order.
  * Pass stable item keys in DOM order, mark each title with data-list-primary,

@@ -1,4 +1,4 @@
-import { type ClueDefaultScopeResult, type JsonValue } from '../../clues/types.ts';
+import type { ClueDefaultScopeResult, JsonValue } from '../../clues/types.ts';
 import type { BetterSidebarCluesClientFace } from './registry.ts';
 export declare function isGithubClueSource(sourceId: string | undefined): boolean;
 export declare function useDefaultClueScope(options: {
@@ -12,5 +12,5 @@ export declare function useDefaultClueScope(options: {
     loading: boolean;
     failed: boolean;
     reason?: ClueDefaultScopeResult['reason'];
-    refresh(): void;
+    refresh: () => void;
 };

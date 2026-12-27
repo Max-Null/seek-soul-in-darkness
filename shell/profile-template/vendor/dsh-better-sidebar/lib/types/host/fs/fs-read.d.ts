@@ -1,5 +1,5 @@
-import { type EditLimitReason } from '../../shared/editor-limits.ts';
-import { type TextEncoding } from './text-encoding.ts';
+import type { EditLimitReason } from '../../shared/editor-limits.ts';
+import type { TextEncoding } from './text-encoding.ts';
 /** How many leading bytes a binary read returns for client-side detect sniffing. */
 export declare const READ_HEAD_LIMIT = 4096;
 /** One file read, in the shape the client's viewer dispatch consumes. */

@@ -1,6 +1,5 @@
-import type { SidebarSessionList } from '../../shared/context-types.ts';
-import type { Context, SidebarClientJobsService, SidebarJobsSnapshot } from '../../shared/context-types.ts';
-import { type TreeJob } from './subagent-jobs.ts';
+import type { Context, SidebarClientJobsService, SidebarJobsSnapshot, SidebarSessionList } from '../../shared/context-types.ts';
+import type { TreeJob } from './subagent-jobs.ts';
 /**
  * The client jobs service, when this deployment mounts the host jobs UI.
  * @param ctx - the client context.

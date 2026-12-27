@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import type { SidebarState, SidebarTab, SplitNode } from './state.ts';
-import type { DropZone } from './state.ts';
-import { type NewTabOption, type TabDragPayload } from './TabBar.tsx';
+import type { DropZone, SidebarState, SidebarTab, SplitNode } from './state.ts';
+import type { NewTabOption, TabDragPayload } from './tab-bar.tsx';
 /** Actions the workbench needs (bound to the store by the sidebar shell). */
 export interface WorkbenchActions {
     closeTab: (paneId: string, tabId: string) => void;
@@ -14,10 +13,12 @@ export interface WorkbenchActions {
     moveTabBefore: (payload: TabDragPayload, toPane: string, beforeTabId: string) => void;
     resizeSplit: (splitId: string, index: number, deltaFrac: number) => void;
 }
-/** The workbench: the split tree filling the sidebar body. `tree` selects
+/**
+ * The workbench: the split tree filling the sidebar body. `tree` selects
  *  which tree renders (the right panel's by default; the bottom panel passes
  *  `state.bottomSplits` — the actions route by pane id, so one action set
- *  serves both). */
+ *  serves both).
+ */
 export declare function Workbench(props: {
     state: SidebarState;
     tree?: SplitNode;
@@ -30,7 +31,9 @@ export declare function Workbench(props: {
     /** Unread mark resolver (see TabBar's `isTabUnread`). */
     isTabUnread?: (tab: SidebarTab) => boolean;
     getTabRightActions?: (tab: SidebarTab, paneId: string) => ReactNode;
-    /** Reveal a tab's file in the OS file manager (see TabBar); absent → the
-     *  tab context menu's reveal row is disabled. */
+    /**
+     * Reveal a tab's file in the OS file manager (see TabBar); absent → the
+     *  tab context menu's reveal row is disabled.
+     */
     onRevealInFileManager?: (path: string) => void;
 }): import("react").JSX.Element;

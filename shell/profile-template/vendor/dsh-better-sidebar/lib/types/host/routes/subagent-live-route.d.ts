@@ -31,7 +31,7 @@ export interface SidebarSubagentLiveRoutes {
      * @returns `{ live: Record<sessionId, SidebarChildLiveView> }` over the
      *   whole descendant catalog plus the topology root.
      */
-    live(payload: unknown): Promise<{
+    live: (payload: unknown) => Promise<{
         live: Record<string, SidebarChildLiveView>;
     }>;
 }

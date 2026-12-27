@@ -1,7 +1,7 @@
-import { type CluesService } from '../service.ts';
-import { type Locator } from '../types.ts';
-import { type CluepackIssue, type CluepackMode } from './manifest.ts';
-import { type ZipReadLimits } from './zip.ts';
+import type { CluesService } from '../service.ts';
+import type { Locator } from '../types.ts';
+import type { CluepackIssue, CluepackMode } from './manifest.ts';
+import type { ZipReadLimits } from './zip.ts';
 /** Everything the importer needs from the host (tests inject the registry). */
 export interface ClueShareImportDeps {
     readonly clues: CluesService;

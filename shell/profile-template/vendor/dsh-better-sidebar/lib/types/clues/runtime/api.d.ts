@@ -1,5 +1,5 @@
-import type { ClueApiHandler } from '../types.ts';
 import type { CluesService } from '../service.ts';
+import type { ClueApiHandler } from '../types.ts';
 import type { ClueRuntime } from './types.ts';
 /** Every API method name this module registers (single source for tests). */
 export declare const CLUES_RUNTIME_API_METHODS: readonly ["clues.dependencies.inspect", "clues.dependencies.plan", "clues.dependencies.start", "clues.dependencies.status", "clues.dependencies.cancel", "clues.dependencies.setPath", "clues.dependencies.clearPath", "clues.connections.status", "clues.connections.connect", "clues.connections.poll", "clues.connections.cancel"];

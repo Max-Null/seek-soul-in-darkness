@@ -8,7 +8,8 @@
  * the terminal and the editor re-theme in place instead of freezing in the
  * scheme they happened to be created under.
  */
-/** Whether the app shell resolved to the dark scheme.
+/**
+ * Whether the app shell resolved to the dark scheme.
  *
  * The presenter sets `html { color-scheme }` together with the body palette
  * attribute, so a set color-scheme means the decision is authoritative (an
@@ -19,11 +20,13 @@
 export declare function isDarkScheme(): boolean;
 /** One token's computed value on <body> ('' while the theme has not applied). */
 export declare function tokenValue(name: string): string;
-/** The alpha channel of a computed CSS color, or null when the format is
+/**
+ * The alpha channel of a computed CSS color, or null when the format is
  *  not parseable (named colors, `color()`… — treated as opaque). Handles
  *  the shapes getComputedStyle actually returns: the rgb()/rgba() and
  *  hsl()/hsla() function forms (comma or space syntax, with or without the
- *  `/ alpha` slot) and the #rgb/#rgba/#rrggbb/#rrggbbaa hex family. */
+ *  `/ alpha` slot) and the #rgb/#rgba/#rrggbb/#rrggbbaa hex family.
+ */
 export declare function colorAlpha(color: string): number | null;
 /**
  * A token value that actually PAINTS something — the guard for text

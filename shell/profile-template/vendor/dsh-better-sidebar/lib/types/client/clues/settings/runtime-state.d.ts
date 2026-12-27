@@ -1,5 +1,5 @@
-import { type ClueRuntimeApi } from '../runtime-api.ts';
 import type { ConnectionStatusProjection, DependencyInstallTask, DependencyStatus } from '../../../clues/runtime/types.ts';
+import type { ClueRuntimeApi } from '../runtime-api.ts';
 /** What kind of observation changed. */
 export type ClueRuntimeObservationKind = 'statuses' | 'tasks';
 /** One notification: exactly the values the publishers just observed. */

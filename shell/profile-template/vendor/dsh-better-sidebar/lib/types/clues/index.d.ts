@@ -1,13 +1,13 @@
 import type { Context } from '../shared/context-types.ts';
-import { type ClueSourceRegistration, type CluesService } from './service.ts';
-export * from './types.ts';
-export * from './resource-info.ts';
-export * from './discussion.ts';
-export * from './store.ts';
-export * from './service.ts';
-export * from './local-files.ts';
+import type { ClueSourceRegistration, CluesService } from './service.ts';
 export * from './api.ts';
-export { CLUE_AGENT_READ_ROUTE_PATH, MAX_AGENT_READ_PACK_MEMBERS, MAX_AGENT_READ_SNAPSHOTS, MAX_AGENT_READ_WORKSPACES, boundedWorkspaceScopes, isLoopbackAddress, parseReaderReference, readClueReference, requestedWorkspaceScope, } from './tools.ts';
+export * from './discussion.ts';
+export * from './local-files.ts';
+export * from './resource-info.ts';
+export * from './service.ts';
+export * from './store.ts';
+export { boundedWorkspaceScopes, CLUE_AGENT_READ_ROUTE_PATH, isLoopbackAddress, MAX_AGENT_READ_PACK_MEMBERS, MAX_AGENT_READ_SNAPSHOTS, MAX_AGENT_READ_WORKSPACES, parseReaderReference, readClueReference, requestedWorkspaceScope, } from './tools.ts';
+export * from './types.ts';
 /** Options of {@link installClues} (tests inject temp roots and ids). */
 export interface InstallCluesOptions {
     /** Override the durable store root (defaults to profileHome/better-sidebar-data/clues). */

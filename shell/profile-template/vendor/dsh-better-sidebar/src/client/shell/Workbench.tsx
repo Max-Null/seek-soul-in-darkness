@@ -1,3 +1,7 @@
+import type { ReactNode } from 'react'
+import type { DropZone, SidebarState, SidebarTab, SplitNode } from './state.ts'
+import type { NewTabOption, TabDragPayload } from './tab-bar.tsx'
+import clsx from 'clsx'
 /**
  * The split-pane workbench: renders the recursive split tree. A split lays
  * children out row- or column-wise with draggable dividers (fractional
@@ -10,12 +14,8 @@
  * state.ts; this file is pure presentation over them.
  */
 import { Fragment, useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import clsx from 'clsx'
-import type { SidebarState, SidebarTab, SplitNode } from './state.ts'
-import type { DropZone } from './state.ts'
-import { TabBar, type NewTabOption, parseDrag, type TabDragPayload } from './TabBar.tsx'
 import { createFrameBatcher } from './frame-batcher.ts'
+import { parseDrag, TabBar } from './tab-bar.tsx'
 import css from './workbench.module.css'
 
 /** Actions the workbench needs (bound to the store by the sidebar shell). */
@@ -31,7 +31,8 @@ export interface WorkbenchActions {
   resizeSplit: (splitId: string, index: number, deltaFrac: number) => void
 }
 
-/** One divider: pointer-capture drag translating px deltas into fractions.
+/**
+ * One divider: pointer-capture drag translating px deltas into fractions.
  * Deltas are incremental — each move reports the displacement since the
  * previous move — because the store adds every reported delta to the pane
  * sizes; a cumulative (since-pointer-down) delta would be re-added on each
@@ -47,7 +48,7 @@ export interface WorkbenchActions {
  * a clamped sum is clamped to the same boundary), so the result is
  * indistinguishable at rest and at most one frame behind the cursor.
  */
-function Divider(props: { dir: 'row' | 'col'; onResize: (deltaFrac: number) => void }) {
+function Divider(props: { dir: 'row' | 'col', onResize: (deltaFrac: number) => void }) {
   const { dir, onResize } = props
   // `last` is the previous pointer position while dragging; `size` is the
   // container size at pointer-down (constant during the drag), used to
@@ -60,7 +61,9 @@ function Divider(props: { dir: 'row' | 'col'; onResize: (deltaFrac: number) => v
 
   return (
     <div
-      className={clsx(css.divider, dir === 'row' ? css.dividerRow : css.dividerCol, dragging && css.dividerActive)}
+      className={clsx(css.divider, dir === 'row'
+        ? css.dividerRow
+        : css.dividerCol, dragging && css.dividerActive)}
       onPointerDown={(event) => {
         event.preventDefault()
         event.currentTarget.setPointerCapture(event.pointerId)
@@ -68,24 +71,33 @@ function Divider(props: { dir: 'row' | 'col'; onResize: (deltaFrac: number) => v
         last.current = {
           x: event.clientX,
           y: event.clientY,
-          size: box === undefined ? 1 : (dir === 'row' ? box.width : box.height),
+          size: box === undefined
+            ? 1
+            : (dir === 'row'
+                ? box.width
+                : box.height),
         }
         setDragging(true)
       }}
       onPointerMove={(event) => {
-        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
-        const delta = dir === 'row' ? event.clientX - last.current.x : event.clientY - last.current.y
+        if (!event.currentTarget.hasPointerCapture(event.pointerId))
+          return
+        const delta = dir === 'row'
+          ? event.clientX - last.current.x
+          : event.clientY - last.current.y
         pendingDelta.current += delta
         batcher.schedule(() => {
           const accumulated = pendingDelta.current
           pendingDelta.current = 0
-          if (accumulated !== 0) onResize(accumulated / Math.max(1, last.current.size))
+          if (accumulated !== 0)
+            onResize(accumulated / Math.max(1, last.current.size))
         })
         last.current.x = event.clientX
         last.current.y = event.clientY
       }}
       onPointerUp={(event) => {
-        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
+        if (!event.currentTarget.hasPointerCapture(event.pointerId))
+          return
         // Flush any pending baked delta so the final pointer position lands
         // (the release event is not a move; dropping it would lose the tail).
         batcher.flushNow()
@@ -99,13 +111,18 @@ function Divider(props: { dir: 'row' | 'col'; onResize: (deltaFrac: number) => v
 /** Map a pointer position inside a pane to the VSCode drop zone (25% edges). */
 function zoneAt(event: React.DragEvent, pane: HTMLElement): DropZone {
   const rect = pane.getBoundingClientRect()
-  if (rect.width === 0 || rect.height === 0) return 'center'
+  if (rect.width === 0 || rect.height === 0)
+    return 'center'
   const x = (event.clientX - rect.left) / rect.width
   const y = (event.clientY - rect.top) / rect.height
-  if (x < 0.25) return 'left'
-  if (x > 0.75) return 'right'
-  if (y < 0.25) return 'up'
-  if (y > 0.75) return 'down'
+  if (x < 0.25)
+    return 'left'
+  if (x > 0.75)
+    return 'right'
+  if (y < 0.25)
+    return 'up'
+  if (y > 0.75)
+    return 'down'
   return 'center'
 }
 
@@ -140,7 +157,7 @@ function PaneEmptyCards(props: {
 
 /** A leaf: tab strip + active content + VSCode-style drop target for tabs. */
 function LeafView(props: {
-  leaf: { id: string; tabs: SidebarTab[]; active: string | null }
+  leaf: { id: string, tabs: SidebarTab[], active: string | null }
   newTabOptions: NewTabOption[]
   actions: WorkbenchActions
   onNewTab: (optionId: string) => void
@@ -193,7 +210,8 @@ function LeafView(props: {
         const zone = dropZone ?? zoneAt(event, event.currentTarget)
         setDropZone(null)
         const payload = parseDrag(event.dataTransfer.getData('application/x-dsh-tab'))
-        if (payload !== null) actions.moveTabToEdge(payload, leaf.id, zone)
+        if (payload !== null)
+          actions.moveTabToEdge(payload, leaf.id, zone)
       }}
     >
       {dropZone !== null && <div className={clsx(css.dropOverlay, css[`drop${dropZone[0]!.toUpperCase()}${dropZone.slice(1)}`])} />}
@@ -216,34 +234,37 @@ function LeafView(props: {
         getTabRightActions={getTabRightActions}
         onRevealInFileManager={onRevealInFileManager}
         onDropTab={(payload, before) => {
-          if (before === null) actions.moveTabToEdge(payload, leaf.id, 'center')
+          if (before === null)
+            actions.moveTabToEdge(payload, leaf.id, 'center')
           else actions.moveTabBefore(payload, leaf.id, before)
         }}
       />
-      {leaf.tabs.length > 0 ? (
-        /*
+      {leaf.tabs.length > 0
+        ? (
+      /*
           Every tab stays MOUNTED (inactive ones hidden), so switching tabs
           never tears down the content: an editor keeps its CodeMirror view
           and unsaved draft, explorer/git keep their loaded data. The unmount
           happens only when a tab is truly closed.
         */
-        <div className={css.paneContent}>
-          {leaf.tabs.map(tab => (
-            <div
-              key={tab.id}
-              role="tabpanel"
-              id={`dsh-workbench-panel-${leaf.id}-${tab.id}`}
-              aria-labelledby={`dsh-workbench-tab-${leaf.id}-${tab.id}`}
-              hidden={tab.id !== activeTab?.id}
-              className={clsx(css.paneTab, tab.id !== activeTab?.id && css.paneTabHidden)}
-            >
-              {renderTab(tab, tab.id === activeTab?.id, leaf.id)}
+            <div className={css.paneContent}>
+              {leaf.tabs.map(tab => (
+                <div
+                  key={tab.id}
+                  role="tabpanel"
+                  id={`dsh-workbench-panel-${leaf.id}-${tab.id}`}
+                  aria-labelledby={`dsh-workbench-tab-${leaf.id}-${tab.id}`}
+                  hidden={tab.id !== activeTab?.id}
+                  className={clsx(css.paneTab, tab.id !== activeTab?.id && css.paneTabHidden)}
+                >
+                  {renderTab(tab, tab.id === activeTab?.id, leaf.id)}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      ) : (
-        <PaneEmptyCards newTabOptions={newTabOptions} onNewTab={onNewTab} />
-      )}
+          )
+        : (
+            <PaneEmptyCards newTabOptions={newTabOptions} onNewTab={onNewTab} />
+          )}
     </div>
   )
 }
@@ -293,7 +314,12 @@ function NodeView(props: {
           )}
           <div
             className={css.splitChild}
-            style={{ flexGrow: node.sizes[index], flexBasis: 0, minWidth: 0, minHeight: 0 }}
+            style={{
+              flexGrow: node.sizes[index],
+              flexBasis: 0,
+              minWidth: 0,
+              minHeight: 0,
+            }}
           >
             <NodeView
               node={child}
@@ -315,10 +341,12 @@ function NodeView(props: {
   )
 }
 
-/** The workbench: the split tree filling the sidebar body. `tree` selects
+/**
+ * The workbench: the split tree filling the sidebar body. `tree` selects
  *  which tree renders (the right panel's by default; the bottom panel passes
  *  `state.bottomSplits` — the actions route by pane id, so one action set
- *  serves both). */
+ *  serves both).
+ */
 export function Workbench(props: {
   state: SidebarState
   tree?: SplitNode
@@ -331,8 +359,10 @@ export function Workbench(props: {
   /** Unread mark resolver (see TabBar's `isTabUnread`). */
   isTabUnread?: (tab: SidebarTab) => boolean
   getTabRightActions?: (tab: SidebarTab, paneId: string) => ReactNode
-  /** Reveal a tab's file in the OS file manager (see TabBar); absent → the
-   *  tab context menu's reveal row is disabled. */
+  /**
+   * Reveal a tab's file in the OS file manager (see TabBar); absent → the
+   *  tab context menu's reveal row is disabled.
+   */
   onRevealInFileManager?: (path: string) => void
 }) {
   const { state, tree, newTabOptions, actions, onNewTab, renderTab, getTabIcon, getTabBadge, getTabRightActions, onRevealInFileManager, isTabUnread } = props

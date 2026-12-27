@@ -1,15 +1,4 @@
-/**
- * Per-session sidebar state: the bottom workbench's split-pane tree, open
- * tabs, and the explorer expansion set. One state instance per conversation
- * id, persisted to localStorage under `dsh-sidebar:v1:<id>` so a reload
- * restores the exact layout of the session it belongs to — switching
- * conversations swaps the whole state (memory + isolation).
- *
- * The split tree is a recursive structure: a leaf holds a tab group, a split
- * divides the space row- or column-wise with fractional sizes. All tree
- * operations are pure functions over the node, unit-tested in tests/state.spec.ts.
- */
-import { type SidebarPrefs } from '../../shared/prefs-shared.ts';
+import type { SidebarPrefs } from '../../shared/prefs-shared.ts';
 /**
  * Tab type identifier. Builtins register their ids (editor / git / terminal
  * / subagent / browser / diff) through the sidebar service; external
@@ -33,24 +22,30 @@ export type SidebarDiffRef = {
     worktree?: string;
     repoRoot?: string;
 };
-/** One open tab. `path` carries the file (editor) or is absent (git/terminal);
+/**
+ * One open tab. `path` carries the file (editor) or is absent (git/terminal);
  *  `diff` carries the change a diff tab shows; `meta` (v0.12.0+) carries
- *  plugin-owned JSON-serializable state, preserved across reloads. */
+ *  plugin-owned JSON-serializable state, preserved across reloads.
+ */
 export interface SidebarTab {
     id: string;
     type: TabType;
     title: string;
     path?: string;
-    /** The 1-based line a file reference named (`a/b.c#L131`, `a/b.c:131`).
+    /**
+     * The 1-based line a file reference named (`a/b.c#L131`, `a/b.c:131`).
      *  Transient by design: `sanitizePersistedTab` copies a whitelist of known
      *  fields, and this one is deliberately left out — a link's landing line is
      *  a one-shot navigation target, and a reload that yanked the reader back
      *  to a line they scrolled away from days ago would be worse than starting
-     *  at the top. Same spirit as `revealed`. */
+     *  at the top. Same spirit as `revealed`.
+     */
     line?: number;
     diff?: SidebarDiffRef;
-    /** Plugin-owned state (v0.12.0+): MUST be JSON-serializable — it is
-     *  persisted with the layout and restored verbatim on reload. */
+    /**
+     * Plugin-owned state (v0.12.0+): MUST be JSON-serializable — it is
+     *  persisted with the layout and restored verbatim on reload.
+     */
     meta?: unknown;
 }
 /** A tab group. */
@@ -99,16 +94,22 @@ export interface SidebarState {
     /** The bottom workbench's split tree. */
     bottomSplits: SplitNode;
 }
-/** Bottom panel geometry contract (the upper bound is the viewport, enforced
- *  by {@link setBottomHeight}). */
+/**
+ * Bottom panel geometry contract (the upper bound is the viewport, enforced
+ *  by {@link setBottomHeight}).
+ */
 export declare const BOTTOM_MIN = 120;
 export declare const BOTTOM_DEFAULT = 220;
-/** The conversation column keeps at least this much height when the bottom
- *  workbench claims space (see {@link setBottomHeight}). */
+/**
+ * The conversation column keeps at least this much height when the bottom
+ *  workbench claims space (see {@link setBottomHeight}).
+ */
 export declare const CONVERSATION_MIN = 280;
-/** Mint a fresh uid-based tab id. The `'editor:' + path` convention only
+/**
+ * Mint a fresh uid-based tab id. The `'editor:' + path` convention only
  *  covers openSidebarFile opens (per-path dedupe); opens that must not
- *  dedupe (the tree's "open to the side") mint through here. */
+ *  dedupe (the tree's "open to the side") mint through here.
+ */
 export declare function mintTabId(): string;
 /**
  * A fresh default state: one empty pane in the bottom workbench, closed.
@@ -167,7 +168,8 @@ export declare function markUnread(state: SidebarState, type: TabType): SidebarS
 export declare function clearUnread(state: SidebarState, type: TabType): SidebarState;
 /** Whether one tab type is currently marked unread. */
 export declare function isUnread(state: SidebarState | undefined, type: TabType): boolean;
-/** Update the display fields of one open tab (title / path / meta) without
+/**
+ * Update the display fields of one open tab (title / path / meta) without
  *  re-opening it. The browser tab persists its current URL and hostname
  *  title through this reducer so a reload restores the visited page. A
  *  missing tab id is a no-op. The tab may live in either tree or a free
@@ -177,7 +179,8 @@ export declare function isUnread(state: SidebarState | undefined, type: TabType)
  *  with it. `line` belongs to the navigation that delivered the file, not to
  *  the tab — an in-place switch or a rename that kept it would send the next
  *  file to the previous file's line (and force a markdown file into the
- *  editor, which is how the reader gets stuck). */
+ *  editor, which is how the reader gets stuck).
+ */
 export declare function patchTab(state: SidebarState, tabId: string, patch: {
     title?: string;
     path?: string;
@@ -217,10 +220,12 @@ export declare function splitPane(state: SidebarState, dir: 'row' | 'col'): Side
 export declare function openDiffTab(state: SidebarState, sourcePaneId: string, tab: SidebarTab): SidebarState;
 /** Expand/collapse the bottom workbench. */
 export declare function toggleBottomPanel(state: SidebarState): SidebarState;
-/** Set the bottom workbench height (clamped to the contract range). The
+/**
+ * Set the bottom workbench height (clamped to the contract range). The
  * upper bound leaves the conversation column at least {@link CONVERSATION_MIN}
  * tall — without the cap the workbench could swallow the whole viewport and
- * squeeze the conversation to zero height. */
+ * squeeze the conversation to zero height.
+ */
 export declare function setBottomHeight(state: SidebarState, height: number): SidebarState;
 /** Toggle a directory in the explorer expansion set. */
 export declare function toggleExpanded(state: SidebarState, path: string): SidebarState;
@@ -246,8 +251,10 @@ export declare function ancestorDirs(cwd: string | undefined, files: readonly st
 export declare function revealPaths(state: SidebarState, cwd: string | undefined, files: readonly string[]): SidebarState;
 /** Adjust one split divider: `i` is the left/top child index, delta in fractions. */
 export declare function resizeSplit(node: SplitNode, splitId: string, index: number, delta: number): SplitNode;
-/** State-level {@link resizeSplit} route: the divider may live in either
- *  tree (split ids are globally unique). */
+/**
+ * State-level {@link resizeSplit} route: the divider may live in either
+ *  tree (split ids are globally unique).
+ */
 export declare function resizeSplitIn(state: SidebarState, splitId: string, index: number, delta: number): SidebarState;
 /**
  * Cross-session panel width: the last dragged width, shared by EVERY
@@ -281,8 +288,10 @@ export declare class SidebarStore {
     private readonly bySession;
     private snapshot;
     private readonly listeners;
-    /** Per-session persist debounce timers (v0.12.0+: one per session, so a
-     *  targeted open never cancels another session's pending write). */
+    /**
+     * Per-session persist debounce timers (v0.12.0+: one per session, so a
+     *  targeted open never cancels another session's pending write).
+     */
     private readonly persistTimers;
     /**
      * The `getSessionStates()` answer, rebuilt on the next read after a write.

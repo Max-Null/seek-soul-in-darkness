@@ -1,3 +1,4 @@
+import type { ClueErrorCategory } from '../../clues/types.ts';
 /**
  * Shared clue error copy (S9 glue).
  *
@@ -9,7 +10,6 @@
  * leaves the rest to the caller's fallback.
  */
 import { ClueError } from '../../clues/error.ts';
-import type { ClueErrorCategory } from '../../clues/types.ts';
 /** Whether a rejected value is the shared clue error class. */
 export declare function isClueError(error: unknown): error is ClueError;
 /** The category of a rejected clue call, or `failed` for anything else. */

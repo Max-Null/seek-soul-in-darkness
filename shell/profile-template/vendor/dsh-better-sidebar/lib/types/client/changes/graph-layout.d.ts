@@ -27,12 +27,14 @@ export interface GraphSegment {
     readonly fromY: 0 | 0.5;
     readonly toY: 0.5 | 1;
     readonly colorIndex: number;
-    /** True when this edge joins a line another child already claimed (a branch
+    /**
+     * True when this edge joins a line another child already claimed (a branch
      *  line ENDING at its fork point). A join stub wears the ENDING line's
      *  colour — the node's own — while the surviving line keeps its colour; the
      *  reverse convention would paint the first stretch of every fork in the
      *  colour of the line it joins. An edge that OPENS a parent's new line wears
-     *  that new line's colour instead. */
+     *  that new line's colour instead.
+     */
     readonly join: boolean;
     /** The ancestor this line is travelling towards; not necessarily in this page. */
     readonly targetHash: string;

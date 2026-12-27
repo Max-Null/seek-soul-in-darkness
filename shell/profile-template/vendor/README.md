@@ -38,6 +38,10 @@ SHA256**；桌宠那份更新时人工判断是否合并。注意版本号在这
 第三方侧边栏底座（上游 `omdsh-dev/DSH-better-sidebar`）的 vendor 固化
 （`file:./vendor/dsh-better-sidebar`）。
 
+**2026-12-27 基线更新 = npm `dsh-better-sidebar@0.36.0` 整包**（内核 0.4.0-rc.1 升级）：
+0.36.0 的 engines 声明为 `>=0.3.0-rc.1 <0.4.0`，按内核 `includePrerelease` 判据覆盖 0.4.0-rc.1；
+模板依赖 pin `0.36.0`，本目录保留为回滚/比对基线。
+
 **2026-12-14 基线更新 = npm `dsh-better-sidebar@0.35.1` 整包**（内核 0.3.0-rc.2 升级）：
 0.35.1 的 peer 声明已抬到 `^0.3.0-rc.1`（覆盖 0.3.0-rc.2），并且并发 rename 争用的重试修复
 已经随上游发布进入 npm 包（`RENAME_CONTENTION` 4 处 / `renameIntoPlace` 7 处），

@@ -14,11 +14,13 @@
  */
 export interface FrameBatcher {
     /** Schedule (or replace) the per-frame task. Safe to call on every event. */
-    schedule(task: () => void): void;
-    /** Cancel any pending frame and run the scheduled task synchronously
-     *  (no-op when nothing is scheduled). */
-    flushNow(): void;
+    schedule: (task: () => void) => void;
+    /**
+     * Cancel any pending frame and run the scheduled task synchronously
+     *  (no-op when nothing is scheduled).
+     */
+    flushNow: () => void;
     /** Cancel any pending frame and drop the task without running it. */
-    dispose(): void;
+    dispose: () => void;
 }
 export declare function createFrameBatcher(): FrameBatcher;

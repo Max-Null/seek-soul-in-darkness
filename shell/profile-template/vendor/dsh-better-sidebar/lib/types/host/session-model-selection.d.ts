@@ -19,8 +19,10 @@ export interface SessionLogEvent {
     time: number;
     data: unknown;
 }
-/** One model route as the durable log records it (a `model/selection` event
- *  payload, or the `request/header` config the request actually ran with). */
+/**
+ * One model route as the durable log records it (a `model/selection` event
+ *  payload, or the `request/header` config the request actually ran with).
+ */
 export interface SessionModelSelection {
     provider: string;
     model: string;

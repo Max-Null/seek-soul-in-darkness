@@ -1,3 +1,4 @@
+import type { DependencyInstallTask } from '../../../clues/runtime/types.ts';
 /**
  * The ONE install-progress poller per S2 runtime face.
  *
@@ -25,7 +26,6 @@
  * visibility (hidden = no timer, visible = one immediate catch-up tick).
  */
 import type { ClueRuntimeApi } from '../runtime-api.ts';
-import type { DependencyInstallTask } from '../../../clues/runtime/types.ts';
 /** One tick's observation. */
 export interface InstallPollObservation {
     /** Every latest task the runtime reported this tick (may be empty). */

@@ -5,8 +5,10 @@
  * `agentOpenTools` preference.
  */
 import type { Context } from '../shared/context-types.ts'
-import { SIDEBAR_PREFS_DEFAULTS, type SidebarPrefs } from './config.ts'
-import { registerOpenTool, type AgentOpenRegistry } from './routes/agent-opens.ts'
+import type { SidebarPrefs } from './config.ts'
+import type { AgentOpenRegistry } from './routes/agent-opens.ts'
+import { SIDEBAR_PREFS_DEFAULTS } from './config.ts'
+import { registerOpenTool } from './routes/agent-opens.ts'
 import { sessionCwdOf } from './session-cwd.ts'
 
 /** The npm package name of this plugin, exactly as its Loader row declares it. */
@@ -28,7 +30,7 @@ const AIONUI_PANEL_ENTRY = 'aionui-panel'
  */
 export interface SidebarSettingsFace {
   /** The current resolved value + revision (undefined while the settings service is absent). */
-  get(): { value?: unknown; revision?: number }
+  get: () => { value?: unknown, revision?: number }
   /**
    * Whether the dsh-web-ui family's aionui-panel has been selected as the
    * right-panel provider (the `aionui-panel` settings namespace resolves
@@ -36,9 +38,9 @@ export interface SidebarSettingsFace {
    * the two right panels are mutually exclusive. False when the namespace is
    * absent (no aionui installed) or the provider is anything else.
    */
-  externalDisable(): boolean
+  externalDisable: () => boolean
   /** Merge a patch (revision-guarded) and return the fresh resolved view. */
-  update(patch: Record<string, unknown>, expectedRevision?: number): Promise<{ value?: unknown; revision?: number }>
+  update: (patch: Record<string, unknown>, expectedRevision?: number) => Promise<{ value?: unknown, revision?: number }>
 }
 
 /**
@@ -58,11 +60,15 @@ export function ownEntryId(ctx: Context): string | undefined {
   try {
     for (const entry of ctx.loader.entries()) {
       const id = entry.options.id
-      if (entry.options.name !== SIDEBAR_PACKAGE_NAME || typeof id !== 'string' || id === '') continue
-      if (entry.fiber === ctx.fiber) return id
-      if (entry.disabled !== true && fallback === undefined) fallback = id
+      if (entry.options.name !== SIDEBAR_PACKAGE_NAME || typeof id !== 'string' || id === '')
+        continue
+      if (entry.fiber === ctx.fiber)
+        return id
+      if (entry.disabled !== true && fallback === undefined)
+        fallback = id
     }
-  } catch {
+  }
+  catch {
     // A loader that does not expose its entries leaves the settings face
     // absent; the client keeps the schema defaults, which is also what a
     // deployment without the settings service does.
@@ -72,9 +78,9 @@ export function ownEntryId(ctx: Context): string | undefined {
 }
 
 export interface BoundSettingsFace {
-  getSettings(): SidebarSettingsFace | undefined
-  readPrefs(): SidebarPrefs
-  disposeOpenTools(): void
+  getSettings: () => SidebarSettingsFace | undefined
+  readPrefs: () => SidebarPrefs
+  disposeOpenTools: () => void
 }
 
 /**
@@ -90,7 +96,9 @@ export function bindSidebarSettingsFace(
 
   const readPrefs = (): SidebarPrefs => {
     const value = settingsFace?.get().value
-    return value !== null && typeof value === 'object' ? value as SidebarPrefs : SIDEBAR_PREFS_DEFAULTS
+    return value !== null && typeof value === 'object'
+      ? value as SidebarPrefs
+      : SIDEBAR_PREFS_DEFAULTS
   }
 
   // DSH 0.1.7 replaced the registrable settings namespace with a forms
@@ -121,7 +129,7 @@ export function bindSidebarSettingsFace(
       () => sctx.settings.configure({ auto: false }, ctx.fiber),
       'dsh-better-sidebar: settings page policy',
     )
-    const viewOf = (): { value?: unknown; revision?: number } => {
+    const viewOf = (): { value?: unknown, revision?: number } => {
       const descriptor = sctx.settings.describe({ redactSecrets: true }).find(candidate => candidate.ns === ns)
       return descriptor === undefined
         ? { value: undefined, revision: undefined }
@@ -144,33 +152,36 @@ export function bindSidebarSettingsFace(
     // on, and turning it off mid-session unregisters the tool and drops the
     // queued (undelivered) open requests. Already-delivered opens keep their
     // tabs — the tools' only lever is the queue, not the rendered state.
-    const prefsOf = (): SidebarPrefs => {
-      const value = viewOf().value
-      return value !== null && typeof value === 'object' ? value as SidebarPrefs : SIDEBAR_PREFS_DEFAULTS
+    const prefsOf = (view: { value?: unknown } = viewOf()): SidebarPrefs => {
+      const value = view.value
+      return value !== null && typeof value === 'object'
+        ? value as SidebarPrefs
+        : SIDEBAR_PREFS_DEFAULTS
     }
     /**
-     * The live `agentOpenTools` switch, or `undefined` when the form cannot be
-     * read right now. The host's settings service only lists entries whose
-     * fiber is ACTIVE, so a row missing from `describe()` is a NORMAL state
+     * The live `agentOpenTools` switch from an already-read view, or
+     * `undefined` when the form is absent or unreadable right now. The host's
+     * settings service only lists entries whose fiber is ACTIVE, so a row
+     * missing from `describe()` is a NORMAL state
      * during (re)mount and live-commit windows; a thrown read is the same
      * unknown. `prefsOf()` maps that absence to the schema default (`false`),
      * which is right for consumers but WRONG for this gate: it would read
      * "unknown" as "the user turned the tool off" and unregister a live tool
      * mid-session (issue #951). Only an explicit boolean is a user decision.
      */
-    const openToolsSetting = (): boolean | undefined => {
-      let value: unknown
-      try {
-        value = viewOf().value
-      } catch {
+    const openToolsSettingOf = (view: { value?: unknown }): boolean | undefined => {
+      const value = view.value
+      if (value === null || typeof value !== 'object')
         return undefined
-      }
-      if (value === null || typeof value !== 'object') return undefined
       const flag = (value as { agentOpenTools?: unknown }).agentOpenTools
-      return typeof flag === 'boolean' ? flag : undefined
+      return typeof flag === 'boolean'
+        ? flag
+        : undefined
     }
-    const syncOpenToolsGate = (): void => {
-      const enabled = openToolsSetting()
+    const syncOpenToolsGate = (view: { value?: unknown } | undefined): void => {
+      const enabled = view === undefined
+        ? undefined
+        : openToolsSettingOf(view)
       // Unknown (absent row / failed read) keeps the current registration.
       // Explicit false unregisters once: the null guard also makes repeated
       // syncs idempotent (no double-registration, no second disposal).
@@ -179,15 +190,44 @@ export function bindSidebarSettingsFace(
           openToolsDisposers = registerOpenTool(
             ctx,
             agentOpenRegistry,
-            (sessionId) => sessionCwdOf(ctx, sessionId),
+            sessionId => sessionCwdOf(ctx, sessionId),
             prefsOf,
           )
         }
-      } else if (enabled === false && openToolsDisposers !== null) {
+      }
+      else if (enabled === false && openToolsDisposers !== null) {
         openToolsDisposers()
         openToolsDisposers = null
         agentOpenRegistry.drainAll()
       }
+    }
+    /**
+     * Read the form once and reconcile the open-tool gate from that same
+     * snapshot (#1475: a single get/update must not describe twice). A failed
+     * read is "unknown" for the gate so a live registration is kept (#951),
+     * while the error still reaches the caller as before.
+     */
+    const readViewAndSync = (): { value?: unknown, revision?: number } => {
+      let view: { value?: unknown, revision?: number }
+      try {
+        view = viewOf()
+      }
+      catch (error) {
+        syncOpenToolsGate(undefined)
+        throw error
+      }
+      syncOpenToolsGate(view)
+      return view
+    }
+    const refreshOpenToolsGate = (): void => {
+      let view: { value?: unknown, revision?: number } | undefined
+      try {
+        view = viewOf()
+      }
+      catch {
+        view = undefined
+      }
+      syncOpenToolsGate(view)
     }
     settingsFace = {
       // Two triggers cover what the 0.1.6 namespace watch used to: the
@@ -195,22 +235,21 @@ export function bindSidebarSettingsFace(
       // this face on every `settings/document-updated` push. (The host emits
       // that event on the settings service's own context, which is not an
       // ancestor of this plugin's fiber, so a listener here would never run.)
-      get: () => { syncOpenToolsGate(); return viewOf() },
+      get: () => readViewAndSync(),
       externalDisable,
       update: async (patch, expectedRevision) => {
         await sctx.settings.update(ns, patch, expectedRevision)
         // The write IS the user's decision landing; re-read now instead of
         // waiting for some later `settings.get` to happen to run (issue #951).
-        syncOpenToolsGate()
-        return viewOf()
+        return readViewAndSync()
       },
     }
-    syncOpenToolsGate()
+    refreshOpenToolsGate()
     // The row is addressable only after the loader mounts it, so the
     // injection-time sync above ran before the user's value could be read
     // (issue #951: the first turn after a restart missed the tool).
     void Promise.resolve(ctx.loader?.await?.()).then(() => {
-      syncOpenToolsGate()
+      refreshOpenToolsGate()
     })
   })
 

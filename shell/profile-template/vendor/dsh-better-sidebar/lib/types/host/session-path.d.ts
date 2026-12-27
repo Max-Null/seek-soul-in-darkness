@@ -30,3 +30,5 @@
  * inside the mirror.
  */
 export declare function resolveSessionPath(cwd: string, target: string, platform?: NodeJS.Platform): string;
+/** Project a local MSYS drive path onto its Windows drive. */
+export declare function resolveMsysDrivePath(target: string, platform?: NodeJS.Platform): string;

@@ -1,4 +1,5 @@
 import type { ExcludeMatcher } from './exclude-patterns.ts';
+import { DIRECTORY_CACHE_TTL_MS } from '../../shared/fs-batch.ts';
 /** One explorer row. */
 export interface SidebarFsEntry {
     name: string;
@@ -39,7 +40,7 @@ export declare function compareEntries(a: SidebarFsEntry, b: SidebarFsEntry): nu
  * changes for perceptibly long, and every writer invalidates it explicitly
  * anyway (see {@link invalidateDirectoryCache}).
  */
-export declare const DIRECTORY_CACHE_TTL_MS = 1500;
+export { DIRECTORY_CACHE_TTL_MS };
 /**
  * Drop the cached level(s) for one directory (and, when called with no
  * argument, everything). Writers call this after any mutation: `fs.write`,
@@ -80,7 +81,7 @@ export interface ProbeGate {
      * @param task - the probe; it must not acquire the gate itself.
      * @returns the task's own result.
      */
-    run<T>(task: () => Promise<T>): Promise<T>;
+    run: <T>(task: () => Promise<T>) => Promise<T>;
 }
 /**
  * Create the probe gate one listing request shares across its levels.

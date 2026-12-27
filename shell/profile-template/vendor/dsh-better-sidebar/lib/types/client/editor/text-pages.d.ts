@@ -1,4 +1,4 @@
-import { type SessionScope } from '../shell/api.ts';
+import type { SessionScope } from '../shell/api.ts';
 /** The paging state one preview renders from. */
 export interface TextPager {
     /** A single page append is in flight. */

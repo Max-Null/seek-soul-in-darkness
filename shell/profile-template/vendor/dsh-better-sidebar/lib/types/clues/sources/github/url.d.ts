@@ -1,21 +1,5 @@
-/**
- * Canonical GitHub resource parsing and locator identity (S3).
- *
- * Only the documented URL shape `https://github.com/{owner}/{repo}/
- * (issues|pull)/{number}` is recognized. Everything else — another host, a
- * short link, a URL embedded in prose, a title guess — is NOT a target and
- * parses to `undefined`, so a source may answer "no candidate" instead of
- * inventing a repository.
- *
- * A locator is the CLOSED, credential-free set `{host, owner, repo, kind,
- * number}` plus an optional escaped readable title. Identity lower-cases
- * owner/repo (GitHub names are case-insensitive) and keeps issue and pull
- * apart even when they share a number.
- *
- * This module has no `node:*` import: the client half reads the same ids.
- */
-import { type CluePortableRef } from '../../types.ts';
-import { type GithubLocator, type GithubRepoRef, type GithubResource } from './ids.ts';
+import type { CluePortableRef } from '../../types.ts';
+import type { GithubLocator, GithubRepoRef, GithubResource } from './ids.ts';
 /** The parsed forms of one user-supplied reference text. */
 export type GithubTextParse = {
     readonly kind: 'url';

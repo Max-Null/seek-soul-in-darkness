@@ -880,8 +880,7 @@ function importSharedSessions() {
 *  幂等补齐——侧栏分组即时可见。cwd 不存在的会话与无匹配 workspace 的跳过。 */
 async function attachCopiedToWorkspaces(ctx, present) {
 	const registry = ctx.get("workspaceRegistry");
-	if (registry === void 0) return 0;
-	const workspaces = registry.list?.() ?? [];
+	if (registry?.resolveByPath === void 0) return 0;
 	let attached = 0;
 	for (const item of present) {
 		const cwd = readArtifactHeaderCwd(item.source);
@@ -892,7 +891,12 @@ async function attachCopiedToWorkspaces(ctx, present) {
 		} catch {
 			continue;
 		}
-		const ws = workspaces.find((w) => w.path === real);
+		let ws;
+		try {
+			ws = await registry.resolveByPath(real);
+		} catch {
+			continue;
+		}
 		if (ws === void 0) continue;
 		try {
 			await ws.attachSession(item.id);

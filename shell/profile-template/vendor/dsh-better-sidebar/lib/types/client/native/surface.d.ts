@@ -22,7 +22,7 @@
  */
 import type { Context } from '../../shared/context-types.ts';
 import type { NativePathTab, SidebarSurface } from '../service.ts';
-import type { NativeTabRecords } from './TabAdapter.tsx';
+import type { NativeTabRecords } from './tab-adapter.tsx';
 /**
  * The observation "which session's seat is on screen": DSH 0.1.7 publishes it
  * as `ISidebarRight.mounted` (`ObservableSnapshot<SessionId | undefined>`, set
@@ -30,17 +30,17 @@ import type { NativeTabRecords } from './TabAdapter.tsx';
  * drawn — a global panel, or a right column that was never mounted.
  */
 export interface MountedSessions {
-    getSnapshot(): string | undefined;
-    subscribe(listener: () => void): () => void;
+    getSnapshot: () => string | undefined;
+    subscribe: (listener: () => void) => () => void;
 }
 /** The plugin's write face over the native surface. */
 export interface NativeSurface extends SidebarSurface {
     /** Replay opens that were queued for a session that had no mounted surface. */
-    flushPending(): void;
+    flushPending: () => void;
     /** Stop observing the session list and the mounted-seat feed. */
-    dispose(): void;
+    dispose: () => void;
     /** Every native tab bound to a path (see {@link SidebarSurface.pathTabs}). */
-    pathTabs(): NativePathTab[];
+    pathTabs: () => NativePathTab[];
 }
 /**
  * The on-screen-session feed, as anything outside this module should read it.

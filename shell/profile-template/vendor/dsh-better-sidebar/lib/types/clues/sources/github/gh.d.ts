@@ -1,7 +1,7 @@
 import type { CliResult, ClueRuntime } from '../../runtime/types.ts';
-import { type GithubKind, type GithubRepoRef, type GithubResource, type GithubStateFilter } from './ids.ts';
-import { type GithubDiscussionQuery, type GithubDiscussionPage, type GithubCommentInput } from './comments.ts';
 import type { ClueCheckState, ClueComment, ClueResourceCheck } from '../../types.ts';
+import type { GithubCommentInput, GithubDiscussionPage, GithubDiscussionQuery } from './comments.ts';
+import type { GithubKind, GithubRepoRef, GithubResource, GithubStateFilter } from './ids.ts';
 /**
  * Build a search query that can only address ONE repository and ONE kind.
  *
@@ -173,11 +173,11 @@ export interface GithubPageQuery {
 }
 /** The provider-facing client shared by both GitHub sources. */
 export interface GithubGhClient {
-    listPage(query: GithubPageQuery, signal?: AbortSignal): Promise<GithubListPage>;
-    readResource(resource: GithubResource, signal?: AbortSignal): Promise<GithubResourceSnapshot>;
-    saveEdits(input: GithubSaveInput, signal?: AbortSignal): Promise<GithubSaveOutcome>;
-    listComments?(input: GithubDiscussionQuery, signal?: AbortSignal): Promise<GithubDiscussionPage>;
-    createComment?(input: GithubCommentInput, signal?: AbortSignal): Promise<ClueComment>;
+    listPage: (query: GithubPageQuery, signal?: AbortSignal) => Promise<GithubListPage>;
+    readResource: (resource: GithubResource, signal?: AbortSignal) => Promise<GithubResourceSnapshot>;
+    saveEdits: (input: GithubSaveInput, signal?: AbortSignal) => Promise<GithubSaveOutcome>;
+    listComments?: (input: GithubDiscussionQuery, signal?: AbortSignal) => Promise<GithubDiscussionPage>;
+    createComment?: (input: GithubCommentInput, signal?: AbortSignal) => Promise<ClueComment>;
 }
 /** Options of {@link createGithubGhClient}. */
 export interface GithubGhOptions {

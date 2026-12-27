@@ -1,9 +1,9 @@
-import type { SidebarStore } from '../../shell/state.ts';
 import type { NativeGuideCatalog } from '../../native/guide-catalog.ts';
 import type { HostTabCatalog } from '../../native/host-tabs.ts';
 import type { BetterSidebarService } from '../../service.ts';
+import type { SidebarStore } from '../../shell/state.ts';
 import type { BetterSidebarWindowsClientFace, WindowHandle } from '../../windows/types.ts';
-import { type ClueSettingsGroup } from '../settings/navigation.ts';
+import type { ClueSettingsGroup } from '../settings/navigation.ts';
 /** Options of {@link openClueSettingsWindow}. */
 interface OpenClueSettingsWindowOptions {
     readonly windows: BetterSidebarWindowsClientFace;

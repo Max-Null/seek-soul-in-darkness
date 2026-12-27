@@ -1,20 +1,4 @@
-/**
- * Validation and time normalization for the display metadata snapshot
- * ({@link ClueResourceInfo}) and the clue subtitle.
- *
- * This module is deliberately node-free: host sources, the service, the store
- * and the browser bundle may import it. It owns the ONE bounded shape the core
- * accepts from a source or from `clues.ensure`; unknown keys are dropped and
- * malformed values fail as a typed `invalid-request` instead of reaching the
- * persisted library.
- *
- * Time mapping follows the same rule as the rest of the feature line: a
- * provider value is converted ONLY when it is present. Epoch numbers are
- * interpreted in the unit the caller declares, or auto-detected by magnitude
- * for providers that have used both spellings (seconds < 1e12 <= millis).
- * There is no "now" fallback.
- */
-import { type ClueResourceInfo } from './types.ts';
+import type { ClueResourceInfo } from './types.ts';
 /** Longest display subtitle persisted on a clue. */
 export declare const MAX_CLUE_SUBTITLE_LENGTH = 500;
 /** Longest person id/name/handle string. */

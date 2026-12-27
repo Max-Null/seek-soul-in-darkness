@@ -1,13 +1,11 @@
-/**
- * The plugin's start page: the native guide slot's chain replacement.
- *
- * It draws the host's registered guide cards itself so the page can use a
- * two-column grid, a configurable row budget, and a "More" card. A card is
- * opened through the guide tab's own actions, exactly like the shipped guide
- * does, so the guide tab is replaced rather than left behind.
- */
-import { createElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { ComponentType, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { Context } from '../../shared/context-types.ts'
+import type { SidebarPrefs } from '../../shared/prefs-shared.ts'
+import type { BetterSidebarService } from '../service.ts'
+import type { SidebarStore } from '../shell/state.ts'
+import type { OfficialSidechatFailureKey } from '../sidechat/sidechat-official.tsx'
+import type { HostShellCatalog } from '../terminal/terminal-client.ts'
+import type { NativeGuideCatalog, NativeGuideEntry } from './guide-catalog.ts'
 import {
   IconEllipsisOutlineRegular,
   IconPluginPinwheelOutlineRegular,
@@ -16,17 +14,29 @@ import {
   Menu,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import clsx from 'clsx'
-import type { Context } from '../../shared/context-types.ts'
-import type { SidebarPrefs } from '../../shared/prefs-shared.ts'
-import type { HostShellCatalog } from '../terminal/terminal-client.ts'
-import type { SidebarStore } from '../shell/state.ts'
-import type { BetterSidebarService } from '../service.ts'
+/**
+ * The plugin's start page: the native guide slot's chain replacement.
+ *
+ * It draws the host's registered guide cards itself so the page can use a
+ * two-column grid, a configurable row budget, and a "More" card. A card is
+ * opened through the guide tab's own actions, exactly like the shipped guide
+ * does, so the guide tab is replaced rather than left behind.
+ */
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { t } from '../locales/index.ts'
+import {
+  forkOfficialSidechat,
+  officialSidechatAddress,
+  officialSidechatFailureKey,
+
+  officialSidechatInstalled,
+  sidechatSourceOf,
+} from '../sidechat/sidechat-official.tsx'
 import { IconButton } from '../ui/index.ts'
-import { forkOfficialSidechat, officialSidechatAddress, officialSidechatInstalled, sidechatSourceOf } from '../sidechat/SidechatOfficial.tsx'
-import { mergeGuideEntries, type NativeGuideCatalog, type NativeGuideEntry } from './guide-catalog.ts'
+import { mergeGuideEntries } from './guide-catalog.ts'
+import { GuideEntryIcon } from './guide-icon.tsx'
 import { columnsForWidth, computeGuideLayout, moveGuideEntry, orderGuideEntries } from './guide-layout.ts'
-import { GuideOrderDialog } from './GuideOrder.tsx'
+import { GuideOrderDialog } from './guide-order.tsx'
 import { saveGuideOrder, saveGuideRows, setGuideEntryEnabled, setGuideEntryHidden } from './guide-prefs.ts'
 import css from './guide.module.css'
 
@@ -38,7 +48,7 @@ export interface GuideShellMenu {
 
 /** The native tab actions a guide card opens through (structurally the host's). */
 interface GuideActions {
-  openTab: (kind: string, options: { replaceTab?: boolean; params?: Record<string, unknown> }) => void
+  openTab: (kind: string, options: { replaceTab?: boolean, params?: Record<string, unknown> }) => void
   openResource?: (address: string, options?: { replaceTab?: boolean }) => void
   close: () => void
 }
@@ -91,16 +101,12 @@ export interface GuideGridProps {
   shellMenu?: GuideShellMenu | undefined
 }
 
-/** One card's glyph, when it has one. */
-function cardIcon(entry: NativeGuideEntry): ReactNode {
-  const Icon: ComponentType<{ size?: number }> | undefined = entry.icon
-  return Icon === undefined ? null : createElement(Icon, { size: 16 })
-}
-
-/** Menu glyphs sit in a fixed 14px box; some custom icons keep their own
- *  baseline, so center the SVG explicitly or it rides 2px above the label. */
+/**
+ * Menu glyphs sit in a fixed 14px box; some custom icons keep their own
+ *  baseline, so center the SVG explicitly or it rides 2px above the label.
+ */
 function menuIcon(icon: ReactNode): ReactNode {
-  return icon === null ? null : <span className={css.menuIcon} aria-hidden="true">{icon}</span>
+  return <span className={css.menuIcon} aria-hidden="true">{icon}</span>
 }
 
 /** The terminal card's shell menu: the host's shell catalog, drawn natively here. */
@@ -114,27 +120,37 @@ function TerminalMenu(props: {
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState<
     | { phase: 'loading' }
-    | { phase: 'ready'; shells: HostShellCatalog['shells']; selected?: string }
-    | { phase: 'failed'; message: string }
+    | { phase: 'ready', shells: HostShellCatalog['shells'], selected?: string }
+    | { phase: 'failed', message: string }
   >({ phase: 'loading' })
 
   useEffect(() => {
-    if (!open) return
+    if (!open)
+      return
     const lifetime = new AbortController()
     let live = true
     setState({ phase: 'loading' })
     Promise.resolve()
       .then(() => shellMenu.launchShells(lifetime.signal))
       .then((catalog) => {
-        if (!live) return
+        if (!live)
+          return
         setState({
           phase: 'ready',
           shells: catalog.shells,
-          ...(catalog.selectedShell === undefined ? {} : { selected: catalog.selectedShell }),
+          ...(catalog.selectedShell === undefined
+            ? {}
+            : { selected: catalog.selectedShell }),
         })
       }, (error: unknown) => {
-        if (!live) return
-        setState({ phase: 'failed', message: error instanceof Error ? error.message : String(error) })
+        if (!live)
+          return
+        setState({
+          phase: 'failed',
+          message: error instanceof Error
+            ? error.message
+            : String(error),
+        })
       })
     return () => {
       live = false
@@ -143,14 +159,33 @@ function TerminalMenu(props: {
   }, [open, attempt, shellMenu])
 
   const items = state.phase === 'loading'
-    ? [{ id: 'loading', label: t('loading'), disabled: true }]
+    ? [
+        {
+          id: 'loading',
+          label: t('loading'),
+          disabled: true,
+        },
+      ]
     : state.phase === 'failed'
       ? [
-        { id: 'failed', label: t('guideShellFailed', { error: state.message }), disabled: true },
-        { id: 'retry', label: t('terminalRetry') },
-      ]
+          {
+            id: 'failed',
+            label: t('guideShellFailed', { error: state.message }),
+            disabled: true,
+          },
+          {
+            id: 'retry',
+            label: t('terminalRetry'),
+          },
+        ]
       : state.shells.length === 0
-        ? [{ id: 'empty', label: t('guideShellEmpty'), disabled: true }]
+        ? [
+            {
+              id: 'empty',
+              label: t('guideShellEmpty'),
+              disabled: true,
+            },
+          ]
         : state.shells.map(shell => ({ id: shell.path, label: shell.name }))
 
   return (
@@ -161,13 +196,17 @@ function TerminalMenu(props: {
       autoFocus
       align="end"
       items={items}
-      selectedId={state.phase === 'ready' ? state.selected : undefined}
+      selectedId={state.phase === 'ready'
+        ? state.selected
+        : undefined}
       onSelect={(id) => {
         if (state.phase === 'failed') {
-          if (id === 'retry') setAttempt(value => value + 1)
+          if (id === 'retry')
+            setAttempt(value => value + 1)
           return
         }
-        if (state.phase !== 'ready') return
+        if (state.phase !== 'ready')
+          return
         shellMenu.selectShell(id)
         setOpen(false)
         onOpen(entry, { shellPath: id })
@@ -202,16 +241,22 @@ function GuideCard(props: {
       <button
         type="button"
         className={css.cardMain}
-        aria-label={description === undefined ? entry.title() : entry.title() + ' ' + description}
+        aria-label={description === undefined
+          ? entry.title()
+          : `${entry.title()} ${description}`}
         onClick={() => { onOpen(entry) }}
       >
-        <span className={css.cardIcon} aria-hidden="true">{cardIcon(entry)}</span>
+        <span className={css.cardIcon} aria-hidden="true"><GuideEntryIcon icon={entry.icon} /></span>
         <span className={css.cardText}>
           <span className={css.cardTitle}>{entry.title()}</span>
-          {description === undefined ? null : <span className={css.cardDesc}>{description}</span>}
+          {description === undefined
+            ? null
+            : <span className={css.cardDesc}>{description}</span>}
         </span>
       </button>
-      {terminal ? <TerminalMenu entry={entry} shellMenu={shellMenu} onOpen={onOpen} /> : null}
+      {terminal
+        ? <TerminalMenu entry={entry} shellMenu={shellMenu} onOpen={onOpen} />
+        : null}
     </div>
   )
 }
@@ -219,8 +264,17 @@ function GuideCard(props: {
 /** The whole start-page grid, including the More card and the order dialog. */
 export function GuideGrid(props: GuideGridProps) {
   const {
-    entries, prefs, width, onOpen, onMove, onToggleHidden, onSaveRows,
-    onBrowsePlugins, onCreatePlugin, onOpenSettings, shellMenu,
+    entries,
+    prefs,
+    width,
+    onOpen,
+    onMove,
+    onToggleHidden,
+    onSaveRows,
+    onBrowsePlugins,
+    onCreatePlugin,
+    onOpenSettings,
+    shellMenu,
   } = props
   const inventory = props.inventory ?? entries
   const [orderOpen, setOrderOpen] = useState(false)
@@ -230,7 +284,8 @@ export function GuideGrid(props: GuideGridProps) {
   // ignored so the two surfaces cannot disagree.
   const hiddenForLayout: Record<string, boolean> = { ...prefs.guideHidden }
   for (const entry of entries) {
-    if (entry.descriptorId !== undefined) delete hiddenForLayout[entry.key]
+    if (entry.descriptorId !== undefined)
+      delete hiddenForLayout[entry.key]
   }
   const layout = computeGuideLayout(entries, {
     order: prefs.guideOrder,
@@ -252,76 +307,110 @@ export function GuideGrid(props: GuideGridProps) {
   const hostActions = [
     ...(onBrowsePlugins === undefined
       ? []
-      : [{ id: 'browse', label: t('guideBrowsePlugins'), icon: menuIcon(<IconPluginPinwheelOutlineRegular size={16} />) }]),
+      : [
+          {
+            id: 'browse',
+            label: t('guideBrowsePlugins'),
+            icon: menuIcon(<IconPluginPinwheelOutlineRegular size={16} />),
+          },
+        ]),
     ...(onCreatePlugin === undefined
       ? []
-      : [{ id: 'create', label: t('guideCreatePlugin'), icon: menuIcon(<IconPlusOutlineRegular size={16} />) }]),
+      : [
+          {
+            id: 'create',
+            label: t('guideCreatePlugin'),
+            icon: menuIcon(<IconPlusOutlineRegular size={16} />),
+          },
+        ]),
   ]
   const moreItems = [
     ...layout.overflow.map(entry => ({
-      id: 'open:' + entry.key,
+      id: `open:${entry.key}`,
       label: entry.title(),
-      icon: menuIcon(cardIcon(entry)),
+      icon: menuIcon(<GuideEntryIcon icon={entry.icon} />),
     })),
-    ...(layout.overflow.length === 0 ? [] : [{ type: 'separator' as const, id: 'overflow-separator' }]),
+    ...(layout.overflow.length === 0
+      ? []
+      : [
+          { type: 'separator' as const, id: 'overflow-separator' },
+        ]),
     ...hostActions,
-    ...(hostActions.length === 0 ? [] : [{ type: 'separator' as const, id: 'actions-separator' }]),
-    { id: 'order', label: t('guideOrder'), icon: menuIcon(<IconEllipsisOutlineRegular size={14} />) },
-    ...(onOpenSettings === undefined ? [] : [{ id: 'settings', label: t('clueSettingsWindowTitle'), icon: menuIcon(<IconSettingsOutlineRegular size={14} />) }]),
+    ...(hostActions.length === 0
+      ? []
+      : [
+          { type: 'separator' as const, id: 'actions-separator' },
+        ]),
+    {
+      id: 'order',
+      label: t('guideOrder'),
+      icon: menuIcon(<IconEllipsisOutlineRegular size={14} />),
+    },
+    ...(onOpenSettings === undefined
+      ? []
+      : [
+          {
+            id: 'settings',
+            label: t('clueSettingsWindowTitle'),
+            icon: menuIcon(<IconSettingsOutlineRegular size={14} />),
+          },
+        ]),
   ]
 
   /** The grid body; the More anchor is a card-sized Menu trigger. */
   const moreCard = (
     <div className={css.moreSlot}>
-    <Menu
-      open={moreOpen}
-      onClose={() => { setMoreOpen(false) }}
-      portal
-      autoFocus
-      align="end"
-      items={moreItems}
-      onSelect={(id) => {
-        setMoreOpen(false)
-        if (id === 'browse') {
-          onBrowsePlugins?.()
-          return
-        }
-        if (id === 'create') {
-          onCreatePlugin?.()
-          return
-        }
-        if (id === 'settings') {
-          onOpenSettings?.()
-          return
-        }
-        if (id === 'order') {
-          setOrderOpen(true)
-          return
-        }
-        if (!id.startsWith('open:')) return
-        const key = id.slice('open:'.length)
-        const entry = layout.overflow.find(candidate => candidate.key === key)
-        if (entry !== undefined) onOpen(entry)
-      }}
-      anchor={(
-        <button
-          type="button"
-          className={clsx(css.card, css.moreCard)}
-          data-guide-more="true"
-          aria-label={t('guideMore')}
-          aria-haspopup="menu"
-          aria-expanded={moreOpen}
-          onClick={() => { setMoreOpen(value => !value) }}
-        >
-          <span className={css.cardIcon} aria-hidden="true">
-            <IconEllipsisOutlineRegular size={18} />
-          </span>
-          <span className={css.cardText}>
-            <span className={css.cardTitle}>{t('guideMore')}</span>
-          </span>
-        </button>
-      )}
-    />
+      <Menu
+        open={moreOpen}
+        onClose={() => { setMoreOpen(false) }}
+        portal
+        autoFocus
+        align="end"
+        items={moreItems}
+        onSelect={(id) => {
+          setMoreOpen(false)
+          if (id === 'browse') {
+            onBrowsePlugins?.()
+            return
+          }
+          if (id === 'create') {
+            onCreatePlugin?.()
+            return
+          }
+          if (id === 'settings') {
+            onOpenSettings?.()
+            return
+          }
+          if (id === 'order') {
+            setOrderOpen(true)
+            return
+          }
+          if (!id.startsWith('open:'))
+            return
+          const key = id.slice('open:'.length)
+          const entry = layout.overflow.find(candidate => candidate.key === key)
+          if (entry !== undefined)
+            onOpen(entry)
+        }}
+        anchor={(
+          <button
+            type="button"
+            className={clsx(css.card, css.moreCard)}
+            data-guide-more="true"
+            aria-label={t('guideMore')}
+            aria-haspopup="menu"
+            aria-expanded={moreOpen}
+            onClick={() => { setMoreOpen(value => !value) }}
+          >
+            <span className={css.cardIcon} aria-hidden="true">
+              <IconEllipsisOutlineRegular size={18} />
+            </span>
+            <span className={css.cardText}>
+              <span className={css.cardTitle}>{t('guideMore')}</span>
+            </span>
+          </button>
+        )}
+      />
     </div>
   )
 
@@ -332,16 +421,21 @@ export function GuideGrid(props: GuideGridProps) {
       data-guide-rows={layout.rows}
       data-guide-align={prefs.guideAlign}
     >
-      {layout.visible.length === 0 && !layout.showMore ? (
-        <p className={css.empty}>{t('guideEmpty')}</p>
-      ) : (
-        <div className={clsx(css.grid, layout.columns === 2 ? css.gridTwo : css.gridOne)}>
-          {layout.visible.map(entry => (
-            <GuideCard key={entry.key} entry={entry} onOpen={onOpen} shellMenu={shellMenu} />
-          ))}
-          {layout.showMore ? moreCard : null}
-        </div>
-      )}
+      {layout.visible.length === 0 && !layout.showMore
+        ? (
+            <p className={css.empty}>{t('guideEmpty')}</p>
+          )
+        : (
+            <div className={clsx(css.grid, layout.columns === 2
+              ? css.gridTwo
+              : css.gridOne)}
+            >
+              {layout.visible.map(entry => (
+                <GuideCard key={entry.key} entry={entry} onOpen={onOpen} shellMenu={shellMenu} />
+              ))}
+              {layout.showMore ? moreCard : null}
+            </div>
+          )}
       <GuideOrderDialog
         open={orderOpen}
         onClose={() => { setOrderOpen(false) }}
@@ -361,10 +455,12 @@ function useGuideWidth(ref: { current: HTMLDivElement | null }): number {
   const [width, setWidth] = useState(0)
   useLayoutEffect(() => {
     const node = ref.current
-    if (node === null) return
+    if (node === null)
+      return
     const measure = (): void => { setWidth(node.clientWidth) }
     measure()
-    if (typeof ResizeObserver === 'undefined') return
+    if (typeof ResizeObserver === 'undefined')
+      return
     const observer = new ResizeObserver(measure)
     observer.observe(node)
     return () => { observer.disconnect() }
@@ -381,7 +477,7 @@ export function NativeGuide(props: NativeGuideProps) {
   // The store's members are methods (they read their receiver); bind them
   // through arrows or useSyncExternalStore crashes on the first render.
   const snapshot = useSyncExternalStore(
-    (listener) => store.subscribe(listener),
+    listener => store.subscribe(listener),
     () => store.getSnapshot(),
     () => store.getSnapshot(),
   )
@@ -390,7 +486,8 @@ export function NativeGuide(props: NativeGuideProps) {
   // `sidechat`) that opens its tab first and forks inside it. On a session
   // without a started turn that leaves a tab stuck on “Opening conversation…”;
   // our own card starts the conversation in one click, so hide the duplicate
-  // while the official plugin is installed.
+  // while the COMPATIBLE official plugin (tab + Remote) is active. An outdated
+  // legacy plugin keeps its own card as a fallback.
   const cardEntries = ctx !== undefined && officialSidechatInstalled(ctx)
     ? entries.filter(entry => entry.kind !== 'sidechat')
     : entries
@@ -400,9 +497,9 @@ export function NativeGuide(props: NativeGuideProps) {
   const rootRef = useRef<HTMLDivElement | null>(null)
   const width = useGuideWidth(rootRef)
   const actions = useTabInfo?.()?.tab.actions
-  // A fork needs a started turn; when the click cannot start one, say so
-  // instead of leaving the guide silently unchanged.
-  const [forkNotice, setForkNotice] = useState(false)
+  // The last failed fork's cause: only `session/fork-unavailable` means the
+  // source lacks a started turn, and the other errors get their own message.
+  const [forkNotice, setForkNotice] = useState<OfficialSidechatFailureKey | null>(null)
 
   /**
    * The order a reorder press builds on, read at CLICK time. The store is
@@ -416,11 +513,13 @@ export function NativeGuide(props: NativeGuideProps) {
       current.guideOrder,
     ).map(entry => entry.key)
     const next = moveGuideEntry(keys, key, delta)
-    if (next !== null) saveGuideOrder(store, next)
+    if (next !== null)
+      saveGuideOrder(store, next)
   }
 
   const open = (entry: NativeGuideEntry, params?: Record<string, unknown>): void => {
-    if (actions === undefined) return
+    if (actions === undefined)
+      return
     // One click, one new side conversation: with the official plugin in force
     // the card forks the current conversation and opens the official tab —
     // there is no intermediate page to click through. Only a deployment
@@ -429,9 +528,12 @@ export function NativeGuide(props: NativeGuideProps) {
       && officialSidechatInstalled(ctx)) {
       // Fork first, then REPLACE this guide tab with the conversation: the
       // guide sheet disappears exactly like the host's own card opens, instead
-      // of leaving a "Start" tab beside the new conversation.
-      setForkNotice(false)
-      void forkOfficialSidechat(ctx, sidechatSourceOf(ctx, sessionId), '').then(childId => {
+      // of leaving a "Start" tab beside the new conversation. When the official
+      // plugin is missing or outdated the click falls through to our hub tab,
+      // which explains the compatible-plugin state instead of attempting a
+      // fork the legacy plugin cannot serve.
+      setForkNotice(null)
+      void forkOfficialSidechat(ctx, sidechatSourceOf(ctx, sessionId), '').then((childId) => {
         const address = officialSidechatAddress(childId)
         if (actions.openResource !== undefined) {
           actions.openResource(address, { replaceTab: true })
@@ -443,18 +545,25 @@ export function NativeGuide(props: NativeGuideProps) {
         right?.openResourceIn?.(sessionId, address)
       }).catch((error: unknown) => {
         console.error('[dsh-better-sidebar] new side conversation failed:', error)
-        setForkNotice(true)
+        setForkNotice(officialSidechatFailureKey(error))
       })
       return
     }
-    actions.openTab(entry.kind, { replaceTab: true, ...(params === undefined ? {} : { params }) })
+    actions.openTab(entry.kind, {
+      replaceTab: true,
+      ...(params === undefined
+        ? {}
+        : { params }),
+    })
     actions.close()
   }
 
   return (
     <div
       ref={rootRef}
-      className={clsx(css.root, prefs.guideAlign === 'top' ? css.rootTop : css.rootCenter)}
+      className={clsx(css.root, prefs.guideAlign === 'top'
+        ? css.rootTop
+        : css.rootCenter)}
       data-sidebar-right-guide=""
       data-dsh-guide-grid="true"
       data-guide-columns={columnsForWidth(width)}
@@ -469,7 +578,8 @@ export function NativeGuide(props: NativeGuideProps) {
         onOpen={open}
         onMove={moveOrder}
         onToggleHidden={(entry, hidden) => {
-          if (entry.descriptorId === undefined) setGuideEntryHidden(store, entry.key, hidden)
+          if (entry.descriptorId === undefined)
+            setGuideEntryHidden(store, entry.key, hidden)
           else setGuideEntryEnabled(store, entry.descriptorId, !hidden)
         }}
         onSaveRows={(next) => { saveGuideRows(store, next) }}
@@ -478,9 +588,9 @@ export function NativeGuide(props: NativeGuideProps) {
         onOpenSettings={onOpenSettings}
         shellMenu={shellMenu}
       />
-      {forkNotice && (
-        <div className={css.forkNotice} role="status" data-better-sidechat-fork-notice="">
-          {t('sideChatNeedsTurn')}
+      {forkNotice !== null && (
+        <div className={css.forkNotice} role="status" data-better-sidechat-fork-notice={forkNotice}>
+          {t(forkNotice)}
         </div>
       )}
     </div>

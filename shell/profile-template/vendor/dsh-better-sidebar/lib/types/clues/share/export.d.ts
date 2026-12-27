@@ -1,7 +1,7 @@
-import { type CluesService } from '../service.ts';
-import { type DiscussionCaptureLimits } from './discussion.ts';
-import { type CluePortableRef } from '../types.ts';
-import { type CluepackIssue, type CluepackManifest, type CluepackMode, type CluepackSource } from './manifest.ts';
+import type { CluesService } from '../service.ts';
+import type { CluePortableRef } from '../types.ts';
+import type { DiscussionCaptureLimits } from './discussion.ts';
+import type { CluepackIssue, CluepackManifest, CluepackMode, CluepackSource } from './manifest.ts';
 /**
  * Default upper bound of one snapshot payload (JSON or raw bytes). It is the
  * reader's per-entry bound, so any content the exporter accepts is content the

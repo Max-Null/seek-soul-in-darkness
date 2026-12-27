@@ -103,27 +103,27 @@ export interface HostTerminalViewState {
 }
 /** The host's observable snapshot store face (a subset of `SnapshotStore`). */
 export interface HostSnapshot<T> {
-    getSnapshot(): T;
-    subscribe(listener: () => void): () => void;
+    getSnapshot: () => T;
+    subscribe: (listener: () => void) => () => void;
 }
 /** One terminal occurrence's model. A view survives DOM unmount. */
 export interface HostTerminalView {
     readonly id: WebTerminalId;
     readonly state: HostSnapshot<HostTerminalViewState>;
     /** Attach the DOM lifetime; the returned detach leaves the process alive. */
-    mount(): () => void;
+    mount: () => () => void;
     /** Start or recover this tab (deduplicated by the service). */
-    refresh(): Promise<void>;
+    refresh: () => Promise<void>;
     /** Reattach with a fresh screen and regain input control. */
-    connect(): void;
+    connect: () => void;
     /** Release the next stream item after the emulator parsed this frame. */
-    acknowledge(revision: number): void;
+    acknowledge: (revision: number) => void;
     /** Serialize raw input (refused unless writable). */
-    write(data: string): void;
+    write: (data: string) => void;
     /** Resize only from the currently writable view. */
-    resize(cols: number, rows: number): void;
+    resize: (cols: number, rows: number) => void;
     /** Terminate the process; the DOM lifetime is irrelevant to it. */
-    close(): Promise<void>;
+    close: () => Promise<void>;
 }
 /** One shell the host offers for new terminals. */
 export interface HostShellChoice {
@@ -143,18 +143,18 @@ export interface WebTerminalsFace {
      * Optional: a host that only exposes the terminal view leaves the plugin
      * card as a plain tile.
      */
-    launchShells?(sessionId: string, signal: AbortSignal): Promise<HostShellCatalog>;
+    launchShells?: (sessionId: string, signal: AbortSignal) => Promise<HostShellCatalog>;
     /** Remember the shell choice for terminals opened afterwards. */
-    selectShell?(path: string): void;
-    view(sessionId: string, key: string, contentId: string, terminalId?: WebTerminalId, shellPath?: string): HostTerminalView;
+    selectShell?: (path: string) => void;
+    view: (sessionId: string, key: string, contentId: string, terminalId?: WebTerminalId, shellPath?: string) => HostTerminalView;
     /**
      * Save a close intent, release the occurrence immediately and drop the
      * `(sessionId, contentId)` binding; the process cleanup outlives DOM
      * unmount and a page reload (the plugin's tab `onClose`).
      */
-    close(sessionId: string, key: string, contentId: string, terminalId?: WebTerminalId): void;
+    close: (sessionId: string, key: string, contentId: string, terminalId?: WebTerminalId) => void;
     /** Query host terminals without a live view or unfinished close. */
-    recover(sessionId: string): Promise<HostTerminalInfo[]>;
+    recover: (sessionId: string) => Promise<HostTerminalInfo[]>;
 }
 /**
  * The host terminal service, when this deployment mounts it.

@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
-import { type ClueSourceDisplayDescriptor } from '../../clues/types.ts';
-import type { CluesClientApi } from './api.ts';
+import type { ClueSourceDisplayDescriptor } from '../../clues/types.ts';
 import type { Context } from '../../shared/context-types.ts';
+import type { CluesClientApi } from './api.ts';
 /** The host-supported reference chip appearances. */
 export type ClueReferenceAppearance = 'session' | 'file' | 'folder';
 /** One reference insert outcome of the composer pipeline. */
@@ -64,8 +64,8 @@ export interface ClueInputPick {
 }
 /** The reference codec contract (clipboard + model serialization). */
 export interface ClueReferenceCodec {
-    clipboardText(ref: string): string;
-    serialize(ref: string, signal: AbortSignal): Promise<string>;
+    clipboardText: (ref: string) => string;
+    serialize: (ref: string, signal: AbortSignal) => Promise<string>;
 }
 /** One registered trigger source. */
 export interface ClueInputTriggerSource {
@@ -73,22 +73,22 @@ export interface ClueInputTriggerSource {
     readonly name: string;
     readonly order?: number;
     readonly showGroupTitle?: boolean;
-    candidates(session: ClueSessionContext, request: ClueCandidateRequest): Promise<readonly ClueInputCandidate[]>;
-    onPick(pick: ClueInputPick): CluePickOutcome;
-    openReference?(session: ClueSessionContext, reference: {
+    candidates: (session: ClueSessionContext, request: ClueCandidateRequest) => Promise<readonly ClueInputCandidate[]>;
+    onPick: (pick: ClueInputPick) => CluePickOutcome;
+    openReference?: (session: ClueSessionContext, reference: {
         readonly ref: string;
         readonly appearance?: ClueReferenceAppearance;
-    }): boolean;
+    }) => boolean;
     readonly codec?: ClueReferenceCodec;
-    warm?(session: ClueSessionContext): void;
+    warm?: (session: ClueSessionContext) => void;
 }
 /** The clue face slice the trigger sources consume. */
 export interface ClueMentionsFace {
     readonly api: CluesClientApi;
-    getSourceDisplays(): readonly ClueSourceDisplayDescriptor[];
-    isSourceEnabled(sourceId: string): boolean;
-    isSourceMentionEnabled(sourceId: string): boolean;
-    isPacksMentionEnabled(): boolean;
+    getSourceDisplays: () => readonly ClueSourceDisplayDescriptor[];
+    isSourceEnabled: (sourceId: string) => boolean;
+    isSourceMentionEnabled: (sourceId: string) => boolean;
+    isPacksMentionEnabled: () => boolean;
 }
 /**
  * User-visible copy of the `@` sources.
@@ -209,7 +209,7 @@ export interface CreateClueInputTriggersOptions {
 /** The created sources plus their disposer. */
 export interface CreatedClueInputTriggers {
     readonly sources: readonly ClueInputTriggerSource[];
-    dispose(): void;
+    dispose: () => void;
 }
 /**
  * Create the two `@` sources.
