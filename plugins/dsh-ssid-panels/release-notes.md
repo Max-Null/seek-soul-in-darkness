@@ -1,45 +1,50 @@
-# v1.1.14
+# v1.1.15
 
-**发布日期**：2026-12-15（重发）
+**发布日期**：2026-12-27
 
 ## 内置升级
 
-- DSH 内核：`0.2.2-rc.5` → **`0.3.0-rc.2`**（跨 0.2.3 与 0.3.0 两个 minor，共 5068 个提交；0.2.3 线没有 RC，内容一并进入本版）
+- DSH 内核：`0.3.0-rc.2` → **`0.4.0-rc.1`**（跨一个 minor，共 1234 个提交；中间 `0.3.0-rc.3/rc.4/rc.5` 与 `0.4.0-alpha.1–3` 一并进入本版）
 
 ## 新增
 
-- **代码审阅页**、**时间线**、**会话状态面板**与**会话未读**标记。
-- **MCP / CLI 连接器与账号授权**，以及 **Web 远程连接**。
-- **DeepSeek 会话导入 + 聊天模式**、**语音输入 / 朗读**、**侧栏对话**与 **IM**。
+- **会话全文搜索**（`session-search` / `session-search-sqlite`）。
+- **workspace 环境模型**（多目录）、**auxiliary 辅助模型**。
+- **review 工作台**、`ui-code-viewer`、`ui-worktree`。
+- **Computer Use 默认开启**（`ui-cua.enabled` / `offerSkill` 默认 `true`）：`cua` / `cua_run_code` 与窗口预览。
 
 ## 调整
 
-- **随包插件跟到最新**：`@changfenhuang/dsh-genui` 0.18.1、`ds-harness-remote` 0.6.11、`dsh-better-sidebar` 0.35.1、`dsh-context` 0.95.3、`dsh-dream-skin` 11.29.0、`dsh-meme` 0.2.0、`dsh-session-manager` 0.8.0、`dsh-wechat` 0.17.2、`@chaiyahang/dsh-scratchpad` 0.9.0、`@playwright/mcp` 0.0.87。
+- **随包插件跟到最新**：`@changfenhuang/dsh-genui` 0.22.0、`dsh-dream-skin` 12.19.0、`dsh-wechat` 0.19.0、`dsh-context` 0.100.1、`dsh-better-sidebar` 0.36.0、`dsh-session-manager` 0.8.5、`dsh-meme` 0.2.1、`ds-harness-remote` 0.6.12、`@chaiyahang/dsh-scratchpad` 0.9.3。
 
-- **`@max-null` 插件适配 0.3.0**：`dsh-skill-mcp-center` 0.8.4、`dsh-memory` 0.23.1、`dsh-jubensha` 0.1.2、`dsh-achievements` 0.1.6、`dsh-allostasis` 0.6.4、`dsh-node-appearance` 0.11.1、`dsh-plugin-center` 0.5.3；随包的 `dsh-capture` 0.4.1 与 `dsh-ssid-panels` 0.2.1 同步更新。其余声明 React 的插件已跟到 React 19 类型与 0.3.0 dev 依赖并重编译。
+- **`@max-null` 插件适配 0.4**（peer 范围补 `>=0.4.0-alpha.1 <0.4.1-0` 并重发）：`dsh-achievements` 0.1.7、`dsh-allostasis` 0.6.5、`dsh-chat-rail` 0.6.15、`dsh-chinese-thinking` 0.3.2、`dsh-draft-polish` 0.2.7、`dsh-habit` 0.2.5、`dsh-jubensha` 0.1.3、`dsh-memory` 0.23.2、`dsh-node-appearance` 0.11.3（含 12-15 已发的 0.11.2 新功能）、`dsh-plugin-center` 0.5.4、`dsh-skill-mcp-center` 0.8.5、`dsh-tone-layer` 0.2.1、`dsh-guardian` 0.2.3；随包的 `dsh-ssid-panels` 0.2.2。
 
-- **`dsh-guardian` 不再随包**（模板已摘除）。
+- **`dsh-better-sidebar` 的 vendor 基线**跟到 npm 0.36.0 整包（`shell/profile-template/vendor/dsh-better-sidebar`）。
 
-- **设备目录默认挂载**（`device-hub` / `ui-device-info`）：已认证浏览器把设备展示信息上报到**本机 Host** 的内存目录；不向外部网络发送。
+- **模板 overrides** 清理 13 条上游已删包的死 pin，其余 198 条从 `0.3.0-rc.2` 升到 `0.4.0-rc.1`。
 
 ## 修复
 
-- **MCP 面板在 0.3.0 下能刷出状态**：`dsh-skill-mcp-center` 0.8.4 改用 `ctx.tools.getAll()`（`ToolsService.schemas()` 在 0.3.0 已删除，否则面板轮询会 TypeError）。
+- **`dsh-ssid-panels` 复制会话后侧栏分组丢失**：`Workspace.path` 在 0.4 已删，改用 `ctx.workspaceRegistry.resolveByPath(real)`（此前 `workspaces.find(w => w.path === real)` 恒不命中、attach 静默失效）。
 
-- **记忆写入不再被 UI 监听器抛错连累**：`dsh-memory` 0.23.1 给 `memory/changed` 的 11 处发出加了 try/catch（0.3.0 的 `ctx.emit` 会把监听器错误聚成 `AggregateError` 抛出）。
+- **`dsh-allostasis` 的类型合并迁到 `@deepseek-ai/dsh-llm/types`**（0.4 起 `MessageSourceMap` 不再在包根合并）。
 
-- **剧本杀 AI 玩家恢复上桌**：`dsh-jubensha` 0.1.2 从已删除的 `agentTeams.spawnTeammate` / `listMembers` 迁移到 `ctx.subagents.startActivation` / `listDescendants`。
+- **壳 `file-drag` 读 `WorkspaceFileScope` 的 `roots`**（`workspaceRoot` 已删）：随上游 0.4 自动适配。
 
-- **升级后所有会话报 `system/message` 非 JSON 可序列化**：旧 profile 里遗留的 `dsh-meme` 0.1.62 真实目录会被启动时自动备份，并改回随包 0.2.0 的目录链接；旧插件推入的 system-prompt section 缺少 `order` 的问题随之消失，第一份 `system/message` 能正常写入。
+- **Windows 自绘标题栏**：`preload-caption`（上游 0.4 新增）接管 `installCaptionMenu` 与标题栏标记，`preload-windows` 只负责调色板 + 语言 IPC；窗口外观 IPC 保持 4 参（`_language, color, symbolColor`）。
+
+- **`ru_RU` 安装器文案**：合入上游的 credentials 新键并保留「思灵」品牌。
 
 ## 更新说明
 
-- **本版于 2026-12-15 重发（版本号仍为 1.1.14）**：修复升级后所有会话报 `system/message` 非 JSON 可序列化的问题（profile 里的旧 `dsh-meme` 实体自愈为随包 0.2.0 链接）；并把原 1.1.14 没跟到最新的 `@changfenhuang/dsh-genui`（0.18.1）与 `dsh-context`（0.95.3）升到 npm 最新。
+- **会话兼容（按会话的单向门）**：会话格式仍是 v4；事件词汇表 66 → 67，新增 `environment/change`（**无 `ignorable`，事件门 5 → 6**）；`SessionOrigin` 三值不变；`requiredStartupEntryIds` 10 → 11（+`credentials`）。**旧内核遇到含 `environment/change` 的会话会拒读；升级后一旦产生该事件，回退到 0.3.0-rc.2 就打不开那些会话。**
 
-- **会话兼容（按会话的单向门）**：会话格式仍是 v4；事件词汇表 64 → 66，新增 `workspace-root/change` 与 `action-cards/decision`；`SessionOrigin` 扩为 `'subagent' | 'side' | 'rewind'`（旧内核遇到 `side` / `rewind` 会在 header 校验阶段判 corrupt）。**升级后默认组合不写这些值；一旦产生，回退到 0.2.2-rc.5 就打不开那些会话。**
+- **存储域 v2 → v3**：`workspace` / `schedule` 首次启动自动升级并写 v3；更早版本以 `version-mismatch` 拒读、其 Web 不启动 workspace registry。**不可逆**——升级前快照在 `.dsh/profiles/ssid/*.bak-pre-0.4.0-rc.1` 与 `.dsh/storages-ssid/*.bak-pre-0.4.0-rc.1`。
 
-- **profile 自动摘除两条退役 bundle**：`deepseek-chat-import`、`personalized-recommendations`（功能不丢，web-app 已自带挂载）。摘除会写回 profile manifest，**回退内核不会撤销**；升级前快照在 `.ssid-build/upgrade-anchors/2026-12-14-pre-0.3.0-rc.2/`。
+- **profile 自动摘除 `dsh-experimental-ralph-bundle`**（`RETIRED_BUNDLES` 含它）：首启从 profile manifest 摘除并重写，**回退不撤销**；模板本就没有该 bundle。
 
-- **回退锚点**：`ssid-releases/ssid-1.1.13-win-x64-unsigned.exe`。
+- **`ui-cua` / `offerSkill` 默认开启**：patch 里未写显式开关，升级后默认启用 CUA。
+
+- **回退锚点**：`ssid-releases/ssid-1.1.14-win-x64-unsigned.exe`。
 
 - **macOS 版**：本版只有 Windows x64 未签名包，mac 包走 GitHub Actions 另行构建。
