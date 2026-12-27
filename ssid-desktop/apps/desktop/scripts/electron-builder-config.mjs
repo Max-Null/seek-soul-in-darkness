@@ -28,7 +28,7 @@ import {
 import { resolveDesktopBuildCommit } from './desktop-build-commit.mjs'
 import { resolveDesktopBuildVersion } from './desktop-build-version.mjs'
 import { resolveDesktopPolicyEnvironment } from './desktop-policy-environment.mjs'
-import { desktopArtifactOutput, desktopTargetBuildPaths, resolveDesktopBuildTarget } from './desktop-build-paths.mjs'
+import { desktopArtifactOutput, desktopTargetBuildPaths, desktopTargetPlatform, resolveDesktopBuildTarget } from './desktop-build-paths.mjs'
 import { installWindowsDirectoryInstaller } from './windows-directory-installer.mjs'
 import { preserveWindowsRuntimeSignature, signWindowsCode } from './windows-runtime-signature.mjs'
 import { prepareWindowsAsarUnpack, verifyWindowsAsarUnpack } from './windows-asar-unpack.mjs'
@@ -64,9 +64,8 @@ export function createElectronBuilderConfig(
   preparedRuntime = undefined,
 ) {
   const appId = resolveDesktopAppId(env)
-  const targetPlatform = env.DSH_DESKTOP_TARGET_PLATFORM
-  const resolvedPlatform = targetPlatform ?? hostPlatform
-  const resolvedArch = env.DSH_DESKTOP_TARGET_ARCH ?? hostArch
+  const target = resolveDesktopBuildTarget(env, hostPlatform, hostArch)
+  const { platform: resolvedPlatform, arch: resolvedArch } = desktopTargetPlatform(target)
   if (env.DSH_DESKTOP_UNSIGNED !== undefined && !['0', '1'].includes(env.DSH_DESKTOP_UNSIGNED)) {
     throw new Error('desktop package: DSH_DESKTOP_UNSIGNED must be 0 or 1')
   }
@@ -76,7 +75,7 @@ export function createElectronBuilderConfig(
     throw new Error('desktop package: DSH_DESKTOP_MACOS_SKIP_NOTARIZATION must be 0 or 1')
   }
   if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
-  const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
+  const packagesMacOS = resolvedPlatform === 'darwin'
   const packagesWindows = resolvedPlatform === 'win32'
   const policy = !packagesWindows && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
@@ -86,7 +85,7 @@ export function createElectronBuilderConfig(
   // 由使用者自行决定是否放行。有签名构建仍要求完整的签名身份与公证策略。
   const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
   if (packagesMacOS && !unsigned && !skipNotarization) resolveMacOSNotarizationEnvironment(env)
-  const buildPaths = desktopTargetBuildPaths(resolveDesktopBuildTarget(env, hostPlatform, hostArch), env)
+  const buildPaths = desktopTargetBuildPaths(target, env)
   const output = desktopArtifactOutput(buildPaths, { unsigned, skipNotarization })
   let primaryRuntimeDestination
   let dshDestination
@@ -94,8 +93,7 @@ export function createElectronBuilderConfig(
   const receiverBase = `lib/native/${resolvedPlatform}-${resolvedArch}/frame-forwarding`
   const unpack = [`${receiverBase}.json`, '**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper', '**/@deepseek-ai/node-addon-system-linux-x64/bin/landlock-run', '**/@vscode/ripgrep-*/bin/rg',
     `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`,
-    // LaunchServices opens the Computer Use helper as an application, so every file of its bundles stays on disk.
-    // Both architectures ship: they form one notarized payload whose manifest staging verifies as a whole.
+    // LaunchServices needs the complete Computer Use application on disk for the selected architecture.
     '**/node_modules/@deepseek-ai/dsh-cua-macos/native/bin/**/*',
     // Windows starts the Computer Use helper from its publish directory, where the executable reads the
     // configuration files beside it from disk. ASAR entries are invisible to that process.
@@ -313,6 +311,7 @@ export function createElectronBuilderConfig(
     // The static AppImage runtime avoids libfuse2. Recheck first launch as a regular user after upgrades.
     ...(resolvedPlatform === 'linux' ? { toolsets: { appimage: '1.0.3' } } : {}),
     linux: {
+      syncDesktopName: true,
       executableName: 'deepseek-harness',
       executableArgs: [],
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),

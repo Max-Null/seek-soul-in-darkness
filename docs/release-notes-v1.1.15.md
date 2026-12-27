@@ -53,7 +53,7 @@
 
 | 资产 | 大小 | SHA256 |
 |---|---|---|
-| `ssid-1.1.15-win-x64-unsigned.exe` | 待打包 | 待打包 |
-| `ssid-1.1.15-win-x64-unsigned.exe.blockmap` | 待打包 | 待打包 |
+| `ssid-1.1.15-win-x64-unsigned.exe` | 454.1 MB | `FC65397CC804085F85551ADC905A9B8C823E92BBAD0D5CD2FF379CD2B344D181` |
+| `ssid-1.1.15-win-x64-unsigned.exe.blockmap` | 0.5 MB | `39A2145A4BC9FF09F4287C8E9CC5110F5C54B2ECCBDC3D333D52E998CD873ACF` |
 
 安装包未签名，SmartScreen 会提示，属预期。

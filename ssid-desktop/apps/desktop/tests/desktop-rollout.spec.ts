@@ -24,22 +24,23 @@ const digest = (contents: string) => ({
   size: Buffer.byteLength(contents), sha512: createHash('sha512').update(contents).digest('base64'),
 })
 
-async function fixture(target: 'mac-arm64' | 'mac-x64' | 'win-x64' = 'mac-arm64',
+async function fixture(target: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'win-arm64' = 'mac-arm64',
   preset: 'production' | 'test' = 'production', channel: 'nightly' | 'stable' | 'develop' = 'nightly') {
   const root = await mkdtemp(join(tmpdir(), 'desktop-rollout-'))
   try {
     const directory = join(root, 'releases', '42', '1')
     await mkdir(directory, { recursive: true })
     const version = '0.2.2-rc.1'
-    const payload = `deepseek-harness-${version}-${target}.${target === 'win-x64' ? 'exe' : 'zip'}`
+    const windows = target.startsWith('win-')
+    const payload = `deepseek-harness-${version}-${target}.${windows ? 'exe' : 'zip'}`
     const contents = dump({ version, files: [{ url: payload, ...digest('installer') }],
       path: payload, sha512: digest('installer').sha512, releaseDate: '2026-11-04T00:00:00.000Z' })
-    const filename = `${channel}${target === 'win-x64' ? '' : '-mac'}.yml`
-    const installer = `deepseek-harness-${version}-${target}.${target === 'win-x64' ? 'exe' : 'dmg'}`
+    const filename = `${channel}${windows ? '' : '-mac'}.yml`
+    const installer = `deepseek-harness-${version}-${target}.${windows ? 'exe' : 'dmg'}`
     const manifest: DesktopRetainedManifest = { schemaVersion: 1, source: {
       repository: 'owner/repo', runId: '42', attempt: '1', commit: 'a'.repeat(40), workflowCommit: 'b'.repeat(40),
       sourceRef: 'dsh-v0.2.2-rc.1', runnerName: 'runner', target, preset, channel,
-      productVersion: version, version, testReleaseId: preset === 'test' ? 'a'.repeat(32) : null, qualification: target === 'win-x64' ? 'signed' : 'notarized',
+      productVersion: version, version, testReleaseId: preset === 'test' ? 'a'.repeat(32) : null, qualification: windows ? 'signed' : 'notarized',
     }, files: [
       { name: filename, ...digest(contents) },
       { name: payload, ...digest('installer') },
@@ -123,10 +124,16 @@ it.each(['missing', 'version', 'url', 'hash', 'size', 'policy', 'percentage', 'd
         if (scenario === 'unconfirmed' && reads === 3) mock.replace(null)
         return mock.api.read(key, channel)
       } }
-      await expect(rolloutDesktopRelease(f.plan, scenario === 'decrease' ? 5 : 30,
+      if (scenario === 'unconfirmed') vi.useFakeTimers()
+      const check = expect(rolloutDesktopRelease(f.plan, scenario === 'decrease' ? 5 : 30,
         { transport: api, record: mock.record })).rejects.toThrow()
+      if (scenario === 'unconfirmed') await vi.runAllTimersAsync()
+      await check
       expect(mock.writes).toHaveLength(scenario === 'unconfirmed' ? 1 : 0)
-    } finally { await rm(f.root, { recursive: true, force: true }) }
+    } finally {
+      if (scenario === 'unconfirmed') vi.useRealTimers()
+      await rm(f.root, { recursive: true, force: true })
+    }
   })
 
 it('rejects changed retained YAML before reading remote metadata', async () => {
@@ -371,14 +378,14 @@ it('runs the real route CLI without gh and emits the selected route and preset',
   }
 })
 
-it.each(['mac-arm64', 'win-x64'] as const)('accepts %s metadata produced by the original full upload planner', async (target) => {
+it.each(['mac-arm64', 'win-x64', 'win-arm64'] as const)('accepts %s metadata produced by the original full upload planner', async (target) => {
   const f = await fixture(target)
   try {
     const base = `deepseek-harness-${f.manifest.source.version}-${target}`
-    const extension = target === 'win-x64' ? 'exe' : 'zip'
+    const extension = target.startsWith('win-') ? 'exe' : 'zip'
     await writeFile(join(f.directory, `${base}.${extension}`), 'installer')
     await writeFile(join(f.directory, `${base}.${extension}.blockmap`), 'blockmap')
-    if (target !== 'win-x64') await writeFile(join(f.directory, `${base}.dmg`), 'installer')
+    if (!target.startsWith('win-')) await writeFile(join(f.directory, `${base}.dmg`), 'installer')
     await writeFile(join(f.directory, desktopBuildRecordFilename(target)), JSON.stringify({
       schemaVersion: 1, target, version: f.manifest.source.version, channel: 'nightly',
       environment: 'production', publicUrl: f.plan.upload.publicUrl, commit: f.manifest.source.commit, dirty: false,
@@ -482,4 +489,28 @@ it.each(['nightly', 'develop'] as const)('rejects a %s installer before website 
       DESKTOP_UPLOAD_WEBSITE: 'true',
     })).rejects.toThrow('installer must be built for stable')
   } finally { await rm(f.root, { recursive: true, force: true }) }
+})
+
+it('confirms a rollout after one stale GET without repeating the PUT', async () => {
+  const f = await fixture('win-x64', 'production', 'stable')
+  try {
+    const original = load(f.plan.expected) as Record<string, unknown>
+    const contents = dump({ ...original, stagingPercentage: 10 })
+    const mock = transport(contents)
+    const read = mock.api.read.bind(mock.api)
+    mock.api.read = async (key, channel) => {
+      const current = await read(key, channel)
+      return mock.reads.length === 3 ? { contents, ...digest(contents) } : current
+    }
+    vi.useFakeTimers()
+    const result = rolloutDesktopRelease(f.plan, 30, { transport: mock.api, record: mock.record })
+    await vi.runAllTimersAsync()
+    await result
+    expect(mock.reads).toHaveLength(4)
+    expect(mock.writes).toHaveLength(1)
+    expect(mock.events.map(event => event.type)).toEqual(['put-intent', 'put-verified'])
+  } finally {
+    vi.useRealTimers()
+    await rm(f.root, { recursive: true, force: true })
+  }
 })

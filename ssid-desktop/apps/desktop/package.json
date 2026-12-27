@@ -1,15 +1,17 @@
 {
   "name": "@deepseek-ai/dsh-desktop",
   "description": "Electron desktop shell for a bundled dsh runtime and external plugins",
-  "version": "1.1.14",
+  "version": "1.1.15",
   "private": true,
   "license": "MIT",
   "author": {
     "name": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd."
   },
   "type": "module",
+  "desktopName": "deepseek-harness.desktop",
   "main": "lib/main.js",
   "scripts": {
+    "test:packaged-chat": "node tests/packaged-chat/smoke.mjs",
     "test:installer": "node scripts/test-windows-installer.mjs",
     "build": "tsc-compat -b && pnpm run bundle",
     "bundle": "tsdown --config-loader native",
@@ -44,12 +46,17 @@
     "package:win:x64:unsigned": "tsx scripts/package-target.ts win-x64 --unsigned",
     "package:win:x64:dir": "tsx scripts/package-target.ts win-x64 --dir",
     "package:win:x64:dir:unsigned": "tsx scripts/package-target.ts win-x64 --dir --unsigned",
+    "package:win:arm64": "tsx scripts/package-target.ts win-arm64",
+    "package:win:arm64:unsigned": "tsx scripts/package-target.ts win-arm64 --unsigned",
+    "package:win:arm64:dir": "tsx scripts/package-target.ts win-arm64 --dir",
     "upload:mac:arm64": "tsx scripts/upload-target.ts mac-arm64",
     "upload:mac:x64": "tsx scripts/upload-target.ts mac-x64",
     "upload:win:x64": "tsx scripts/upload-target.ts win-x64",
+    "upload:win:arm64": "tsx scripts/upload-target.ts win-arm64",
     "upload:latest:mac:arm64": "tsx scripts/upload-target.ts mac-arm64 --latest",
     "upload:latest:mac:x64": "tsx scripts/upload-target.ts mac-x64 --latest",
     "upload:latest:win:x64": "tsx scripts/upload-target.ts win-x64 --latest",
+    "upload:latest:win:arm64": "tsx scripts/upload-target.ts win-arm64 --latest",
     "purge:latest": "tsx scripts/upload-target.ts --latest --purge-only"
   },
   "dependencies": {
@@ -70,6 +77,7 @@
     "@deepseek-ai/dsh-client-ui-settings-general": "workspace:*",
     "@deepseek-ai/dsh-client-ui-sidebar-browser": "workspace:*",
     "@deepseek-ai/dsh-home-paths": "workspace:*",
+    "@deepseek-ai/dsh-llm-mock-server": "workspace:*",
     "@deepseek-ai/dsh-official-bundles": "workspace:*",
     "@deepseek-ai/node-addon-system": "workspace:~",
     "@electron/get": "^5.1.0",
@@ -85,6 +93,7 @@
     "js-yaml": "^4.3.2",
     "koffi": "3.1.1",
     "node-api-headers": "1.9.0",
+    "playwright": "^1.49.0",
     "pnpm": "11.28.5",
     "sharp": "0.35.5",
     "typescript": "^6.0.3",
@@ -96,6 +105,7 @@
     "vite": "^6.4.3",
     "@deepseek-ai/dsh-client-ui-theme": "workspace:*",
     "@deepseek-ai/dsh-client-shortcuts": "workspace:*",
+    "@deepseek-ai/dsh-subprocess": "workspace:*",
     "@deepseek-ai/dsh-atomic-write": "workspace:*",
     "@deepseek-ai/dsh-client-product-analytics": "workspace:*",
     "@deepseek-ai/dsh-plugin-manager": "workspace:*",
@@ -104,6 +114,7 @@
     "@deepseek-ai/dsh-client-ui-file-actions": "workspace:*",
     "tencentcloud-sdk-nodejs-teo": "4.1.330",
     "@deepseek-ai/dsh-desktop-publisher": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@deepseek-ai/dsh-credentials-local": "workspace:*"
   }
 }

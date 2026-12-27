@@ -11,7 +11,7 @@ import { resolveDesktopPackageTarget } from './package-target.ts'
 const paths = resolveDesktopTargetBuildPaths()
 const { values } = parseArgs({ options: { unsigned: { type: 'boolean', default: false }, 'skip-notarization': { type: 'boolean', default: false } }, allowPositionals: false })
 const target = resolveDesktopBuildTarget()
-const windows = target === 'win-x64'
+const windows = target.startsWith('win-')
 const artifacts = desktopArtifactOutput(paths, { unsigned: values.unsigned, skipNotarization: values['skip-notarization'] }).directory
 // SSiD：产物里的可执行文件名与 App 包名是产品名「思灵」，不是上游的 DeepSeek Harness。
 // 写死上游名会让这道冒烟去 spawn 一个不存在的 exe（实测 `spawn …\DeepSeek Harness.exe ENOENT`，

@@ -19,14 +19,14 @@ export async function verifyRetainedDesktopSignatures(
 ): Promise<void> {
   const { source } = manifest
   if (source.target === 'linux-x64') {
-    if (process.platform !== 'linux' || process.arch !== 'x64' || source.preset !== 'test' || source.channel !== 'nightly' || source.qualification !== 'appimage') {
-      throw new Error('desktop publish: test nightly AppImage requires Linux x64')
+    if (process.platform !== 'linux' || process.arch !== 'x64' || source.qualification !== 'appimage') {
+      throw new Error('desktop publish: AppImage requires Linux x64')
     }
     return
   }
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/KEY|SECRET|TOKEN|PASSWORD/iu.test(key)))
   const run = (command: string, args: string[]) => execFileSync(command, args, { env, encoding: 'utf8', timeout: 120_000, maxBuffer: 16 * 1024 * 1024 })
-  if (source.target === 'win-x64') {
+  if (source.target.startsWith('win-')) {
     if (process.platform !== 'win32' || source.qualification !== 'signed' || !config.windows) throw new Error('desktop publish: signed Windows package and signer configuration required on Windows')
     const installer = manifest.files.find(file => file.name.endsWith('.exe'))
     if (!installer) throw new Error('desktop publish: installer missing')
